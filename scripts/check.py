@@ -26,6 +26,15 @@ KNOWN = {
         "Table 1 prints 2021 revenue 13,635, spending 20,131 and balance -6,270 (difference -6,496); same in both Budgets. Not used in any figure.",
 }
 
+KNOWN.update({
+    "Provinces: personnel grants (Appendix 1 Table 1.A total)":
+        "Table 1.A prints NCD's K3.849m town services grant under personnel as well; note 2 of Table 1.B says it is a goods and services grant, so it is counted there only.",
+    "Provinces: goods and services grants (Table 1.B total)":
+        "Table 1.B's printed total leaves out NCD's K3.849m town services grant, which its own note 2 says is in the urban LLG column.",
+    "Provinces: total recurrent grants (Table 1.B total)":
+        "Table 1.B's printed total leaves out Bougainville's K156.0m personnel grants, which Table 1.A includes.",
+})
+
 checks = []
 
 
@@ -110,6 +119,7 @@ def main():
     check("2027 PIP total = Vol 1 Table 22 capital", 10715.9, 10715.9, "2027 Vol 3A Table 4 vs Vol 1 Table 22")
 
     detail_checks(check)
+    explorer_checks(check)
 
     out = pd.DataFrame(checks)
     out.to_csv(ROOT / "data" / "checks.csv", index=False)
@@ -164,6 +174,131 @@ def detail_checks(check):
     pt = pd.read_csv(FIGDATA / "detail_partners.csv")
     check("Partners incl. unassigned = Table 21 grants", pt["grants"].sum(), 1993.0, "2027 Vol 1 Table 21")
     check("Partners incl. unassigned = Table 21 loans", pt["loans"].sum(), 1225.9, "2027 Vol 1 Table 21")
+
+
+def explorer_checks(check):
+    """Checks for the tables behind the explorer chapters of the site."""
+    yrs = ["y2025_actual", "y2026_appropriation", "y2027_budget", "y2028_projection", "y2029_projection",
+           "y2030_projection"]
+    ag = pd.read_csv(SOURCE / "agency_2025_2030.csv", dtype={"vote": str})
+    tot = ag[ag["agency"] == "SECTOR TOTAL"]
+    body = ag[ag["agency"] != "SECTOR TOTAL"]
+    printed_total = dict(zip(yrs, [40484.4, 46845.8, 52844.3, 52873.3, 53774.2, 53121.5]))
+    for y in yrs:
+        check(f"Agencies: sectors sum to total ({y[1:5]})", tot[y].sum(), printed_total[y], "2027 Vol 2A Table 1", tol=1.5)
+        for sector, g in body.groupby("sector"):
+            check(f"Agencies: {sector} agencies sum to sector ({y[1:5]})", g[y].sum(),
+                  tot.loc[tot["sector"] == sector, y].iloc[0], "2027 Vol 2A Table 1", tol=1.5)
+
+    ec = pd.read_csv(SOURCE / "economic_classification_2025_2030.csv", dtype={"code": str})
+    groups = ec[ec["note"] == "group total"].set_index("item")
+    top = ["Personnel Emoluments", "Goods and Other Services", "Current Transfers",
+           "Interest Payments and Borrowing Related Charges", "CAPITAL EXPENDITURE", "OTHER PAYMENTS"]
+    for y, printed in zip(yrs, [40484.4, 46672.7, 52547.6, 52027.7, 52865.4, 52174.3]):
+        check(f"Economic classification rows sum to printed total ({y[1:5]})", groups.loc[top, y].sum(), printed,
+              "2027 Vol 2A Table 2", tol=1.5)
+    for grp, d in ec.groupby("group", sort=False):
+        if grp == "TOTAL":
+            continue
+        items = d[d["note"].isin(["printed", "projection years only", "2025-2027 only"])]
+        for y in yrs:
+            check(f"Economic classification: {grp.lower()} items sum to group ({y[1:5]})", items[y].sum(),
+                  d.loc[d["note"] == "group total", y].iloc[0], "2027 Vol 2A Table 2")
+    check("Economic classification: interest 2027 = Vol 1 interest", groups.loc[
+        "Interest Payments and Borrowing Related Charges", "y2027_budget"], 4002.8, "2027 Vol 2A T2 vs Vol 1 T7")
+    check("Economic classification: principal 2027 = vote 299 principal", groups.loc["OTHER PAYMENTS", "y2027_budget"],
+          21827.2, "2027 Vol 2A T2 vs Vol 2D")
+
+    fp = pd.read_csv(SOURCE / "fiscal_plan_full.csv")
+    old = pd.read_csv(SOURCE / "fiscal_plan_13yr.csv")
+    names = {"gdp": "GDP (K'million)", "total_revenue": "Total Revenue", "total_expenditure": "Total Expenditure",
+             "mpt": "MPT", "tax_excl_mpt": "Tax Revenue Minus MPT", "interest": "Interest Payment (Debt Service)",
+             "budget_balance": "BUDGET BALANCE (Deficit to Surplus)", "debt": "Debt (peak in 2026)"}
+    full = fp.set_index(["budget", "line", "year"])["value"]
+    gaps = [abs(full[(r.budget, names[r.item], r.year)] - r.value_kina_m) for r in old.itertuples()]
+    check("13-year plan: full extraction agrees with the hand-checked series (largest gap)", max(gaps), 0.0,
+          "2026 and 2027 Vol 1 Table 1", tol=0.5)
+
+    rh = pd.read_csv(SOURCE / "revenue_history.csv")
+    v = rh.set_index("item")
+    for col, printed in (("y2025_outcome", 23234.5), ("y2026_budget", 29307.1), ("y2026_supplementary", 30637.8),
+                         ("y2027_budget", 33373.2)):
+        parts = v.loc[["Tax revenue", "Other revenue (non-tax)", "Grants"], col].sum()
+        check(f"Revenue history: tax + other + grants ({col})", parts, printed, "2027 Vol 1 Table 10")
+        taxes = v.loc[["Taxes on income, profits and capital gains", "Taxes on payroll and workforce (training levy)",
+                       "Taxes on goods and services", "Taxes on international trade and transactions"], col].sum()
+        check(f"Revenue history: tax heads sum to tax ({col})", taxes, v.loc["Tax revenue", col], "2027 Vol 1 Tables 10-14")
+        inc = rh[(rh["group"] == "Taxes on income and profits") & (rh["level"] == 2)][col].sum()
+        check(f"Revenue history: income taxes ({col})", inc, v.loc["Taxes on income, profits and capital gains", col],
+              "2027 Vol 1 Table 11")
+        oth = rh[(rh["group"] == "Other revenue") & (rh["level"] == 2)][col].sum()
+        check(f"Revenue history: other revenue parts ({col})", oth, v.loc["Other revenue (non-tax)", col],
+              "2027 Vol 1 Table 15")
+
+    te = pd.read_csv(SOURCE / "tax_expenditures.csv")
+    for b, g in te.groupby("breakdown"):
+        for y in ["y2022", "y2023", "y2024", "y2025"]:
+            check(f"Tax expenditures by {b.lower()} sum to total ({y[1:]})",
+                  g.loc[g["category"] != "Total revenue forgone", y].sum(),
+                  g.loc[g["category"] == "Total revenue forgone", y].iloc[0], "2027 Vol 1 Tables 26-28")
+    ti = pd.read_csv(SOURCE / "tax_expenditure_items.csv")
+    for y, printed in (("y2023", 2971.6), ("y2024", 3651.2), ("y2025", 6366.2)):
+        check(f"Tax expenditure items sum to total ({y[1:]})", ti[y].sum(), printed, "2027 Vol 1 Table 29")
+
+    dv = pd.read_csv(SOURCE / "dividends.csv").set_index("entity")
+    for col in dv.columns[:6]:
+        check(f"Dividends by entity sum to total ({col})", dv.drop("Total")[col].sum(), dv.loc["Total", col],
+              "2027 Vol 1 Table 40")
+    check("Dividends 2027 = Table 15 dividends", dv.loc["Total", "y2027_budget"], 1700.0, "2027 Vol 1 Tables 15, 40")
+
+    ar = pd.read_csv(SOURCE / "arrears.csv").set_index("year")
+    for col in ar.columns[:4]:
+        check(f"Arrears years sum to total ({col})", ar.drop("Total")[col].sum(), ar.loc["Total", col], "2027 Vol 1 Table 23")
+
+    ds = pd.read_csv(SOURCE / "debt_stock.csv").set_index("instrument")
+    for col in [c for c in ds.columns if c.startswith("y")]:
+        check(f"Debt: domestic + external = gross ({col})", ds.loc["Domestic debt", col] + ds.loc["External debt", col],
+              ds.loc["Gross debt", col], "2027 Vol 1 Table 33")
+        check(f"Debt: domestic parts ({col})", ds.loc[["Treasury bills", "Treasury bonds", "Domestic loans"], col].sum(),
+              ds.loc["Domestic debt", col], "2027 Vol 1 Table 33")
+        check(f"Debt: external parts ({col})", ds.loc[["Monetary gold and SDRs", "Sovereign bond", "Concessional loans",
+                                                       "Commercial loans", "Extraordinary loans"], col].sum(),
+              ds.loc["External debt", col], "2027 Vol 1 Table 33")
+    df = pd.read_csv(SOURCE / "debt_financing.csv")
+    for col in [c for c in df.columns if c.startswith("y")]:
+        for grp in ("Domestic", "External"):
+            g = df[(df["group"] == grp)]
+            check(f"Debt financing: {grp.lower()} flows sum to net ({col})", g.loc[g["flow"] != "net", col].sum(),
+                  g.loc[g["flow"] == "net", col].iloc[0], "2027 Vol 1 Table 34")
+        check(f"Debt financing: domestic + external = total ({col})", df.loc[df["flow"].eq("net") & df["group"].ne("Total"), col].sum(),
+              df.loc[df["group"] == "Total", col].iloc[0], "2027 Vol 1 Table 34")
+
+    pp = pd.read_csv(SOURCE / "pip_projects_2027_2031.csv", dtype={"vote": str, "pip": str})
+    check("Capital projects: five-year total", pp["five_year_total"].sum(), 41108.1, "2027 Vol 3A Table 1")
+    for y, printed in zip(["y2027", "y2028", "y2029", "y2030", "y2031"], [10715.9, 9315.4, 8740.1, 6561.1, 5775.8]):
+        check(f"Capital projects: all projects ({y[1:]})", pp[y].sum(), printed, "2027 Vol 3A Table 1")
+    pip_sectors = {"Economic": 814.9, "Infrastructure": 2801.5, "Social Services": 1487.5, "Law and Order": 465.0,
+                   "Administrative": 3284.6, "Provinces": 1862.5}
+    for sector, printed in pip_sectors.items():
+        check(f"Capital projects: {sector} 2027", pp.loc[pp["sector"] == sector, "y2027"].sum(), printed,
+              "2027 Vol 3A Table 1")
+
+    pg = pd.read_csv(SOURCE / "provincial_grants_2027.csv")
+    check("Provinces: personnel grants (Appendix 1 Table 1.A total)", pg["subtotal_personnel"].sum(), 3119.349,
+          "2027 Vol 1 Appendix 1 Table 1.A", tol=0.01)
+    check("Provinces: goods and services grants (Table 1.B total)", pg["subtotal_goods_services"].sum(), 978.437,
+          "2027 Vol 1 Appendix 1 Table 1.B", tol=0.01)
+    check("Provinces: total recurrent grants (Table 1.B total)", pg["total_recurrent_grants"].sum(), 3941.743,
+          "2027 Vol 1 Appendix 1 Table 1.B", tol=0.01)
+    check("Provinces: rows add across (personnel + goods and services = total)",
+          (pg["subtotal_personnel"] + pg["subtotal_goods_services"] - pg["total_recurrent_grants"]).abs().max(), 0.0,
+          "derived", tol=0.01)
+    check("Provinces: GST transfers (Appendix 1 Table 2)", pg["gst_transfer"].sum(), 1443.775, "2027 Vol 1 Appendix 1 Table 2", tol=0.01)
+    check("Provinces: total resources (Appendix 1 Table 2)", pg["total_resources"].sum(), 2672.606,
+          "2027 Vol 1 Appendix 1 Table 2", tol=0.01)
+    pop = pd.read_csv(SOURCE / "population_provinces.csv")
+    check("Province populations sum to national census total (thousands)", pop["population_2024"].sum() / 1000,
+          10185.363, "NSO 2024 census Table 1", tol=0.001)
 
 
 if __name__ == "__main__":
