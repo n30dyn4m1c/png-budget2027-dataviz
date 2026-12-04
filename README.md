@@ -1,0 +1,102 @@
+# PNG 2027 National Budget: figures and open data
+
+Figures, data and code for a two-part DevPolicy Blog series on Papua New Guinea's 2027 National Budget. Every number in the figures comes from the PNG Treasury's published Budget documents. Each one is typed into a CSV with its table and page, and a script checks it against the totals Treasury prints.
+
+The figures were made with help from Claude, an AI model made by Anthropic (see [How this was made](#how-this-was-made)).
+
+## The figures
+
+| Post | Figure | What it shows | Data | Image |
+| --- | --- | --- | --- | --- |
+| 1 | 1 | The whole 2027 Budget on one page: K33.4bn of revenue flowing to K33.1bn of spending and a K250m surplus | [fig1_budget_flows.csv](data/figures/fig1_budget_flows.csv) | [PNG](figures/post1_fig1_budget_flows.png) · [SVG](figures/post1_fig1_budget_flows.svg) |
+| 1 | 2 | Treasury's 13-year plan, this year against last year: tax other than mining and petroleum is K7.9bn lower by 2034, and debt in 2034 goes from fully repaid to K56.0bn | [fig2_fiscal_plans.csv](data/figures/fig2_fiscal_plans.csv) | [PNG](figures/post1_fig2_fiscal_plans.png) · [SVG](figures/post1_fig2_fiscal_plans.svg) |
+| 2 | 1 | About K3,250 of spending per person, by area, with interest beside health and education | [fig3_per_person.csv](data/figures/fig3_per_person.csv) | [PNG](figures/post2_fig1_per_person.png) · [SVG](figures/post2_fig1_per_person.svg) |
+| 2 | 2 | Less than half of the K10.7bn "capital" budget builds assets: 40% in 2027, down from 49% in 2026 | [fig4_capital_budget.csv](data/figures/fig4_capital_budget.csv) | [PNG](figures/post2_fig2_capital_budget.png) · [SVG](figures/post2_fig2_capital_budget.svg) |
+
+Each figure comes as a 1,000 px PNG (DevPolicy's width), a 2,000 px PNG (`@2x`, for sharp screens) and an SVG.
+
+![The whole 2027 Budget on one page](figures/post1_fig1_budget_flows.png)
+
+## Every number and where it comes from
+
+| Number used | Value | Where it is printed |
+| --- | --- | --- |
+| Total revenue and grants, 2027 | K33,373.2m | 2027 Vol 1, Table 6 |
+| Total spending, 2027 | K33,123.2m | 2027 Vol 1, Table 7 |
+| Surplus, 2027 | K250.0m | 2027 Vol 1, Tables 7 and 8 |
+| Mining and petroleum tax, 2027 | K8,153.1m | 2027 Vol 1, Table 11 |
+| Interest on debt, 2027 | K4,003.0m (Table 7); K4,002.8m (Table 22) | 2027 Vol 1 |
+| Loan principal repaid, 2027 (not shown, see Figure 1 note) | about K21.8bn | 2027 Vol 2D, vote 299 |
+| Tax other than mining and petroleum, 2034 | K43.0bn (2026 plan); K35.1bn (2027 plan) | 2026 and 2027 Vol 1, Table 1 |
+| Debt, 2034 | minus K3.3bn (2026 plan); K56.0bn (2027 plan) | 2026 and 2027 Vol 1, Table 1 |
+| Education, health spending, 2027 | K4,688.7m; K3,434.9m | 2027 Vol 1, Table 22 |
+| Population | 10,185,363 | 2024 Census final figures |
+| Spending per person | about K3,252 (education K460, health K337, interest K393) | calculated |
+| Capital formation share of the Public Investment Program | 49% (K5,307.8m of K10,866.0m) in 2026; 40% (K4,322.3m of K10,715.9m) in 2027 | 2026 and 2027 Vol 3A, Table 4 |
+
+The full list of source documents is in [data/sources.csv](data/sources.csv).
+
+## How the figures treat debt, swaps and grants
+
+These choices follow Treasury's own presentation in Volume 1, Table 7. They are also explained in plain words in each figure's note.
+
+- **Interest is spending; repaying loans is not.** Interest (K4.0bn) is an expense, so it is shown as spending. Repaying the loans themselves (about K21.8bn in 2027, mostly short-term Treasury bills refinanced with new ones) is borrowing and repaying, so it is left out. This is why Figure 1 does not use the K52.8bn total in the appropriation tables.
+- **Loan-funded projects are spending; the loans are not income.** Treasury counts K1.2bn of loan-funded projects as spending, and the loans that pay for them as financing.
+- **The K785m tax swap is on both sides.** It is counted in tax revenue and again as spending (the "liabilities to tax debt swap" in Table 7), so it does not change the surplus.
+- **Donor grants are in kind.** The K2.0bn is goods and services provided by partners, counted as both revenue and project spending.
+- **Teacher salaries are in Education,** as in Treasury's sector table (Vol 1, Table 22), although Volume 2D routes them through provincial grants.
+- **Per-person figures use the 2024 census count.** The 2027 population will be somewhat larger, so per-person figures are slightly high.
+- **Debt for 2026** in Figure 2 is the Table 1 figure (K66.2bn). Table 8 of the same volume gives K70.1bn after the Supplementary Budget. Both are noted on the figure.
+
+## Checks
+
+`scripts/check.py` runs 60 checks and writes the results to [data/checks.csv](data/checks.csv). For example: the revenue lines add up to Treasury's totals; revenue minus spending equals the K250m surplus; both sides of Figure 1 balance; Table 22 plus the transfers it leaves out equals total spending; and the capital budget categories add up to the Volume 3A total. Gaps under K1m are rounding in Treasury's own tables.
+
+Two checks are marked "noted" rather than "ok". They are gaps in Treasury's printed tables, not in this data: in Table 1 of both Budgets, 2021 revenue minus spending does not equal the 2021 balance (a K226m difference). That year is not used in any figure.
+
+Separately, every transcribed value was checked against a text copy of the Budget volumes to confirm that it appears there.
+
+## Reproduce the figures
+
+You need Python 3.11 or later.
+
+```bash
+pip install -r requirements.txt
+python scripts/build_data.py     # source tables -> one CSV per figure
+python scripts/check.py          # reconciliation checks; stops if any fails
+python scripts/make_figures.py   # draws figures/*.png and *.svg
+```
+
+The charts use the Inter font if it is installed and fall back to DejaVu Sans otherwise.
+
+### Repository layout
+
+```
+data/
+  source/        values typed from the Budget volumes, with document, table and page
+  figures/       exactly what each figure draws (built by build_data.py)
+  checks.csv     reconciliation results
+  sources.csv    the documents used, with links
+scripts/
+  common.py      paths, palette and chart style
+  build_data.py  builds data/figures from data/source
+  check.py       reconciliation checks
+  make_figures.py draws the figures
+figures/         PNG and SVG output
+```
+
+The Budget PDFs are not included. Download them from the [PNG Treasury website](https://www.treasury.gov.pg/).
+
+### Colours
+
+Each colour means the same thing in every figure: orange for mining and petroleum tax, blue for other tax, red for interest, aqua for projects and building assets, violet for running costs, yellow for provinces and transfers, green for donor grants and grey for everything else. The hues were checked for colour-blind separation, and every coloured mark also carries a text label.
+
+## How this was made
+
+The author used Claude, an AI model made by Anthropic, to help extract and analyse figures from the 2026 and 2027 PNG Budget documents and to prepare the charts. Every figure was reconciled against the published Treasury tables, and the data, code and checks are in this repository so anyone can check them. The analysis and conclusions are the author's own. Corrections are welcome as issues or pull requests.
+
+## Licence
+
+Code: MIT. Data and figures: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE).
+
+Suggested credit: *Data: n30dyn4m1c/png-budget2027-dataviz, compiled from PNG Treasury 2026 and 2027 National Budget documents (CC BY 4.0).*
