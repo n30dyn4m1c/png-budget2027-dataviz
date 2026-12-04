@@ -236,109 +236,8 @@
     return ol;
   }
 
-  /* ------------------------------------------------------------------ data table */
-  function dataTable(el, cfg) {
-    // cfg: {rows, columns:[{key,label,num,fmt,html,sortVal,cls}], search:[keys], filters:[{key,label,values}],
-    //       sort:{key,desc}, pageSize, detail(row)->html, caption, csv}
-    var state = { q: "", f: {}, sort: cfg.sort || {}, shown: cfg.pageSize || 25 };
-    var root = d3.select(el).append("div").attr("class", "dt");
-    var bar = root.append("div").attr("class", "dt-controls");
-    if (cfg.search) {
-      var lab = bar.append("label").attr("class", "ctl search");
-      lab.append("span").text("Search");
-      lab.append("input").attr("type", "search").attr("placeholder", cfg.placeholder || "Type a name")
-        .on("input", function () { state.q = this.value.trim().toLowerCase(); state.shown = cfg.pageSize || 25; render(); });
-    }
-    (cfg.filters || []).forEach(function (fl) {
-      var opts = [{ value: "", label: "All" }].concat(fl.values.map(function (v) { return { value: v, label: v }; }));
-      select(bar.node(), fl.label, opts, "", function (v) { state.f[fl.key] = v; state.shown = cfg.pageSize || 25; render(); });
-    });
-    var count = root.append("p").attr("class", "dt-count").attr("aria-live", "polite");
-    var wrap = root.append("div").attr("class", "dt-wrap");
-    var table = wrap.append("table");
-    if (cfg.caption) table.append("caption").attr("class", "visually-hidden").text(cfg.caption);
-    var thead = table.append("thead").append("tr");
-    var tbody = table.append("tbody");
-    var more = root.append("button").attr("type", "button").attr("class", "dt-more");
 
-    cfg.columns.forEach(function (c) {
-      var th = thead.append("th").attr("scope", "col").attr("class", (c.num ? "num " : "") + (c.cls || ""));
-      if (c.sortable === false) { th.text(c.label); return; }
-      th.append("button").attr("type", "button").text(c.label).on("click", function () {
-        if (state.sort.key === c.key) state.sort.desc = !state.sort.desc;
-        else state.sort = { key: c.key, desc: !!c.num };
-        render();
-      });
-    });
-
-    function val(r, c) { return c.sortVal ? c.sortVal(r) : r[c.key]; }
-
-    function render() {
-      var rows = cfg.rows.filter(function (r) {
-        for (var k in state.f) if (state.f[k] && String(r[k]) !== state.f[k] && !(Array.isArray(r[k]) && r[k].indexOf(state.f[k]) >= 0)
-          && !(typeof r[k] === "string" && r[k].split("; ").indexOf(state.f[k]) >= 0)) return false;
-        if (!state.q) return true;
-        return cfg.search.some(function (k) { return String(r[k] || "").toLowerCase().indexOf(state.q) >= 0; });
-      });
-      var sc = cfg.columns.find(function (c) { return c.key === state.sort.key; });
-      if (sc) rows.sort(function (a, b) {
-        var va = val(a, sc), vb = val(b, sc);
-        if (va == null) return 1;
-        if (vb == null) return -1;
-        var o = typeof va === "number" ? va - vb : String(va).localeCompare(String(vb));
-        return state.sort.desc ? -o : o;
-      });
-      thead.selectAll("th").attr("aria-sort", function (d, i) {
-        var c = cfg.columns[i];
-        return c.key === state.sort.key ? (state.sort.desc ? "descending" : "ascending") : null;
-      });
-      var tot = cfg.total ? cfg.total(rows) : "";
-      count.text(rows.length + (rows.length === 1 ? " row" : " rows") + (tot ? " · " + tot : ""));
-      var vis = rows.slice(0, state.shown);
-      tbody.selectAll("tr").remove();
-      vis.forEach(function (r) {
-        var tr = tbody.append("tr");
-        cfg.columns.forEach(function (c) {
-          var td = tr.append(c.head ? "th" : "td").attr("class", (c.num ? "num " : "") + (c.cls || ""));
-          if (c.head) td.attr("scope", "row");
-          if (c.html) td.html(c.html(r)); else td.text(c.fmt ? c.fmt(r[c.key], r) : r[c.key]);
-        });
-        if (cfg.detail) {
-          tr.classed("expandable", true).attr("tabindex", 0).attr("aria-expanded", "false");
-          var open = function () {
-            var nxt = tr.node().nextSibling;
-            if (nxt && nxt.classList && nxt.classList.contains("dt-detail")) { nxt.remove(); tr.attr("aria-expanded", "false"); return; }
-            var d = document.createElement("tr");
-            d.className = "dt-detail";
-            d.innerHTML = '<td colspan="' + cfg.columns.length + '">' + cfg.detail(r) + "</td>";
-            tr.node().after(d);
-            tr.attr("aria-expanded", "true");
-          };
-          tr.on("click", open).on("keydown", function (evt) { if (evt.key === "Enter" || evt.key === " ") { evt.preventDefault(); open(); } });
-        }
-      });
-      var left = rows.length - vis.length;
-      more.style("display", left > 0 ? null : "none")
-        .text("Show " + Math.min(left, cfg.pageSize || 25) + " more (" + left + " not shown)")
-        .on("click", function () { state.shown += cfg.pageSize || 25; render(); });
-    }
-    render();
-  }
-
-  // A tiny line for six years, as inline SVG.
-  function spark(vals, color, idx) {
-    var w = 84, h = 22, pts = vals.map(function (v, i) { return v == null ? null : [i, v]; }).filter(Boolean);
-    if (pts.length < 2) return "";
-    var max = d3.max(pts, function (p) { return p[1]; }), min = Math.min(0, d3.min(pts, function (p) { return p[1]; }));
-    var sx = function (i) { return 3 + i * (w - 6) / (vals.length - 1); };
-    var sy = function (v) { return h - 3 - (max === min ? 0 : (v - min) / (max - min) * (h - 6)); };
-    var d = pts.map(function (p, i) { return (i ? "L" : "M") + sx(p[0]).toFixed(1) + "," + sy(p[1]).toFixed(1); }).join("");
-    var dot = idx != null && vals[idx] != null ? '<circle cx="' + sx(idx).toFixed(1) + '" cy="' + sy(vals[idx]).toFixed(1) + '" r="2.4" fill="' + color + '"/>' : "";
-    return '<svg class="spark" width="' + w + '" height="' + h + '" viewBox="0 0 ' + w + " " + h + '" aria-hidden="true"><path d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.5"/>' + dot + "</svg>";
-  }
-
-  /* ================================================================== chapters */
-
+  /* ================================================================== time series */
   // 1. The 13-year plan, any line, both Budgets.
   function planExplorer() {
     var el = host("plan-explorer");
@@ -390,38 +289,6 @@
     redraws.push(draw);
   }
 
-  // 2. Every revenue line, four estimates.
-  function revenueLines() {
-    var el = host("revenue-lines-chart");
-    if (!el) return;
-    var cols = [["y2025_outcome", "2025 outcome"], ["y2026_budget", "2026 Budget"], ["y2026_supplementary", "2026 supplementary"], ["y2027_budget", "2027 Budget"]];
-    var colors = [C.grey, "#c7c7c7", C.yellow, C.blue];
-    legend(el, cols.map(function (c, i) { return { label: c[1], color: colors[i] }; }));
-    var rows = E.revenue_history.filter(function (r) { return r.y2027_budget || r.y2026_budget || r.y2025_outcome; });
-    var max = d3.max(rows, function (r) { return Math.max(r.y2025_outcome, r.y2026_budget, r.y2026_supplementary, r.y2027_budget); });
-    function dots(r) {
-      var scale = d3.scaleSqrt().domain([0, max]).range([0, 100]);
-      var s = '<span class="dots">';
-      cols.forEach(function (c, i) { s += '<i style="left:' + scale(r[c[0]]).toFixed(2) + "%;background:" + colors[i] + '" title="' + c[1] + ": " + km(r[c[0]]) + '"></i>'; });
-      return s + "</span>";
-    }
-    dataTable(el, {
-      rows: rows.map(function (r) { r.change = r.y2027_budget - r.y2026_supplementary; return r; }),
-      search: ["item", "group"], placeholder: "e.g. GST, dividends",
-      filters: [{ key: "group", label: "Group", values: Array.from(new Set(rows.map(function (r) { return r.group; }))) }],
-      pageSize: 50,
-      columns: [
-        { key: "item", label: "Revenue line", head: true, html: function (r) { return '<span class="lvl' + r.level + '">' + esc(r.item) + "</span>"; } },
-        { key: "y2025_outcome", label: "2025 outcome", num: true, fmt: km },
-        { key: "y2026_budget", label: "2026 Budget", num: true, fmt: km, cls: "hide-sm" },
-        { key: "y2026_supplementary", label: "2026 supp.", num: true, fmt: km },
-        { key: "y2027_budget", label: "2027 Budget", num: true, fmt: km },
-        { key: "change", label: "Change on supp.", num: true, html: function (r) { return '<span class="' + (r.change < 0 ? "neg" : "pos") + '">' + signed(r.change) + "</span> " + '<span class="muted">' + pctChange(r.y2027_budget, r.y2026_supplementary) + "</span>"; } },
-        { key: "dots", label: "All four (square-root scale)", sortable: false, cls: "hide-sm", html: dots }
-      ],
-      caption: "Revenue by line, 2025 to 2027"
-    });
-  }
 
   // 3. Dividends by state-owned holding company.
   function dividends() {
@@ -446,334 +313,303 @@
     redraws.push(draw);
   }
 
-  // 4. Tax expenditures: revenue the government chose not to collect.
-  function taxExpenditures() {
-    var el = host("tax-exp-chart");
-    if (!el) return;
-    var palettes = {
-      "Tax head": [C.blue, C.violet, C.aqua, C.yellow],
-      "Objective": [C.resource, C.aqua, C.grey],
-      "Type": [C.blue, C.aqua, C.violet, C.yellow, C.resource, C.red, C.grey]
+
+  /* ------------------------------------------------------------------ flow diagram (any number of columns) */
+  // links: [{source, target, value, color}], nodes coloured by opt.nodeColor(name). Labels show name and value.
+  function flow(el, links, opt) {
+    opt = opt || {};
+    var W = el.clientWidth || 800, narrow = W < 560;
+    var names = [];
+    links.forEach(function (l) { [l.source, l.target].forEach(function (n) { if (names.indexOf(n) < 0) names.push(n); }); });
+    // Count nodes per column to size the height.
+    var g0 = d3.sankey().nodeId(function (d) { return d.name; }).nodeWidth(12).nodePadding(10).extent([[0, 0], [100, 100]])({
+      nodes: names.map(function (n) { return { name: n }; }), links: links.map(function (l) { return Object.assign({}, l); })
+    });
+    var perCol = d3.rollup(g0.nodes, function (v) { return v.length; }, function (d) { return d.depth; });
+    var ncol = d3.max(g0.nodes, function (d) { return d.depth; }) + 1;
+    var maxN = d3.max(Array.from(perCol.values()));
+    // On phones labels wrap onto several lines, so leave room for the tallest one.
+    var maxLines = narrow ? d3.max(g0.nodes, function (d) { return KINA.wrap(d.name, 16).length + 1; }) : 2;
+    var pad = narrow ? Math.max(22, maxLines * 12) : 16;
+    var H = opt.height || Math.max(300, maxN * (pad + (narrow ? 6 : 14)) + (narrow ? 140 : 30));
+    // Margins fit the longest label in the first and last columns (about 6.6px a character on desktop).
+    var longest = function (depthTest) {
+      return d3.max(g0.nodes.filter(depthTest), function (d) { return d.name.length + 7; }) || 10;
     };
-    var mode = "Tax head";
-    var ctl = d3.select(el).append("div").attr("class", "controls");
-    toggle(ctl.node(), [{ value: "Tax head", label: "By tax" }, { value: "Objective", label: "By purpose" }, { value: "Type", label: "By type" }], mode,
-      function (v) { mode = v; draw(); });
-    var leg = d3.select(el).append("div").node();
+    var cap = narrow ? 0.30 : 0.34;
+    var lm = narrow ? W * 0.30 : Math.min(W * cap, longest(function (d) { return d.depth === 0; }) * 6.6 + 14);
+    var rm = narrow ? W * 0.30 : Math.min(W * cap, longest(function (d) { return !d.sourceLinks.length; }) * 6.6 + 26);
+    var graph = d3.sankey().nodeId(function (d) { return d.name; }).nodeWidth(12).nodePadding(pad)
+      .nodeAlign(d3.sankeyJustify).nodeSort(opt.sort === false ? null : undefined)
+      .extent([[lm, 10], [W - rm, H - 10]])({
+        nodes: names.map(function (n) { return { name: n }; }), links: links.map(function (l) { return Object.assign({}, l); })
+      });
+    var svg = d3.select(el).append("svg").attr("viewBox", [0, 0, W, H]).attr("role", "img").attr("aria-label", opt.aria || "Flow diagram");
+    svg.append("g").selectAll("path").data(graph.links).join("path").attr("class", "link")
+      .attr("d", d3.sankeyLinkHorizontal()).attr("stroke", function (d) { return d.color || opt.nodeColor(d.target.name) || C.grey; })
+      .attr("stroke-width", function (d) { return Math.max(1.2, d.width); })
+      .on("pointermove", function (evt, d) { showTip(evt, "<b>" + esc(d.source.name) + " → " + esc(d.target.name) + "</b>" + km(d.value)); })
+      .on("pointerleave", hideTip);
+    var node = svg.append("g").selectAll("g").data(graph.nodes).join("g").attr("class", "node")
+      .attr("transform", function (d) { return "translate(" + d.x0 + "," + d.y0 + ")"; });
+    node.append("rect").attr("width", function (d) { return d.x1 - d.x0; }).attr("height", function (d) { return Math.max(1.5, d.y1 - d.y0); })
+      .attr("fill", function (d) { return opt.nodeColor(d.name) || C.ink; });
+    node.on("pointermove", function (evt, d) { showTip(evt, "<b>" + esc(d.name) + "</b>" + km(d.value)); }).on("pointerleave", hideTip);
+    node.each(function (d) {
+      var g = d3.select(this), h = Math.max(1.5, d.y1 - d.y0);
+      var first = d.depth === 0, last = !d.sourceLinks.length;
+      var anchor = first ? "end" : "start";
+      var x = first ? -6 : 18;
+      var lab = g.append("g").attr("transform", "translate(" + x + "," + h / 2 + ")");
+      var maxChars = narrow ? 16 : (first || last ? 44 : 22);
+      KINA.addLabel(lab, d.name, kshort(d.value), anchor, maxChars, !narrow && !(!first && !last) && d.name.length < maxChars + 6);
+    });
+    return svg;
+  }
+
+  function explorer(id, tree, colorOf, note) {
+    var el = host(id);
+    if (!el || !window.KINA) return;
+    var ex = new KINA.Explorer(el, tree, colorOf, note || function () { return ""; });
+    ex.draw();
+    redraws.push(function () { ex.draw(); });
+  }
+
+  function flowBox(id, build) {
+    var el = host(id);
+    if (!el) return;
     var box = d3.select(el).append("div").attr("class", "chartbox").node();
-    function draw() {
-      leg.innerHTML = ""; box.innerHTML = "";
-      var rows = E.tax_expenditures.filter(function (r) { return r.breakdown === mode && r.category !== "Total revenue forgone"; });
-      var keys = rows.map(function (r, i) { return { key: r.category, label: r.category.replace(/^./, function (c) { return c.toUpperCase(); }), color: palettes[mode][i % palettes[mode].length] }; });
-      legend(leg, keys);
-      columns(box, ["y2022", "y2023", "y2024", "y2025"].map(function (y) {
-        var v = {};
-        rows.forEach(function (r) { v[r.category] = r[y]; });
-        return { label: y.slice(1), values: v };
-      }), keys, { totals: true, totalLabel: "Revenue forgone", aria: "Tax expenditures 2022 to 2025" });
-    }
+    var draw = function () { box.innerHTML = ""; build(box); };
     draw();
     redraws.push(draw);
-    var tl = host("tax-exp-table");
-    if (!tl) return;
-    dataTable(tl, {
-      rows: E.tax_expenditure_items.map(function (r) { r.change = r.y2025 - r.y2024; return r; }),
-      search: ["item", "tax"], filters: [{ key: "tax", label: "Tax", values: ["Company income tax", "GST", "Excise tax", "Import duty"] }],
-      sort: { key: "y2025", desc: true }, pageSize: 15,
-      columns: [
-        { key: "item", label: "Tax break", head: true },
-        { key: "tax", label: "Tax", cls: "hide-sm" },
-        { key: "y2023", label: "2023", num: true, fmt: km, cls: "hide-sm" },
-        { key: "y2024", label: "2024", num: true, fmt: km },
-        { key: "y2025", label: "2025", num: true, fmt: km },
-        { key: "change", label: "Change", num: true, html: function (r) { return '<span class="' + (r.change < 0 ? "neg" : "pos") + '">' + signed(r.change) + "</span>"; } }
-      ],
-      total: function (rows) { return "K" + f1(d3.sum(rows, function (r) { return r.y2025; })) + "m forgone in 2025"; },
-      caption: "Every reported tax expenditure, 2023 to 2025"
+  }
+
+  function unique(name, used, extra) {
+    var n = name;
+    if (used[n]) n = name + " (" + extra + ")";
+    var k = 2;
+    while (used[n]) n = name + " (" + extra + " " + (k++) + ")";
+    used[n] = true;
+    return n;
+  }
+
+  /* ================================================================== chapters */
+
+  // Tax breaks: from each tax, to the total given up, to the kind of break.
+  function taxExpenditures() {
+    var T = E.tax_expenditures;
+    var heads = T.filter(function (r) { return r.breakdown === "Tax head" && r.category !== "Total revenue forgone"; });
+    var types = T.filter(function (r) { return r.breakdown === "Type" && r.category !== "Total revenue forgone"; });
+    var total = "Tax given up in 2025";
+    var cap = function (s) { return s.replace(/^./, function (c) { return c.toUpperCase(); }); };
+    var colors = { "Goods and services tax": C.blue, "Company income tax": C.violet, "Import duty": C.aqua, "Excise tax": C.yellow };
+    flowBox("tax-exp-chart", function (box) {
+      var links = heads.map(function (r) { return { source: cap(r.category), target: total, value: r.y2025, color: colors[r.category] }; })
+        .concat(types.filter(function (r) { return r.y2025 > 0; }).map(function (r) { return { source: total, target: cap(r.category) + " ", value: r.y2025, color: C.grey }; }));
+      flow(box, links, { nodeColor: function (n) { if (n === total) return C.ink; var k = Object.keys(colors).find(function (c) { return cap(c) === n || c === n; }); return k ? colors[k] : C.grey; },
+        aria: "Tax breaks in 2025: by tax on the left, by kind of break on the right" });
+    });
+    // Every tax break, by tax.
+    var used = {}, links = [];
+    var taxName = { "GST": "Goods and services tax", "Company income tax": "Company income tax", "Excise tax": "Excise tax", "Import duty": "Import duty" };
+    E.tax_expenditure_items.forEach(function (r) {
+      if (!(r.y2025 > 0)) return;
+      var parent = taxName[r.tax];
+      links.push({ parent: parent, child: unique(cap(r.item), used, r.tax), label: cap(r.item), value_kina_m: r.y2025 });
+    });
+    Object.keys(taxName).forEach(function (k) {
+      var v = d3.sum(links.filter(function (l) { return l.parent === taxName[k]; }), function (l) { return l.value_kina_m; });
+      links.push({ parent: "Tax breaks 2025", child: taxName[k], value_kina_m: v });
+    });
+    explorer("tax-exp-items", { root: "Tax breaks 2025", rootLabel: "Tax given up, 2025", links: links },
+      function (n, path) { return colors[(path[1] || "").toLowerCase()] || colors[path[1]] || C.blue; },
+      function (f) { return f === "Tax breaks 2025" ? "Click a tax to see each tax break in it. Tax breaks worth less than K0.1m in 2025 are left out." : ""; });
+  }
+
+  // Partners: who gives, how, and into the development budget.
+  function partners() {
+    if (!window.BUDGET) return;
+    var P = window.BUDGET.partners;
+    flowBox("partners-flow", function (box) {
+      var links = [];
+      P.rows.forEach(function (r) {
+        var name = r.partner.replace(" (ADB)", "").replace("Not assigned to a partner in Table 21", "Not assigned to a partner");
+        // On phones, partners giving under K100m in all are grouped, so the diagram stays readable.
+        if (box.clientWidth < 560 && (r.grants || 0) + (r.loans || 0) + (r.counterpart || 0) < 100) name = "Other partners";
+        [["grants", "Grants"], ["loans", "Loans"], ["counterpart", "Government counterpart funds"]].forEach(function (k) {
+          if (!(r[k[0]] > 0.05)) return;
+          var same = links.find(function (l) { return l.source === name && l.target === k[1]; });
+          if (same) same.value += r[k[0]]; else links.push({ source: name, target: k[1], value: r[k[0]] });
+        });
+      });
+      ["Grants", "Loans", "Government counterpart funds"].forEach(function (k) {
+        var v = d3.sum(links.filter(function (l) { return l.target === k; }), function (l) { return l.value; });
+        links.push({ source: k, target: "Development budget", value: v });
+      });
+      var col = { "Grants": C.green, "Loans": C.yellow, "Government counterpart funds": C.grey, "Development budget": C.ink };
+      links.forEach(function (l) { l.color = (l.target === "Development budget" ? col[l.source] : col[l.target]); });
+      flow(box, links, { nodeColor: function (n) { return col[n] || C.ink2; }, aria: "Development partners' grants and loans flowing into the development budget" });
     });
   }
 
-  // 5. Every agency, 2025 to 2030.
-  function agencies() {
-    var el = host("agencies-table");
-    if (!el) return;
-    var sectors = Array.from(new Set(E.agencies.map(function (a) { return a.sector; })));
-    var colors = { "Economic": C.violet, "Infrastructure": C.aqua, "Social services": C.violet, "Law and order": C.violet,
-      "Administration": C.violet, "Provinces": C.yellow };
-    var rows = E.agencies.map(function (a) {
-      return { sector: a.sector, vote: a.vote, agency: a.agency, v: a.v, y25: a.v[0], y26: a.v[1], y27: a.v[2], y30: a.v[5],
-        change: a.v[2] - a.v[1], pchg: a.v[1] ? a.v[2] / a.v[1] - 1 : null, placed: a.placed };
-    });
-    dataTable(el, {
-      rows: rows, search: ["agency", "vote"], placeholder: "e.g. Health, Police, 240",
-      filters: [{ key: "sector", label: "Sector", values: sectors }],
-      sort: { key: "y27", desc: true }, pageSize: 25,
-      columns: [
-        { key: "agency", label: "Agency (vote)", head: true, html: function (r) { return esc(r.agency) + ' <span class="muted">' + esc(r.vote) + "</span>" + (r.placed ? ' <span class="flag" title="Some years are blank in the printed table; they were placed so the sector adds up">≈</span>' : ""); } },
-        { key: "sector", label: "Sector", cls: "hide-sm" },
-        { key: "y25", label: "2025 actual", num: true, fmt: km, cls: "hide-sm" },
-        { key: "y26", label: "2026", num: true, fmt: km },
-        { key: "y27", label: "2027", num: true, fmt: km },
-        { key: "change", label: "Change", num: true, html: function (r) { return '<span class="' + (r.change < 0 ? "neg" : "pos") + '">' + signed(r.change) + "</span>"; } },
-        { key: "pchg", label: "%", num: true, cls: "hide-sm", html: function (r) { return '<span class="muted">' + pctChange(r.y27, r.y26) + "</span>"; } },
-        { key: "spark", label: "2025–2030", sortable: false, cls: "hide-sm", html: function (r) { return spark(r.v, colors[r.sector] || C.blue, 2); } }
-      ],
-      total: function (rs) { return "K" + f1(d3.sum(rs, function (r) { return r.y27; })) + "m in 2027"; },
-      caption: "Every agency's budget, 2025 to 2030"
-    });
-  }
-
-  // 6. Economic classification: what the money buys.
+  // Spending by what it buys: type, then item.
   function economic() {
-    var el = host("economic-chart");
-    if (!el) return;
-    var groups = [
-      { key: "Personnel Emoluments", label: "Wages and salaries", color: C.violet },
-      { key: "Goods and Other Services", label: "Goods and services", color: C.blue },
-      { key: "Current Transfers", label: "Grants and transfers", color: C.yellow },
-      { key: "Interest Payments and Borrowing Related Charges", label: "Interest", color: C.red },
-      { key: "CAPITAL EXPENDITURE", label: "Capital spending", color: C.aqua },
-      { key: "OTHER PAYMENTS", label: "Loan repayments", color: C.grey }
-    ];
-    var withPrincipal = false;
-    var ctl = d3.select(el).append("div").attr("class", "controls");
-    toggle(ctl.node(), [{ value: "no", label: "Without loan repayments" }, { value: "yes", label: "With loan repayments" }], "no",
-      function (v) { withPrincipal = v === "yes"; draw(); });
-    var leg = d3.select(el).append("div").node();
-    var box = d3.select(el).append("div").attr("class", "chartbox").node();
-    var yrs = ["2025|actual", "2026|approp.", "2027|Budget", "2028|projection", "2029|projection", "2030|projection"];
-    function draw() {
-      leg.innerHTML = ""; box.innerHTML = "";
-      var keys = groups.filter(function (g) { return withPrincipal || g.key !== "OTHER PAYMENTS"; });
-      legend(leg, keys);
-      columns(box, yrs.map(function (y, i) {
-        var v = {};
-        E.economic.forEach(function (r) { if (r.total) v[r.item] = r.v[i]; });
-        return { label: y, values: v };
-      }), keys, { totals: true, totalLabel: "Total", bottom: 40, aria: "Spending by economic type, 2025 to 2030" });
-    }
-    draw();
-    redraws.push(draw);
-    var tl = host("economic-table");
-    if (!tl) return;
-    var label = {};
-    groups.forEach(function (g) { label[g.key] = g.label; });
-    dataTable(tl, {
-      rows: E.economic.filter(function (r) { return !r.total && r.group !== "TOTAL" && r.item !== "Amortisation"; }).map(function (r) {
-        return { group: label[r.group] || r.group, code: r.code, item: r.item, v: r.v, y26: r.v[1], y27: r.v[2], change: r.v[2] != null && r.v[1] != null ? r.v[2] - r.v[1] : null };
-      }),
-      search: ["item", "code"], filters: [{ key: "group", label: "Type", values: groups.map(function (g) { return g.label; }) }],
-      sort: { key: "y27", desc: true }, pageSize: 15,
-      columns: [
-        { key: "item", label: "Item (code)", head: true, html: function (r) { return esc(r.item) + ' <span class="muted">' + esc(r.code) + "</span>"; } },
-        { key: "group", label: "Type", cls: "hide-sm" },
-        { key: "y26", label: "2026", num: true, fmt: km },
-        { key: "y27", label: "2027", num: true, fmt: km },
-        { key: "change", label: "Change", num: true, html: function (r) { return r.change == null ? "–" : '<span class="' + (r.change < 0 ? "neg" : "pos") + '">' + signed(r.change) + "</span>"; } },
-        { key: "spark", label: "2025–2030", sortable: false, cls: "hide-sm", html: function (r) { return spark(r.v, C.blue, 2); } }
-      ],
-      caption: "Spending by economic item"
+    var groups = {
+      "Personnel Emoluments": ["Wages and salaries", C.violet], "Goods and Other Services": ["Goods and services", C.blue],
+      "Current Transfers": ["Grants and transfers", C.yellow], "Interest Payments and Borrowing Related Charges": ["Interest", C.red],
+      "CAPITAL EXPENDITURE": ["Capital spending", C.aqua]
+    };
+    var links = [], used = {};
+    E.economic.forEach(function (r) {
+      var g = groups[r.group];
+      if (!g) return;
+      if (r.total) { links.push({ parent: "Spending by type", child: g[0], value_kina_m: r.v[2] }); return; }
+      if (r.v[2] > 0.05) links.push({ parent: g[0], child: unique(r.item, used, g[0]), value_kina_m: r.v[2] });
     });
+    var colorOf = {};
+    Object.keys(groups).forEach(function (k) { colorOf[groups[k][0]] = groups[k][1]; });
+    explorer("economic-chart", { root: "Spending by type", rootLabel: "Spending, 2027 (excl. loan repayments)", links: links },
+      function (n, path) { return colorOf[path[1]] || C.blue; },
+      function (f) { return f === "Spending by type" ? "Click a type to see what is in it. Loan repayments (K21.8bn) are left out." : ""; });
   }
 
-  // 7. Every capital project.
+  // Capital projects: funding into sectors, then sector → agency → project.
   function projects() {
-    var sumEl = host("projects-summary");
-    var el = host("projects-table");
-    if (!el) return;
-    var P = E.pip;
-    var sectors = ["Administration", "Infrastructure", "Provinces", "Social services", "Law and order", "Economic"];
-    if (sumEl) {
-      var mode = "y2027";
-      var ctl = d3.select(sumEl).append("div").attr("class", "controls");
-      toggle(ctl.node(), [{ value: "y2027", label: "2027" }, { value: "total", label: "Five years, 2027–2031" }], mode, function (v) { mode = v; draw(); });
-      var box = d3.select(sumEl).append("div").node();
-      var draw = function () {
-        box.innerHTML = "";
-        var rows = sectors.map(function (s) {
-          var ps = P.filter(function (p) { return p.sector === s; });
-          var v = d3.sum(ps, function (p) { return mode === "total" ? p.total : p.v[0]; });
-          return { label: s, value: v, n: ps.length, color: s === "Infrastructure" ? C.aqua : s === "Provinces" ? C.yellow : C.violet };
-        }).sort(function (a, b) { return b.value - a.value; });
-        hbars(box, rows, { onHover: function (r) { return "<b>" + r.label + "</b>" + km(r.value) + " across " + r.n + " lines"; } });
-      };
-      draw();
-    }
-    var fundingVals = ["Government", "Grant", "Loan"];
-    dataTable(el, {
-      rows: P.map(function (p) { p.y27 = p.v[0]; return p; }),
-      search: ["project", "agency", "pip", "location", "objective"], placeholder: "e.g. road, hospital, Morobe, 06178",
-      filters: [{ key: "sector", label: "Sector", values: sectors }, { key: "funding", label: "Funded by", values: fundingVals },
-        { key: "type", label: "Type", values: ["Capital investment", "Capacity building"] }],
-      sort: { key: "total", desc: true }, pageSize: 25,
-      columns: [
-        { key: "project", label: "Project", head: true, html: function (r) { return esc(r.project) + ' <span class="muted">' + esc(r.pip) + "</span>"; } },
-        { key: "agency", label: "Agency", cls: "hide-sm" },
-        { key: "y27", label: "2027", num: true, html: function (r) { return km(r.y27) + (r.exact ? "" : ' <span class="flag" title="The printed table leaves some years blank; the year split is inferred from the agency totals">≈</span>'); } },
-        { key: "total", label: "2027–2031", num: true, fmt: km },
-        { key: "funding", label: "Funded by", cls: "hide-sm", html: function (r) { return esc(r.funding || "–").replace(/; /g, ", "); } }
-      ],
-      detail: function (r) {
-        var yrs = r.v.map(function (v, i) { return (2027 + i) + ": " + km(v); }).join(" · ");
-        return '<div class="detail"><p><b>' + esc(r.agency) + "</b> (vote " + esc(r.vote) + ") · " + esc(r.sector) + " · " + esc(r.type) + "</p>" +
-          (r.objective ? "<p><b>Objective.</b> " + esc(r.objective) + "</p>" : "") +
-          (r.location ? "<p><b>Location.</b> " + esc(r.location) + "</p>" : "") +
-          '<p class="muted">' + yrs + (r.exact ? "" : " (year split inferred)") + "</p></div>";
-      },
-      total: function (rs) { return "K" + f1(d3.sum(rs, function (r) { return r.y27; })) + "m in 2027, K" + f1(d3.sum(rs, function (r) { return r.total; })) + "m over five years"; },
-      caption: "Every Public Investment Program project"
+    flowBox("projects-funding", function (box) {
+      var links = [];
+      E.sector_funding.forEach(function (r) {
+        [["gopng_capital", "Government"], ["grants", "Donor grants"], ["loans", "Loans"]].forEach(function (k) {
+          if (r[k[0]] > 0) links.push({ source: k[1], target: r.sector, value: r[k[0]] });
+        });
+      });
+      var col = { "Government": C.blue, "Donor grants": C.green, "Loans": C.yellow };
+      links.forEach(function (l) { l.color = col[l.source]; });
+      flow(box, links, { nodeColor: function (n) { return col[n] || C.ink; }, aria: "Who pays for the 2027 projects, by sector" });
     });
+    var links = [], used = {}, agencyOf = {};
+    var byAgency = d3.rollup(E.pip, function (v) { return d3.sum(v, function (p) { return p.v[0]; }); }, function (p) { return p.sector; }, function (p) { return p.agency; });
+    byAgency.forEach(function (agencies, sector) {
+      links.push({ parent: "Projects 2027", child: sector, value_kina_m: d3.sum(Array.from(agencies.values())) });
+      agencies.forEach(function (v, a) {
+        if (v <= 0) return;
+        var id = unique(a, used, sector);
+        agencyOf[a + "|" + sector] = id;
+        links.push({ parent: sector, child: id, label: a, value_kina_m: v });
+      });
+    });
+    E.pip.forEach(function (p) {
+      if (!(p.v[0] > 0)) return;
+      var parent = agencyOf[p.agency + "|" + p.sector];
+      links.push({ parent: parent, child: unique(p.project + " ·" + p.pip + p.vote, used, p.agency),
+        label: p.project + (p.exact ? "" : " ≈"), value_kina_m: p.v[0] });
+    });
+    var col = { "Infrastructure": C.aqua, "Provinces": C.yellow };
+    explorer("projects-chart", { root: "Projects 2027", rootLabel: "Projects, 2027", links: links },
+      function (n, path) { return col[path[1]] || C.violet; },
+      function (f) { return f === "Projects 2027" ? "Click a sector, then an agency, to see each project. ≈ marks a project whose split between years is inferred." : ""; });
   }
 
-  // 8. Provinces, per person.
+  // Provinces: what each province receives, and from where.
   function provinces() {
+    var parts = [
+      ["Teacher salaries", function (p) { return p.teacher_salaries + p.teacher_leave_fares; }, C.violet],
+      ["Public servant salaries", function (p) { return p.ps_salaries + p.ps_leave_fares + p.village_court_allowances + p.land_mediation_allowances; }, C.violet],
+      ["Health function grant", function (p) { return p.health_function_grant; }, C.yellow],
+      ["Education function grant", function (p) { return p.education_function_grant; }, C.yellow],
+      ["Transport maintenance grant", function (p) { return p.transport_maintenance_grant; }, C.yellow],
+      ["Other function and administration grants", function (p) { return p.primary_production_grant + p.village_courts_grant + p.land_mediation_grant + p.other_service_delivery_grant + p.administration_grant; }, C.yellow],
+      ["Grants to local-level governments", function (p) { return p.total_llg_grants; }, C.yellow],
+      ["GST passed on", function (p) { return p.gst_transfer; }, C.blue],
+      ["Mining and petroleum royalties and dividends", function (p) { return p.mining_petroleum_royalties_dividends; }, C.resource],
+      ["Bookmakers' tax and own revenue", function (p) { return p.bookmakers_tax + p.own_source_revenue; }, C.grey]
+    ];
+    var colorOfPart = {};
+    parts.forEach(function (x) { colorOfPart[x[0]] = x[2]; });
+    var root = "Provinces 2027", links = [];
+    E.provinces.forEach(function (p) {
+      var kids = parts.map(function (x) { return { label: x[0], v: x[1](p) }; }).filter(function (k) { return k.v > 0.05; });
+      links.push({ parent: root, child: p.province, value_kina_m: d3.sum(kids, function (k) { return k.v; }) });
+      kids.forEach(function (k) { links.push({ parent: p.province, child: p.province + ": " + k.label, label: k.label, value_kina_m: k.v }); });
+    });
+    explorer("provinces-flow", { root: root, rootLabel: "Grants and transfers to provinces, 2027", links: links },
+      function (n, path) {
+        if (path.length > 2) return colorOfPart[n.split(": ")[1]] || C.yellow;
+        return path[1] === "NCD" || path[1] === "Bougainville" ? C.grey : C.yellow;
+      },
+      function (f) {
+        if (f === root) return "Click a province to see what it receives. Salaries here are teachers and public servants paid through the provinces.";
+        if (f === "NCD") return "NCD is outside the function grant system: it gets a town services grant (shown as a local-level government grant) and most of the GST.";
+        if (f === "Bougainville") return "Bougainville's goods and services grants are paid as one block through its own vote, so only salaries are shown here.";
+        return "";
+      });
+    // Per person: the provincial government budget (Vol 2A vote).
     var el = host("provinces-chart");
     if (!el) return;
-    var metrics = [
-      { value: "vote", label: "Provincial government budget (Vol 2A vote)", f: function (p) { return p.y2027_budget; } },
-      { value: "grants", label: "Recurrent grants (salaries and function grants)", f: function (p) { return p.total_recurrent_grants; } },
-      { value: "function", label: "Function grants only (goods and services)", f: function (p) { return p.subtotal_goods_services; } },
-      { value: "pip", label: "Capital projects run by the province", f: function (p) { return p.pip_2027; } },
-      { value: "resources", label: "Grants plus GST, royalties and own revenue", f: function (p) { return p.total_resources; } }
-    ];
-    var cur = metrics[0], perPerson = true;
-    var ctl = d3.select(el).append("div").attr("class", "controls");
-    select(ctl.node(), "Measure", metrics.map(function (m) { return { value: m.value, label: m.label }; }), cur.value, function (v) {
-      cur = metrics.find(function (m) { return m.value === v; }); draw();
-    });
-    toggle(ctl.node(), [{ value: "pp", label: "Per person" }, { value: "total", label: "Total" }], "pp", function (v) { perPerson = v === "pp"; draw(); });
     var box = d3.select(el).append("div").node();
-    var note = d3.select(el).append("p").attr("class", "hint");
-    function draw() {
+    var draw = function () {
       box.innerHTML = "";
-      var rows = E.provinces.map(function (p) {
-        var v = cur.f(p);
-        var val = perPerson ? v * 1e6 / p.population_2024 : v;
-        return { label: p.province, value: val, raw: v, p: p, text: perPerson ? "K" + f0(val) : kshort(v),
-          color: p.province === "NCD" || p.province === "Bougainville" ? C.grey : C.yellow };
-      }).sort(function (a, b) { return b.value - a.value; });
-      hbars(box, rows, { compact: true, onHover: function (r) {
-        return "<b>" + r.label + "</b>" + km(r.raw) + " · " + f0(r.p.population_2024) + " people (2024 census)<br>K" + f0(r.raw * 1e6 / r.p.population_2024) + " a person";
+      hbars(box, E.provinces.map(function (p) {
+        var pp = p.y2027_budget * 1e6 / p.population_2024;
+        return { label: p.province, value: pp, text: "K" + f0(pp), p: p, color: p.province === "NCD" || p.province === "Bougainville" ? C.grey : C.yellow };
+      }).sort(function (a, b) { return b.value - a.value; }), { compact: true, onHover: function (r) {
+        return "<b>" + r.label + "</b>" + km(r.p.y2027_budget) + " for " + f0(r.p.population_2024) + " people";
       } });
-      note.text(cur.value === "grants" || cur.value === "function"
-        ? "NCD and Bougainville (grey) sit outside the function grant system: NCD gets one town services grant, and Bougainville's goods and services grants are paid as one block."
-        : "Grey: NCD and Bougainville, which are funded differently from the other provinces. Per person uses the 2024 census.");
-    }
+    };
     draw();
     redraws.push(draw);
-    var tl = host("provinces-table");
-    if (!tl) return;
-    dataTable(tl, {
-      rows: E.provinces.map(function (p) {
-        return { province: p.province, pop: p.population_2024, vote: p.y2027_budget, vote26: p.y2026_appropriation, health: p.health_function_grant,
-          education: p.education_function_grant, transport: p.transport_maintenance_grant, llg: p.total_llg_grants, teachers: p.teacher_salaries,
-          gst: p.gst_transfer, royalties: p.mining_petroleum_royalties_dividends, pp: p.y2027_budget * 1e6 / p.population_2024 };
-      }),
-      sort: { key: "pp", desc: true }, pageSize: 22,
-      columns: [
-        { key: "province", label: "Province", head: true },
-        { key: "pop", label: "People", num: true, fmt: f0, cls: "hide-sm" },
-        { key: "vote", label: "Budget 2027", num: true, fmt: km },
-        { key: "pp", label: "Per person", num: true, fmt: function (v) { return "K" + f0(v); } },
-        { key: "teachers", label: "Teacher salaries", num: true, fmt: km, cls: "hide-sm" },
-        { key: "health", label: "Health grant", num: true, fmt: km, cls: "hide-sm" },
-        { key: "education", label: "Education grant", num: true, fmt: km, cls: "hide-sm" },
-        { key: "transport", label: "Transport grant", num: true, fmt: km, cls: "hide-sm" },
-        { key: "llg", label: "Local-level govt grants", num: true, fmt: km, cls: "hide-sm" },
-        { key: "gst", label: "GST passed on", num: true, fmt: km, cls: "hide-sm" },
-        { key: "royalties", label: "Royalties and dividends", num: true, fmt: km, cls: "hide-sm" }
-      ],
-      caption: "Provinces: budgets, grants and transfers"
-    });
   }
 
-  // 9. Debt.
+  // Debt: how 2027's repayments are paid for, and what is owed.
   function debt() {
+    flowBox("debt-flows-chart", function (box) {
+      var F = E.debt_financing, links = [], col = {
+        "Treasury bills": C.blue, "Treasury bonds": C.aqua, "Domestic loans": "#7fb7ef", "Concessional loans": C.green,
+        "Extraordinary loans": C.violet, "Commercial loans": C.red, "Budget surplus": C.ink };
+      var mid = "Loan repayments, 2027";
+      F.forEach(function (r) {
+        if (r.flow === "borrowing" && r.y2027 > 0) links.push({ source: "New " + r.instrument.toLowerCase().replace("treasury", "Treasury"), target: mid, value: r.y2027, color: col[r.instrument] });
+        if (r.flow === "repayment" && r.y2027 < 0) links.push({ source: mid, target: r.instrument, value: -r.y2027, color: col[r.instrument] });
+      });
+      links.push({ source: "Budget surplus", target: mid, value: 250.0, color: C.ink });
+      flow(box, links, { nodeColor: function (n) { return n === mid ? C.ink : col[n] || col[n.replace(/^New /, "").replace(/^./, function (c) { return c.toUpperCase(); })] || C.grey; },
+        aria: "2027: new borrowing and the surplus on the left pay for loan repayments on the right" });
+    });
+    flowBox("debt-stock-flow", function (box) {
+      var S = {}, links = [];
+      E.debt_stock.forEach(function (r) { S[r.instrument] = r.y2027_budget; });
+      var col = { "Treasury bills": C.blue, "Treasury bonds": C.aqua, "Domestic loans": "#7fb7ef", "Concessional loans": C.green,
+        "Extraordinary loans": C.violet, "Sovereign bond": C.resource, "Commercial loans": C.red, "Monetary gold and SDRs": C.yellow,
+        "Owed at home (domestic)": C.ink2, "Owed abroad (external)": C.ink2 };
+      ["Treasury bills", "Treasury bonds", "Domestic loans"].forEach(function (k) { links.push({ source: k, target: "Owed at home (domestic)", value: S[k], color: col[k] }); });
+      ["Concessional loans", "Extraordinary loans", "Sovereign bond", "Monetary gold and SDRs", "Commercial loans"].forEach(function (k) { links.push({ source: k, target: "Owed abroad (external)", value: S[k], color: col[k] }); });
+      links.push({ source: "Owed at home (domestic)", target: "Debt at end of 2027", value: S["Domestic debt"], color: C.grey });
+      links.push({ source: "Owed abroad (external)", target: "Debt at end of 2027", value: S["External debt"], color: C.grey });
+      flow(box, links, { nodeColor: function (n) { return col[n] || C.ink; }, aria: "Government debt at the end of 2027 by instrument" });
+    });
     var el = host("debt-stock-chart");
     if (el) {
       var keys = [
-        { key: "Treasury bills", label: "Treasury bills", color: C.blue },
-        { key: "Treasury bonds", label: "Treasury bonds", color: C.aqua },
-        { key: "Domestic loans", label: "Domestic loans", color: "#7fb7ef" },
-        { key: "Concessional loans", label: "Concessional loans", color: C.green },
-        { key: "Extraordinary loans", label: "Extraordinary loans", color: C.violet },
-        { key: "Sovereign bond", label: "Sovereign bond", color: C.resource },
-        { key: "Commercial loans", label: "Commercial loans", color: C.red },
-        { key: "Monetary gold and SDRs", label: "IMF SDRs and gold", color: C.yellow }
-      ];
-      var yrs = [["y2025_actual", "2025|actual"], ["y2026_supplementary", "2026|supp."], ["y2027_budget", "2027|Budget"], ["y2028", "2028"], ["y2029", "2029"], ["y2030", "2030"], ["y2031", "2031"], ["y2032", "2032"]];
+        { key: "Treasury bills", label: "Treasury bills", color: C.blue }, { key: "Treasury bonds", label: "Treasury bonds", color: C.aqua },
+        { key: "Domestic loans", label: "Domestic loans", color: "#7fb7ef" }, { key: "Concessional loans", label: "Concessional loans", color: C.green },
+        { key: "Extraordinary loans", label: "Extraordinary loans", color: C.violet }, { key: "Sovereign bond", label: "Sovereign bond", color: C.resource },
+        { key: "Commercial loans", label: "Commercial loans", color: C.red }, { key: "Monetary gold and SDRs", label: "IMF SDRs and gold", color: C.yellow }];
+      var yrs = [["y2025_actual", "2025"], ["y2026_supplementary", "2026"], ["y2027_budget", "2027"], ["y2028", "2028"], ["y2029", "2029"], ["y2030", "2030"], ["y2031", "2031"], ["y2032", "2032"]];
       legend(el, keys);
       var box = d3.select(el).append("div").attr("class", "chartbox").node();
-      var drawStock = function () {
+      var draw = function () {
         box.innerHTML = "";
         columns(box, yrs.map(function (y) {
           var v = {};
           E.debt_stock.forEach(function (r) { v[r.instrument] = r[y[0]]; });
           return { label: y[1], values: v };
-        }), keys, { totals: true, totalLabel: "Gross debt", bottom: 40, aria: "Government debt by instrument, 2025 to 2032" });
+        }), keys, { totals: true, totalLabel: "Gross debt", height: 260, aria: "Government debt by instrument, 2025 to 2032" });
       };
-      drawStock();
-      redraws.push(drawStock);
-    }
-    var fl = host("debt-flows-chart");
-    if (fl) {
-      var inst = [
-        { key: "Treasury bills", color: C.blue }, { key: "Treasury bonds", color: C.aqua }, { key: "Domestic loans", color: "#7fb7ef" },
-        { key: "Concessional loans", color: C.green }, { key: "Extraordinary loans", color: C.violet }, { key: "Sovereign bond", color: C.resource },
-        { key: "Commercial loans", color: C.red }
-      ];
-      var showBills = false;
-      var ctl = d3.select(fl).append("div").attr("class", "controls");
-      toggle(ctl.node(), [{ value: "no", label: "Without Treasury bills" }, { value: "yes", label: "With Treasury bills" }], "no", function (v) { showBills = v === "yes"; drawFlows(); });
-      var leg2 = d3.select(fl).append("div").node();
-      var box2 = d3.select(fl).append("div").attr("class", "chartbox").node();
-      var yrs2 = [["y2025_actual", "2025"], ["y2026_supplementary", "2026"], ["y2027", "2027"], ["y2028", "2028"], ["y2029", "2029"], ["y2030", "2030"], ["y2031", "2031"], ["y2032", "2032"]];
-      var drawFlows = function () {
-        leg2.innerHTML = ""; box2.innerHTML = "";
-        var ks = inst.filter(function (k) { return showBills || k.key !== "Treasury bills"; }).map(function (k) { return { key: k.key, label: k.key, color: k.color }; });
-        legend(leg2, ks);
-        columns(box2, yrs2.map(function (y) {
-          var v = {};
-          E.debt_financing.forEach(function (r) {
-            if (r.flow === "net") return;
-            v[r.instrument] = (v[r.instrument] || 0) + r[y[0]];
-          });
-          return { label: y[1], values: v };
-        }), ks, { totals: false, totalLabel: "Net (shown)", aria: "Net borrowing (above zero) and net repayment (below zero) by instrument" });
-      };
-      drawFlows();
-      redraws.push(drawFlows);
-    }
-    var rk = host("debt-risk-table");
-    if (rk) {
-      dataTable(rk, {
-        rows: E.debt_risk, pageSize: 20,
-        columns: [
-          { key: "indicator", label: "Indicator", head: true, sortable: false },
-          { key: "unit", label: "Unit", sortable: false, cls: "hide-sm" },
-          { key: "y2026_supplementary", label: "2026", num: true, sortable: false, fmt: function (v) { return f1(v); } },
-          { key: "y2027_budget", label: "2027", num: true, sortable: false, fmt: function (v) { return f1(v); } }
-        ],
-        caption: "Cost and risk indicators of the public debt"
-      });
-    }
-    var ar = host("arrears-chart");
-    if (ar) {
-      var akeys = [{ key: "spent", label: "Paid", color: C.blue }, { key: "unspent", label: "Appropriated but not paid", color: "#c7c7c7" }];
-      legend(ar, akeys);
-      var box3 = d3.select(ar).append("div").attr("class", "chartbox").node();
-      var drawAr = function () {
-        box3.innerHTML = "";
-        columns(box3, E.arrears.filter(function (r) { return r.year !== "Total"; }).map(function (r) {
-          return { label: String(r.year), values: { spent: r.expenditure, unspent: Math.max(0, r.revised_appropriation - r.expenditure) } };
-        }), akeys, { totals: true, totalLabel: "Revised appropriation", aria: "Arrears program: appropriated and paid, 2020 to 2026" });
-      };
-      drawAr();
-      redraws.push(drawAr);
+      draw();
+      redraws.push(draw);
     }
   }
 
-  [planExplorer, revenueLines, dividends, taxExpenditures, agencies, economic, projects, provinces, debt].forEach(function (f) {
+  [planExplorer, dividends, taxExpenditures, partners, economic, projects, provinces, debt].forEach(function (f) {
     try { f(); } catch (e) { if (window.console) console.error(e); }
   });
 })();

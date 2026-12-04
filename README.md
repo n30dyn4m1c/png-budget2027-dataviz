@@ -6,15 +6,15 @@ The figures were made with help from Claude, an AI model made by Anthropic (see 
 
 ## 👉 Main page: https://n30dyn4m1c.github.io/png-budget2027-dataviz/
 
-Everything is on one page (`index.html`): a scrollytelling overview, then six chapters that go down to every line Treasury prints. The DevPolicy posts use a few of these charts; the site has the rest.
+Everything is on one page (`index.html`): a scrollytelling overview, then six chapters of clickable flow diagrams that go down to every line Treasury prints. Numbers appear on the diagrams; the full tables are CSV downloads. The DevPolicy posts use a few of these charts; the site has the rest.
 
 | Chapter | What you can explore | Data |
 | --- | --- | --- |
-| Revenue | Drill-down from the total to each tax; every revenue line for 2025 outcome, 2026 Budget, 2026 supplementary and 2027; dividends by state holding company; tax breaks by tax, purpose and type, and all 30 reported tax breaks; development partners | [revenue_history](data/source/revenue_history.csv), [dividends](data/source/dividends.csv), [tax_expenditures](data/source/tax_expenditures.csv), [tax_expenditure_items](data/source/tax_expenditure_items.csv) |
-| Spending | Drill-down by sector and agency; a searchable, sortable table of all 178 agencies for 2025 to 2030; spending by economic type (wages, goods and services, transfers, interest, capital, loan repayments) and all 41 economic items; arrears payments since 2020; spending per person | [agency_2025_2030](data/source/agency_2025_2030.csv), [economic_classification_2025_2030](data/source/economic_classification_2025_2030.csv), [arrears](data/source/arrears.csv) |
-| Projects | The Public Investment Program by sector, and a searchable table of all 514 project lines (155 agencies) with five-year totals, funding sources, objective and location | [pip_projects_2027_2031](data/source/pip_projects_2027_2031.csv) |
-| Provinces | Each province's budget, grants, capital projects and other resources, in total and per person (2024 census) | [provincial_grants_2027](data/source/provincial_grants_2027.csv), [population_provinces](data/source/population_provinces.csv) |
-| Debt | Debt by instrument 2025 to 2032; borrowing and repayment by instrument; Treasury's risk indicators | [debt_stock](data/source/debt_stock.csv), [debt_financing](data/source/debt_financing.csv), [debt_risk](data/source/debt_risk.csv) |
+| Revenue | Flow drill-down from the total to each tax; dividends by state holding company; tax breaks as a flow (tax given up → kind of break) and a drill-down to all 30 reported tax breaks; development partners as a flow into the development budget | [revenue_history](data/source/revenue_history.csv), [dividends](data/source/dividends.csv), [tax_expenditures](data/source/tax_expenditures.csv), [tax_expenditure_items](data/source/tax_expenditure_items.csv) |
+| Spending | Flow drill-down by sector and agency; spending by economic type drilled down to each item; spending per person | [agency_2025_2030](data/source/agency_2025_2030.csv), [economic_classification_2025_2030](data/source/economic_classification_2025_2030.csv), [arrears](data/source/arrears.csv) |
+| Projects | Who pays (government, donor grants, loans) flowing to each sector; drill-down from sector to agency to each of the 514 project lines, with objective and location on hover | [pip_projects_2027_2031](data/source/pip_projects_2027_2031.csv) |
+| Provinces | Drill-down from all provinces to each province and what its grants are made of; budget per person (2024 census) | [provincial_grants_2027](data/source/provincial_grants_2027.csv), [population_provinces](data/source/population_provinces.csv) |
+| Debt | Debt at end-2027 flowing from each instrument to domestic and external; how 2027 loan repayments are paid for; debt mix 2025 to 2032 | [debt_stock](data/source/debt_stock.csv), [debt_financing](data/source/debt_financing.csv), [debt_risk](data/source/debt_risk.csv) |
 | Long-term plan | Any of the 68 lines of Treasury's 13-year plan, this year's against last year's | [fiscal_plan_full](data/source/fiscal_plan_full.csv) |
 
 ## The figures

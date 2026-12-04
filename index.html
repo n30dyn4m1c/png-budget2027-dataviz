@@ -12,7 +12,7 @@
   <p class="kicker">Papua New Guinea · 2027 National Budget</p>
   <h1>Following the kina</h1>
   <p class="lede">The 2027 Budget plans to collect K33.4 billion and spend K33.1 billion. These pages follow that money in and out, using Treasury's own tables. Every number links back to a Budget volume, and the data and code are open.</p>
-  <p>Scroll for the story, or jump to a chapter. Each chapter starts with the big picture and then lists every line in the Budget tables: all 178 agencies, all 514 capital projects, every revenue line and tax break, every province, every type of debt, and every line of Treasury's 13-year plan. Tables can be searched and sorted, and each one can be downloaded.</p>
+  <p>Scroll for the story, or jump to a chapter. Almost everything is a flow diagram: click a band to open it up, from the big picture down to single agencies, projects, tax breaks and provinces. The numbers sit on the diagrams; the full tables are there to download as CSV files.</p>
   <p class="byline">Analysis by the author with Claude (Anthropic) · <a href="#method">How this was made</a> · <a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz">Data and code on GitHub</a></p>
 </header>
 <nav class="toc" aria-label="Contents">
@@ -55,7 +55,7 @@
 <header class="chapter" id="ch-revenue">
   <p class="kicker">Chapter 1</p>
   <h2>Revenue</h2>
-  <p>Where the K33.4 billion comes from, how each line has moved since 2025, what the state companies pay, and how much tax is given up through tax breaks.</p>
+  <p>Where the K33.4 billion comes from, what the state companies pay, how much tax is given up through tax breaks, and who funds the development budget.</p>
 </header>
 
 <!-- 2. Revenue explorer -->
@@ -69,36 +69,28 @@
 </section>
 
 
-<!-- revenue detail -->
-<section class="block" id="revenue-lines">
-  <h2>Every revenue line, four estimates</h2>
-  <p>Each revenue line as it came in for 2025, as budgeted for 2026, as revised in the 2026 supplementary budget, and as budgeted for 2027. The biggest rises on the revised 2026 figures are GST (up K1.2 billion) and company tax (up K948 million). Dividends fall by K515 million.</p>
-  <figure class="chart wide" id="revenue-lines-chart"><p class="noscript-note">This table needs JavaScript. <a href="data/source/revenue_history.csv">Download the data</a>.</p></figure>
-  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 10 to 16. GST is shown after refunds; the refunds line is shown for reference and is subtracted, not added. <a href="data/source/revenue_history.csv">Download the data</a></p>
-</section>
 
 <section class="block" id="dividends">
   <h2>Dividends from state companies</h2>
-  <p>The 2026 Budget expected K3.0 billion in dividends from the state's holding companies. That was cut to K2.1 billion in the supplementary budget, and K744 million had arrived by October. The 2027 Budget expects K1.7 billion, with Kumul Mineral Holdings paying more than Kumul Petroleum for the first time in this table.</p>
+  <p>Dividends expected for 2026 were cut by a third during the year, and less than half had arrived by October. For 2027 the mining holding company is expected to pay more than the petroleum one.</p>
   <figure class="chart" id="dividends-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/dividends.csv">Download the data</a>.</p></figure>
   <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Table 40 (Treasury, KCHL, KMHL and KPHL, October 2026). <a href="data/source/dividends.csv">Download the data</a></p>
 </section>
 
 <section class="block" id="tax-expenditures">
   <h2>Tax the government chose not to collect</h2>
-  <p>Tax breaks ("tax expenditures") cost K6.4 billion in 2025, up from K3.7 billion in 2024. That is about a third of the K19.9 billion of tax actually collected in 2025. Most of the rise is GST zero-rating (K3.1 billion) and new company tax deductions for the PNG LNG project companies (K833 million). Treasury notes that these are the latest actual figures and may be revised.</p>
+  <p>Tax breaks ("tax expenditures") cost about a third as much as the tax actually collected in 2025. On the left is the tax given up; on the right, the kind of break. Below, click a tax to see every break in it.</p>
   <figure class="chart" id="tax-exp-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/tax_expenditures.csv">Download the data</a>.</p></figure>
-  <h3>Every reported tax break</h3>
-  <figure class="chart wide" id="tax-exp-table"></figure>
+  <figure class="chart" id="tax-exp-items"></figure>
   <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 26 to 29 (PNG Customs Service and Internal Revenue Commission). Six items that are zero in every year are left out. <a href="data/source/tax_expenditures.csv">Summary data</a> · <a href="data/source/tax_expenditure_items.csv">All items</a></p>
 </section>
 
 <!-- 7. Partners -->
 <section class="block" id="partners">
   <h2>Who funds the development budget</h2>
-  <p>Australia gives K1.4 billion of the K2.0 billion in grants. The Asian Development Bank is the largest lender, at K712 million. Treasury's partner rows add up to less than its totals, so the difference is shown separately.</p>
-  <figure class="chart static">
-    <img src="figures/detailed/detail_partners.png" alt="Bar chart of grants, loans and counterpart funds by development partner. Australia K1,398m, ADB K816m, unassigned K429m, UN K190m, EU K145m.">
+  <p>Each partner's grants and loans, and the government's own counterpart funds, flowing into the development budget. Australia is the largest donor; the Asian Development Bank the largest lender. Treasury's partner rows add up to less than its totals, so the difference is shown separately.</p>
+  <figure class="chart" id="partners-flow">
+    <img src="figures/detailed/detail_partners.png" alt="Grants, loans and counterpart funds by development partner. Australia K1,398m, ADB K816m, unassigned K429m, UN K190m, EU K145m.">
   </figure>
   <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Table 21. <a href="data/figures/detail_partners.csv">Download the data</a></p>
 </section>
@@ -106,7 +98,7 @@
 <header class="chapter" id="ch-spending">
   <p class="kicker">Chapter 2</p>
   <h2>Spending</h2>
-  <p>Where the money goes by sector and agency, how every agency's budget has changed, what kind of spending it is, and what it comes to per person.</p>
+  <p>Where the money goes by sector and agency, what kind of spending it is, and what it comes to per person.</p>
 </header>
 
 <!-- 4. Spending explorer -->
@@ -116,7 +108,7 @@
   <figure class="chart explorer" id="spending-chart" data-tree="spending">
     <img src="figures/detailed/detail_spending_by_sector.png" alt="Spending by sector: administration K8,843m, provinces K5,782m, social services K5,679m, interest K4,003m, infrastructure K3,044m, law and order K2,502m, economic K1,165m.">
   </figure>
-  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 2A, Table 1; Volume 2D, vote 299. Sectors follow Volume 2A, which counts teacher salaries under Provinces. Each agency's figure includes its share of project spending. <a href="data/figures/detail_spending_tree.csv">Download the data</a> · <a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz/tree/main/data/sankeymatic">SankeyMATIC files</a></p>
+  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 2A, Table 1; Volume 2D, vote 299. Sectors follow Volume 2A, which counts teacher salaries under Provinces. Each agency's figure includes its share of project spending. <a href="data/figures/detail_spending_tree.csv">Download the data</a> · <a href="data/source/agency_2025_2030.csv">Every agency, 2025 to 2030 (CSV)</a> · <a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz/tree/main/data/sankeymatic">SankeyMATIC files</a></p>
   <noscript>
     <div class="gallery">
       <img src="figures/detailed/detail_spending_administration.png" alt="Administration by agency">
@@ -130,29 +122,14 @@
   </noscript>
 </section>
 
-<!-- spending detail -->
-<section class="block" id="agencies">
-  <h2>Every agency, 2025 to 2030</h2>
-  <p>All 178 agencies in the Budget, with what they spent in 2025, their 2026 appropriation, their 2027 budget and Treasury's projections to 2030. Search for an agency or filter by sector. The biggest rises in 2027 are debt charges (up K3.0 billion, mostly loan repayments), "cross-cutting activities" (up K1.7 billion) and the Department of National Planning (up K684 million). The biggest falls are Commerce and Industry, and International Trade and Investment.</p>
-  <figure class="chart wide" id="agencies-table"><p class="noscript-note">This table needs JavaScript. <a href="data/source/agency_2025_2030.csv">Download the data</a>.</p></figure>
-  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 2A, Table 1. Figures include each agency's share of project spending, and loan repayments under vote 299. ≈ marks rows where the printed table leaves some years blank; those values were placed so that every sector adds up in every year. <a href="data/source/agency_2025_2030.csv">Download the data</a></p>
-</section>
 
 <section class="block" id="economic">
   <h2>What the money buys</h2>
-  <p>The same spending, split by what it buys rather than who spends it. Wages and salaries are K8.3 billion. Goods and services jump by K2.0 billion to K9.9 billion in 2027; Treasury counts the K785 million tax swap as goods and services. Loan repayments (K21.8 billion) are larger than everything else put together; switch them on to see.</p>
+  <p>The same spending, split by what it buys rather than who spends it. Click a type, such as wages or goods and services, to see each item in it. Loan repayments are left out, because they are larger than everything else put together.</p>
   <figure class="chart" id="economic-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/economic_classification_2025_2030.csv">Download the data</a>.</p></figure>
-  <h3>Every economic item</h3>
-  <figure class="chart wide" id="economic-table"></figure>
   <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 2A, Table 2. This table's totals are a little below Table 1's in 2026 and 2027 (by K173m and K297m); Treasury does not explain the gap. Some codes are printed only for the projection years. <a href="data/source/economic_classification_2025_2030.csv">Download the data</a></p>
 </section>
 
-<section class="block" id="arrears">
-  <h2>Paying old bills</h2>
-  <p>Each Budget sets aside money to pay bills from earlier years that were never paid. Since 2020, K2.9 billion has been appropriated and K2.5 billion paid. Treasury says about 80% of claims do not fully follow procurement rules, which is why many are not paid. In 2026, K379.6 million of K655.6 million had been paid when the Budget was written.</p>
-  <figure class="chart" id="arrears-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/arrears.csv">Download the data</a>.</p></figure>
-  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Table 23. <a href="data/source/arrears.csv">Download the data</a></p>
-</section>
 
 <!-- 5. Per person -->
 <section class="block" id="per-person">
@@ -167,7 +144,7 @@
 <header class="chapter" id="ch-projects">
   <p class="kicker">Chapter 3</p>
   <h2>Projects</h2>
-  <p>The K10.7 billion Public Investment Program, from Treasury's summary down to every one of its 514 project lines, with what each is for and where it is.</p>
+  <p>The K10.7 billion Public Investment Program: who pays for it, and every one of its 514 project lines, from sector to agency to project.</p>
 </header>
 
 <!-- 6. Capital budget -->
@@ -182,11 +159,17 @@
 
 
 <section class="block" id="projects">
+  <h2>Who pays for the projects</h2>
+  <p>Government money, donor grants and loans, flowing to each sector's 2027 projects.</p>
+  <figure class="chart" id="projects-funding"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/sector_2027.csv">Download the data</a>.</p></figure>
+  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Table 22. <a href="data/source/sector_2027.csv">Download the data</a></p>
+</section>
+
+<section class="block" id="projects-all">
   <h2>Every capital project</h2>
-  <p>The Public Investment Program lists 514 project lines across 155 agencies, worth K41.1 billion over 2027 to 2031. The largest are the Connect PNG roads arrears (K1.1 billion over five years), the Special Police Assistance Program (K1.0 billion) and the District Infrastructure Program (K990 million). Click a project to read its objective and location as printed.</p>
-  <figure class="chart" id="projects-summary"></figure>
-  <figure class="chart wide" id="projects-table"><p class="noscript-note">This table needs JavaScript. <a href="data/source/pip_projects_2027_2031.csv">Download the data</a>.</p></figure>
-  <p class="source">Source: PNG Treasury, 2027 National Budget, Volumes 3A and 3B. "Funded by" lists the sources named in each project's financing table (government, donor grant or loan). ≈ marks projects where the printed table leaves some years blank; the split between years was inferred so that each agency and sector adds up to Treasury's totals. Five-year totals are exact. <a href="data/source/pip_projects_2027_2031.csv">Download the data</a></p>
+  <p>Click a sector, then an agency, to see each of its projects in 2027. Hover or tap a project to read what it is for and where it is, as printed.</p>
+  <figure class="chart" id="projects-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/pip_projects_2027_2031.csv">Download the data</a>.</p></figure>
+  <p class="source">Source: PNG Treasury, 2027 National Budget, Volumes 3A and 3B. ≈ marks projects where the printed table leaves some years blank; the split between years was inferred so that each agency and sector adds up to Treasury's totals. Five-year totals are exact. <a href="data/source/pip_projects_2027_2031.csv">All 514 projects, 2027 to 2031, with funding, objective and location (CSV)</a></p>
 </section>
 
 <!-- provinces -->
@@ -198,11 +181,12 @@
 
 <section class="block" id="provinces">
   <h2>Province by province</h2>
-  <p>Per person, provincial government budgets range from about K320 in NCD and K440 in Madang to over K1,400 in Manus and Bougainville. Choose a measure to compare grants, function grants, capital projects or all resources including GST and royalties. Teacher salaries, paid through the provinces, are most of the recurrent grants.</p>
-  <figure class="chart" id="provinces-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/provincial_grants_2027.csv">Download the data</a>.</p></figure>
-  <h3>All the numbers</h3>
-  <figure class="chart wide" id="provinces-table"></figure>
-  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Appendix 1, Tables 1.A, 1.B and 2 (National Economic and Fiscal Commission); Volume 2A, Table 1 (provincial votes, which include their capital projects); National Statistical Office, 2024 Census, Table 1. GST, bookmakers' tax, royalties and own revenue are NEFC estimates based on 2025 collections. <a href="data/source/provincial_grants_2027.csv">Grants data</a> · <a href="data/source/population_provinces.csv">Population data</a></p>
+  <p>Everything the national government passes to each province in 2027. Click a province to see what it is made of: teacher and public servant salaries, function grants, grants to local-level governments, and the GST and royalties passed on.</p>
+  <figure class="chart" id="provinces-flow"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/provincial_grants_2027.csv">Download the data</a>.</p></figure>
+  <h3>Per person</h3>
+  <p>Each provincial government's 2027 budget (its vote, including capital projects) per person counted in the 2024 census. NCD and Bougainville are funded differently, so they are shown in grey.</p>
+  <figure class="chart" id="provinces-chart"></figure>
+  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Appendix 1, Tables 1.A, 1.B and 2 (National Economic and Fiscal Commission); Volume 2A, Table 1 (provincial votes); National Statistical Office, 2024 Census, Table 1. GST, bookmakers' tax, royalties and own revenue are NEFC estimates based on 2025 collections. <a href="data/source/provincial_grants_2027.csv">Grants data</a> · <a href="data/source/population_provinces.csv">Population data</a></p>
 </section>
 
 <!-- debt -->
@@ -214,23 +198,19 @@
 
 <section class="block" id="debt-stock">
   <h2>What the government owes</h2>
-  <p>Debt is planned to fall from K70.1 billion in 2026 to K60.6 billion by 2032. But the mix changes: short-term Treasury bills almost double to K25.8 billion, while longer Treasury bonds fall to K7.9 billion. The US$500 million sovereign bond (K2.1 billion) is due in August 2028.</p>
-  <figure class="chart" id="debt-stock-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/debt_stock.csv">Download the data</a>.</p></figure>
-  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Table 33. 2025 includes a K3.1 billion exchange-rate revaluation of external loans. "Extraordinary" loans are mainly budget support loans from development partners. <a href="data/source/debt_stock.csv">Download the data</a></p>
+  <p>Debt planned for the end of 2027, by type, flowing into what is owed at home and abroad. Just over half is in foreign currency, and 28% must be repaid or rolled over within a year (Treasury's own risk measures, Table 36).</p>
+  <figure class="chart" id="debt-stock-flow"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/debt_stock.csv">Download the data</a>.</p></figure>
+  <h3>The mix over time</h3>
+  <p>Short-term Treasury bills grow while longer Treasury bonds shrink. The US$500 million sovereign bond is due in August 2028.</p>
+  <figure class="chart" id="debt-stock-chart"></figure>
+  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 33 and 36. 2025 includes a K3.1 billion exchange-rate revaluation of external loans. "Extraordinary" loans are mainly budget support loans from development partners. <a href="data/source/debt_stock.csv">Debt stock data</a> · <a href="data/source/debt_risk.csv">Risk measures</a></p>
 </section>
 
 <section class="block" id="debt-flows">
-  <h2>Borrowing and repaying, by instrument</h2>
-  <p>Above the line is new borrowing, net of repayments; below the line is net repayment. From 2027 the government plans to repay more than it borrows each year. Treasury bills are rolled over in huge amounts (K16.7 billion borrowed and K15.6 billion repaid in 2027), so they are hidden by default to keep the other flows visible.</p>
+  <h2>How the 2027 loan repayments are paid for</h2>
+  <p>New borrowing of each kind, plus the planned surplus, flowing into the year's loan repayments and out to the loans being repaid. Most of it is Treasury bills being rolled over.</p>
   <figure class="chart" id="debt-flows-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/debt_financing.csv">Download the data</a>.</p></figure>
   <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Table 34. <a href="data/source/debt_financing.csv">Download the data</a></p>
-</section>
-
-<section class="block" id="debt-risk">
-  <h2>How risky the debt is</h2>
-  <p>Treasury's own risk measures. The average interest rate rises from 5.8% to 6.2%. Just over half of the debt is in foreign currency, and 28% must be repaid or rolled over within a year.</p>
-  <figure class="chart" id="debt-risk-table"><p class="noscript-note">This table needs JavaScript. <a href="data/source/debt_risk.csv">Download the data</a>.</p></figure>
-  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Table 36. <a href="data/source/debt_risk.csv">Download the data</a></p>
 </section>
 
 <!-- long-term plan -->

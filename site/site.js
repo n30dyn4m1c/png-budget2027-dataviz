@@ -180,16 +180,22 @@
 
   /* ---------------------------------------------------------------- 2. Drill-down explorers */
   function Explorer(el, tree, colorOf, note) {
-    var children = {}, value = {}, parent = {};
+    var children = {}, value = {}, parent = {}, labels = {};
     tree.links.forEach(function (l) {
       (children[l.parent] = children[l.parent] || []).push(l.child);
       value[l.child] = l.value_kina_m;
       parent[l.child] = l.parent;
+      if (l.label) labels[l.child] = l.label;
     });
+    this.labels = labels;
+    this.rootLabel = tree.rootLabel || "Total";
     value[tree.root] = d3.sum(children[tree.root], function (c) { return value[c]; });
     this.el = el; this.root = tree.root; this.children = children; this.value = value; this.parent = parent;
     this.colorOf = colorOf; this.note = note; this.focus = tree.root;
   }
+
+  // Node ids must be unique; a node may show a shorter label (e.g. "Teacher salaries" in each province).
+  Explorer.prototype.lab = function (n) { return this.labels[n] || n; };
 
   Explorer.prototype.path = function (n) {
     var p = [n];
@@ -220,20 +226,20 @@
     p.forEach(function (n, i) {
       if (i) crumbs.append("span").attr("class", "sep").attr("aria-hidden", "true").text("›");
       crumbs.append("button").attr("type", "button").attr("aria-current", n === focus ? "true" : null)
-        .text(n === self.root ? "All" : n)
+        .text(n === self.root ? "All" : self.lab(n))
         .on("click", function () { if (n !== focus) { self.focus = n; self.draw(); } });
     });
 
     var svg = d3.select(el).append("svg").attr("viewBox", [0, 0, W, H]).attr("role", "group")
-      .attr("aria-label", focus + ", " + kinaM(this.value[focus]) + ", split into " + kids.length + " parts");
+      .attr("aria-label", self.lab(focus) + ", " + kinaM(this.value[focus]) + ", split into " + kids.length + " parts");
 
     svg.append("g").selectAll("path").data(graph.links).join("path").attr("class", "link")
       .attr("d", d3.sankeyLinkHorizontal())
       .attr("stroke", function (d) { return self.colorOf(d.target.name, self.path(d.target.name)); })
       .attr("stroke-width", function (d) { return Math.max(1.5, d.width); })
       .on("mousemove", function (evt, d) {
-        showTip(evt, "<b>" + d.target.name + "</b>" + kinaM(self.value[d.target.name]) + " · " +
-          pct(self.value[d.target.name], self.value[focus]) + " of " + (focus === self.root ? "the total" : focus));
+        showTip(evt, "<b>" + self.lab(d.target.name) + "</b>" + kinaM(self.value[d.target.name]) + " · " +
+          pct(self.value[d.target.name], self.value[focus]) + " of " + (focus === self.root ? "the total" : self.lab(focus)));
       })
       .on("mouseleave", hideTip)
       .on("click", function (evt, d) { self.open(d.target.name); });
@@ -243,7 +249,7 @@
       .attr("transform", function (d) { return "translate(" + d.x0 + "," + d.y0 + ")"; })
       .attr("tabindex", function (d) { return self.children[d.name] && d.name !== focus ? 0 : null; })
       .attr("role", function (d) { return self.children[d.name] && d.name !== focus ? "button" : null; })
-      .attr("aria-label", function (d) { return d.name + ", " + kinaM(self.value[d.name]) + (self.children[d.name] && d.name !== focus ? ". Open" : ""); });
+      .attr("aria-label", function (d) { return self.lab(d.name) + ", " + kinaM(self.value[d.name]) + (self.children[d.name] && d.name !== focus ? ". Open" : ""); });
 
     node.append("rect").attr("width", function (d) { return d.x1 - d.x0; })
       .attr("height", function (d) { return Math.max(2, d.y1 - d.y0); })
@@ -253,11 +259,11 @@
       var g = d3.select(this), h = d.y1 - d.y0;
       if (d.name === focus) {
         var t = g.append("g").attr("transform", "translate(18," + Math.min(h / 2, 40) + ")");
-        addLabel(t, focus === self.root ? "Total" : focus, kinaM(self.value[focus]), "start", narrow ? 12 : 20);
+        addLabel(t, focus === self.root ? self.rootLabel : self.lab(focus), kinaM(self.value[focus]), "start", narrow ? 12 : 20);
         return;
       }
       var lab = g.append("g").attr("transform", "translate(18," + Math.max(h, 2) / 2 + ")");
-      var t2 = addLabel(lab, d.name, kinaM(self.value[d.name]) + "  ·  " + pct(self.value[d.name], self.value[focus]), "start", maxChars, !narrow);
+      var t2 = addLabel(lab, self.lab(d.name), kinaM(self.value[d.name]) + "  ·  " + pct(self.value[d.name], self.value[focus]), "start", maxChars, !narrow);
       if (self.children[d.name]) t2.select(".val").append("tspan").attr("class", "more").text("  ▸ open");
     });
 
@@ -265,7 +271,7 @@
       .on("click", function (evt, d) { self.open(d.name); })
       .on("keydown", function (evt, d) { if (evt.key === "Enter" || evt.key === " ") { evt.preventDefault(); self.open(d.name); } });
     node.on("mousemove", function (evt, d) {
-      showTip(evt, "<b>" + d.name + "</b>" + kinaM(self.value[d.name]) +
+      showTip(evt, "<b>" + self.lab(d.name) + "</b>" + kinaM(self.value[d.name]) +
         (d.name !== self.root ? " · " + pct(self.value[d.name], self.value[self.root]) + " of all" : "") +
         (self.children[d.name] && d.name !== focus ? "<br>Click to open" : ""));
     }).on("mouseleave", hideTip);
@@ -310,6 +316,9 @@
     }));
     explorers.forEach(function (e) { e.draw(); });
   }
+
+  // Let the explorer chapters (site/explore.js) reuse the drill-down.
+  window.KINA = { Explorer: Explorer, COLOR: COLOR, showTip: showTip, hideTip: hideTip, addLabel: addLabel, wrap: wrap };
 
   /* ---------------------------------------------------------------- boot */
   function redraw() { drawWhole(); explorers.forEach(function (e) { e.draw(); }); }

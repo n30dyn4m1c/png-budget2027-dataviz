@@ -127,6 +127,8 @@ def main():
         economic=economic(),
         pip=pip(),
         provinces=provinces(),
+        sector_funding=records(pd.read_csv(SOURCE / "sector_2027.csv").dropna(subset=["capital"])
+                               [["sector", "gopng_capital", "grants", "loans", "capital"]]),
     )
     text = json.dumps(data, separators=(",", ":"), ensure_ascii=False)
     (SITE / "explore.json").write_text(text, encoding="utf-8")
