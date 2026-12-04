@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+# Budget PDFs and text extracts are not redistributed; link to Treasury instead.
+*.pdf
+raw/
