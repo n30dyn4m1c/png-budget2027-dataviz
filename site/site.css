@@ -1,0 +1,94 @@
+:root {
+  --surface: #ffffff;
+  --surface-2: #f6f6f4;
+  --ink: #191919;
+  --ink-2: #5c5c5c;
+  --rule: #e6e6e6;
+  --accent: #257de0;
+  --resource-tax: #f47230;
+  --other-tax: #257de0;
+  --interest: #ec4647;
+  --projects: #00b894;
+  --running: #6a4ce2;
+  --provinces: #f2a600;
+  --grants: #008a17;
+  --neutral: #9a9a9a;
+  --measure: 40rem;
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--surface);
+  line-height: 1.55;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; display: block; }
+
+.hero { max-width: var(--measure); margin: 0 auto; padding: 4rem 1.25rem 2rem; }
+.kicker { text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; font-weight: 600; color: var(--ink-2); margin: 0; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; margin: .4rem 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.2; margin: 0 0 .6rem; }
+.lede { font-size: 1.2rem; }
+.byline { color: var(--ink-2); font-size: .92rem; }
+.small, .source { font-size: .82rem; color: var(--ink-2); }
+
+.block { max-width: 62rem; margin: 0 auto; padding: 3rem 1.25rem; border-top: 1px solid var(--rule); }
+.block > h2, .block > p { max-width: var(--measure); }
+.chart { margin: 1.25rem 0; position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* Scrollytelling: sticky chart, text steps scroll past it. */
+.scrolly { position: relative; display: grid; grid-template-columns: minmax(0, 3fr) minmax(16rem, 1.15fr); gap: 2rem;
+  max-width: 76rem; margin: 0 auto; padding: 0 1.25rem 2rem; }
+.scrolly-graphic { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; }
+.scrolly-graphic .chart { width: 100%; margin: 0; }
+.scrolly-steps { padding: 30vh 0 40vh; }
+.step { margin: 0 0 55vh; padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
+  opacity: .45; transition: opacity .3s; }
+.step.is-active { opacity: 1; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+.step:last-child { margin-bottom: 0; }
+.step p { margin: 0 0 .5rem; }
+.step p:last-child { margin-bottom: 0; }
+
+/* Drill-down explorer */
+.crumbs { display: flex; flex-wrap: wrap; gap: .25rem .4rem; align-items: center; font-size: .9rem; margin: 0 0 .5rem; min-height: 1.6rem; }
+.crumbs button { font: inherit; color: var(--accent); background: none; border: 0; padding: .15rem 0; cursor: pointer; text-decoration: underline; }
+.crumbs button[aria-current="true"] { color: var(--ink); font-weight: 600; text-decoration: none; cursor: default; }
+.crumbs .sep { color: var(--ink-2); }
+.hint { font-size: .8rem; color: var(--ink-2); margin: .3rem 0 0; }
+
+.node rect { shape-rendering: crispEdges; }
+.node.clickable { cursor: pointer; }
+.node.clickable:hover rect, .node.clickable:focus rect { stroke: var(--ink); stroke-width: 1.5; }
+.node:focus { outline: none; }
+.node text { font-size: 12.5px; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+.node text .val { font-weight: 700; }
+.node.clickable text .more { fill: var(--accent); font-weight: 600; }
+.link { fill: none; stroke-opacity: .38; transition: stroke-opacity .25s; }
+.link:hover { stroke-opacity: .6; }
+.dim .link { stroke-opacity: .1; }
+.dim .link.on { stroke-opacity: .55; }
+.dim .node { opacity: .3; transition: opacity .25s; }
+.dim .node.on { opacity: 1; }
+
+#tooltip { position: fixed; z-index: 10; pointer-events: none; background: var(--ink); color: #fff; font-size: .82rem;
+  padding: .45rem .6rem; border-radius: 4px; max-width: 18rem; line-height: 1.35; }
+#tooltip b { display: block; }
+
+.gallery { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+.downloads li { margin: .25rem 0; }
+
+@media (max-width: 760px) {
+  .scrolly { display: block; padding: 0 .75rem; }
+  .scrolly-graphic { height: 64vh; top: 0; z-index: 1; background: var(--surface); padding: .25rem 0; align-items: flex-start; }
+  .scrolly-steps { position: relative; z-index: 2; padding: 10vh 0 20vh; }
+  .step { margin-bottom: 75vh; opacity: 1; background: rgba(255,255,255,.97); font-size: .95rem; }
+  .step:not(.is-active) { opacity: .9; }
+  .block { padding: 2.25rem .9rem; }
+  .node text { font-size: 10.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

@@ -1,0 +1,35 @@
+// PNG 2027 spending: Economic
+// Paste into https://sankeymatic.com/build/ (values in kina millions).
+// Source: 2027 Vol 2A Table 1 (Vol 2D vote 299 for interest).
+// Data: github.com/n30dyn4m1c/png-budget2027-dataviz (CC BY 4.0)
+
+Economic [146.7] Department of Lands & Physical Planning
+Economic [100.5] Department of Agriculture & Livestock
+Economic [72.3] Department of Commerce & Industry
+Economic [68.2] National Coffee Authority
+Economic [64.8] PNG National Forest Authority
+Economic [61.6] PNG Cocoa Board
+Economic [58.6] Department of International Trade & Investment
+Economic [56.0] PNG National Fisheries Authority
+Economic [49.6] Tourism Promotion Authority
+Economic [45.0] National Petroleum Authority
+Economic [43.7] Conservation and Environment Protection Authority
+Economic [41.3] PNG Oil Palm Industry Corporation
+Economic [40.3] National Agriculture Research Institute
+Economic [38.1] Fresh Produce Development Agency
+Economic [28.9] Kokonas Indastri Koporesen
+Economic [26.7] National Agriculture Quarantine & Inspection Authority
+Economic [26.3] Livestock Development Corporation
+Economic [23.2] Office of Climate Change and Development
+Economic [23.0] Mineral Resources Authority
+Economic [22.2] Nat Institute of Standards & Industrial Technology
+Economic [20.8] Small & Medium Enterprises Corporation
+Economic [19.4] Special Economic Zone Authority
+Economic [15.4] Bank of Papua New Guinea
+Economic [15.2] Independent Consumer & Competition Commission
+Economic [15.2] National Trade Office
+Economic [14.6] Securities Commission of PNG
+Economic [12.8] Kumul Agriculture Limited
+Economic [9.0] Department of Mineral Policy and Geohazards Management
+Economic [3.0] Investment Promotion Authority
+Economic [2.8] Industrial Centres Development Corp

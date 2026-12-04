@@ -4,6 +4,8 @@ Figures, data and code for a two-part DevPolicy Blog series on Papua New Guinea'
 
 The figures were made with help from Claude, an AI model made by Anthropic (see [How this was made](#how-this-was-made)).
 
+**Interactive version:** https://n30dyn4m1c.github.io/png-budget2027-dataviz/ (a scrollytelling page with clickable flow diagrams, once GitHub Pages is switched on).
+
 ## The figures
 
 | Post | Figure | What it shows | Data | Image |
@@ -16,6 +18,33 @@ The figures were made with help from Claude, an AI model made by Anthropic (see 
 Each figure comes as a 1,000 px PNG (DevPolicy's width), a 2,000 px PNG (`@2x`, for sharp screens) and an SVG.
 
 ![The whole 2027 Budget on one page](figures/post1_fig1_budget_flows.png)
+
+## The full detail (website and `figures/detailed/`)
+
+The website goes further than the posts, in the spirit of the 2020 PNG Data Insights Sankeys: every revenue line and every agency's budget, with values on every label. You can click from the total down to individual taxes, and from total spending down to sectors and agencies. Each interactive chart has a static version for print and for readers without JavaScript.
+
+| Chart | Static image | Data | SankeyMATIC |
+| --- | --- | --- | --- |
+| Revenue, from the total down to individual taxes | [PNG](figures/detailed/detail_revenue.png) | [CSV](data/figures/detail_revenue_tree.csv) | [txt](data/sankeymatic/detail_revenue.txt) |
+| Spending by sector | [PNG](figures/detailed/detail_spending_by_sector.png) | [CSV](data/figures/detail_spending_tree.csv) | [txt](data/sankeymatic/detail_spending_by_sector.txt) |
+| Administration by agency | [PNG](figures/detailed/detail_spending_administration.png) | as above | [txt](data/sankeymatic/detail_spending_administration.txt) |
+| Provinces by provincial government | [PNG](figures/detailed/detail_spending_provinces.png) | as above | [txt](data/sankeymatic/detail_spending_provinces.txt) |
+| Social services by agency | [PNG](figures/detailed/detail_spending_social_services.png) | as above | [txt](data/sankeymatic/detail_spending_social_services.txt) |
+| Interest on debt | [PNG](figures/detailed/detail_spending_interest_on_debt.png) | as above | [txt](data/sankeymatic/detail_spending_interest_on_debt.txt) |
+| Infrastructure by agency | [PNG](figures/detailed/detail_spending_infrastructure.png) | as above | [txt](data/sankeymatic/detail_spending_infrastructure.txt) |
+| Law and order by agency | [PNG](figures/detailed/detail_spending_law_and_order.png) | as above | [txt](data/sankeymatic/detail_spending_law_and_order.txt) |
+| Economic by agency | [PNG](figures/detailed/detail_spending_economic.png) | as above | [txt](data/sankeymatic/detail_spending_economic.txt) |
+| Grants, loans and counterpart funds by partner | [PNG](figures/detailed/detail_partners.png) | [CSV](data/figures/detail_partners.csv) | |
+
+What changed from the 2020 approach:
+
+- **Debt no longer swamps the picture.** In 2020, "Public Debt Charges" sat inside the Administrative sector and dwarfed everything else. Here interest (K4,002.8m) is its own branch, and repaying loans (K21,827.2m, mostly Treasury bills rolled over) is left out and stated in each note.
+- **Each colour means the same thing in every chart**, and every chart carries its source table and a plain-language note.
+- **Every flow is reconciled** to Treasury's printed totals (see Checks below).
+
+The spending drill-downs use Volume 2A, Table 1, which groups agencies into six sectors and counts teacher salaries under Provinces. The posts use Volume 1, Table 22, which puts them in Education. Both are Treasury's own tables; the notes say which is used.
+
+**SankeyMATIC files.** Each `.txt` file in [data/sankeymatic/](data/sankeymatic/) can be pasted into [SankeyMATIC](https://sankeymatic.com/build/) to restyle a diagram there.
 
 ## Every number and where it comes from
 
@@ -43,16 +72,18 @@ These choices follow Treasury's own presentation in Volume 1, Table 7. They are 
 - **Interest is spending; repaying loans is not.** Interest (K4.0bn) is an expense, so it is shown as spending. Repaying the loans themselves (about K21.8bn in 2027, mostly short-term Treasury bills refinanced with new ones) is borrowing and repaying, so it is left out. This is why Figure 1 does not use the K52.8bn total in the appropriation tables.
 - **Loan-funded projects are spending; the loans are not income.** Treasury counts K1.2bn of loan-funded projects as spending, and the loans that pay for them as financing.
 - **The K785m tax swap is on both sides.** It is counted in tax revenue and again as spending (the "liabilities to tax debt swap" in Table 7), so it does not change the surplus.
-- **Donor grants are in kind.** The K2.0bn is goods and services provided by partners, counted as both revenue and project spending.
+- **Donor grants are almost all in kind.** Of the K2.0bn, K1,968.9m (99%) is goods and services provided by partners, counted as both revenue and project spending (Vol 1, Table 16).
 - **Teacher salaries are in Education,** as in Treasury's sector table (Vol 1, Table 22), although Volume 2D routes them through provincial grants.
 - **Per-person figures use the 2024 census count.** The 2027 population will be somewhat larger, so per-person figures are slightly high.
 - **Debt for 2026** in Figure 2 is the Table 1 figure (K66.2bn). Table 8 of the same volume gives K70.1bn after the Supplementary Budget. Both are noted on the figure.
 
 ## Checks
 
-`scripts/check.py` runs 60 checks and writes the results to [data/checks.csv](data/checks.csv). For example: the revenue lines add up to Treasury's totals; revenue minus spending equals the K250m surplus; both sides of Figure 1 balance; Table 22 plus the transfers it leaves out equals total spending; and the capital budget categories add up to the Volume 3A total. Gaps under K1m are rounding in Treasury's own tables.
+`scripts/check.py` runs 91 checks and writes the results to [data/checks.csv](data/checks.csv). For example: the revenue lines add up to Treasury's totals; revenue minus spending equals the K250m surplus; both sides of Figure 1 balance; Table 22 plus the transfers it leaves out equals total spending; and the capital budget categories add up to the Volume 3A total. Gaps under K1m are rounding in Treasury's own tables.
 
 Two checks are marked "noted" rather than "ok". They are gaps in Treasury's printed tables, not in this data: in Table 1 of both Budgets, 2021 revenue minus spending does not equal the 2021 balance (a K226m difference). That year is not used in any figure.
+
+Other things the checks and notes record: in Volume 1, Table 21 the partner rows add up to less than the printed totals (by K58.9m of grants, K248.4m of loans and K122.0m of counterpart funds), so the partner chart shows the difference as "Not assigned to a partner". In Volume 2A, Table 1, fourteen agency rows leave some years blank, so the 2027 column for those rows was identified by reconciling each sector to its printed total; they are flagged in `data/source/agency_2027.csv`.
 
 Separately, every transcribed value was checked against a text copy of the Budget volumes to confirm that it appears there.
 
@@ -65,24 +96,37 @@ pip install -r requirements.txt
 python scripts/build_data.py     # source tables -> one CSV per figure
 python scripts/check.py          # reconciliation checks; stops if any fails
 python scripts/make_figures.py   # draws figures/*.png and *.svg
+python scripts/build_detail.py   # drill-down data, SankeyMATIC files, site/data.js
+python scripts/make_detail_figures.py   # static drill-downs in figures/detailed/
 ```
+
+To preview the website, open `index.html` in a browser, or run `python -m http.server` and visit http://localhost:8000. It needs no build step: D3 and d3-sankey are included in `site/vendor/`.
+
+### Publishing the website with GitHub Pages
+
+In the repository on GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder `/ (root)` → Save.** The site appears at https://n30dyn4m1c.github.io/png-budget2027-dataviz/ a minute or two later.
 
 The charts use the Inter font if it is installed and fall back to DejaVu Sans otherwise.
 
 ### Repository layout
 
 ```
+index.html       the website (scrollytelling page)
+site/            its stylesheet, script, data.js and vendored D3
 data/
   source/        values typed from the Budget volumes, with document, table and page
-  figures/       exactly what each figure draws (built by build_data.py)
+  figures/       exactly what each figure draws (built by the scripts)
+  sankeymatic/   every flow diagram as SankeyMATIC text
   checks.csv     reconciliation results
   sources.csv    the documents used, with links
 scripts/
-  common.py      paths, palette and chart style
-  build_data.py  builds data/figures from data/source
-  check.py       reconciliation checks
-  make_figures.py draws the figures
-figures/         PNG and SVG output
+  common.py              paths, palette and chart style
+  build_data.py          the four post figures' data
+  build_detail.py        drill-down data, SankeyMATIC files, site/data.js
+  check.py               reconciliation checks
+  make_figures.py        the four post figures
+  make_detail_figures.py the static drill-downs
+figures/         the post figures; figures/detailed/ the drill-downs
 ```
 
 The Budget PDFs are not included. Download them from the [PNG Treasury website](https://www.treasury.gov.pg/).
@@ -97,6 +141,6 @@ The author used Claude, an AI model made by Anthropic, to help extract and analy
 
 ## Licence
 
-Code: MIT. Data and figures: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE).
+Code: MIT. Data and figures: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE). D3 and d3-sankey (in `site/vendor/`) keep their own licences, included beside them.
 
 Suggested credit: *Data: n30dyn4m1c/png-budget2027-dataviz, compiled from PNG Treasury 2026 and 2027 National Budget documents (CC BY 4.0).*

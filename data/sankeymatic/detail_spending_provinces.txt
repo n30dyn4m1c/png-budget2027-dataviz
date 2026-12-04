@@ -1,0 +1,27 @@
+// PNG 2027 spending: Provinces
+// Paste into https://sankeymatic.com/build/ (values in kina millions).
+// Source: 2027 Vol 2A Table 1 (Vol 2D vote 299 for interest).
+// Data: github.com/n30dyn4m1c/png-budget2027-dataviz (CC BY 4.0)
+
+Provinces [528.2] Bougainville Autonomous Government
+Provinces [491.8] Morobe Provincial Government
+Provinces [390.8] Eastern Highlands Provincial Government
+Provinces [367.7] East Sepik Provincial Government
+Provinces [335.7] Madang Provincial Government
+Provinces [316.2] Southern Highlands Provincial Government
+Provinces [289.5] Western Highlands Provincial Government
+Provinces [281.3] East New Britain Provincial Government
+Provinces [268.3] Simbu Provincial Government
+Provinces [259.9] Enga Provincial Government
+Provinces [244.6] National Capital District
+Provinces [231.6] West New Britain Provincial Government
+Provinces [230.9] Central Provincial Government
+Provinces [229.6] Milne Bay Provincial Government
+Provinces [218.7] Sandaun Provincial Government
+Provinces [213.9] Jiwaka Provincial Government
+Provinces [193.3] Fly River Provincial Government
+Provinces [173.8] Hela Provincial Government
+Provinces [158.9] New Ireland Provincial Government
+Provinces [138.7] Oro Provincial Government
+Provinces [117.9] Gulf Provincial Government
+Provinces [100.7] Manus Provincial Government

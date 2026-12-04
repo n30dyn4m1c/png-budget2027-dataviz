@@ -1,0 +1,8 @@
+// PNG 2027 spending: Interest on debt
+// Paste into https://sankeymatic.com/build/ (values in kina millions).
+// Source: 2027 Vol 2A Table 1 (Vol 2D vote 299 for interest).
+// Data: github.com/n30dyn4m1c/png-budget2027-dataviz (CC BY 4.0)
+
+Interest on debt [2386.0] Domestic interest
+Interest on debt [1585.9] Foreign interest
+Interest on debt [30.8] Borrowing charges

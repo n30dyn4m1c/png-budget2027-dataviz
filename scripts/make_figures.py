@@ -104,7 +104,7 @@ def figure1():
             "Interest on government debt is shown as spending. Repaying the loans themselves (about K21.8bn in 2027, mostly refinanced with\n"
             "new short-term loans) is borrowing and repaying, not spending, so it is not shown. Loan-funded projects are counted as spending;\n"
             "the loans that pay for them are not counted as income. The K785m tax swap is counted on both sides: as tax paid and as spending.\n"
-            "Donor grants are given in kind. Some agencies keep and spend the fees they collect, under the Non-Tax Revenue Administration Act."
+            "Almost all donor grants (99%) are given in kind. Some agencies keep and spend the fees they collect, under the Non-Tax Revenue Administration Act."
         ),
     )
     save(fig, "post1_fig1_budget_flows")

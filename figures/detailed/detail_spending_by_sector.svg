@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="468pt" viewBox="0 0 720 468" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T02:26:51.794211</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 468 
+L 720 468 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 40.5504 143.844444 
+C 173.2032 143.844444 173.2032 107.733333 305.856 107.733333 
+L 305.856 159.367672 
+C 173.2032 159.367672 173.2032 195.478783 40.5504 195.478783 
+z
+" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 40.5504 195.478783 
+C 173.2032 195.478783 173.2032 171.404709 305.856 171.404709 
+L 305.856 205.166229 
+C 173.2032 205.166229 173.2032 229.240303 40.5504 229.240303 
+z
+" clip-path="url(#p5bb06febd0)" style="fill: #f2a600; opacity: 0.38"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 40.5504 229.240303 
+C 173.2032 229.240303 173.2032 217.203266 305.856 217.203266 
+L 305.856 250.360442 
+C 173.2032 250.360442 173.2032 262.397479 40.5504 262.397479 
+z
+" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 40.5504 262.397479 
+C 173.2032 262.397479 173.2032 262.397479 305.856 262.397479 
+L 305.856 285.770121 
+C 173.2032 285.770121 173.2032 285.770121 40.5504 285.770121 
+z
+" clip-path="url(#p5bb06febd0)" style="fill: #ec4647; opacity: 0.38"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 40.5504 285.770121 
+C 173.2032 285.770121 173.2032 297.807158 305.856 297.807158 
+L 305.856 315.578376 
+C 173.2032 315.578376 173.2032 303.541339 40.5504 303.541339 
+z
+" clip-path="url(#p5bb06febd0)" style="fill: #00b894; opacity: 0.38"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 40.5504 303.541339 
+C 173.2032 303.541339 173.2032 327.615413 305.856 327.615413 
+L 305.856 342.225942 
+C 173.2032 342.225942 173.2032 318.151868 40.5504 318.151868 
+z
+" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 40.5504 318.151868 
+C 173.2032 318.151868 173.2032 354.262979 305.856 354.262979 
+L 305.856 361.066667 
+C 173.2032 361.066667 173.2032 324.955556 40.5504 324.955556 
+z
+" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 35.136 324.955556 
+L 40.5504 324.955556 
+L 40.5504 143.844444 
+L 35.136 143.844444 
+z
+" clip-path="url(#p5bb06febd0)" style="fill: #191919"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 305.856 159.367672 
+L 311.2704 159.367672 
+L 311.2704 107.733333 
+L 305.856 107.733333 
+z
+" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 305.856 205.166229 
+L 311.2704 205.166229 
+L 311.2704 171.404709 
+L 305.856 171.404709 
+z
+" clip-path="url(#p5bb06febd0)" style="fill: #f2a600"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 305.856 250.360442 
+L 311.2704 250.360442 
+L 311.2704 217.203266 
+L 305.856 217.203266 
+z
+" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 305.856 285.770121 
+L 311.2704 285.770121 
+L 311.2704 262.397479 
+L 305.856 262.397479 
+z
+" clip-path="url(#p5bb06febd0)" style="fill: #ec4647"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 305.856 315.578376 
+L 311.2704 315.578376 
+L 311.2704 297.807158 
+L 305.856 297.807158 
+z
+" clip-path="url(#p5bb06febd0)" style="fill: #00b894"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 305.856 342.225942 
+L 311.2704 342.225942 
+L 311.2704 327.615413 
+L 305.856 327.615413 
+z
+" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 305.856 361.066667 
+L 311.2704 361.066667 
+L 311.2704 354.262979 
+L 305.856 354.262979 
+z
+" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; fill: #191919" transform="translate(35.136 126.292726)">Total spending (excl. loan repayments)</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; fill: #191919" transform="translate(35.136 138.392335)">K31,017.1m</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="136.897182" transform="rotate(-0 315.3312 136.897182)">Administration  K8,842.9m</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="191.632149" transform="rotate(-0 315.3312 191.632149)">Provinces  K5,782.0m</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="237.128534" transform="rotate(-0 315.3312 237.128534)">Social services  K5,678.5m</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="277.43048" transform="rotate(-0 315.3312 277.43048)">Interest on debt  K4,002.8m</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="310.039447" transform="rotate(-0 315.3312 310.039447)">Infrastructure  K3,043.5m</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="338.267357" transform="rotate(-0 315.3312 338.267357)">Law and order  K2,502.2m</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="361.011502" transform="rotate(-0 315.3312 361.011502)">Economic  K1,165.2m</text>
+   </g>
+  </g>
+  <g id="text_9">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="28.8" y="34.46875" transform="rotate(-0 28.8 34.46875)">PNG's 2027 spending by sector</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 11.5px; font-family: 'Inter'; text-anchor: start; fill: #5c5c5c" x="28.8" y="57.940625" transform="rotate(-0 28.8 57.940625)">Total spending excluding loan repayments, by sector, kina million</text>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 390.991776)">Loan repayments (K21,827.2m in 2027, mostly Treasury bills rolled over) are borrowing and repaying, not spending, so they are</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 406.012802)">left out; interest is shown as its own branch. Sectors follow Volume 2A, which counts teacher salaries under Provinces and</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 421.168202)">excludes GST passed to provinces and agencies' own revenue (K2,130.9m together), so totals differ from Volume 1.</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 435.970868)">Source: PNG Treasury, 2027 National Budget, Volume 2A, Table 1; Volume 2D, vote 299.</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 451.344628)">Analysis by the author with Claude (Anthropic). Data and code: github.com/n30dyn4m1c/png-budget2027-dataviz</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p5bb06febd0">
+   <rect x="21.6" y="90" width="676.8" height="273.6"/>
+  </clipPath>
+ </defs>
+</svg>

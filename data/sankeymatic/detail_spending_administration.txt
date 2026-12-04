@@ -1,0 +1,42 @@
+// PNG 2027 spending: Administration
+// Paste into https://sankeymatic.com/build/ (values in kina millions).
+// Source: 2027 Vol 2A Table 1 (Vol 2D vote 299 for interest).
+// Data: github.com/n30dyn4m1c/png-budget2027-dataviz (CC BY 4.0)
+
+Administration [4029.1] Cross Cutting Activities
+Administration [2250.1] Department of National Planning and Monitoring
+Administration [449.9] National Parliament
+Administration [339.7] Department of Prime Minister
+Administration [269.6] Department of Provincial and Local Government Affairs
+Administration [222.2] Department of Personnel Management
+Administration [181.2] PNG Customs Service
+Administration [154.0] Internal Revenue Commission
+Administration [143.4] Department of Foreign Affairs
+Administration [127.8] Department of Finance
+Administration [110.4] Electoral Commission
+Administration [96.8] Department of Implementation & Rural Development
+Administration [66.0] Department of Treasury
+Administration [43.2] Provincial Treasuries
+Administration [36.8] Office of the Auditor General
+Administration [32.6] Somare Institute of Leadership and Governance
+Administration [31.7] Fire Services
+Administration [30.1] Department of Industrial Relations
+Administration [27.2] Lae City Authority
+Administration [23.3] National Statistical Office
+Administration [21.0] PNG Immigration and Citizenship Services
+Administration [19.7] Kokopo City Authority
+Administration [15.3] Office of Governor-General
+Administration [14.9] Mount Hagen City Authority
+Administration [14.0] Office of National Executive Council
+Administration [13.2] Manam Restoration Authority
+Administration [12.3] National Disaster Centre
+Administration [11.9] National Procurement Commission
+Administration [11.8] Public Service Commission
+Administration [10.1] Information Technology Division
+Administration [7.1] National Economic & Fiscal Commission
+Administration [7.0] National Monitoring and Coordination Authority
+Administration [6.7] Office of Bougainville Affairs
+Administration [6.7] Office of the Registrar for Political Parties
+Administration [2.7] Salaries and Remuneration Commission
+Administration [2.6] National Training Council
+Administration [0.8] National Tripartite Consultative Council

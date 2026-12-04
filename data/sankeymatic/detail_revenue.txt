@@ -1,0 +1,37 @@
+// Where PNG's 2027 revenue comes from
+// Paste into https://sankeymatic.com/build/ (values in kina millions).
+// Source: 2027 Vol 1 Tables 6, 11-16. Flows run from each item into its group.
+// Data: github.com/n30dyn4m1c/png-budget2027-dataviz (CC BY 4.0)
+
+Taxes [27984.0] Total revenue and grants
+Taxes on income and profits [19668.2] Taxes
+Mining and petroleum taxes [8153.1] Taxes on income and profits
+Personal income tax [5994.7] Taxes on income and profits
+Company tax [4570.0] Taxes on income and profits
+Dividend withholding tax [555.1] Taxes on income and profits
+Interest withholding tax [222.3] Taxes on income and profits
+Royalties and management tax [152.2] Taxes on income and profits
+Other income taxes [20.8] Taxes on income and profits
+Taxes on goods and services [7473.3] Taxes
+GST (after refunds) [4542.5] Taxes on goods and services
+Excise duty [1634.1] Taxes on goods and services
+Import excise [748.7] Taxes on goods and services
+Gaming machine turnover tax [407.5] Taxes on goods and services
+Bookmakers' turnover tax [62.8] Taxes on goods and services
+Other taxes on goods and services [77.7] Taxes on goods and services
+Taxes on international trade [840.0] Taxes
+Import duty [646.9] Taxes on international trade
+Export tax [193.1] Taxes on international trade
+Training levy [2.5] Taxes
+Other revenue [3396.2] Total revenue and grants
+Dividends [1700.0] Other revenue
+Mining and petroleum dividends [1500.0] Dividends
+State-owned enterprise dividends [200.0] Dividends
+Agency fees and other transfers [1532.5] Other revenue
+Rent, interest, sales and fines [163.7] Other revenue
+Grants [1993.0] Total revenue and grants
+From foreign governments [1504.0] Grants
+In kind (governments) [1479.9] From foreign governments
+Cash (governments) [24.1] From foreign governments
+From international organisations [489.0] Grants
+In kind (international organisations) [489.0] From international organisations

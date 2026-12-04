@@ -1,0 +1,12 @@
+// PNG 2027 spending by sector
+// Paste into https://sankeymatic.com/build/ (values in kina millions).
+// Source: 2027 Vol 2A Table 1; Vol 2D vote 299. Excludes K21,827.2m of loan principal repayments.
+// Data: github.com/n30dyn4m1c/png-budget2027-dataviz (CC BY 4.0)
+
+Total spending (excl. loan repayments) [1165.2] Economic
+Total spending (excl. loan repayments) [3043.5] Infrastructure
+Total spending (excl. loan repayments) [5678.5] Social services
+Total spending (excl. loan repayments) [2502.2] Law and order
+Total spending (excl. loan repayments) [8842.9] Administration
+Total spending (excl. loan repayments) [5782.0] Provinces
+Total spending (excl. loan repayments) [4002.8] Interest on debt

@@ -1,0 +1,20 @@
+// PNG 2027 spending: Law and order
+// Paste into https://sankeymatic.com/build/ (values in kina millions).
+// Source: 2027 Vol 2A Table 1 (Vol 2D vote 299 for interest).
+// Data: github.com/n30dyn4m1c/png-budget2027-dataviz (CC BY 4.0)
+
+Law and order [750.2] Department of Police
+Law and order [502.7] Department of Defence
+Law and order [486.6] Judiciary Services
+Law and order [235.4] Department of Attorney-General
+Law and order [214.0] Department of Corrective Institutional Services
+Law and order [95.4] Magisterial Services
+Law and order [54.8] Independent Commission Against Corruption
+Law and order [43.9] Ombudsman Commission
+Law and order [30.7] Office of the Public Solicitor
+Law and order [29.0] Office of the Public Prosecutor
+Law and order [18.4] National Intelligence Organisation
+Law and order [16.3] National Narcotics Bureau
+Law and order [11.6] Land Commission of Papua New Guinea
+Law and order [9.7] Constitutional & Law Reform Commission
+Law and order [3.5] Legal Training Institute

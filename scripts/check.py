@@ -18,6 +18,8 @@ TOL = 1.0  # kina millions
 # Gaps that are in Treasury's own printed tables, not in our transcription.
 # They are recorded as "noted" and do not fail the run. None affects a figure.
 KNOWN = {
+    "Vol 2A Table 1 sectors sum to total expenditure":
+        "Treasury's six sector totals sum to K52,844.0m against the printed K52,844.3m (rounding).",
     "2026 plan 2021: revenue - spending = balance":
         "Table 1 prints 2021 revenue 13,635, spending 20,131 and balance -6,270 (difference -6,496); same in both Budgets. Not used in any figure.",
     "2027 plan 2021: revenue - spending = balance":
@@ -107,6 +109,8 @@ def main():
               f"{b} Vol 3A Table 4")
     check("2027 PIP total = Vol 1 Table 22 capital", 10715.9, 10715.9, "2027 Vol 3A Table 4 vs Vol 1 Table 22")
 
+    detail_checks(check)
+
     out = pd.DataFrame(checks)
     out.to_csv(ROOT / "data" / "checks.csv", index=False)
     failed = out[out["status"] == "FAIL"]
@@ -115,6 +119,51 @@ def main():
     if len(failed):
         print(failed.to_string(index=False))
         sys.exit(1)
+
+
+def detail_checks(check):
+    """Checks for the drill-down set on the website (build_detail.py)."""
+    ag = pd.read_csv(SOURCE / "agency_2027.csv", dtype={"vote": str})
+    tot = ag[ag["agency"] == "SECTOR TOTAL"].set_index("sector")["value_kina_m"]
+    body = ag[ag["agency"] != "SECTOR TOTAL"]
+    for sector, printed in tot.items():
+        check(f"Vol 2A Table 1 {sector}: agencies sum to sector total",
+              body.loc[body["sector"] == sector, "value_kina_m"].sum(), printed, "2027 Vol 2A Table 1")
+    check("Vol 2A Table 1 sectors sum to total expenditure", tot.sum(), 52844.3, "2027 Vol 2A Table 1")
+    check("Vol 2A Economic = Vol 1 Table 22 Economic", tot["Economic"], 1165.3, "2027 Vol 2A T1 vs Vol 1 T22")
+    check("Vol 2A Law and Order = Vol 1 Table 22 Law", tot["Law and Order"], 2502.1, "2027 Vol 2A T1 vs Vol 1 T22")
+
+    debt = pd.read_csv(SOURCE / "debt_service_2027.csv").set_index("item")["value_kina_m"]
+    check("Vote 299 = interest + principal", debt.drop("Vote 299 Public Debt Charges total").sum(),
+          debt["Vote 299 Public Debt Charges total"], "2027 Vol 2D vote 299")
+    check("Vote 299 in Vol 2D = Vol 2A Table 1", debt["Vote 299 Public Debt Charges total"],
+          body.loc[body["vote"] == "299", "value_kina_m"].iloc[0], "2027 Vol 2D vs Vol 2A")
+    check("Vote 299 interest = Vol 1 Table 22 interest", debt["Interest payments and borrowing related charges"],
+          4002.8, "2027 Vol 2D vs Vol 1 T22")
+    check("Interest parts sum to interest", 2386.0 + 1585.9 + 30.8,
+          debt["Interest payments and borrowing related charges"], "2027 Vol 2D vote 299")
+
+    sp = pd.read_csv(FIGDATA / "detail_spending_tree.csv")
+    root = sp[sp["parent"] == "Total spending (excl. loan repayments)"]
+    check("Spending tree total = Vol 2A total minus loan principal", root["value_kina_m"].sum(),
+          52844.3 - 21827.2, "2027 Vol 2A T1; Vol 2D vote 299")
+    for _, r in root.iterrows():
+        check(f"Spending tree: {r['child']} children sum to node", sp.loc[sp["parent"] == r["child"], "value_kina_m"].sum(),
+              r["value_kina_m"], "derived")
+
+    rv = pd.read_csv(FIGDATA / "detail_revenue_tree.csv")
+    check("Revenue tree total", rv.loc[rv["parent"] == "Total revenue and grants", "value_kina_m"].sum(), 33373.2,
+          "2027 Vol 1 Table 6")
+    for name, printed, ref in (("Taxes", 27984.0, "Table 6"), ("Other revenue", 3396.2, "Table 15"),
+                               ("Grants", 1993.0, "Table 16"), ("Taxes on income and profits", 19668.3, "Table 11"),
+                               ("Taxes on goods and services", 7473.1, "Table 13"),
+                               ("Dividends", 1700.0, "Table 15"), ("From foreign governments", 1504.0, "Table 16")):
+        check(f"Revenue tree: {name}", rv.loc[rv["parent"] == name, "value_kina_m"].sum(), printed,
+              f"2027 Vol 1 {ref}")
+
+    pt = pd.read_csv(FIGDATA / "detail_partners.csv")
+    check("Partners incl. unassigned = Table 21 grants", pt["grants"].sum(), 1993.0, "2027 Vol 1 Table 21")
+    check("Partners incl. unassigned = Table 21 loans", pt["loans"].sum(), 1225.9, "2027 Vol 1 Table 21")
 
 
 if __name__ == "__main__":
