@@ -4,7 +4,9 @@ Figures, data and code for a two-part DevPolicy Blog series on Papua New Guinea'
 
 The figures were made with help from Claude, an AI model made by Anthropic (see [How this was made](#how-this-was-made)).
 
-**Interactive version:** https://n30dyn4m1c.github.io/png-budget2027-dataviz/ (a scrollytelling page with clickable flow diagrams, once GitHub Pages is switched on).
+## 👉 Main page: https://n30dyn4m1c.github.io/png-budget2027-dataviz/
+
+Everything is on one page: the scrollytelling story with clickable flow diagrams, every figure (for the posts and the full drill-downs) with PNG, SVG and CSV links, the SankeyMATIC files, and the method. The page is `index.html` in this repository.
 
 ## The figures
 
