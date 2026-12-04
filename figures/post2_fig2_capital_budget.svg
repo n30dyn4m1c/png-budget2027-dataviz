@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="403.2pt" viewBox="0 0 720 403.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T02:26:49.629560</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 403.2 
+L 720 403.2 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 93.6 282.24 
+L 691.2 282.24 
+L 691.2 137.088 
+L 93.6 137.088 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 93.6 282.24 
+L 93.6 137.088 
+" clip-path="url(#pfa7831370b)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #5c5c5c" x="93.6" y="296.39625" transform="rotate(-0 93.6 296.39625)">K0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 196.634483 282.24 
+L 196.634483 137.088 
+" clip-path="url(#pfa7831370b)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #5c5c5c" x="196.634483" y="296.39625" transform="rotate(-0 196.634483 296.39625)">K2bn</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 299.668966 282.24 
+L 299.668966 137.088 
+" clip-path="url(#pfa7831370b)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #5c5c5c" x="299.668966" y="296.39625" transform="rotate(-0 299.668966 296.39625)">K4bn</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 402.703448 282.24 
+L 402.703448 137.088 
+" clip-path="url(#pfa7831370b)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #5c5c5c" x="402.703448" y="296.39625" transform="rotate(-0 402.703448 296.39625)">K6bn</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 505.737931 282.24 
+L 505.737931 137.088 
+" clip-path="url(#pfa7831370b)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #5c5c5c" x="505.737931" y="296.39625" transform="rotate(-0 505.737931 296.39625)">K8bn</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 608.772414 282.24 
+L 608.772414 137.088 
+" clip-path="url(#pfa7831370b)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #5c5c5c" x="608.772414" y="296.39625" transform="rotate(-0 608.772414 296.39625)">K10bn</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13"/>
+     <g id="text_7">
+      <text style="font-weight: 700; font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #5c5c5c" x="90.1" y="255.719398" transform="rotate(-0 90.1 255.719398)">2027 Budget</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14"/>
+     <g id="text_8">
+      <text style="font-weight: 700; font-size: 11px; font-family: 'Inter'; text-anchor: end; fill: #5c5c5c" x="90.1" y="174.264852" transform="rotate(-0 90.1 174.264852)">2026 Budget</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 93.6 282.24 
+L 691.2 282.24 
+" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 93.6 275.642182 
+L 316.272972 275.642182 
+L 316.272972 225.140364 
+L 93.6 225.140364 
+z
+" clip-path="url(#pfa7831370b)" style="fill: #00b894; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; fill: #ffffff" transform="translate(186.188244 247.858558)">K4.3bn</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; fill: #ffffff" transform="translate(192.513674 260.563148)">40%</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 316.272972 275.642182 
+L 547.20931 275.642182 
+L 547.20931 225.140364 
+L 316.272972 225.140364 
+z
+" clip-path="url(#pfa7831370b)" style="fill: #6a4ce2; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; fill: #ffffff" transform="translate(412.938759 247.858558)">K4.5bn</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; fill: #ffffff" transform="translate(419.552118 260.563148)">42%</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 547.20931 275.642182 
+L 644.911759 275.642182 
+L 644.911759 225.140364 
+L 547.20931 225.140364 
+z
+" clip-path="url(#pfa7831370b)" style="fill: #f2a600; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; fill: #191919" transform="translate(578.347527 247.858558)">K1.9bn</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; fill: #191919" transform="translate(585.047839 260.563148)">18%</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 644.911759 275.642182 
+L 645.653607 275.642182 
+L 645.653607 225.140364 
+L 644.911759 225.140364 
+z
+" clip-path="url(#pfa7831370b)" style="fill: #9a9a9a; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="650.805331" y="254.210853" transform="rotate(-0 650.805331 254.210853)">K10.7bn</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 93.6 194.187636 
+L 367.043214 194.187636 
+L 367.043214 143.685818 
+L 93.6 143.685818 
+z
+" clip-path="url(#pfa7831370b)" style="fill: #00b894; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; fill: #ffffff" transform="translate(211.711177 166.404012)">K5.3bn</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; fill: #ffffff" transform="translate(218.030044 179.108602)">49%</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 367.043214 194.187636 
+L 585.970883 194.187636 
+L 585.970883 143.685818 
+L 367.043214 143.685818 
+z
+" clip-path="url(#pfa7831370b)" style="fill: #6a4ce2; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; fill: #ffffff" transform="translate(457.720251 166.404012)">K4.2bn</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; fill: #ffffff" transform="translate(464.377087 179.108602)">39%</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 585.970883 194.187636 
+L 652.618738 194.187636 
+L 652.618738 143.685818 
+L 585.970883 143.685818 
+z
+" clip-path="url(#pfa7831370b)" style="fill: #f2a600; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; fill: #191919" transform="translate(601.656451 166.404012)">K1.3bn</text>
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; fill: #191919" transform="translate(608.392857 179.108602)">12%</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 652.618738 194.187636 
+L 653.386345 194.187636 
+L 653.386345 143.685818 
+L 652.618738 143.685818 
+z
+" clip-path="url(#pfa7831370b)" style="fill: #9a9a9a; stroke: #ffffff; stroke-width: 2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="658.538069" y="172.756307" transform="rotate(-0 658.538069 172.756307)">K10.9bn</text>
+   </g>
+  </g>
+  <g id="text_17">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="28.8" y="34.46875" transform="rotate(-0 28.8 34.46875)">Less than half of the "capital" budget builds assets</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 11.5px; font-family: 'Inter'; text-anchor: start; fill: #5c5c5c" x="28.8" y="57.940625" transform="rotate(-0 28.8 57.940625)">What the Public Investment Program pays for, by Treasury's economic classification, kina</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 327.570573)">"Building roads, buildings and other assets" is capital formation in Treasury's table. Grants and transfers are capital and current</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 342.658786)">transfers, for example to districts, provinces and state bodies, which may themselves build assets. Wages and the purchase of</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 357.791343)">existing assets are under K15m in each year (too small to see).</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 372.790868)">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 3A, Table 4.</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 388.164628)">Analysis by the author with Claude (Anthropic). Data and code: github.com/n30dyn4m1c/png-budget2027-dataviz</text>
+  </g>
+  <g id="legend_1">
+   <g id="patch_12">
+    <path d="M 37.8 99.3275 
+L 49.8 99.3275 
+L 49.8 92.3275 
+L 37.8 92.3275 
+z
+" style="fill: #00b894"/>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 10px; font-family: 'Inter'; text-anchor: start" x="57.8" y="99.3275" transform="rotate(-0 57.8 99.3275)">Building roads, buildings and other assets</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 37.8 116.427109 
+L 49.8 116.427109 
+L 49.8 109.427109 
+L 37.8 109.427109 
+z
+" style="fill: #6a4ce2"/>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 10px; font-family: 'Inter'; text-anchor: start" x="57.8" y="116.427109" transform="rotate(-0 57.8 116.427109)">Goods and services (running costs)</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 274.960938 99.3275 
+L 286.960938 99.3275 
+L 286.960938 92.3275 
+L 274.960938 92.3275 
+z
+" style="fill: #f2a600"/>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 10px; font-family: 'Inter'; text-anchor: start" x="294.960938" y="99.3275" transform="rotate(-0 294.960938 99.3275)">Grants and transfers</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 274.960938 116.427109 
+L 286.960938 116.427109 
+L 286.960938 109.427109 
+L 274.960938 109.427109 
+z
+" style="fill: #9a9a9a"/>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 10px; font-family: 'Inter'; text-anchor: start" x="294.960938" y="116.427109" transform="rotate(-0 294.960938 116.427109)">Wages and existing assets</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pfa7831370b">
+   <rect x="93.6" y="137.088" width="597.6" height="145.152"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,55 @@
+// PNG 2027 spending: Social services
+// Paste into https://sankeymatic.com/build/ (values in kina millions).
+// Source: 2027 Vol 2A Table 1 (Vol 2D vote 299 for interest).
+// Data: github.com/n30dyn4m1c/png-budget2027-dataviz (CC BY 4.0)
+
+Social services [1304.9] Department of Education
+Social services [1029.4] Department of Health
+Social services [519.1] Department of Higher Education
+Social services [350.2] Hospital Management Services
+Social services [260.2] Port Moresby General Hospital
+Social services [128.2] Morobe Provincial Health Authority
+Social services [109.9] Southern Highlands Provincial Health Authority
+Social services [102.2] Department of Community Development
+Social services [97.8] West New Britain Provincial Health Authority
+Social services [97.7] University of Technology
+Social services [81.1] Enga Provincial Health Authority
+Social services [80.1] University of Papua New Guinea
+Social services [79.9] East Sepik Provincial Health Authority
+Social services [78.9] Madang Provincial Health Authority
+Social services [76.3] Simbu Provincial Health Authority
+Social services [75.4] Eastern Highlands Provincial Health Authority
+Social services [72.9] Western Highlands Provincial Health Authority
+Social services [71.8] East New Britain Provincial Health Authority
+Social services [71.7] Hela Provincial Health Authority
+Social services [67.3] Sandaun Provincial Health Authority
+Social services [65.9] National Capital District Provincial Health Authority
+Social services [65.9] Jiwaka Provincial Health Authority
+Social services [63.9] Milne Bay Provincial Health Authority
+Social services [61.6] University of Goroka
+Social services [59.6] New Ireland Provincial Health Authority
+Social services [51.5] Western Provincial Health Authority
+Social services [46.6] Central Provincial Health Authority
+Social services [44.5] University of Environment & Natural Resources
+Social services [43.0] Gulf Provincial Health Authority
+Social services [42.0] University of Medicine & Health Sciences
+Social services [41.9] Northern Provincial Health Authority
+Social services [35.3] Manus Provincial Health Authority
+Social services [33.9] PNG Sports Foundation
+Social services [26.8] Institute of Medical Research
+Social services [25.6] Directorate of Social Change and Mental Health
+Social services [25.1] Western Pacific University
+Social services [25.0] Innovative University of Enga
+Social services [16.5] PNG Maritime College
+Social services [16.0] National Research Institute
+Social services [15.5] National Cultural Commission
+Social services [15.2] PNG Science & Technology Secretariat
+Social services [14.7] Office of Censorship
+Social services [14.6] National Youth Development Authority
+Social services [13.8] National Office for Child & Family Services
+Social services [13.4] National AIDS Council Secretariat
+Social services [10.9] Teachers Service Commission
+Social services [10.9] National Museum & Art Gallery
+Social services [10.4] National Volunteer Services
+Social services [9.1] Office of Library and Archives
+Social services [4.4] PNG Office of Civil Registration & National Identity

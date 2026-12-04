@@ -1,0 +1,27 @@
+// PNG 2027 spending: Infrastructure
+// Paste into https://sankeymatic.com/build/ (values in kina millions).
+// Source: 2027 Vol 2A Table 1 (Vol 2D vote 299 for interest).
+// Data: github.com/n30dyn4m1c/png-budget2027-dataviz (CC BY 4.0)
+
+Infrastructure [1795.8] Department of Works & Highways
+Infrastructure [250.0] Air Niugini Limited
+Infrastructure [241.0] National Airports Corporation
+Infrastructure [147.0] PNG Power Limited
+Infrastructure [143.5] PNG Ports Limited
+Infrastructure [91.3] Department of Transport
+Infrastructure [76.0] National Maritime Safety Authority
+Infrastructure [65.1] National Energy Authority
+Infrastructure [41.3] National Broadcasting Commission
+Infrastructure [34.1] National Housing Corporation
+Infrastructure [34.0] Water PNG
+Infrastructure [23.5] Department of Information and Communication Technology
+Infrastructure [22.0] Civil Aviation Safety Authority
+Infrastructure [17.0] Telikom (PNG) Limited
+Infrastructure [13.5] Papua New Guinea Accidents Investigation Commission
+Infrastructure [11.7] Rural Airstrip Authority
+Infrastructure [10.0] Post PNG Ltd
+Infrastructure [7.0] NiuSky Pacific Limited
+Infrastructure [5.0] Road Traffic Authority
+Infrastructure [5.0] National Information & Communication Technology Agency
+Infrastructure [5.0] PNG DataCo
+Infrastructure [4.7] National Weather Service

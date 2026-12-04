@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="561.6pt" viewBox="0 0 720 561.6" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T02:26:49.239125</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 561.6 
+L 720 561.6 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 259.2 429.624 
+L 676.8 429.624 
+L 676.8 92.664 
+L 259.2 92.664 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 259.2 429.624 
+L 259.2 92.664 
+" clip-path="url(#p699a0f846b)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #5c5c5c" x="259.2" y="86.51068" transform="rotate(-0 259.2 86.51068)">K0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 336.533333 429.624 
+L 336.533333 92.664 
+" clip-path="url(#p699a0f846b)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #5c5c5c" x="336.533333" y="86.51068" transform="rotate(-0 336.533333 86.51068)">K100</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 413.866667 429.624 
+L 413.866667 92.664 
+" clip-path="url(#p699a0f846b)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #5c5c5c" x="413.866667" y="86.51068" transform="rotate(-0 413.866667 86.51068)">K200</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 491.2 429.624 
+L 491.2 92.664 
+" clip-path="url(#p699a0f846b)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #5c5c5c" x="491.2" y="86.51068" transform="rotate(-0 491.2 86.51068)">K300</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 568.533333 429.624 
+L 568.533333 92.664 
+" clip-path="url(#p699a0f846b)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #5c5c5c" x="568.533333" y="86.51068" transform="rotate(-0 568.533333 86.51068)">K400</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 645.866667 429.624 
+L 645.866667 92.664 
+" clip-path="url(#p699a0f846b)" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_6">
+      <text style="font-size: 11px; font-family: 'Inter'; text-anchor: middle; fill: #5c5c5c" x="645.866667" y="86.51068" transform="rotate(-0 645.866667 86.51068)">K500</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13"/>
+     <g id="text_7">
+      <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: end; fill: #5c5c5c" x="255.7" y="411.179751" transform="rotate(-0 255.7 411.179751)">Community and culture</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_14"/>
+     <g id="text_8">
+      <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: end; fill: #5c5c5c" x="255.7" y="387.021449" transform="rotate(-0 255.7 387.021449)">Utilities</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_15"/>
+     <g id="text_9">
+      <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: end; fill: #5c5c5c" x="255.7" y="362.863147" transform="rotate(-0 255.7 362.863147)">Agencies spending fees they keep</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_16"/>
+     <g id="text_10">
+      <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: end; fill: #5c5c5c" x="255.7" y="338.704844" transform="rotate(-0 255.7 338.704844)">Economic</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_17"/>
+     <g id="text_11">
+      <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: end; fill: #5c5c5c" x="255.7" y="314.546542" transform="rotate(-0 255.7 314.546542)">GST and betting tax passed to provinces</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_18"/>
+     <g id="text_12">
+      <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: end; fill: #5c5c5c" x="255.7" y="290.38824" transform="rotate(-0 255.7 290.38824)">Law and justice</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_19"/>
+     <g id="text_13">
+      <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: end; fill: #5c5c5c" x="255.7" y="266.229938" transform="rotate(-0 255.7 266.229938)">Transport</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_20"/>
+     <g id="text_14">
+      <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: end; fill: #5c5c5c" x="255.7" y="242.071635" transform="rotate(-0 255.7 242.071635)">Provinces</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_21"/>
+     <g id="text_15">
+      <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; text-anchor: end; fill: #191919" x="255.7" y="217.913333" transform="rotate(-0 255.7 217.913333)">Health</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_22"/>
+     <g id="text_16">
+      <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; text-anchor: end; fill: #191919" x="255.7" y="193.755031" transform="rotate(-0 255.7 193.755031)">Interest on debt</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_23"/>
+     <g id="text_17">
+      <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: end; fill: #5c5c5c" x="255.7" y="169.596728" transform="rotate(-0 255.7 169.596728)">Cross-cutting (central pool)</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_24"/>
+     <g id="text_18">
+      <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; text-anchor: end; fill: #191919" x="255.7" y="145.438426" transform="rotate(-0 255.7 145.438426)">Education</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_25"/>
+     <g id="text_19">
+      <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: end; fill: #5c5c5c" x="255.7" y="121.280124" transform="rotate(-0 255.7 121.280124)">Administration</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 259.2 429.624 
+L 676.8 429.624 
+" style="fill: none; stroke: #e6e6e6; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 259.2 414.307636 
+L 276.213333 414.307636 
+L 276.213333 397.879991 
+L 259.2 397.879991 
+z
+" clip-path="url(#p699a0f846b)" style="fill: #d4d4d4"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 259.2 390.149334 
+L 288.586667 390.149334 
+L 288.586667 373.721689 
+L 259.2 373.721689 
+z
+" clip-path="url(#p699a0f846b)" style="fill: #d4d4d4"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 259.2 365.991032 
+L 308.693333 365.991032 
+L 308.693333 349.563386 
+L 259.2 349.563386 
+z
+" clip-path="url(#p699a0f846b)" style="fill: #d4d4d4"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 259.2 341.83273 
+L 347.36 341.83273 
+L 347.36 325.405084 
+L 259.2 325.405084 
+z
+" clip-path="url(#p699a0f846b)" style="fill: #d4d4d4"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 259.2 317.674427 
+L 371.333333 317.674427 
+L 371.333333 301.246782 
+L 259.2 301.246782 
+z
+" clip-path="url(#p699a0f846b)" style="fill: #d4d4d4"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 259.2 293.516125 
+L 449.44 293.516125 
+L 449.44 277.088479 
+L 259.2 277.088479 
+z
+" clip-path="url(#p699a0f846b)" style="fill: #d4d4d4"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 259.2 269.357823 
+L 461.04 269.357823 
+L 461.04 252.930177 
+L 259.2 252.930177 
+z
+" clip-path="url(#p699a0f846b)" style="fill: #d4d4d4"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 259.2 245.199521 
+L 494.293333 245.199521 
+L 494.293333 228.771875 
+L 259.2 228.771875 
+z
+" clip-path="url(#p699a0f846b)" style="fill: #d4d4d4"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 259.2 221.041218 
+L 519.813333 221.041218 
+L 519.813333 204.613573 
+L 259.2 204.613573 
+z
+" clip-path="url(#p699a0f846b)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 259.2 196.882916 
+L 563.12 196.882916 
+L 563.12 180.45527 
+L 259.2 180.45527 
+z
+" clip-path="url(#p699a0f846b)" style="fill: #ec4647"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 259.2 172.724614 
+L 565.44 172.724614 
+L 565.44 156.296968 
+L 259.2 156.296968 
+z
+" clip-path="url(#p699a0f846b)" style="fill: #d4d4d4"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 259.2 148.566311 
+L 614.933333 148.566311 
+L 614.933333 132.138666 
+L 259.2 132.138666 
+z
+" clip-path="url(#p699a0f846b)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 259.2 124.408009 
+L 624.986667 124.408009 
+L 624.986667 107.980364 
+L 259.2 107.980364 
+z
+" clip-path="url(#p699a0f846b)" style="fill: #d4d4d4"/>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="280.853333" y="409.913394" transform="rotate(-0 280.853333 409.913394)">K22</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="293.226667" y="385.755091" transform="rotate(-0 293.226667 385.755091)">K38</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="313.333333" y="361.596789" transform="rotate(-0 313.333333 361.596789)">K64</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="352" y="337.438487" transform="rotate(-0 352 337.438487)">K114</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="375.973333" y="313.280185" transform="rotate(-0 375.973333 313.280185)">K145</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="454.08" y="289.121882" transform="rotate(-0 454.08 289.121882)">K246</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="465.68" y="264.96358" transform="rotate(-0 465.68 264.96358)">K261</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="498.933333" y="240.805278" transform="rotate(-0 498.933333 240.805278)">K304</text>
+   </g>
+   <g id="text_28">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="524.453333" y="216.646976" transform="rotate(-0 524.453333 216.646976)">K337</text>
+   </g>
+   <g id="text_29">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="567.76" y="192.488673" transform="rotate(-0 567.76 192.488673)">K393</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="570.08" y="168.330371" transform="rotate(-0 570.08 168.330371)">K396</text>
+   </g>
+   <g id="text_31">
+    <text style="font-weight: 700; font-size: 10.5px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="619.573333" y="144.172069" transform="rotate(-0 619.573333 144.172069)">K460</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 10.5px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="629.626667" y="120.013766" transform="rotate(-0 629.626667 120.013766)">K473</text>
+   </g>
+  </g>
+  <g id="text_33">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="28.8" y="34.46875" transform="rotate(-0 28.8 34.46875)">About K3,250 of spending per person in 2027</text>
+  </g>
+  <g id="text_34">
+   <text style="font-size: 11.5px; font-family: 'Inter'; text-anchor: start; fill: #5c5c5c" x="28.8" y="57.940625" transform="rotate(-0 28.8 57.940625)">Kina per person for each area of the 2027 Budget, using the 2024 census count of 10.19 million people</text>
+  </g>
+  <g id="text_35">
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 467.163563)">Total spending of K33.1bn divided by 10,185,363 people (2024 census); the 2027 population will be somewhat larger, so per-person</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 482.010573)">figures are slightly high. Sectors follow Treasury's own classification: teacher salaries are counted in Education. The cross-cutting</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 497.14313)">pool is money held centrally (for the election, rents, utilities, El Niño and other items). GST passed to provinces and agencies' own</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 512.176249)">revenue are not in Treasury's sector table, so they are shown separately.</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 527.275212)">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 7 and 22; National Statistical Office, 2024 Census final figures.</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 542.604628)">Analysis by the author with Claude (Anthropic). Data and code: github.com/n30dyn4m1c/png-budget2027-dataviz</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p699a0f846b">
+   <rect x="259.2" y="92.664" width="417.6" height="336.96"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,23 @@
+// PNG 2027 Budget on one page
+// Paste into https://sankeymatic.com/build/ (values in kina millions).
+// Source: 2027 Vol 1 Tables 6, 7, 11, 13-16. Loan principal (K21.8bn) not shown.
+// Data: github.com/n30dyn4m1c/png-budget2027-dataviz (CC BY 4.0)
+
+Mining and petroleum tax [8153.1] Total revenue and grants
+Personal income tax [5994.7] Total revenue and grants
+Company tax [4570.0] Total revenue and grants
+GST (after refunds) [4542.5] Total revenue and grants
+Excise [2382.8] Total revenue and grants
+Other taxes [2340.9] Total revenue and grants
+Dividends, fees and other [3396.2] Total revenue and grants
+Donor grants [1993.0] Total revenue and grants
+Total revenue and grants [8562.8] Wages and salaries
+Total revenue and grants [6155.5] Goods and services
+Total revenue and grants [785.0] Tax swap (bookkeeping)
+Total revenue and grants [655.9] Agencies spending fees they keep
+Total revenue and grants [2245.0] Grants and GST to provinces
+Total revenue and grants [4003.0] Interest on debt
+Total revenue and grants [7497.0] Government-funded projects
+Total revenue and grants [1993.0] Donor-funded projects
+Total revenue and grants [1226.0] Loan-funded projects
+Total revenue and grants [250.0] Surplus (used to pay down debt)

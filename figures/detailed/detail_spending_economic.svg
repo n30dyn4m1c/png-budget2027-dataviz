@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="750.24pt" viewBox="0 0 720 750.24" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T02:26:55.108459</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 750.24 
+L 720 750.24 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 40.5504 277.88963 
+C 173.2032 277.88963 173.2032 127.426667 305.856 127.426667 
+L 305.856 156.854891 
+C 173.2032 156.854891 173.2032 307.317854 40.5504 307.317854 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 40.5504 307.317854 
+C 173.2032 307.317854 173.2032 168.891928 305.856 168.891928 
+L 305.856 189.052368 
+C 173.2032 189.052368 173.2032 327.478293 40.5504 327.478293 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 40.5504 327.478293 
+C 173.2032 327.478293 173.2032 201.089405 305.856 201.089405 
+L 305.856 215.592885 
+C 173.2032 215.592885 173.2032 341.981774 40.5504 341.981774 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 40.5504 341.981774 
+C 173.2032 341.981774 173.2032 227.629922 305.856 227.629922 
+L 305.856 241.310937 
+C 173.2032 241.310937 173.2032 355.662789 40.5504 355.662789 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 40.5504 355.662789 
+C 173.2032 355.662789 173.2032 253.347974 305.856 253.347974 
+L 305.856 266.346944 
+C 173.2032 266.346944 173.2032 368.661759 40.5504 368.661759 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 40.5504 368.661759 
+C 173.2032 368.661759 173.2032 278.383981 305.856 278.383981 
+L 305.856 290.741027 
+C 173.2032 290.741027 173.2032 381.018805 40.5504 381.018805 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 40.5504 381.018805 
+C 173.2032 381.018805 173.2032 302.778064 305.856 302.778064 
+L 305.856 314.533305 
+C 173.2032 314.533305 173.2032 392.774046 40.5504 392.774046 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 40.5504 392.774046 
+C 173.2032 392.774046 173.2032 326.570343 305.856 326.570343 
+L 305.856 337.80402 
+C 173.2032 337.80402 173.2032 404.007724 40.5504 404.007724 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 40.5504 404.007724 
+C 173.2032 404.007724 173.2032 349.841057 305.856 349.841057 
+L 305.856 359.790886 
+C 173.2032 359.790886 173.2032 413.957553 40.5504 413.957553 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 40.5504 413.957553 
+C 173.2032 413.957553 173.2032 371.827923 305.856 371.827923 
+L 305.856 380.854986 
+C 173.2032 380.854986 173.2032 422.984616 40.5504 422.984616 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 40.5504 422.984616 
+C 173.2032 422.984616 173.2032 392.892023 305.856 392.892023 
+L 305.856 401.658304 
+C 173.2032 401.658304 173.2032 431.750896 40.5504 431.750896 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 40.5504 431.750896 
+C 173.2032 431.750896 173.2032 413.695341 305.856 413.695341 
+L 305.856 421.980178 
+C 173.2032 421.980178 173.2032 440.035734 40.5504 440.035734 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 40.5504 440.035734 
+C 173.2032 440.035734 173.2032 434.017215 305.856 434.017215 
+L 305.856 442.101451 
+C 173.2032 442.101451 173.2032 448.11997 40.5504 448.11997 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 40.5504 448.11997 
+C 173.2032 448.11997 173.2032 454.138489 305.856 454.138489 
+L 305.856 461.781402 
+C 173.2032 461.781402 173.2032 455.762883 40.5504 455.762883 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 40.5504 455.762883 
+C 173.2032 455.762883 173.2032 473.818439 305.856 473.818439 
+L 305.856 479.615819 
+C 173.2032 479.615819 173.2032 461.560263 40.5504 461.560263 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 40.5504 461.560263 
+C 173.2032 461.560263 173.2032 491.652856 305.856 491.652856 
+L 305.856 497.008913 
+C 173.2032 497.008913 173.2032 466.91632 40.5504 466.91632 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 40.5504 466.91632 
+C 173.2032 466.91632 173.2032 509.04595 305.856 509.04595 
+L 305.856 514.321767 
+C 173.2032 514.321767 173.2032 472.192137 40.5504 472.192137 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 40.5504 472.192137 
+C 173.2032 472.192137 173.2032 526.358804 305.856 526.358804 
+L 305.856 531.012756 
+C 173.2032 531.012756 173.2032 476.846089 40.5504 476.846089 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 40.5504 476.846089 
+C 173.2032 476.846089 173.2032 543.049793 305.856 543.049793 
+L 305.856 547.663625 
+C 173.2032 547.663625 173.2032 481.459921 40.5504 481.459921 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 40.5504 481.459921 
+C 173.2032 481.459921 173.2032 559.700662 305.856 559.700662 
+L 305.856 564.154013 
+C 173.2032 564.154013 173.2032 485.913272 40.5504 485.913272 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 40.5504 485.913272 
+C 173.2032 485.913272 173.2032 576.19105 305.856 576.19105 
+L 305.856 580.363559 
+C 173.2032 580.363559 173.2032 490.085781 40.5504 490.085781 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 40.5504 490.085781 
+C 173.2032 490.085781 173.2032 592.400596 305.856 592.400596 
+L 305.856 596.292263 
+C 173.2032 596.292263 173.2032 493.977448 40.5504 493.977448 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 40.5504 493.977448 
+C 173.2032 493.977448 173.2032 608.3293 305.856 608.3293 
+L 305.856 611.418561 
+C 173.2032 611.418561 173.2032 497.066709 40.5504 497.066709 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 40.5504 497.066709 
+C 173.2032 497.066709 173.2032 623.455598 305.856 623.455598 
+L 305.856 626.504739 
+C 173.2032 626.504739 173.2032 500.115851 40.5504 500.115851 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 40.5504 500.115851 
+C 173.2032 500.115851 173.2032 638.541776 305.856 638.541776 
+L 305.856 641.590918 
+C 173.2032 641.590918 173.2032 503.164992 40.5504 503.164992 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 40.5504 503.164992 
+C 173.2032 503.164992 173.2032 653.627955 305.856 653.627955 
+L 305.856 662.093333 
+C 173.2032 662.093333 173.2032 511.63037 40.5504 511.63037 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 35.136 511.63037 
+L 40.5504 511.63037 
+L 40.5504 277.88963 
+L 35.136 277.88963 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #191919"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 305.856 156.854891 
+L 311.2704 156.854891 
+L 311.2704 127.426667 
+L 305.856 127.426667 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 305.856 189.052368 
+L 311.2704 189.052368 
+L 311.2704 168.891928 
+L 305.856 168.891928 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 305.856 215.592885 
+L 311.2704 215.592885 
+L 311.2704 201.089405 
+L 305.856 201.089405 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 305.856 241.310937 
+L 311.2704 241.310937 
+L 311.2704 227.629922 
+L 305.856 227.629922 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 305.856 266.346944 
+L 311.2704 266.346944 
+L 311.2704 253.347974 
+L 305.856 253.347974 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 305.856 290.741027 
+L 311.2704 290.741027 
+L 311.2704 278.383981 
+L 305.856 278.383981 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 305.856 314.533305 
+L 311.2704 314.533305 
+L 311.2704 302.778064 
+L 305.856 302.778064 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 305.856 337.80402 
+L 311.2704 337.80402 
+L 311.2704 326.570343 
+L 305.856 326.570343 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 305.856 359.790886 
+L 311.2704 359.790886 
+L 311.2704 349.841057 
+L 305.856 349.841057 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 305.856 380.854986 
+L 311.2704 380.854986 
+L 311.2704 371.827923 
+L 305.856 371.827923 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 305.856 401.658304 
+L 311.2704 401.658304 
+L 311.2704 392.892023 
+L 305.856 392.892023 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 305.856 421.980178 
+L 311.2704 421.980178 
+L 311.2704 413.695341 
+L 305.856 413.695341 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 305.856 442.101451 
+L 311.2704 442.101451 
+L 311.2704 434.017215 
+L 305.856 434.017215 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_42">
+    <path d="M 305.856 461.781402 
+L 311.2704 461.781402 
+L 311.2704 454.138489 
+L 305.856 454.138489 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_43">
+    <path d="M 305.856 479.615819 
+L 311.2704 479.615819 
+L 311.2704 473.818439 
+L 305.856 473.818439 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_44">
+    <path d="M 305.856 497.008913 
+L 311.2704 497.008913 
+L 311.2704 491.652856 
+L 305.856 491.652856 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_45">
+    <path d="M 305.856 514.321767 
+L 311.2704 514.321767 
+L 311.2704 509.04595 
+L 305.856 509.04595 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_46">
+    <path d="M 305.856 531.012756 
+L 311.2704 531.012756 
+L 311.2704 526.358804 
+L 305.856 526.358804 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_47">
+    <path d="M 305.856 547.663625 
+L 311.2704 547.663625 
+L 311.2704 543.049793 
+L 305.856 543.049793 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_48">
+    <path d="M 305.856 564.154013 
+L 311.2704 564.154013 
+L 311.2704 559.700662 
+L 305.856 559.700662 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_49">
+    <path d="M 305.856 580.363559 
+L 311.2704 580.363559 
+L 311.2704 576.19105 
+L 305.856 576.19105 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_50">
+    <path d="M 305.856 596.292263 
+L 311.2704 596.292263 
+L 311.2704 592.400596 
+L 305.856 592.400596 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_51">
+    <path d="M 305.856 611.418561 
+L 311.2704 611.418561 
+L 311.2704 608.3293 
+L 305.856 608.3293 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_52">
+    <path d="M 305.856 626.504739 
+L 311.2704 626.504739 
+L 311.2704 623.455598 
+L 305.856 623.455598 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_53">
+    <path d="M 305.856 641.590918 
+L 311.2704 641.590918 
+L 311.2704 638.541776 
+L 305.856 638.541776 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_54">
+    <path d="M 305.856 662.093333 
+L 311.2704 662.093333 
+L 311.2704 653.627955 
+L 305.856 653.627955 
+z
+" clip-path="url(#p8c8343b669)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; fill: #191919" transform="translate(35.136 256.961911)">Economic</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; fill: #191919" transform="translate(35.136 269.06152)">K1,165.2m</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="145.487458" transform="rotate(-0 315.3312 145.487458)">Department of Lands &amp; Physical Planning  K146.7m</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="182.318827" transform="rotate(-0 315.3312 182.318827)">Department of Agriculture &amp; Livestock  K100.5m</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="211.687825" transform="rotate(-0 315.3312 211.687825)">Department of Commerce &amp; Industry  K72.3m</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="237.817109" transform="rotate(-0 315.3312 237.817109)">National Coffee Authority  K68.2m</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="263.194139" transform="rotate(-0 315.3312 263.194139)">PNG National Forest Authority  K64.8m</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="287.909184" transform="rotate(-0 315.3312 287.909184)">PNG Cocoa Board  K61.6m</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="312.002364" transform="rotate(-0 315.3312 312.002364)">Department of International Trade &amp; Investment  K58.6m</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="335.533861" transform="rotate(-0 315.3312 335.533861)">PNG National Fisheries Authority  K56.0m</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="358.162652" transform="rotate(-0 315.3312 358.162652)">Tourism Promotion Authority  K49.6m</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="379.688134" transform="rotate(-0 315.3312 379.688134)">National Petroleum Authority  K45.0m</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="400.621843" transform="rotate(-0 315.3312 400.621843)">Conservation and Environment Protection Authority  K43.7m</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="421.184439" transform="rotate(-0 315.3312 421.184439)">PNG Oil Palm Industry Corporation  K41.3m</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="441.406013" transform="rotate(-0 315.3312 441.406013)">National Agriculture Research Institute  K40.3m</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="461.306625" transform="rotate(-0 315.3312 461.306625)">Fresh Produce Development Agency  K38.1m</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="480.063808" transform="rotate(-0 315.3312 480.063808)">Kokonas Indastri Koporesen  K28.9m</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="497.677564" transform="rotate(-0 315.3312 497.677564)">National Agriculture Quarantine &amp; Inspection Authority  K26.7m</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="515.030538" transform="rotate(-0 315.3312 515.030538)">Livestock Development Corporation  K26.3m</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="532.032459" transform="rotate(-0 315.3312 532.032459)">Office of Climate Change and Development  K23.2m</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="548.703389" transform="rotate(-0 315.3312 548.703389)">Mineral Resources Authority  K23.0m</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="565.274017" transform="rotate(-0 315.3312 565.274017)">Nat Institute of Standards &amp; Industrial Technology  K22.2m</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="581.623984" transform="rotate(-0 315.3312 581.623984)">Small &amp; Medium Enterprises Corporation  K20.8m</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="597.693109" transform="rotate(-0 315.3312 597.693109)">Special Economic Zone Authority  K19.4m</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="613.22061" transform="rotate(-0 315.3312 613.22061)">Bank of Papua New Guinea  K15.4m</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="628.326849" transform="rotate(-0 315.3312 628.326849)">Independent Consumer &amp; Competition Commission  K15.2m</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="643.413027" transform="rotate(-0 315.3312 643.413027)">National Trade Office  K15.2m</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="661.207324" transform="rotate(-0 315.3312 661.207324)">5 other agencies  K42.2m</text>
+   </g>
+  </g>
+  <g id="text_28">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="28.8" y="34.46875" transform="rotate(-0 28.8 34.46875)">PNG's 2027 spending: economic</text>
+  </g>
+  <g id="text_29">
+   <text style="font-size: 11.5px; font-family: 'Inter'; text-anchor: start; fill: #5c5c5c" x="28.8" y="57.940625" transform="rotate(-0 28.8 57.940625)">Spending by agency, kina million (sector total K1,165.2m)</text>
+  </g>
+  <g id="text_30">
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 696.110999)">Each agency's budget includes its share of government, donor and loan-funded projects.</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 711.154868)">Source: PNG Treasury, 2027 National Budget, Volume 2A, Table 1.</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 726.528628)">Analysis by the author with Claude (Anthropic). Data and code: github.com/n30dyn4m1c/png-budget2027-dataviz</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8c8343b669">
+   <rect x="21.6" y="90" width="676.8" height="577.44"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,556 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="720pt" height="750.24pt" viewBox="0 0 720 750.24" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-04T02:26:53.404504</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 750.24 
+L 720 750.24 
+L 720 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 40.5504 277.88963 
+C 173.2032 277.88963 173.2032 127.426667 305.856 127.426667 
+L 305.856 181.139494 
+C 173.2032 181.139494 173.2032 331.602457 40.5504 331.602457 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 40.5504 331.602457 
+C 173.2032 331.602457 173.2032 193.176531 305.856 193.176531 
+L 305.856 235.549116 
+C 173.2032 235.549116 173.2032 373.975041 40.5504 373.975041 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 40.5504 373.975041 
+C 173.2032 373.975041 173.2032 247.586153 305.856 247.586153 
+L 305.856 268.953559 
+C 173.2032 268.953559 173.2032 395.342448 40.5504 395.342448 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 40.5504 395.342448 
+C 173.2032 395.342448 173.2032 280.990596 305.856 280.990596 
+L 305.856 295.405672 
+C 173.2032 295.405672 173.2032 409.757524 40.5504 409.757524 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 40.5504 409.757524 
+C 173.2032 409.757524 173.2032 307.442709 305.856 307.442709 
+L 305.856 318.153168 
+C 173.2032 318.153168 173.2032 420.467983 40.5504 420.467983 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 40.5504 420.467983 
+C 173.2032 420.467983 173.2032 330.190205 305.856 330.190205 
+L 305.856 335.467226 
+C 173.2032 335.467226 173.2032 425.745004 40.5504 425.745004 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 40.5504 425.745004 
+C 173.2032 425.745004 173.2032 347.504263 305.856 347.504263 
+L 305.856 352.028012 
+C 173.2032 352.028012 173.2032 430.268752 40.5504 430.268752 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 40.5504 430.268752 
+C 173.2032 430.268752 173.2032 364.065049 305.856 364.065049 
+L 305.856 368.271847 
+C 173.2032 368.271847 173.2032 434.475551 40.5504 434.475551 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 40.5504 434.475551 
+C 173.2032 434.475551 173.2032 380.308884 305.856 380.308884 
+L 305.856 384.334567 
+C 173.2032 384.334567 173.2032 438.501234 40.5504 438.501234 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 40.5504 438.501234 
+C 173.2032 438.501234 173.2032 396.371605 305.856 396.371605 
+L 305.856 400.393172 
+C 173.2032 400.393172 173.2032 442.522802 40.5504 442.522802 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 40.5504 442.522802 
+C 173.2032 442.522802 173.2032 412.430209 305.856 412.430209 
+L 305.856 415.76848 
+C 173.2032 415.76848 173.2032 445.861073 40.5504 445.861073 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 40.5504 445.861073 
+C 173.2032 445.861073 173.2032 427.805517 305.856 427.805517 
+L 305.856 431.102626 
+C 173.2032 431.102626 173.2032 449.158182 40.5504 449.158182 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 40.5504 449.158182 
+C 173.2032 449.158182 173.2032 443.139663 305.856 443.139663 
+L 305.856 446.42854 
+C 173.2032 446.42854 173.2032 452.447058 40.5504 452.447058 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 40.5504 452.447058 
+C 173.2032 452.447058 173.2032 458.465577 305.856 458.465577 
+L 305.856 461.713291 
+C 173.2032 461.713291 173.2032 455.694772 40.5504 455.694772 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 40.5504 455.694772 
+C 173.2032 455.694772 173.2032 473.750328 305.856 473.750328 
+L 305.856 476.89102 
+C 173.2032 476.89102 173.2032 458.835464 40.5504 458.835464 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 40.5504 458.835464 
+C 173.2032 458.835464 173.2032 488.928057 305.856 488.928057 
+L 305.856 492.031703 
+C 173.2032 492.031703 173.2032 461.93911 40.5504 461.93911 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 40.5504 461.93911 
+C 173.2032 461.93911 173.2032 504.06874 305.856 504.06874 
+L 305.856 507.069479 
+C 173.2032 507.069479 173.2032 464.93985 40.5504 464.93985 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 40.5504 464.93985 
+C 173.2032 464.93985 173.2032 519.106516 305.856 519.106516 
+L 305.856 522.061977 
+C 173.2032 522.061977 173.2032 467.895311 40.5504 467.895311 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 40.5504 467.895311 
+C 173.2032 467.895311 173.2032 534.099014 305.856 534.099014 
+L 305.856 537.050359 
+C 173.2032 537.050359 173.2032 470.846655 40.5504 470.846655 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 40.5504 470.846655 
+C 173.2032 470.846655 173.2032 549.087396 305.856 549.087396 
+L 305.856 551.857626 
+C 173.2032 551.857626 173.2032 473.616885 40.5504 473.616885 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 40.5504 473.616885 
+C 173.2032 473.616885 173.2032 563.894663 305.856 563.894663 
+L 305.856 566.607266 
+C 173.2032 566.607266 173.2032 476.329488 40.5504 476.329488 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 40.5504 476.329488 
+C 173.2032 476.329488 173.2032 578.644303 305.856 578.644303 
+L 305.856 581.356906 
+C 173.2032 581.356906 173.2032 479.042091 40.5504 479.042091 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 40.5504 479.042091 
+C 173.2032 479.042091 173.2032 593.393943 305.856 593.393943 
+L 305.856 596.024221 
+C 173.2032 596.024221 173.2032 481.672369 40.5504 481.672369 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 40.5504 481.672369 
+C 173.2032 481.672369 173.2032 608.061258 305.856 608.061258 
+L 305.856 610.596862 
+C 173.2032 610.596862 173.2032 484.207973 40.5504 484.207973 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 40.5504 484.207973 
+C 173.2032 484.207973 173.2032 622.633899 305.856 622.633899 
+L 305.856 625.087179 
+C 173.2032 625.087179 173.2032 486.661253 40.5504 486.661253 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 40.5504 486.661253 
+C 173.2032 486.661253 173.2032 637.124216 305.856 637.124216 
+L 305.856 662.093333 
+C 173.2032 662.093333 173.2032 511.63037 40.5504 511.63037 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2; opacity: 0.38"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 35.136 511.63037 
+L 40.5504 511.63037 
+L 40.5504 277.88963 
+L 35.136 277.88963 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #191919"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 305.856 181.139494 
+L 311.2704 181.139494 
+L 311.2704 127.426667 
+L 305.856 127.426667 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 305.856 235.549116 
+L 311.2704 235.549116 
+L 311.2704 193.176531 
+L 305.856 193.176531 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 305.856 268.953559 
+L 311.2704 268.953559 
+L 311.2704 247.586153 
+L 305.856 247.586153 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 305.856 295.405672 
+L 311.2704 295.405672 
+L 311.2704 280.990596 
+L 305.856 280.990596 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 305.856 318.153168 
+L 311.2704 318.153168 
+L 311.2704 307.442709 
+L 305.856 307.442709 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 305.856 335.467226 
+L 311.2704 335.467226 
+L 311.2704 330.190205 
+L 305.856 330.190205 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 305.856 352.028012 
+L 311.2704 352.028012 
+L 311.2704 347.504263 
+L 305.856 347.504263 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 305.856 368.271847 
+L 311.2704 368.271847 
+L 311.2704 364.065049 
+L 305.856 364.065049 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 305.856 384.334567 
+L 311.2704 384.334567 
+L 311.2704 380.308884 
+L 305.856 380.308884 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 305.856 400.393172 
+L 311.2704 400.393172 
+L 311.2704 396.371605 
+L 305.856 396.371605 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 305.856 415.76848 
+L 311.2704 415.76848 
+L 311.2704 412.430209 
+L 305.856 412.430209 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 305.856 431.102626 
+L 311.2704 431.102626 
+L 311.2704 427.805517 
+L 305.856 427.805517 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 305.856 446.42854 
+L 311.2704 446.42854 
+L 311.2704 443.139663 
+L 305.856 443.139663 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_42">
+    <path d="M 305.856 461.713291 
+L 311.2704 461.713291 
+L 311.2704 458.465577 
+L 305.856 458.465577 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_43">
+    <path d="M 305.856 476.89102 
+L 311.2704 476.89102 
+L 311.2704 473.750328 
+L 305.856 473.750328 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_44">
+    <path d="M 305.856 492.031703 
+L 311.2704 492.031703 
+L 311.2704 488.928057 
+L 305.856 488.928057 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_45">
+    <path d="M 305.856 507.069479 
+L 311.2704 507.069479 
+L 311.2704 504.06874 
+L 305.856 504.06874 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_46">
+    <path d="M 305.856 522.061977 
+L 311.2704 522.061977 
+L 311.2704 519.106516 
+L 305.856 519.106516 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_47">
+    <path d="M 305.856 537.050359 
+L 311.2704 537.050359 
+L 311.2704 534.099014 
+L 305.856 534.099014 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_48">
+    <path d="M 305.856 551.857626 
+L 311.2704 551.857626 
+L 311.2704 549.087396 
+L 305.856 549.087396 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_49">
+    <path d="M 305.856 566.607266 
+L 311.2704 566.607266 
+L 311.2704 563.894663 
+L 305.856 563.894663 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_50">
+    <path d="M 305.856 581.356906 
+L 311.2704 581.356906 
+L 311.2704 578.644303 
+L 305.856 578.644303 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_51">
+    <path d="M 305.856 596.024221 
+L 311.2704 596.024221 
+L 311.2704 593.393943 
+L 305.856 593.393943 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_52">
+    <path d="M 305.856 610.596862 
+L 311.2704 610.596862 
+L 311.2704 608.061258 
+L 305.856 608.061258 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_53">
+    <path d="M 305.856 625.087179 
+L 311.2704 625.087179 
+L 311.2704 622.633899 
+L 305.856 622.633899 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="patch_54">
+    <path d="M 305.856 662.093333 
+L 311.2704 662.093333 
+L 311.2704 637.124216 
+L 305.856 637.124216 
+z
+" clip-path="url(#p41da5da96f)" style="fill: #6a4ce2"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; fill: #191919" transform="translate(35.136 256.961911)">Social services</text>
+    <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; fill: #191919" transform="translate(35.136 269.06152)">K5,678.5m</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="157.62976" transform="rotate(-0 315.3312 157.62976)">Department of Education  K1,304.9m</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="217.709503" transform="rotate(-0 315.3312 217.709503)">Department of Health  K1,029.4m</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="261.616536" transform="rotate(-0 315.3312 261.616536)">Department of Higher Education  K519.1m</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="291.544814" transform="rotate(-0 315.3312 291.544814)">Hospital Management Services  K350.2m</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="316.144618" transform="rotate(-0 315.3312 316.144618)">Port Moresby General Hospital  K260.2m</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="336.175395" transform="rotate(-0 315.3312 336.175395)">Morobe Provincial Health Authority  K128.2m</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="353.112817" transform="rotate(-0 315.3312 353.112817)">Southern Highlands Provincial Health Authority  K109.9m</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="369.515127" transform="rotate(-0 315.3312 369.515127)">Department of Community Development  K102.2m</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="385.668405" transform="rotate(-0 315.3312 385.668405)">West New Britain Provincial Health Authority  K97.8m</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="401.729068" transform="rotate(-0 315.3312 401.729068)">University of Technology  K97.7m</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="417.446024" transform="rotate(-0 315.3312 417.446024)">Enga Provincial Health Authority  K81.1m</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="432.800752" transform="rotate(-0 315.3312 432.800752)">University of Papua New Guinea  K80.1m</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="448.130781" transform="rotate(-0 315.3312 448.130781)">East Sepik Provincial Health Authority  K79.9m</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="463.436114" transform="rotate(-0 315.3312 463.436114)">Madang Provincial Health Authority  K78.9m</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="478.667354" transform="rotate(-0 315.3312 478.667354)">Simbu Provincial Health Authority  K76.3m</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="493.826559" transform="rotate(-0 315.3312 493.826559)">Eastern Highlands Provincial Health Authority  K75.4m</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="508.915789" transform="rotate(-0 315.3312 508.915789)">Western Highlands Provincial Health Authority  K72.9m</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="523.930926" transform="rotate(-0 315.3312 523.930926)">East New Britain Provincial Health Authority  K71.8m</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="538.921366" transform="rotate(-0 315.3312 538.921366)">Hela Provincial Health Authority  K71.7m</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="553.819191" transform="rotate(-0 315.3312 553.819191)">Sandaun Provincial Health Authority  K67.3m</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="568.597644" transform="rotate(-0 315.3312 568.597644)">National Capital District Provincial Health Authority  K65.9m</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="583.347284" transform="rotate(-0 315.3312 583.347284)">Jiwaka Provincial Health Authority  K65.9m</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="598.055762" transform="rotate(-0 315.3312 598.055762)">Milne Bay Provincial Health Authority  K63.9m</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="612.67574" transform="rotate(-0 315.3312 612.67574)">University of Goroka  K61.6m</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="627.207219" transform="rotate(-0 315.3312 627.207219)">New Ireland Provincial Health Authority  K59.6m</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 9.2px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="315.3312" y="652.955454" transform="rotate(-0 315.3312 652.955454)">25 other agencies  K606.6m</text>
+   </g>
+  </g>
+  <g id="text_28">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="28.8" y="34.46875" transform="rotate(-0 28.8 34.46875)">PNG's 2027 spending: social services</text>
+  </g>
+  <g id="text_29">
+   <text style="font-size: 11.5px; font-family: 'Inter'; text-anchor: start; fill: #5c5c5c" x="28.8" y="57.940625" transform="rotate(-0 28.8 57.940625)">Spending by agency, kina million (sector total K5,678.5m)</text>
+  </g>
+  <g id="text_30">
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 696.110999)">Each agency's budget includes its share of government, donor and loan-funded projects.</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 711.154868)">Source: PNG Treasury, 2027 National Budget, Volume 2A, Table 1.</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 726.528628)">Analysis by the author with Claude (Anthropic). Data and code: github.com/n30dyn4m1c/png-budget2027-dataviz</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p41da5da96f">
+   <rect x="21.6" y="90" width="676.8" height="577.44"/>
+  </clipPath>
+ </defs>
+</svg>

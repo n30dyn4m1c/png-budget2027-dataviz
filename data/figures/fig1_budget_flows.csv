@@ -1,0 +1,19 @@
+source,target,value_kina_m,role,doc,table
+Mining and petroleum tax,Total revenue and grants,8153.1,resource_tax,2027 Vol 1,Table 11
+Personal income tax,Total revenue and grants,5994.7,other_tax,2027 Vol 1,Table 11
+Company tax,Total revenue and grants,4570.0,other_tax,2027 Vol 1,Table 11
+GST (after refunds),Total revenue and grants,4542.5,other_tax,2027 Vol 1,Table 13
+Excise,Total revenue and grants,2382.8,other_tax,2027 Vol 1,Table 13
+Other taxes,Total revenue and grants,2340.9,other_tax,2027 Vol 1,Tables 11-14
+"Dividends, fees and other",Total revenue and grants,3396.2,neutral,2027 Vol 1,Table 15
+Donor grants,Total revenue and grants,1993.0,grants,2027 Vol 1,Table 16
+Total revenue and grants,Wages and salaries,8562.8,running,2027 Vol 1,Table 7
+Total revenue and grants,Goods and services,6155.5,running,2027 Vol 1,Table 7
+Total revenue and grants,Tax swap (bookkeeping),785.0,neutral,2027 Vol 1,Table 7
+Total revenue and grants,Agencies spending fees they keep,655.9,running,2027 Vol 1,Table 7
+Total revenue and grants,Grants and GST to provinces,2245.0,provinces,2027 Vol 1,Table 7
+Total revenue and grants,Interest on debt,4003.0,interest,2027 Vol 1,Table 7
+Total revenue and grants,Government-funded projects,7497.0,projects,2027 Vol 1,Table 7
+Total revenue and grants,Donor-funded projects,1993.0,projects,2027 Vol 1,Table 7
+Total revenue and grants,Loan-funded projects,1226.0,projects,2027 Vol 1,Table 7
+Total revenue and grants,Surplus (used to pay down debt),250.0,ink,2027 Vol 1,Table 7 / Table 8
