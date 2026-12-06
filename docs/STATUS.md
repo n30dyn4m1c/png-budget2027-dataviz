@@ -6,7 +6,7 @@
 - `check.py`: 287 checks, 0 fail, 5 noted (gaps in Treasury's own tables, see REFERENCE).
 - Four post figures (matplotlib, 1000px/2x/SVG) and static drill-downs in `figures/detailed/`.
 - Interactive site: guess opener, four scrollies, six explorer tabs, Save image on every chart, method and data section.
-- Comms package (findings box, ~860-word DevPolicy post, social kit, 18 site recs): `docs/communication-package.md` (if copied) and Claude Doc https://claude.ai/artifact/XA2U7jtmEvjvTUfRYcgsj3
+- Comms package (findings box, ~860-word DevPolicy post, social kit, 18 site recs): `docs/communication-package.md` (Claude Doc copy: https://claude.ai/artifact/XA2U7jtmEvjvTUfRYcgsj3)
 
 ## In progress
 - Nothing is being built. The user plans to upload 2020-2026 Budgets (may lack supplementary budgets).

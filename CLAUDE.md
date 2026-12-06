@@ -56,3 +56,4 @@ python -m http.server                 # preview at http://localhost:8000
 - docs/DECISIONS.md: decisions and what was rejected.
 - docs/ARCHITECTURE.md: data model, scripts, site components.
 - docs/REFERENCE.md: key figures, data quirks, DevPolicy rules, voice, disclosures.
+- Archive (read only when needed): docs/plan-2027.md (full plan, ideas V0-V8, quirks), docs/communication-package.md (draft post, social copy, site recs), docs/strategy-roadmap.md.
