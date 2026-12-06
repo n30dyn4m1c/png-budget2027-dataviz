@@ -6,7 +6,7 @@ The figures were made with help from Claude, an AI model made by Anthropic (see 
 
 ## 👉 Main page: https://n30dyn4m1c.github.io/png-budget2027-dataviz/
 
-Everything is on one page (`index.html`): a scrollytelling overview, then six chapters of clickable flow diagrams that go down to every line Treasury prints. Numbers appear on the diagrams; the full tables are CSV downloads. The DevPolicy posts use a few of these charts; the site has the rest.
+Everything is on one page (`index.html`), built as a scrolling story: a "guess first" opener, then four scrollytelling charts that change as you read (the whole budget as a flow, Treasury's 13-year plan a year apart, the budget per person, and what the capital budget pays for). After the story, "Explore it yourself" has tabs for revenue, spending, projects, provinces, debt and the 13-year plan, each as clickable flow diagrams that go down to every line Treasury prints. Every chart is interactive and has a "Save image" button (PNG at 2x or SVG, with title and source line) for use in the posts. Full tables are CSV downloads.
 
 | Chapter | What you can explore | Data |
 | --- | --- | --- |

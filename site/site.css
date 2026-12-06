@@ -25,7 +25,11 @@ body { margin: 0; }
 a { color: var(--accent); }
 img { max-width: 100%; height: auto; display: block; }
 
-.hero { max-width: var(--measure); margin: 0 auto; padding: 4rem 1.25rem 2rem; }
+.hero { max-width: 48rem; margin: 0 auto; padding: 18vh 1.25rem 10vh; min-height: 88vh; display: flex; flex-direction: column; justify-content: center; }
+.hero h1 { font-size: clamp(3rem, 11vw, 6.2rem); letter-spacing: -.02em; line-height: .95; }
+.dek { font-size: clamp(1.2rem, 2.6vw, 1.55rem); line-height: 1.4; max-width: 40rem; margin: 0 0 1.5rem; }
+.scroll-cue { margin-top: 3rem; color: var(--ink-2); font-size: .9rem; letter-spacing: .05em; animation: cue 2s ease-in-out infinite; }
+@keyframes cue { 50% { transform: translateY(6px); } }
 .kicker { text-transform: uppercase; letter-spacing: .06em; font-size: .8rem; font-weight: 600; color: var(--ink-2); margin: 0; }
 h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; margin: .4rem 0 1rem; }
 h2 { font-size: 1.45rem; line-height: 1.2; margin: 0 0 .6rem; }
@@ -195,4 +199,65 @@ button:focus-visible, select:focus-visible, input:focus-visible, tr.expandable:f
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+}
+
+/* ================================================================ Story layer */
+.prose { max-width: var(--measure); margin: 0 auto; padding: 3.5rem 1.25rem; font-size: 1.15rem; line-height: 1.6; }
+.prose h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); }
+.prose p { margin: 0 0 1rem; }
+.prose + .scrolly { margin-top: 0; }
+.c-resource { color: #d65a17; } .c-blue { color: var(--accent); } .c-red { color: #d33637; }
+.c-yellow { color: #b97f00; } .c-aqua { color: #00916f; } .c-violet { color: var(--running); }
+.step h2 { font-size: 1.35rem; }
+.step { font-size: 1.05rem; }
+
+/* Guess */
+.guess-ui { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: 1.25rem 0; }
+.guess-ui input[type=range] { flex: 1 1 14rem; accent-color: var(--interest); }
+.guess-ui output { font-size: 1.6rem; font-weight: 700; min-width: 3.2rem; font-variant-numeric: tabular-nums; }
+.guess-ui button { font: inherit; font-weight: 600; padding: .55rem 1.1rem; border: 0; border-radius: 4px; background: var(--ink); color: #fff; cursor: pointer; }
+.guess-ui button:disabled, .guess-ui input:disabled { opacity: .5; cursor: default; }
+.guess-chart svg { width: 100%; height: auto; display: block; }
+.guess-result { font-size: 1.15rem; }
+.guess-chart .lab, .story-lab { font-size: 13px; fill: var(--ink); }
+.guess-chart .val { font-size: 14px; font-weight: 700; fill: var(--ink); }
+
+/* Story charts */
+#plan-story svg, #person-story svg, #capital-story svg { display: block; width: 100%; height: auto; overflow: visible; }
+#plan-story .lab, #person-story .lab, #capital-story .lab { font-size: 12.5px; fill: var(--ink); }
+#person-story .val { font-size: 12.5px; font-weight: 700; fill: var(--ink); }
+#person-story .big { font-size: 64px; font-weight: 800; fill: var(--ink); letter-spacing: -.02em; }
+#person-story .bigtotal .lab { font-size: 16px; fill: var(--ink-2); }
+#capital-story .yrlab { font-weight: 700; font-size: 14px; }
+#capital-story .inbar { font-size: 15px; font-weight: 700; fill: #fff; }
+#plan-story .ann { font-size: 12.5px; font-weight: 700; fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 3px; }
+#plan-story .yaxis line { stroke: var(--rule); }
+#plan-story .yaxis text { font-size: 11px; }
+
+/* Explore it yourself */
+.explore { border-top: 3px solid var(--ink); margin-top: 3rem; }
+.explore-head { max-width: 62rem; margin: 0 auto; padding: 3.5rem 1.25rem 1rem; }
+.explore-head h2 { font-size: clamp(1.8rem, 4.5vw, 2.4rem); }
+.explore-head p:not(.kicker) { max-width: var(--measure); font-size: 1.08rem; }
+.tabs { position: sticky; top: 2.55rem; z-index: 4; background: rgba(255,255,255,.97); display: flex; gap: .4rem; overflow-x: auto;
+  max-width: 62rem; margin: 0 auto; padding: .6rem 1.25rem; border-bottom: 1px solid var(--rule); }
+.tabs button { font: inherit; font-size: .92rem; white-space: nowrap; padding: .45rem .9rem; border: 1px solid #c9c9c9; border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+/* Hidden panels keep their width so their charts draw at the right size. */
+.tabpanel:not(.on) { height: 0; overflow: hidden; visibility: hidden; }
+.tabpanel > .block:first-child { border-top: 0; }
+
+/* Save image */
+.save { display: flex; gap: .4rem; align-items: center; justify-content: flex-end; font-size: .78rem; color: var(--ink-2); margin: -.6rem 0 .6rem; }
+.save button { font: inherit; font-size: .78rem; padding: .15rem .5rem; border: 1px solid #c9c9c9; border-radius: 3px; background: #fff; color: var(--ink-2); cursor: pointer; }
+.save button:hover { color: var(--ink); border-color: var(--ink); }
+.scrolly-graphic .save { margin: .3rem 0 0; }
+.scrolly-graphic { flex-direction: column; justify-content: center; align-items: stretch; }
+
+@media (max-width: 760px) {
+  .hero { padding: 12vh 1rem 6vh; min-height: 80vh; }
+  .prose { padding: 2.5rem 1rem; font-size: 1.05rem; }
+  .tabs { top: 2.45rem; padding: .5rem .75rem; }
+  #person-story .big { font-size: 48px; }
+  .scrolly-graphic { justify-content: flex-start; }
 }
