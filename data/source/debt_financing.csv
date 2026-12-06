@@ -1,0 +1,16 @@
+group,instrument,flow,y2025_actual,y2026_supplementary,y2027,y2028,y2029,y2030,y2031,y2032,doc,table,page
+Total,Net new borrowing (negative means net repayment),net,4568.8,1608.2,-250.0,-1575.3,-1696.3,-1830.6,-1959.7,-2109.1,2027 Vol 1,Table 34,94
+Domestic,Domestic net financing,net,2606.1,267.4,1377.8,2054.0,-37.5,-264.8,-542.3,-824.2,2027 Vol 1,Table 34,94
+Domestic,Treasury bills,borrowing,14964.1,12668.5,16650.3,17833.8,18634.7,20887.8,23348.5,25772.0,2027 Vol 1,Table 34,94
+Domestic,Treasury bills,repayment,-13173.2,-14346.0,-15647.7,-14536.5,-16565.9,-18634.7,-20887.8,-23348.5,2027 Vol 1,Table 34,94
+Domestic,Treasury bonds,borrowing,2963.4,3968.8,3068.9,2068.9,2068.9,2000.0,2000.0,2000.0,2027 Vol 1,Table 34,94
+Domestic,Treasury bonds,repayment,-1966.4,-2434.8,-2590.5,-3308.9,-4275.3,-4317.9,-4375.7,-5247.7,2027 Vol 1,Table 34,94
+Domestic,Domestic loans,borrowing,0.0,600.0,100.0,200.0,300.0,0.0,0.0,0.0,2027 Vol 1,Table 34,94
+Domestic,Domestic loans,repayment,-181.8,-189.1,-203.4,-203.4,-200.0,-200.0,-627.3,0.0,2027 Vol 1,Table 34,94
+External,External net financing,net,1962.7,1340.8,-1627.8,-3629.3,-1658.8,-1565.8,-1417.4,-1285.0,2027 Vol 1,Table 34,94
+External,Sovereign bond,repayment,0.0,0.0,0.0,-2127.7,0.0,0.0,0.0,0.0,2027 Vol 1,Table 34,94
+External,Concessional loans,borrowing,967.2,1026.0,1125.9,1299.6,1377.5,1460.2,1547.8,1640.7,2027 Vol 1,Table 34,94
+External,Concessional loans,repayment,-875.1,-1376.0,-1355.4,-1353.3,-1468.7,-1455.0,-686.2,-1364.0,2027 Vol 1,Table 34,94
+External,Commercial loans,repayment,-48.9,-53.9,-56.3,-52.4,-28.3,-31.6,0.0,0.0,2027 Vol 1,Table 34,94
+External,Extraordinary loans,borrowing,2756.1,2477.5,632.0,0.0,0.0,0.0,0.0,0.0,2027 Vol 1,Table 34,94
+External,Extraordinary loans,repayment,-836.6,-732.8,-1974.0,-1395.6,-1539.3,-1539.3,-2279.0,-1561.6,2027 Vol 1,Table 34,94

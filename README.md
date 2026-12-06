@@ -6,7 +6,16 @@ The figures were made with help from Claude, an AI model made by Anthropic (see 
 
 ## 👉 Main page: https://n30dyn4m1c.github.io/png-budget2027-dataviz/
 
-Everything is on one page: the scrollytelling story with clickable flow diagrams, every figure (for the posts and the full drill-downs) with PNG, SVG and CSV links, the SankeyMATIC files, and the method. The page is `index.html` in this repository.
+Everything is on one page (`index.html`), built as a scrolling story: a "guess first" opener, then four scrollytelling charts that change as you read (the whole budget as a flow, Treasury's 13-year plan a year apart, the budget per person, and what the capital budget pays for). After the story, "Explore it yourself" has tabs for revenue, spending, projects, provinces, debt and the 13-year plan, each as clickable flow diagrams that go down to every line Treasury prints. Every chart is interactive and has a "Save image" button (PNG at 2x or SVG, with title and source line) for use in the posts. Full tables are CSV downloads.
+
+| Chapter | What you can explore | Data |
+| --- | --- | --- |
+| Revenue | Flow drill-down from the total to each tax; dividends by state holding company; tax breaks as a flow (tax given up → kind of break) and a drill-down to all 30 reported tax breaks; development partners as a flow into the development budget | [revenue_history](data/source/revenue_history.csv), [dividends](data/source/dividends.csv), [tax_expenditures](data/source/tax_expenditures.csv), [tax_expenditure_items](data/source/tax_expenditure_items.csv) |
+| Spending | Flow drill-down by sector and agency; spending by economic type drilled down to each item; spending per person | [agency_2025_2030](data/source/agency_2025_2030.csv), [economic_classification_2025_2030](data/source/economic_classification_2025_2030.csv), [arrears](data/source/arrears.csv) |
+| Projects | Who pays (government, donor grants, loans) flowing to each sector; drill-down from sector to agency to each of the 514 project lines, with objective and location on hover | [pip_projects_2027_2031](data/source/pip_projects_2027_2031.csv) |
+| Provinces | Drill-down from all provinces to each province and what its grants are made of; budget per person (2024 census) | [provincial_grants_2027](data/source/provincial_grants_2027.csv), [population_provinces](data/source/population_provinces.csv) |
+| Debt | Debt at end-2027 flowing from each instrument to domestic and external; how 2027 loan repayments are paid for; debt mix 2025 to 2032 | [debt_stock](data/source/debt_stock.csv), [debt_financing](data/source/debt_financing.csv), [debt_risk](data/source/debt_risk.csv) |
+| Long-term plan | Any of the 68 lines of Treasury's 13-year plan, this year's against last year's | [fiscal_plan_full](data/source/fiscal_plan_full.csv) |
 
 ## The figures
 
@@ -81,11 +90,15 @@ These choices follow Treasury's own presentation in Volume 1, Table 7. They are 
 
 ## Checks
 
-`scripts/check.py` runs 91 checks and writes the results to [data/checks.csv](data/checks.csv). For example: the revenue lines add up to Treasury's totals; revenue minus spending equals the K250m surplus; both sides of Figure 1 balance; Table 22 plus the transfers it leaves out equals total spending; and the capital budget categories add up to the Volume 3A total. Gaps under K1m are rounding in Treasury's own tables.
+`scripts/check.py` runs 287 checks and writes the results to [data/checks.csv](data/checks.csv). For example: the revenue lines add up to Treasury's totals; revenue minus spending equals the K250m surplus; both sides of Figure 1 balance; Table 22 plus the transfers it leaves out equals total spending; and the capital budget categories add up to the Volume 3A total. Gaps under K1m are rounding in Treasury's own tables.
 
 Two checks are marked "noted" rather than "ok". They are gaps in Treasury's printed tables, not in this data: in Table 1 of both Budgets, 2021 revenue minus spending does not equal the 2021 balance (a K226m difference). That year is not used in any figure.
 
 Other things the checks and notes record: in Volume 1, Table 21 the partner rows add up to less than the printed totals (by K58.9m of grants, K248.4m of loans and K122.0m of counterpart funds), so the partner chart shows the difference as "Not assigned to a partner". In Volume 2A, Table 1, fourteen agency rows leave some years blank, so the 2027 column for those rows was identified by reconciling each sector to its printed total; they are flagged in `data/source/agency_2027.csv`.
+
+For the explorer tables the checks confirm, among other things, that all 178 agencies add up to their sector in every year from 2025 to 2030; the economic items add up to their groups; all 514 projects add up to Treasury's sector totals in every year; the revenue lines, tax breaks, dividends, arrears and debt tables add up to their printed totals; and the province populations add up to the census total. Three more checks are "noted": Appendix 1's printed totals for provincial grants leave out NCD's K3.8m town services grant in one place and count it as personnel in another, and leave Bougainville's K156.0m out of total recurrent grants.
+
+**Blank years.** Some printed rows leave years blank, and a text copy of a PDF cannot show which years are blank. `scripts/extract_tables.py` places those numbers so that every agency and sector adds up to Treasury's totals, and writes how each row was placed in a `placement` column. On the site such rows are marked ≈. Five-year project totals and 2027 sector totals are exact.
 
 Separately, every transcribed value was checked against a text copy of the Budget volumes to confirm that it appears there.
 
@@ -100,7 +113,10 @@ python scripts/check.py          # reconciliation checks; stops if any fails
 python scripts/make_figures.py   # draws figures/*.png and *.svg
 python scripts/build_detail.py   # drill-down data, SankeyMATIC files, site/data.js
 python scripts/make_detail_figures.py   # static drill-downs in figures/detailed/
+python scripts/build_site_data.py       # explorer chapters' data, site/explore-data.js
 ```
+
+`scripts/extract_tables.py` re-extracts the larger tables (agencies, economic classification, projects, the 13-year plan and the provincial grants) from text copies of the Budget volumes placed in `raw/`, which is not committed. Make those copies with `pdftotext` (one file per volume, named as in the script). The CSVs it writes are committed, so you only need it to re-check the extraction.
 
 To preview the website, open `index.html` in a browser, or run `python -m http.server` and visit http://localhost:8000. It needs no build step: D3 and d3-sankey are included in `site/vendor/`.
 
@@ -113,8 +129,8 @@ The charts use the Inter font if it is installed and fall back to DejaVu Sans ot
 ### Repository layout
 
 ```
-index.html       the website (scrollytelling page)
-site/            its stylesheet, script, data.js and vendored D3
+index.html       the website (overview and six chapters)
+site/            stylesheet, site.js (flow diagrams), explore.js (explorer chapters), their data, vendored D3
 data/
   source/        values typed from the Budget volumes, with document, table and page
   figures/       exactly what each figure draws (built by the scripts)
@@ -125,6 +141,8 @@ scripts/
   common.py              paths, palette and chart style
   build_data.py          the four post figures' data
   build_detail.py        drill-down data, SankeyMATIC files, site/data.js
+  extract_tables.py      the larger tables, from text copies of the Budget volumes
+  build_site_data.py     the explorer chapters' data, site/explore-data.js
   check.py               reconciliation checks
   make_figures.py        the four post figures
   make_detail_figures.py the static drill-downs

@@ -11,16 +11,34 @@
 <header class="hero">
   <p class="kicker">Papua New Guinea · 2027 National Budget</p>
   <h1>Following the kina</h1>
-  <p class="lede">The 2027 Budget plans to collect K33.4 billion and spend K33.1 billion. These pages follow that money in and out, using Treasury's own tables. Every number links back to a Budget volume, and the data and code are open.</p>
-  <p class="byline">Analysis by the author with Claude (Anthropic) · <a href="#method">How this was made</a> · <a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz">Data and code on GitHub</a></p>
+  <p class="dek">The government plans to collect K33.4 billion in 2027 and spend K33.1 billion. Where does it come from, where does it go, and what do Treasury's own plans say about the years after?</p>
+  <p class="byline">Analysis by the author with Claude (Anthropic) · All numbers from PNG Treasury's Budget documents · <a href="#method">How this was made</a></p>
+  <p class="scroll-cue" aria-hidden="true">Scroll ↓</p>
 </header>
 <nav class="toc" aria-label="Contents">
-  <a href="#whole">Whole budget</a><a href="#revenue">Revenue</a><a href="#plans">Long-term plan</a><a href="#spending">Spending</a><a href="#per-person">Per person</a><a href="#capital">Capital budget</a><a href="#partners">Partners</a><a href="#everything">All figures and data</a><a href="#method">Method</a>
+  <a href="#guess">Start</a><a href="#whole">The whole budget</a><a href="#plan">The plan</a><a href="#person">Per person</a><a href="#capital">Projects</a><a href="#explore">Explore it yourself</a><a href="#method">Method</a>
 </nav>
 
 <main>
 
-<!-- 1. Whole budget: scrollytelling -->
+<section class="prose" id="guess">
+  <h2>First, a guess</h2>
+  <p>Of every K100 the government plans to spend in 2027, how much do you think goes on <strong>interest on its debt</strong>?</p>
+  <div class="guess-ui">
+    <label for="guess-input" class="visually-hidden">Your guess, in kina out of every K100</label>
+    <input id="guess-input" type="range" min="0" max="30" step="1" value="5">
+    <output for="guess-input">K5</output>
+    <button type="button">Show me</button>
+  </div>
+  <div class="guess-chart chart nosave"></div>
+  <p class="guess-result" hidden></p>
+  <noscript><p>The answer: about K12 of every K100, more than health gets (about K10).</p></noscript>
+</section>
+
+<section class="prose">
+  <p>To see why, it helps to look at the whole budget at once. Every kina coming in is on the left; every kina going out is on the right. The width of each band is its size.</p>
+</section>
+
 <section class="scrolly" id="whole">
   <div class="scrolly-graphic">
     <figure class="chart" id="whole-chart" aria-describedby="whole-caption">
@@ -51,7 +69,95 @@
   </div>
 </section>
 
-<!-- 2. Revenue explorer -->
+<section class="prose">
+  <p>The 2027 Budget shows a small surplus for the first time in years. But a big part of the 2027 money comes from one place: tax on mining and petroleum. Each Budget also prints Treasury's plan for the next eight years, so we can compare this year's plan with last year's.</p>
+</section>
+
+<section class="scrolly" id="plan" data-story="plan">
+  <div class="scrolly-graphic">
+    <figure class="chart" aria-describedby="plan-src"><div id="plan-story"><img src="figures/post1_fig2_fiscal_plans.png" alt="Tax and debt in the 2026 and 2027 Budgets' 13-year plans."></div></figure>
+  </div>
+  <div class="scrolly-steps">
+    <div class="step" data-step="tax">
+      <h2>Treasury's plan, a year apart</h2>
+      <p>In this year's plan, tax from <strong class="c-resource">mining and petroleum</strong> jumps in 2027 and then levels off. <strong class="c-blue">All other tax</strong> keeps climbing to 2034.</p>
+    </div>
+    <div class="step" data-step="mpt">
+      <p>A year ago, Treasury expected only <strong>K4.9 billion</strong> from mining and petroleum in 2027 (dashed line). This year it expects <strong>K8.2 billion</strong>. The 2027 windfall is new.</p>
+    </div>
+    <div class="step" data-step="other">
+      <p>But Treasury now expects all other tax to grow more slowly. By 2034 the new plan has <strong>K35.1 billion</strong>, against <strong>K43.0 billion</strong> in last year's plan: <strong>K7.9 billion less</strong> in a single year.</p>
+    </div>
+    <div class="step" data-step="debt">
+      <p>That changes the path of the <strong class="c-red">debt</strong>. Last year's plan had it fully repaid by 2034. This year's plan still has <strong>K56.0 billion</strong> owed.</p>
+    </div>
+    <div class="step" data-step="end">
+      <p>The 2027 Budget says these are choices for the next government. You can <a href="#explore-plan" data-open="explore-plan">compare any line of the plan</a> further down.</p>
+      <p class="source" id="plan-src">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 1, Table 1. Years to 2025 are outcomes; 2026 is the latest Budget estimate. <a href="data/figures/fig2_fiscal_plans.csv">Download the data</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="prose">
+  <p>Budgets are measured in billions, which are hard to picture. So let's bring it down to one person.</p>
+</section>
+
+<section class="scrolly" id="person" data-story="person">
+  <div class="scrolly-graphic">
+    <figure class="chart"><div id="person-story"><img src="figures/post2_fig1_per_person.png" alt="Kina per person by area of spending."></div></figure>
+  </div>
+  <div class="scrolly-steps">
+    <div class="step" data-step="total">
+      <h2>What it means per person</h2>
+      <p>The 2024 census counted 10.2 million people. Spread across all of them, the 2027 Budget comes to about <strong>K3,250 a person</strong>.</p>
+    </div>
+    <div class="step" data-step="split">
+      <p>Here is how that splits up by area. Administration and education are the largest.</p>
+    </div>
+    <div class="step" data-step="edu-health">
+      <p>About <strong class="c-blue">K460 a person</strong> goes on education and <strong class="c-yellow">K337</strong> on health.</p>
+    </div>
+    <div class="step" data-step="interest">
+      <p>Interest on debt comes to <strong class="c-red">K393 a person</strong>. That is more than health.</p>
+      <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 7 and 22; National Statistical Office, 2024 Census. Loan repayments are not counted as spending. <a href="data/figures/fig3_per_person.csv">Download the data</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="prose">
+  <p>One of those areas is the "capital" budget, the Public Investment Program. It is often described as money for building things. Treasury's own breakdown tells a more mixed story.</p>
+</section>
+
+<section class="scrolly" id="capital" data-story="capital">
+  <div class="scrolly-graphic">
+    <figure class="chart"><div id="capital-story"><img src="figures/post2_fig2_capital_budget.png" alt="What the capital budget pays for, 2026 and 2027."></div></figure>
+  </div>
+  <div class="scrolly-steps">
+    <div class="step" data-step="total">
+      <h2>What the "capital" budget pays for</h2>
+      <p>The Public Investment Program is <strong>K10.7 billion</strong> in 2027, a little less than in 2026.</p>
+    </div>
+    <div class="step" data-step="assets">
+      <p>Treasury's breakdown puts <strong class="c-aqua">K4.3 billion (40%)</strong> on building roads, buildings and other assets. In 2026 it was 49%.</p>
+    </div>
+    <div class="step" data-step="running">
+      <p>The largest part now goes on <strong class="c-violet">goods and services</strong>: K4.5 billion, or 42%. Some grants and transfers may also end up building assets.</p>
+    </div>
+    <div class="step" data-step="all">
+      <p>You can see who pays for these projects, and <a href="#explore-projects" data-open="explore-projects">every one of the 514 projects</a>, further down.</p>
+      <p class="source">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 3A, Table 4. <a href="data/figures/fig4_capital_budget.csv">Download the data</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="explore" id="explore">
+  <div class="explore-head">
+    <p class="kicker">Explore it yourself</p>
+    <h2>Every line, as a flow</h2>
+    <p>Pick a topic. Click any band to open it up, from the big picture down to single agencies, projects, tax breaks and provinces. Hover or tap for values. Every chart can be saved as an image.</p>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Explore by topic"><button type="button" role="tab" data-tab="explore-revenue">Revenue</button><button type="button" role="tab" data-tab="explore-spending">Spending</button><button type="button" role="tab" data-tab="explore-projects">Projects</button><button type="button" role="tab" data-tab="explore-provinces">Provinces</button><button type="button" role="tab" data-tab="explore-debt">Debt</button><button type="button" role="tab" data-tab="explore-plan">13-year plan</button></div>
+<div class="tabpanel" id="explore-revenue" role="tabpanel" aria-label="Revenue">
 <section class="block" id="revenue">
   <h2>Where the revenue comes from</h2>
   <p>Click a bar to open it up, from the total down to individual taxes. Hover or tap a band to see its value. Use the path above the chart to go back.</p>
@@ -60,25 +166,36 @@
   </figure>
   <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 6 and 11 to 16. "Agency fees and other transfers" includes K655.9m that agencies keep and spend. Almost all donor grants (99%) are given in kind. <a href="data/figures/detail_revenue_tree.csv">Download the data</a> · <a href="data/sankeymatic/detail_revenue.txt">SankeyMATIC file</a></p>
 </section>
-
-<!-- 3. Two plans -->
-<section class="block" id="plans">
-  <h2>Treasury's long-term plan, a year apart</h2>
-  <p>Each Budget prints Treasury's 13-year plan. Compared with the plan printed a year ago, this year's plan expects about the same from mining and petroleum tax, but K7.9 billion less from all other taxes by 2034. Last year's plan had all debt repaid by 2034; this year's leaves K56.0 billion still owed. The 2027 Budget says these are choices for the next government.</p>
-  <figure class="chart static">
-    <img src="figures/post1_fig2_fiscal_plans.png" alt="Two line charts. Left: other tax reaches K35.1bn in 2034 in this year's plan against K43.0bn in last year's; mining and petroleum tax is about K8.6bn in both. Right: debt falls to K56.0bn by 2034 in this year's plan, against fully repaid in last year's.">
-  </figure>
-  <p class="source">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 1, Table 1. <a href="data/figures/fig2_fiscal_plans.csv">Download the data</a></p>
+<section class="block" id="dividends">
+  <h2>Dividends from state companies</h2>
+  <p>Dividends expected for 2026 were cut by a third during the year, and less than half had arrived by October. For 2027 the mining holding company is expected to pay more than the petroleum one.</p>
+  <figure class="chart" id="dividends-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/dividends.csv">Download the data</a>.</p></figure>
+  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Table 40 (Treasury, KCHL, KMHL and KPHL, October 2026). <a href="data/source/dividends.csv">Download the data</a></p>
 </section>
-
-<!-- 4. Spending explorer -->
+<section class="block" id="tax-expenditures">
+  <h2>Tax the government chose not to collect</h2>
+  <p>Tax breaks ("tax expenditures") cost about a third as much as the tax actually collected in 2025. On the left is the tax given up; on the right, the kind of break. Below, click a tax to see every break in it.</p>
+  <figure class="chart" id="tax-exp-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/tax_expenditures.csv">Download the data</a>.</p></figure>
+  <figure class="chart" id="tax-exp-items"></figure>
+  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 26 to 29 (PNG Customs Service and Internal Revenue Commission). Six items that are zero in every year are left out. <a href="data/source/tax_expenditures.csv">Summary data</a> · <a href="data/source/tax_expenditure_items.csv">All items</a></p>
+</section>
+<section class="block" id="partners">
+  <h2>Who funds the development budget</h2>
+  <p>Each partner's grants and loans, and the government's own counterpart funds, flowing into the development budget. Australia is the largest donor; the Asian Development Bank the largest lender. Treasury's partner rows add up to less than its totals, so the difference is shown separately.</p>
+  <figure class="chart" id="partners-flow">
+    <img src="figures/detailed/detail_partners.png" alt="Grants, loans and counterpart funds by development partner. Australia K1,398m, ADB K816m, unassigned K429m, UN K190m, EU K145m.">
+  </figure>
+  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Table 21. <a href="data/figures/detail_partners.csv">Download the data</a></p>
+</section>
+</div>
+<div class="tabpanel" id="explore-spending" role="tabpanel" aria-label="Spending">
 <section class="block" id="spending">
   <h2>Where the spending goes</h2>
   <p>Spending by sector, then by agency. Click a sector to see every agency in it. Interest on debt is shown as its own branch, and loan repayments of K21.8 billion are left out, so debt does not swamp the picture.</p>
   <figure class="chart explorer" id="spending-chart" data-tree="spending">
     <img src="figures/detailed/detail_spending_by_sector.png" alt="Spending by sector: administration K8,843m, provinces K5,782m, social services K5,679m, interest K4,003m, infrastructure K3,044m, law and order K2,502m, economic K1,165m.">
   </figure>
-  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 2A, Table 1; Volume 2D, vote 299. Sectors follow Volume 2A, which counts teacher salaries under Provinces. Each agency's figure includes its share of project spending. <a href="data/figures/detail_spending_tree.csv">Download the data</a> · <a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz/tree/main/data/sankeymatic">SankeyMATIC files</a></p>
+  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 2A, Table 1; Volume 2D, vote 299. Sectors follow Volume 2A, which counts teacher salaries under Provinces. Each agency's figure includes its share of project spending. <a href="data/figures/detail_spending_tree.csv">Download the data</a> · <a href="data/source/agency_2025_2030.csv">Every agency, 2025 to 2030 (CSV)</a> · <a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz/tree/main/data/sankeymatic">SankeyMATIC files</a></p>
   <noscript>
     <div class="gallery">
       <img src="figures/detailed/detail_spending_administration.png" alt="Administration by agency">
@@ -91,79 +208,86 @@
     </div>
   </noscript>
 </section>
-
-<!-- 5. Per person -->
-<section class="block" id="per-person">
-  <h2>What it means per person</h2>
-  <p>Spread across the 10.2 million people counted in the 2024 census, the 2027 Budget comes to about K3,250 a person. About K460 of that goes on education and K337 on health. Interest on debt is K393 a person.</p>
-  <figure class="chart static">
-    <img src="figures/post2_fig1_per_person.png" alt="Bar chart of kina per person by area: administration K473, education K460, cross-cutting K396, interest K393, health K337, provinces K304 and smaller areas.">
-  </figure>
-  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 7 and 22; National Statistical Office, 2024 Census. <a href="data/figures/fig3_per_person.csv">Download the data</a></p>
+<section class="block" id="economic">
+  <h2>What the money buys</h2>
+  <p>The same spending, split by what it buys rather than who spends it. Click a type, such as wages or goods and services, to see each item in it. Loan repayments are left out, because they are larger than everything else put together.</p>
+  <figure class="chart" id="economic-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/economic_classification_2025_2030.csv">Download the data</a>.</p></figure>
+  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 2A, Table 2. This table's totals are a little below Table 1's in 2026 and 2027 (by K173m and K297m); Treasury does not explain the gap. Some codes are printed only for the projection years. <a href="data/source/economic_classification_2025_2030.csv">Download the data</a></p>
+</section>
+</div>
+<div class="tabpanel" id="explore-projects" role="tabpanel" aria-label="Projects">
+<section class="block" id="projects">
+  <h2>Who pays for the projects</h2>
+  <p>Government money, donor grants and loans, flowing to each sector's 2027 projects.</p>
+  <figure class="chart" id="projects-funding"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/sector_2027.csv">Download the data</a>.</p></figure>
+  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Table 22. <a href="data/source/sector_2027.csv">Download the data</a></p>
+</section>
+<section class="block" id="projects-all">
+  <h2>Every capital project</h2>
+  <p>Click a sector, then an agency, to see each of its projects in 2027. Hover or tap a project to read what it is for and where it is, as printed.</p>
+  <figure class="chart" id="projects-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/pip_projects_2027_2031.csv">Download the data</a>.</p></figure>
+  <p class="source">Source: PNG Treasury, 2027 National Budget, Volumes 3A and 3B. ≈ marks projects where the printed table leaves some years blank; the split between years was inferred so that each agency and sector adds up to Treasury's totals. Five-year totals are exact. <a href="data/source/pip_projects_2027_2031.csv">All 514 projects, 2027 to 2031, with funding, objective and location (CSV)</a></p>
+</section>
+</div>
+<div class="tabpanel" id="explore-provinces" role="tabpanel" aria-label="Provinces">
+<section class="block" id="provinces">
+  <h2>Province by province</h2>
+  <p>Everything the national government passes to each province in 2027. Click a province to see what it is made of: teacher and public servant salaries, function grants, grants to local-level governments, and the GST and royalties passed on.</p>
+  <figure class="chart" id="provinces-flow"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/provincial_grants_2027.csv">Download the data</a>.</p></figure>
+  <h3>Per person</h3>
+  <p>Each provincial government's 2027 budget (its vote, including capital projects) per person counted in the 2024 census. NCD and Bougainville are funded differently, so they are shown in grey.</p>
+  <figure class="chart" id="provinces-chart"></figure>
+  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Appendix 1, Tables 1.A, 1.B and 2 (National Economic and Fiscal Commission); Volume 2A, Table 1 (provincial votes); National Statistical Office, 2024 Census, Table 1. GST, bookmakers' tax, royalties and own revenue are NEFC estimates based on 2025 collections. <a href="data/source/provincial_grants_2027.csv">Grants data</a> · <a href="data/source/population_provinces.csv">Population data</a></p>
+</section>
+</div>
+<div class="tabpanel" id="explore-debt" role="tabpanel" aria-label="Debt">
+<section class="block" id="debt-stock">
+  <h2>What the government owes</h2>
+  <p>Debt planned for the end of 2027, by type, flowing into what is owed at home and abroad. Just over half is in foreign currency, and 28% must be repaid or rolled over within a year (Treasury's own risk measures, Table 36).</p>
+  <figure class="chart" id="debt-stock-flow"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/debt_stock.csv">Download the data</a>.</p></figure>
+  <h3>The mix over time</h3>
+  <p>Short-term Treasury bills grow while longer Treasury bonds shrink. The US$500 million sovereign bond is due in August 2028.</p>
+  <figure class="chart" id="debt-stock-chart"></figure>
+  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 33 and 36. 2025 includes a K3.1 billion exchange-rate revaluation of external loans. "Extraordinary" loans are mainly budget support loans from development partners. <a href="data/source/debt_stock.csv">Debt stock data</a> · <a href="data/source/debt_risk.csv">Risk measures</a></p>
+</section>
+<section class="block" id="debt-flows">
+  <h2>How the 2027 loan repayments are paid for</h2>
+  <p>New borrowing of each kind, plus the planned surplus, flowing into the year's loan repayments and out to the loans being repaid. Most of it is Treasury bills being rolled over.</p>
+  <figure class="chart" id="debt-flows-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/debt_financing.csv">Download the data</a>.</p></figure>
+  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Table 34. <a href="data/source/debt_financing.csv">Download the data</a></p>
+</section>
+</div>
+<div class="tabpanel" id="explore-plan" role="tabpanel" aria-label="13-year plan">
+<section class="block" id="plan-lines">
+  <h2>Explore any line of the plan</h2>
+  <p>Pick a line from Table 1 to compare this year's plan (blue) with last year's (grey, dashed). Years from 2027 are plans; earlier years are outcomes or the latest estimates.</p>
+  <figure class="chart" id="plan-explorer"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/fiscal_plan_full.csv">Download the data</a>.</p></figure>
+  <p class="source">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 1, Table 1. Rows that start after 2018 are lined up with the last year, as printed. <a href="data/source/fiscal_plan_full.csv">Download the data</a></p>
+</section>
+</div>
 </section>
 
-<!-- 6. Capital budget -->
-<section class="block" id="capital">
-  <h2>What the "capital" budget pays for</h2>
-  <p>Treasury's own breakdown of the K10.7 billion Public Investment Program puts K4.3 billion (40%) on building roads, buildings and other assets. That is down from 49% in 2026. The rest goes on goods and services, and on grants and transfers, some of which may also build assets.</p>
-  <figure class="chart static">
-    <img src="figures/post2_fig2_capital_budget.png" alt="Stacked bars: in 2026 capital formation was 49% of the capital budget; in 2027 it is 40%, with goods and services 42% and grants and transfers 18%.">
-  </figure>
-  <p class="source">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 3A, Table 4. <a href="data/figures/fig4_capital_budget.csv">Download the data</a></p>
-</section>
-
-<!-- 7. Partners -->
-<section class="block" id="partners">
-  <h2>Who funds the development budget</h2>
-  <p>Australia gives K1.4 billion of the K2.0 billion in grants. The Asian Development Bank is the largest lender, at K712 million. Treasury's partner rows add up to less than its totals, so the difference is shown separately.</p>
-  <figure class="chart static">
-    <img src="figures/detailed/detail_partners.png" alt="Bar chart of grants, loans and counterpart funds by development partner. Australia K1,398m, ADB K816m, unassigned K429m, UN K190m, EU K145m.">
-  </figure>
-  <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Table 21. <a href="data/figures/detail_partners.csv">Download the data</a></p>
-</section>
-
-<!-- 8. Everything in one place -->
-<section class="block" id="everything">
-  <h2>All figures and data in one place</h2>
-  <p>Every chart on this page and in the DevPolicy posts, with the data behind it. Images are free to reuse under CC BY 4.0 with credit.</p>
-  <h3>Figures for the DevPolicy posts</h3>
-  <ul class="cards">
-      <li><a class="thumb" href="figures/post1_fig1_budget_flows.png"><img src="figures/post1_fig1_budget_flows.png" alt="Post 1, Figure 1: the whole budget on one page" loading="lazy"></a><span>Post 1, Figure 1: the whole budget on one page</span><span class="dl"><a href="figures/post1_fig1_budget_flows.png">PNG</a> · <a href="figures/post1_fig1_budget_flows@2x.png">PNG 2x</a> · <a href="figures/post1_fig1_budget_flows.svg">SVG</a> · <a href="data/figures/fig1_budget_flows.csv">CSV</a> · <a href="data/sankeymatic/post1_fig1_whole_budget.txt">SankeyMATIC</a></span></li>
-      <li><a class="thumb" href="figures/post1_fig2_fiscal_plans.png"><img src="figures/post1_fig2_fiscal_plans.png" alt="Post 1, Figure 2: the 13-year plan, a year apart" loading="lazy"></a><span>Post 1, Figure 2: the 13-year plan, a year apart</span><span class="dl"><a href="figures/post1_fig2_fiscal_plans.png">PNG</a> · <a href="figures/post1_fig2_fiscal_plans@2x.png">PNG 2x</a> · <a href="figures/post1_fig2_fiscal_plans.svg">SVG</a> · <a href="data/figures/fig2_fiscal_plans.csv">CSV</a></span></li>
-      <li><a class="thumb" href="figures/post2_fig1_per_person.png"><img src="figures/post2_fig1_per_person.png" alt="Post 2, Figure 1: spending per person" loading="lazy"></a><span>Post 2, Figure 1: spending per person</span><span class="dl"><a href="figures/post2_fig1_per_person.png">PNG</a> · <a href="figures/post2_fig1_per_person@2x.png">PNG 2x</a> · <a href="figures/post2_fig1_per_person.svg">SVG</a> · <a href="data/figures/fig3_per_person.csv">CSV</a></span></li>
-      <li><a class="thumb" href="figures/post2_fig2_capital_budget.png"><img src="figures/post2_fig2_capital_budget.png" alt="Post 2, Figure 2: what the capital budget pays for" loading="lazy"></a><span>Post 2, Figure 2: what the capital budget pays for</span><span class="dl"><a href="figures/post2_fig2_capital_budget.png">PNG</a> · <a href="figures/post2_fig2_capital_budget@2x.png">PNG 2x</a> · <a href="figures/post2_fig2_capital_budget.svg">SVG</a> · <a href="data/figures/fig4_capital_budget.csv">CSV</a></span></li>
-  </ul>
-  <h3>The full detail: drill-down diagrams</h3>
-  <ul class="cards">
-      <li><a class="thumb" href="figures/detailed/detail_revenue.png"><img src="figures/detailed/detail_revenue.png" alt="Revenue, down to individual taxes" loading="lazy"></a><span>Revenue, down to individual taxes</span><span class="dl"><a href="figures/detailed/detail_revenue.png">PNG</a> · <a href="figures/detailed/detail_revenue@2x.png">PNG 2x</a> · <a href="figures/detailed/detail_revenue.svg">SVG</a> · <a href="data/figures/detail_revenue_tree.csv">CSV</a> · <a href="data/sankeymatic/detail_revenue.txt">SankeyMATIC</a></span></li>
-      <li><a class="thumb" href="figures/detailed/detail_spending_by_sector.png"><img src="figures/detailed/detail_spending_by_sector.png" alt="Spending by sector" loading="lazy"></a><span>Spending by sector</span><span class="dl"><a href="figures/detailed/detail_spending_by_sector.png">PNG</a> · <a href="figures/detailed/detail_spending_by_sector@2x.png">PNG 2x</a> · <a href="figures/detailed/detail_spending_by_sector.svg">SVG</a> · <a href="data/figures/detail_spending_tree.csv">CSV</a> · <a href="data/sankeymatic/detail_spending_by_sector.txt">SankeyMATIC</a></span></li>
-      <li><a class="thumb" href="figures/detailed/detail_spending_administration.png"><img src="figures/detailed/detail_spending_administration.png" alt="Administration, by agency" loading="lazy"></a><span>Administration, by agency</span><span class="dl"><a href="figures/detailed/detail_spending_administration.png">PNG</a> · <a href="figures/detailed/detail_spending_administration@2x.png">PNG 2x</a> · <a href="figures/detailed/detail_spending_administration.svg">SVG</a> · <a href="data/figures/detail_spending_tree.csv">CSV</a> · <a href="data/sankeymatic/detail_spending_administration.txt">SankeyMATIC</a></span></li>
-      <li><a class="thumb" href="figures/detailed/detail_spending_provinces.png"><img src="figures/detailed/detail_spending_provinces.png" alt="Provinces, by provincial government" loading="lazy"></a><span>Provinces, by provincial government</span><span class="dl"><a href="figures/detailed/detail_spending_provinces.png">PNG</a> · <a href="figures/detailed/detail_spending_provinces@2x.png">PNG 2x</a> · <a href="figures/detailed/detail_spending_provinces.svg">SVG</a> · <a href="data/figures/detail_spending_tree.csv">CSV</a> · <a href="data/sankeymatic/detail_spending_provinces.txt">SankeyMATIC</a></span></li>
-      <li><a class="thumb" href="figures/detailed/detail_spending_social_services.png"><img src="figures/detailed/detail_spending_social_services.png" alt="Social services, by agency" loading="lazy"></a><span>Social services, by agency</span><span class="dl"><a href="figures/detailed/detail_spending_social_services.png">PNG</a> · <a href="figures/detailed/detail_spending_social_services@2x.png">PNG 2x</a> · <a href="figures/detailed/detail_spending_social_services.svg">SVG</a> · <a href="data/figures/detail_spending_tree.csv">CSV</a> · <a href="data/sankeymatic/detail_spending_social_services.txt">SankeyMATIC</a></span></li>
-      <li><a class="thumb" href="figures/detailed/detail_spending_interest_on_debt.png"><img src="figures/detailed/detail_spending_interest_on_debt.png" alt="Interest on debt" loading="lazy"></a><span>Interest on debt</span><span class="dl"><a href="figures/detailed/detail_spending_interest_on_debt.png">PNG</a> · <a href="figures/detailed/detail_spending_interest_on_debt@2x.png">PNG 2x</a> · <a href="figures/detailed/detail_spending_interest_on_debt.svg">SVG</a> · <a href="data/figures/detail_spending_tree.csv">CSV</a> · <a href="data/sankeymatic/detail_spending_interest_on_debt.txt">SankeyMATIC</a></span></li>
-      <li><a class="thumb" href="figures/detailed/detail_spending_infrastructure.png"><img src="figures/detailed/detail_spending_infrastructure.png" alt="Infrastructure, by agency" loading="lazy"></a><span>Infrastructure, by agency</span><span class="dl"><a href="figures/detailed/detail_spending_infrastructure.png">PNG</a> · <a href="figures/detailed/detail_spending_infrastructure@2x.png">PNG 2x</a> · <a href="figures/detailed/detail_spending_infrastructure.svg">SVG</a> · <a href="data/figures/detail_spending_tree.csv">CSV</a> · <a href="data/sankeymatic/detail_spending_infrastructure.txt">SankeyMATIC</a></span></li>
-      <li><a class="thumb" href="figures/detailed/detail_spending_law_and_order.png"><img src="figures/detailed/detail_spending_law_and_order.png" alt="Law and order, by agency" loading="lazy"></a><span>Law and order, by agency</span><span class="dl"><a href="figures/detailed/detail_spending_law_and_order.png">PNG</a> · <a href="figures/detailed/detail_spending_law_and_order@2x.png">PNG 2x</a> · <a href="figures/detailed/detail_spending_law_and_order.svg">SVG</a> · <a href="data/figures/detail_spending_tree.csv">CSV</a> · <a href="data/sankeymatic/detail_spending_law_and_order.txt">SankeyMATIC</a></span></li>
-      <li><a class="thumb" href="figures/detailed/detail_spending_economic.png"><img src="figures/detailed/detail_spending_economic.png" alt="Economic, by agency" loading="lazy"></a><span>Economic, by agency</span><span class="dl"><a href="figures/detailed/detail_spending_economic.png">PNG</a> · <a href="figures/detailed/detail_spending_economic@2x.png">PNG 2x</a> · <a href="figures/detailed/detail_spending_economic.svg">SVG</a> · <a href="data/figures/detail_spending_tree.csv">CSV</a> · <a href="data/sankeymatic/detail_spending_economic.txt">SankeyMATIC</a></span></li>
-      <li><a class="thumb" href="figures/detailed/detail_partners.png"><img src="figures/detailed/detail_partners.png" alt="Grants, loans and counterpart funds by partner" loading="lazy"></a><span>Grants, loans and counterpart funds by partner</span><span class="dl"><a href="figures/detailed/detail_partners.png">PNG</a> · <a href="figures/detailed/detail_partners@2x.png">PNG 2x</a> · <a href="figures/detailed/detail_partners.svg">SVG</a> · <a href="data/figures/detail_partners.csv">CSV</a></span></li>
-  </ul>
-  <h3>Data</h3>
+<section class="block" id="data">
+  <h2>Data</h2>
+  <p>Every number on this page, as CSV files. Free to reuse under CC BY 4.0 with credit.</p>
   <ul class="downloads">
-    <li><a href="data/checks.csv">checks.csv</a>: the 91 reconciliation checks and their results</li>
+    <li><a href="data/checks.csv">checks.csv</a>: the 287 reconciliation checks and their results</li>
     <li><a href="data/sources.csv">sources.csv</a>: the Budget documents used</li>
-    <li>Source tables, typed from the Budget with table and page: <a href="data/source/agency_2027.csv">agency_2027.csv</a>, <a href="data/source/debt_service_2027.csv">debt_service_2027.csv</a>, <a href="data/source/expenditure_2027.csv">expenditure_2027.csv</a>, <a href="data/source/fiscal_plan_13yr.csv">fiscal_plan_13yr.csv</a>, <a href="data/source/partners_2027.csv">partners_2027.csv</a>, <a href="data/source/pip_economic.csv">pip_economic.csv</a>, <a href="data/source/population.csv">population.csv</a>, <a href="data/source/revenue_2027.csv">revenue_2027.csv</a>, <a href="data/source/revenue_detail_2027.csv">revenue_detail_2027.csv</a>, <a href="data/source/sector_2027.csv">sector_2027.csv</a></li>
+    <li>Full tables, extracted from the Budget volumes with table and page: <a href="data/source/agency_2025_2030.csv">agency_2025_2030.csv</a> (178 agencies), <a href="data/source/pip_projects_2027_2031.csv">pip_projects_2027_2031.csv</a> (514 projects), <a href="data/source/economic_classification_2025_2030.csv">economic_classification_2025_2030.csv</a>, <a href="data/source/fiscal_plan_full.csv">fiscal_plan_full.csv</a> (every line of the 13-year plan, both Budgets), <a href="data/source/revenue_history.csv">revenue_history.csv</a>, <a href="data/source/tax_expenditures.csv">tax_expenditures.csv</a>, <a href="data/source/tax_expenditure_items.csv">tax_expenditure_items.csv</a>, <a href="data/source/dividends.csv">dividends.csv</a>, <a href="data/source/arrears.csv">arrears.csv</a>, <a href="data/source/debt_stock.csv">debt_stock.csv</a>, <a href="data/source/debt_financing.csv">debt_financing.csv</a>, <a href="data/source/debt_risk.csv">debt_risk.csv</a>, <a href="data/source/provincial_grants_2027.csv">provincial_grants_2027.csv</a>, <a href="data/source/population_provinces.csv">population_provinces.csv</a></li>
+    <li>Post figure tables, typed from the Budget with table and page: <a href="data/source/agency_2027.csv">agency_2027.csv</a>, <a href="data/source/debt_service_2027.csv">debt_service_2027.csv</a>, <a href="data/source/expenditure_2027.csv">expenditure_2027.csv</a>, <a href="data/source/fiscal_plan_13yr.csv">fiscal_plan_13yr.csv</a>, <a href="data/source/partners_2027.csv">partners_2027.csv</a>, <a href="data/source/pip_economic.csv">pip_economic.csv</a>, <a href="data/source/population.csv">population.csv</a>, <a href="data/source/revenue_2027.csv">revenue_2027.csv</a>, <a href="data/source/revenue_detail_2027.csv">revenue_detail_2027.csv</a>, <a href="data/source/sector_2027.csv">sector_2027.csv</a></li>
     <li>SankeyMATIC files, ready to paste into <a href="https://sankeymatic.com/build/">sankeymatic.com</a>: <a href="data/sankeymatic/detail_revenue.txt">detail_revenue</a>, <a href="data/sankeymatic/detail_spending_administration.txt">detail_spending_administration</a>, <a href="data/sankeymatic/detail_spending_by_sector.txt">detail_spending_by_sector</a>, <a href="data/sankeymatic/detail_spending_economic.txt">detail_spending_economic</a>, <a href="data/sankeymatic/detail_spending_infrastructure.txt">detail_spending_infrastructure</a>, <a href="data/sankeymatic/detail_spending_interest_on_debt.txt">detail_spending_interest_on_debt</a>, <a href="data/sankeymatic/detail_spending_law_and_order.txt">detail_spending_law_and_order</a>, <a href="data/sankeymatic/detail_spending_provinces.txt">detail_spending_provinces</a>, <a href="data/sankeymatic/detail_spending_social_services.txt">detail_spending_social_services</a>, <a href="data/sankeymatic/post1_fig1_whole_budget.txt">post1_fig1_whole_budget</a></li>
-    <li><a href="site/data.json">data.json</a>: everything the interactive charts draw</li>
+    <li><a href="site/data.json">data.json</a> and <a href="site/explore.json">explore.json</a>: everything the interactive charts draw</li>
   </ul>
 </section>
 
-<!-- 9. Method -->
 <section class="block method" id="method">
   <h2>How this was made</h2>
-  <p>The author used Claude, an AI model made by Anthropic, to help extract and analyse figures from the 2026 and 2027 PNG Budget documents and to prepare the charts. Every figure was reconciled against the published Treasury tables: a script runs 91 checks, and the results are in <a href="data/checks.csv">checks.csv</a>. The analysis and conclusions are the author's own.</p>
+  <p>The author used Claude, an AI model made by Anthropic, to help extract and analyse figures from the 2026 and 2027 PNG Budget documents and to prepare the charts. Every figure was reconciled against the published Treasury tables: a script runs 287 checks, and the results are in <a href="data/checks.csv">checks.csv</a>. The analysis and conclusions are the author's own.</p>
+  <p>Some printed tables leave years blank, and a text copy of a PDF cannot show which years are blank. Where that happens the numbers were placed so that every agency and sector adds up to the totals Treasury prints, and the diagrams mark those rows with ≈. Five-year project totals and all 2027 sector totals are exact.</p>
   <p>All figures are as budgeted, not as spent. Values are in nominal kina. Some Treasury tables disagree with each other by small amounts; where that happens the figure notes say which table is used.</p>
   <ul class="downloads">
     <li><a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz">Repository: data, code and reproduction guide</a></li>
-    <li><a href="#everything">All figures and data on this page</a></li>
+    <li><a href="#data">All data on this page</a></li>
     <li><a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz/tree/main/data/source">Source tables as typed from the Budget, with table and page</a></li>
     <li><a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz/tree/main/data/figures">Data behind each chart</a></li>
     <li><a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz/tree/main/data/sankeymatic">SankeyMATIC files for every flow diagram</a></li>
@@ -179,5 +303,8 @@
 <script src="site/vendor/d3-sankey.v0.12.3.min.js"></script>
 <script src="site/data.js"></script>
 <script src="site/site.js"></script>
+<script src="site/explore-data.js"></script>
+<script src="site/explore.js"></script>
+<script src="site/story.js"></script>
 </body>
 </html>

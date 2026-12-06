@@ -1,0 +1,2118 @@
+budget,line,year,value,unit,doc,table,page
+2027,GDP (K'million),2018,79405.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2019,83844.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2020,82515.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2021,91612.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2022,111395.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2023,110619.1,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2024,118680.4,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2025,136485.3,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2026,145601.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2027,174509.1,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2028,185940.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2029,200217.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2030,216063.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2031,231303.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2032,248942.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2033,264591.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP (K'million),2034,280594.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2018,57280.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2019,60085.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2020,62474.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2021,68420.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2022,75871.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2023,80313.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2024,85986.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2025,94701.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2026,103394.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2027,116819.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2028,130597.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2029,145984.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2030,161446.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2031,177018.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2032,189813.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2033,204520.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-Resource GDP,2034,221013.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2018,22125.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2019,23758.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2020,20041.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2021,23192.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2022,35524.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2023,30306.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2024,32695.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2025,41785.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2026,42207.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2027,57690.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2028,55343.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2029,54233.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2030,54617.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2031,54285.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2032,59129.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2033,60071.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource GDP,2034,59581.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2018,9.5,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2019,5.6,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2020,-1.6,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2021,11.0,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2022,21.6,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2023,-0.7,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2024,7.3,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2025,15.0,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2026,9.2,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2027,7.7,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2028,6.6,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2029,7.7,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2030,7.9,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2031,7.1,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2032,7.6,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2033,6.3,percent,2027 Vol 1,Table 1,3
+2027,GDP Nominal Growth (%),2034,6.0,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2018,7.8,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2019,4.9,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2020,4.0,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2021,9.5,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2022,10.9,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2023,5.9,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2024,7.1,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2025,10.1,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2026,8.6,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2027,11.0,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2028,11.8,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2029,11.8,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2030,10.6,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2031,9.6,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2032,7.2,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2033,7.7,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Nominal Growth (%),2034,8.1,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2018,44121.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2019,44825.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2020,44656.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2021,46533.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2022,49285.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2023,51605.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2024,53879.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2025,56678.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2026,58932.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2027,62865.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2028,67147.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2029,71773.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2030,75909.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2031,79671.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2032,83007.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2033,86550.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real,2034,90415.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2018,-0.3,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2019,4.5,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2020,-3.2,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2021,-0.5,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2022,5.7,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2023,3.8,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2024,3.9,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2025,6.2,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2026,4.0,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2027,5.8,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2028,5.6,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2029,5.3,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2030,4.5,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2031,3.9,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2032,9.0,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2033,4.7,percent,2027 Vol 1,Table 1,3
+2027,GDP Real Growth,2034,3.4,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2018,4.0,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2019,1.6,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2020,-0.4,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2021,4.2,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2022,5.9,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2023,4.7,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2024,4.4,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2025,5.2,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2026,4.5,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2027,6.6,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2028,6.8,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2029,6.9,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2030,5.8,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2031,5.0,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2032,4.2,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2033,4.3,percent,2027 Vol 1,Table 1,3
+2027,GDP Non-resource Real Growth (%),2034,4.5,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue,2018,14085.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2019,13680.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2020,12093.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2021,13635.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2022,18536.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2023,19810.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2024,20826.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2025,23235.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2026,29307.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2027,33373.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2028,33952.2,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2029,36692.8,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2030,39336.2,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2031,41196.1,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2032,45289.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2033,48937.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue,2034,53028.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2018,17.7,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2019,16.3,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2020,14.7,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2021,14.9,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2022,16.6,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2023,17.9,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2024,17.5,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2025,17.0,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2026,20.1,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2027,19.1,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2028,18.3,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2029,18.3,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2030,18.2,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2031,17.8,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2032,18.2,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2033,18.5,percent,2027 Vol 1,Table 1,3
+2027,Total Revenue: % of GDP (MTRS measure),2034,18.9,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2019,-2.9,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2020,-11.6,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2021,12.7,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2022,35.9,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2023,6.9,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2024,5.1,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2025,11.6,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2026,26.1,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2027,13.9,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2028,1.7,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2029,8.1,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2030,7.2,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2031,4.7,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2032,9.9,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2033,8.1,percent,2027 Vol 1,Table 1,3
+2027,Total revenue growth rate,2034,8.4,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2018,12249.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2019,11905.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2020,10668.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2021,11772.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2022,17064.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2023,18651.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2024,19646.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2025,21753.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2026,27364.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2027,31380.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2028,31909.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2029,34600.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2030,37193.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2031,39003.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2032,43046.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2033,46644.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants),2034,50685.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2018,15.4,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2019,14.2,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2020,12.9,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2021,12.9,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2022,15.3,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2023,16.9,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2024,16.6,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2025,15.9,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2026,18.8,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2027,18.0,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2028,17.2,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2029,17.3,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2030,17.2,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2031,16.9,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2032,17.3,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2033,17.6,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Revenue (Total Revenue less Grants): % of GDP,2034,18.1,percent,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2018,9701.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2019,10157.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2020,9619.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2021,10494.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2022,12417.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2023,13720.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2024,14740.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2025,16018.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2026,17291.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2027,19831.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2028,21017.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2029,23026.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2030,24959.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2031,26432.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2032,29604.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2033,32180.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax Revenue Minus MPT,2034,35108.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2018,775.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2019,761.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2020,183.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2021,635.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2022,4036.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2023,3907.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2024,3707.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2025,3883.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2026,4850.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2027,8153.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2028,7065.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2029,7167.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2030,7312.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2031,7412.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2032,7783.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2033,8172.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,MPT,2034,8580.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2018,1120.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2019,606.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2020,298.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2021,263.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2022,311.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2023,622.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2024,639.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2025,691.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2026,2374.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2027,1896.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2028,2162.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2029,2496.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2030,2851.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2031,2987.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2032,3346.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2033,3747.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,NTRA and other,2034,4197.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2018,653.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2019,381.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2020,569.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2021,381.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2022,300.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2023,403.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2024,560.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2025,1161.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2026,2850.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2027,1500.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2028,1665.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2029,1911.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2030,2071.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2031,2172.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2032,2314.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2033,2545.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Resource Dividends,2034,2799.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,KPL dividends,2023,250.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,KPL dividends,2024,402.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,KPL dividends,2025,700.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,KPL dividends,2026,2000.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,KPL dividends,2027,600.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,KPL dividends,2028,1065.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,KPL dividends,2029,1281.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,KPL dividends,2030,1403.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,KPL dividends,2031,1504.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,KPL dividends,2032,1579.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,KPL dividends,2033,1737.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,KPL dividends,2034,1910.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Ok Tedi and other,2023,153.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Ok Tedi and other,2024,159.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Ok Tedi and other,2025,461.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Ok Tedi and other,2026,850.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Ok Tedi and other,2027,900.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Ok Tedi and other,2028,600.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Ok Tedi and other,2029,630.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Ok Tedi and other,2030,668.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Ok Tedi and other,2031,668.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Ok Tedi and other,2032,735.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Ok Tedi and other,2033,808.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Ok Tedi and other,2034,889.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2018,1836.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2019,1776.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2020,1425.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2021,1862.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2022,1472.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2023,1159.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2024,1181.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2025,1481.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2026,1943.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2027,1993.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2028,2043.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2029,2093.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2030,2143.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2031,2193.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2032,2243.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2033,2293.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Grants,2034,2343.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2018,13.2,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2019,13.0,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2020,11.9,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2021,12.1,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2022,14.8,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2023,15.9,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2024,15.5,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2025,14.6,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2026,15.2,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2027,16.0,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2028,15.1,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2029,15.1,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2030,14.9,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2031,14.6,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2032,15.0,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2033,15.3,percent,2027 Vol 1,Table 1,3
+2027,Tax-to-GDP,2034,15.6,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2018,16134.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2019,17852.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2020,19398.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2021,20131.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2022,24390.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2023,24615.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2024,24757.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2025,26115.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2026,30915.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2027,33123.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2028,32376.9,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2029,34996.5,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2030,37505.6,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2031,39236.4,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2032,43180.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2033,46695.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure,2034,50650.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2018,20.3,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2019,21.3,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2020,23.5,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2021,22.0,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2022,21.9,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2023,22.3,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2024,20.9,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2025,19.1,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2026,21.2,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2027,19.0,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2028,17.4,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2029,17.5,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2030,17.4,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2031,17.0,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2032,17.3,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2033,17.6,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure: % of GDP,2034,18.1,percent,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2018,16134.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2019,17852.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2020,19398.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2021,20131.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2022,24390.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2023,24615.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2024,24757.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2025,26115.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2026,30265.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2027,32467.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2028,31629.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2029,34133.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2030,36519.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2031,38203.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2032,42023.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2033,45399.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Total Expenditure (excluding retained NTRA revenue),2034,49199.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2018,14298.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2019,16077.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2020,17973.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2021,18268.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2022,22918.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2023,23456.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2024,23577.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2025,24634.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2026,28972.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2027,31130.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2028,30334.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2029,32904.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2030,35363.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2031,37043.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2032,40937.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2033,44402.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants),2034,48307.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2018,18.0,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2019,19.2,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2020,21.8,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2021,19.9,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2022,20.6,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2023,21.2,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2024,19.9,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2025,18.0,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2026,19.9,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2027,17.8,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2028,16.3,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2029,16.4,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2030,16.4,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2031,16.0,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2032,16.4,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2033,16.8,percent,2027 Vol 1,Table 1,3
+2027,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2034,17.2,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2018,8516.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2019,8504.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2020,9156.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2021,9296.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2022,10817.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2023,11237.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2024,11516.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2025,12608.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2026,13632.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2027,14718.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2028,14941.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2029,15832.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2030,16823.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2031,17950.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2032,19227.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2033,20681.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S),2034,22365.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2019,47.6,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2020,47.2,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2021,46.2,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2022,44.3,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2023,45.7,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2024,46.5,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2025,48.3,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2026,44.1,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2027,44.4,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2028,46.1,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2029,45.2,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2030,44.9,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2031,45.7,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2032,44.5,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2033,44.3,percent,2027 Vol 1,Table 1,3
+2027,Operational Component (PE and G&S): % of Total Expenditure,2034,44.2,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2019,-0.1,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2020,7.7,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2021,1.5,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2022,16.4,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2023,3.9,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2024,2.5,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2025,9.5,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2026,8.1,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2027,8.0,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2028,1.5,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2029,6.0,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2030,6.3,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2031,6.7,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2032,7.1,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2033,7.6,percent,2027 Vol 1,Table 1,3
+2027,PE and GS Growth rate,2034,8.1,percent,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2018,5198.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2019,5424.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2020,5831.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2021,6094.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2022,6490.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2023,6934.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2024,7201.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2025,7854.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2026,8193.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2027,8563.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2028,9061.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2029,9642.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2030,10318.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2031,11107.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2032,12030.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2033,13114.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Compensation of Employees,2034,14396.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Teachers, police and health sector",2023,3616.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Teachers, police and health sector",2024,3890.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Teachers, police and health sector",2025,3968.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Teachers, police and health sector",2026,4213.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Teachers, police and health sector",2027,4716.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Teachers, police and health sector",2028,5046.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Teachers, police and health sector",2029,5450.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Teachers, police and health sector",2030,5941.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Teachers, police and health sector",2031,6535.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Teachers, police and health sector",2032,7254.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Teachers, police and health sector",2033,8124.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Teachers, police and health sector",2034,9180.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2019,65793.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2020,67701.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2021,68078.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2022,69320.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2023,70377.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2024,71702.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2025,74955.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2026,77204.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2027,79520.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2028,82701.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2029,86836.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2030,92046.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2031,98489.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2032,106368.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2033,115941.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of teachers,2034,127535.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2019,11844.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2020,12972.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2021,14252.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2022,16453.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2023,17164.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2024,17652.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2025,17784.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2026,18140.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2027,18684.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2028,19431.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2029,20403.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2030,21627.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2031,23141.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2032,24992.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2033,27241.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of health sector workers,2034,29966.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2019,7084.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2020,6828.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2021,6767.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2022,6288.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2023,6431.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2024,6349.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2025,6450.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2026,6750.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2027,7250.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2028,8170.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2029,9090.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2030,10010.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2031,10930.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2032,11850.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2033,12770.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Number of police,2034,13690.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2024,1520.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2025,1640.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2026,1719.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2027,1771.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2028,1877.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2029,1990.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2030,2109.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2031,2236.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2032,2370.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2033,2512.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2034,2663.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-core CoE,2024,1791.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-core CoE,2025,2246.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-core CoE,2026,2261.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-core CoE,2027,2076.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-core CoE,2028,2138.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-core CoE,2029,2202.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-core CoE,2030,2268.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-core CoE,2031,2336.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-core CoE,2032,2406.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-core CoE,2033,2479.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Non-core CoE,2034,2553.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2018,3317.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2019,3080.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2020,3325.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2021,3202.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2022,4327.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2023,4303.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2024,4315.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2025,4754.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2026,5438.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2027,6155.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2028,5879.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2029,6190.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2030,6505.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2031,6843.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2032,7198.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2033,7567.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Goods and Services,2034,7969.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GTFS (1),2020,392.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GTFS (1),2021,339.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GTFS (1),2022,890.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GTFS (1),2023,764.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GTFS (1),2024,851.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GTFS (1),2025,860.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GTFS (1),2026,905.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GTFS (1),2027,905.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GTFS (1),2028,959.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GTFS (1),2029,1016.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GTFS (1),2030,1077.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GTFS (1),2031,1142.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GTFS (1),2032,1210.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GTFS (1),2033,1283.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GTFS (1),2034,1360.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,HELP and TESAS (1),2021,61.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,HELP and TESAS (1),2022,95.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,HELP and TESAS (1),2023,136.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,HELP and TESAS (1),2024,130.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,HELP and TESAS (1),2025,152.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,HELP and TESAS (1),2026,157.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,HELP and TESAS (1),2027,187.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,HELP and TESAS (1),2028,198.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,HELP and TESAS (1),2029,210.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,HELP and TESAS (1),2030,223.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,HELP and TESAS (1),2031,236.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,HELP and TESAS (1),2032,250.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,HELP and TESAS (1),2033,265.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,HELP and TESAS (1),2034,281.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Medical Supplies (1),2020,234.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Medical Supplies (1),2021,217.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Medical Supplies (1),2022,201.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Medical Supplies (1),2023,237.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Medical Supplies (1),2024,209.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Medical Supplies (1),2025,220.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Medical Supplies (1),2026,267.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Medical Supplies (1),2027,265.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Medical Supplies (1),2028,280.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Medical Supplies (1),2029,297.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Medical Supplies (1),2030,315.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Medical Supplies (1),2031,334.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Medical Supplies (1),2032,354.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Medical Supplies (1),2033,375.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Medical Supplies (1),2034,398.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Health functional grants,2024,107.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Health functional grants,2025,123.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Health functional grants,2026,136.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Health functional grants,2027,140.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Health functional grants,2028,151.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Health functional grants,2029,173.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Health functional grants,2030,184.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Health functional grants,2031,201.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Health functional grants,2032,218.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Health functional grants,2033,231.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Health functional grants,2034,259.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Public Health Commodities - includes vaccines (1),2024,33.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Public Health Commodities - includes vaccines (1),2025,56.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Public Health Commodities - includes vaccines (1),2026,85.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Public Health Commodities - includes vaccines (1),2027,85.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Public Health Commodities - includes vaccines (1),2028,90.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Public Health Commodities - includes vaccines (1),2029,96.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Public Health Commodities - includes vaccines (1),2030,101.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Public Health Commodities - includes vaccines (1),2031,108.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Public Health Commodities - includes vaccines (1),2032,114.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Public Health Commodities - includes vaccines (1),2033,121.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Public Health Commodities - includes vaccines (1),2034,128.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Rental (1),2022,281.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Rental (1),2023,455.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Rental (1),2024,349.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Rental (1),2025,301.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Rental (1),2026,350.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Rental (1),2027,400.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Rental (1),2028,424.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Rental (1),2029,449.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Rental (1),2030,476.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Rental (1),2031,505.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Rental (1),2032,535.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Rental (1),2033,567.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Rental (1),2034,601.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Utilities (1),2022,265.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Utilities (1),2023,223.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Utilities (1),2024,238.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Utilities (1),2025,225.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Utilities (1),2026,250.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Utilities (1),2027,400.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Utilities (1),2028,424.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Utilities (1),2029,449.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Utilities (1),2030,476.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Utilities (1),2031,505.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Utilities (1),2032,535.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Utilities (1),2033,567.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Utilities (1),2034,601.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Defence, Police & CIS (1)",2023,253.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Defence, Police & CIS (1)",2024,385.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Defence, Police & CIS (1)",2025,315.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Defence, Police & CIS (1)",2026,412.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Defence, Police & CIS (1)",2027,583.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Defence, Police & CIS (1)",2028,618.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Defence, Police & CIS (1)",2029,655.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Defence, Police & CIS (1)",2030,694.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Defence, Police & CIS (1)",2031,736.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Defence, Police & CIS (1)",2032,780.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Defence, Police & CIS (1)",2033,827.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,"Defence, Police & CIS (1)",2034,876.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Arrears,2023,209.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Arrears,2024,256.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Arrears,2025,567.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Arrears,2026,300.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Arrears,2027,160.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Arrears,2028,160.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Arrears,2029,160.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Arrears,2030,160.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Arrears,2031,160.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Arrears,2032,160.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Arrears,2033,160.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Arrears,2034,160.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Contingency Fund and PM/NEC decisions/Govt Ob.,2023,230.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Contingency Fund and PM/NEC decisions/Govt Ob.,2024,350.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Contingency Fund and PM/NEC decisions/Govt Ob.,2025,368.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Contingency Fund and PM/NEC decisions/Govt Ob.,2026,530.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Contingency Fund and PM/NEC decisions/Govt Ob.,2027,370.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Contingency Fund and PM/NEC decisions/Govt Ob.,2028,389.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Contingency Fund and PM/NEC decisions/Govt Ob.,2029,408.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Contingency Fund and PM/NEC decisions/Govt Ob.,2030,428.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Contingency Fund and PM/NEC decisions/Govt Ob.,2031,450.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Contingency Fund and PM/NEC decisions/Govt Ob.,2032,472.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Contingency Fund and PM/NEC decisions/Govt Ob.,2033,496.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Contingency Fund and PM/NEC decisions/Govt Ob.,2034,521.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2018,3317.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2019,2454.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2020,2709.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2021,3202.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2022,2595.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2023,1796.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2024,1251.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2025,1442.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2026,1944.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2027,1994.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2028,2073.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2029,2156.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2030,2242.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2031,2332.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2032,2425.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2033,2522.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Other G&S,2034,2623.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2018,52.8,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2019,47.6,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2020,47.2,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2021,46.2,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2022,44.3,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2023,45.7,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2024,46.5,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2025,48.3,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2026,44.1,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2027,44.4,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2028,46.1,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2029,45.2,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2030,44.9,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2031,45.7,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2032,44.5,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2033,44.3,percent,2027 Vol 1,Table 1,3
+2027,CoE and G&S % of Total Expenditure,2034,44.2,percent,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2018,1016.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2019,1114.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2020,1175.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2021,1279.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2022,1123.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2023,1350.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2024,1625.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2025,1531.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2026,2045.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2027,2245.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2028,2423.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2029,2779.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2030,2946.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2031,3227.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2032,3498.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2033,3705.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Transfers,2034,4149.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2018,504.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2019,501.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2020,588.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2021,558.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2022,445.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2023,523.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2024,645.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2025,352.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2026,770.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2027,770.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2028,831.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2029,953.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2030,1010.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2031,1107.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2032,1200.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2033,1271.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Provincial Functional Grants,2034,1423.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2018,512.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2019,612.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2020,587.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2021,721.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2022,677.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2023,827.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2024,980.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2025,1179.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2026,1275.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2027,1475.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2028,1592.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2029,1826.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2030,1935.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2031,2120.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2032,2298.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2033,2434.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers,2034,2726.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2018,6.3,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2019,6.2,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2020,6.1,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2021,6.4,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2022,4.6,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2023,5.5,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2024,6.6,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2025,5.9,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2026,6.6,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2027,6.8,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2028,7.5,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2029,7.9,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2030,7.9,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2031,8.2,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2032,8.1,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2033,7.9,percent,2027 Vol 1,Table 1,3
+2027,GST & BMT Transfers: % of Total Expenditure,2034,8.2,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2018,1935.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2019,2147.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2020,2165.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2021,2255.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2022,2579.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2023,2770.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2024,2964.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2025,3404.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2026,3723.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2027,4003.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2028,3766.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2029,3536.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2030,3574.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2031,2781.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2032,2663.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2033,2574.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service),2034,2479.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2018,12.0,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2019,12.0,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2020,11.2,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2021,11.2,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2022,10.6,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2023,11.3,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2024,12.0,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2025,13.0,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2026,12.0,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2027,12.1,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2028,11.6,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2029,10.1,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2030,9.5,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2031,7.1,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2032,6.2,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2033,5.5,percent,2027 Vol 1,Table 1,3
+2027,Interest Payment (Debt Service): % of Total Expenditure,2034,4.9,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2018,4668.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2019,6088.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2020,6901.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2021,7301.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2022,9872.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2023,9258.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2024,8571.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2025,8580.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2026,10866.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2027,10716.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2028,10499.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2029,11985.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2030,13177.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2031,14246.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2032,16634.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2033,18439.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component,2034,20206.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2018,28.9,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2019,34.1,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2020,35.6,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2021,36.3,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2022,40.5,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2023,37.6,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2024,34.6,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2025,32.9,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2026,35.1,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2027,32.4,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2028,32.4,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2029,34.2,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2030,35.1,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2031,36.3,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2032,38.5,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2033,39.5,percent,2027 Vol 1,Table 1,3
+2027,Capital Investment Component: % of Total Expenditure,2034,39.9,percent,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2018,2041.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2019,3001.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2020,3909.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2021,3946.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2022,6952.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2023,7066.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2024,6392.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2025,6131.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2026,7697.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2027,7497.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2028,7157.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2029,8515.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2030,9574.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2031,10505.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2032,12750.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2033,14407.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,GoPNG PIP+SIP,2034,16019.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2018,12.6,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2019,16.8,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2020,20.2,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2021,19.6,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2022,28.5,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2023,28.7,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2024,25.8,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2025,23.5,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2026,24.9,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2027,22.6,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2028,22.1,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2029,24.3,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2030,25.5,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2031,26.8,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2032,29.5,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2033,30.9,percent,2027 Vol 1,Table 1,3
+2027,PIP+SIP as share of Budget,2034,31.6,percent,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2018,792.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2019,1312.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2020,1568.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2021,1494.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2022,1448.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2023,1033.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2024,999.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2025,967.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2026,1226.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2027,1226.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2028,1300.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2029,1378.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2030,1460.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2031,1548.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2032,1641.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2033,1739.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Concessional Loans,2034,1843.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2018,1836.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2019,1776.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2020,1425.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2021,1862.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2022,1472.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2023,1159.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2024,1181.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2025,1481.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2026,1943.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2027,1993.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2028,2043.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2029,2093.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2030,2143.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2031,2193.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2032,2243.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2033,2293.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Donor Support Grants,2034,2343.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Revenue retained by NTRA Agencies,2026,650.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Revenue retained by NTRA Agencies,2027,656.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Revenue retained by NTRA Agencies,2028,748.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Revenue retained by NTRA Agencies,2029,863.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Revenue retained by NTRA Agencies,2030,986.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Revenue retained by NTRA Agencies,2031,1033.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Revenue retained by NTRA Agencies,2032,1157.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Revenue retained by NTRA Agencies,2033,1296.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Revenue retained by NTRA Agencies,2034,1452.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2018,-2048.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2019,-4172.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2020,-7305.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2021,-6270.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2022,-5852.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2023,-4805.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2024,-3931.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2025,-2880.6,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2026,-1608.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2027,250.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2028,1575.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2029,1696.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2030,1831.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2031,1960.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2032,2109.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2033,2242.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus),2034,2377.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2018,-2.6,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2019,-5.0,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2020,-8.9,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2021,-6.8,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2022,-5.3,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2023,-4.3,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2024,-3.3,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2025,-2.1,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2026,-1.1,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2027,0.1,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2028,0.8,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2029,0.8,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2030,0.8,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2031,0.8,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2032,0.8,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2033,0.8,percent,2027 Vol 1,Table 1,3
+2027,BUDGET BALANCE (Deficit to Surplus): % of GDP,2034,0.8,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2018,6.6,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2019,6.8,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2020,5.9,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2021,5.1,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2022,5.1,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2023,5.0,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2024,5.0,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2025,5.5,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2026,5.4,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2027,6.0,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2028,5.4,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2029,5.2,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2030,5.4,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2031,4.3,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2032,4.2,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2033,4.2,percent,2027 Vol 1,Table 1,3
+2027,Average Interest Cost,2034,4.2,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2018,29121.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2019,33667.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2020,40168.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2021,48173.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2022,53680.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2023,57944.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2024,61652.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2025,68462.4,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2026,66216.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2027,69821.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2028,68245.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2029,66549.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2030,64718.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2031,62759.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2032,60650.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2033,58408.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026),2034,56031.0,kina_m_or_count,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2018,36.7,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2019,40.2,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2020,48.7,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2021,52.6,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2022,48.2,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2023,52.4,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2024,51.9,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2025,50.2,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2026,45.5,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2027,40.0,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2028,36.7,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2029,33.2,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2030,30.0,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2031,27.1,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2032,24.4,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2033,22.1,percent,2027 Vol 1,Table 1,3
+2027,Debt (peak in 2026): % of GDP (passed peak in 2023),2034,20.0,percent,2027 Vol 1,Table 1,3
+2026,GDP (K'million),2018,79405.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2019,83846.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2020,82515.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2021,91626.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2022,111241.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2023,111351.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2024,121171.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2025,133365.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2026,145601.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2027,157771.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2028,172615.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2029,186694.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2030,201287.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2031,220967.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2032,239845.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2033,260609.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP (K'million),2034,283472.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2018,62896.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2019,60088.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2020,62474.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2021,68420.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2022,75871.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2023,80313.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2024,86903.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2025,95213.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2026,103394.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2027,113119.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2028,125929.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2029,138194.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2030,151348.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2031,165906.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2032,182031.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2033,199904.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-Resource GDP,2034,219732.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2018,16508.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2019,23758.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2020,20041.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2021,23206.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2022,35524.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2023,30306.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2024,34267.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2025,38152.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2026,42207.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2027,44652.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2028,46687.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2029,48500.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2030,49939.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2031,55061.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2032,57814.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2033,60705.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource GDP,2034,63740.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2019,5.6,percent,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2020,-1.6,percent,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2021,11.0,percent,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2022,21.4,percent,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2023,0.1,percent,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2024,8.8,percent,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2025,10.1,percent,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2026,9.2,percent,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2027,8.4,percent,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2028,9.4,percent,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2029,8.2,percent,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2030,7.8,percent,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2031,9.8,percent,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2032,8.5,percent,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2033,8.7,percent,2026 Vol 1,Table 1,3
+2026,GDP Nominal Growth (%),2034,8.8,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2019,-4.5,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2020,4.0,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2021,9.5,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2022,10.9,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2023,5.9,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2024,8.2,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2025,9.6,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2026,8.6,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2027,9.4,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2028,11.3,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2029,9.7,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2030,9.5,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2031,9.6,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2032,9.7,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2033,9.8,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Nominal Growth (%),2034,9.9,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2019,44825.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2020,44656.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2021,46533.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2022,49285.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2023,51605.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2024,53912.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2025,56370.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2026,58932.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2027,61821.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2028,64913.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2029,68223.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2030,71771.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2031,75575.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2032,79656.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2033,84037.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real,2034,88743.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2019,4.5,percent,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2020,-3.2,percent,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2021,-0.5,percent,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2022,5.7,percent,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2023,3.0,percent,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2024,3.8,percent,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2025,4.5,percent,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2026,4.0,percent,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2027,3.9,percent,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2028,3.9,percent,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2029,4.0,percent,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2030,3.9,percent,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2031,4.8,percent,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2032,3.5,percent,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2033,3.7,percent,2026 Vol 1,Table 1,3
+2026,GDP Real Growth,2034,3.8,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real Growth (%),2020,-0.4,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real Growth (%),2021,4.2,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real Growth (%),2022,5.9,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real Growth (%),2023,4.7,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real Growth (%),2024,4.5,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real Growth (%),2025,4.6,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real Growth (%),2026,4.5,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real Growth (%),2027,4.9,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real Growth (%),2028,5.0,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real Growth (%),2029,5.1,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real Growth (%),2030,5.2,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real Growth (%),2031,5.3,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real Growth (%),2032,5.4,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real Growth (%),2033,5.5,percent,2026 Vol 1,Table 1,3
+2026,GDP Non-resource Real Growth (%),2034,5.6,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue,2018,14085.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2019,13680.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2020,12093.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2021,13635.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2022,18536.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2023,19810.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2024,20826.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2025,25408.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2026,29307.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2027,32192.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2028,35164.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2029,40154.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2030,44104.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2031,48488.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2032,53356.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2033,58491.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue,2034,64196.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2018,17.7,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2019,16.3,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2020,14.7,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2021,14.9,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2022,16.7,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2023,17.8,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2024,17.2,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2025,19.1,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2026,20.1,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2027,20.4,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2028,20.4,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2029,21.5,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2030,21.9,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2031,21.9,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2032,22.2,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2033,22.4,percent,2026 Vol 1,Table 1,3
+2026,Total Revenue: % of GDP (MTRS measure),2034,22.6,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2019,-2.9,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2020,-11.6,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2021,12.7,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2022,35.9,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2023,6.9,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2024,5.1,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2025,22.0,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2026,15.3,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2027,9.8,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2028,9.2,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2029,14.2,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2030,9.8,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2031,9.9,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2032,10.0,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2033,9.6,percent,2026 Vol 1,Table 1,3
+2026,Total revenue growth rate,2034,9.8,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2018,12249.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2019,11905.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2020,10668.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2021,11772.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2022,17064.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2023,18651.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2024,19646.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2025,23908.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2026,27364.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2027,30199.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2028,33121.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2029,38061.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2030,41961.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2031,46295.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2032,51113.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2033,56198.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants),2034,61853.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2018,15.4,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2019,14.2,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2020,12.9,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2021,12.8,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2022,15.3,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2023,16.8,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2024,16.2,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2025,17.9,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2026,18.8,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2027,19.1,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2028,19.2,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2029,20.4,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2030,20.8,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2031,21.0,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2032,21.3,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2033,21.6,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Revenue (Total Revenue less Grants): % of GDP,2034,21.8,percent,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2018,9701.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2019,10157.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2020,9619.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2021,10494.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2022,12417.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2023,13720.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2024,14740.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2025,17064.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2026,17291.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2027,19865.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2028,22249.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2029,24919.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2030,27909.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2031,31259.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2032,35010.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2033,38797.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax Revenue Minus MPT,2034,43033.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2018,775.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2019,761.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2020,183.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2021,635.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2022,4036.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2023,3907.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2024,3707.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2025,4137.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2026,4850.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2027,4850.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2028,5092.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2029,6847.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2030,7189.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2031,7549.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2032,7926.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2033,8323.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,MPT,2034,8739.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2018,1120.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2019,606.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2020,298.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2021,263.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2022,311.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2023,622.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2024,639.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2025,1236.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2026,2124.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2027,2378.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2028,2664.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2029,2983.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2030,3341.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2031,3742.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2032,4192.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2033,4695.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,NTRA and other,2034,5258.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2018,653.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2019,381.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2020,569.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2021,381.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2022,300.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2023,403.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2024,560.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2025,1471.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2026,3100.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2027,3105.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2028,3115.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2029,3311.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2030,3521.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2031,3745.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2032,3985.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2033,4384.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Resource Dividends,2034,4822.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,KPL dividends,2023,250.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,KPL dividends,2024,402.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,KPL dividends,2025,550.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,KPL dividends,2026,2100.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,KPL dividends,2027,2205.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,KPL dividends,2028,2315.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,KPL dividends,2029,2431.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,KPL dividends,2030,2553.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,KPL dividends,2031,2680.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,KPL dividends,2032,2814.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,KPL dividends,2033,3096.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,KPL dividends,2034,3405.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Ok Tedi and other,2023,153.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Ok Tedi and other,2024,159.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Ok Tedi and other,2025,921.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Ok Tedi and other,2026,1000.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Ok Tedi and other,2027,900.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Ok Tedi and other,2028,800.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Ok Tedi and other,2029,880.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Ok Tedi and other,2030,968.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Ok Tedi and other,2031,1065.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Ok Tedi and other,2032,1171.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Ok Tedi and other,2033,1288.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Ok Tedi and other,2034,1417.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2018,1836.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2019,1776.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2020,1425.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2021,1862.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2022,1472.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2023,1159.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2024,1181.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2025,1500.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2026,1943.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2027,1993.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2028,2043.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2029,2093.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2030,2143.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2031,2193.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2032,2243.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2033,2293.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Grants,2034,2343.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2018,13.2,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2019,13.0,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2020,11.9,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2021,12.1,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2022,14.8,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2023,15.8,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2024,15.2,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2025,15.9,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2026,15.2,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2027,15.7,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2028,15.8,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2029,17.0,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2030,17.4,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2031,17.6,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2032,17.9,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2033,18.1,percent,2026 Vol 1,Table 1,3
+2026,Tax-to-GDP,2034,18.3,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2018,16134.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2019,17852.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2020,19398.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2021,20131.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2022,24390.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2023,24615.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2024,24757.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2025,28357.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2026,30915.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2027,32178.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2028,33784.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2029,35449.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2030,37349.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2031,39117.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2032,40958.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2033,42881.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure,2034,44920.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2018,20.3,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2019,21.3,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2020,23.5,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2021,22.0,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2022,21.9,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2023,22.1,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2024,20.4,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2025,21.3,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2026,21.2,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2027,20.4,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2028,19.6,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2029,19.0,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2030,18.6,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2031,17.7,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2032,17.1,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2033,16.5,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure: % of GDP,2034,15.8,percent,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2018,16134.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2019,17852.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2020,19398.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2021,20131.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2022,24390.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2023,24615.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2024,24757.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2025,28357.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2026,30265.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2027,31450.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2028,32969.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2029,34536.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2030,36326.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2031,37972.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2032,39675.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2033,41444.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Total Expenditure (excluding retained NTRA revenue),2034,43311.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2018,14298.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2019,16077.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2020,17973.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2021,18268.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2022,22918.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2023,23456.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2024,23577.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2025,26857.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2026,28972.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2027,30185.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2028,31741.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2029,33356.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2030,35206.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2031,36924.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2032,38715.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2033,40588.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants),2034,42577.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2018,18.0,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2019,19.2,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2020,21.8,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2021,19.9,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2022,20.6,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2023,21.1,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2024,19.5,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2025,20.1,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2026,19.9,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2027,19.1,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2028,18.4,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2029,17.9,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2030,17.5,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2031,16.7,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2032,16.1,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2033,15.6,percent,2026 Vol 1,Table 1,3
+2026,GoPNG Expenditure (Total Expenditure less Grants): % of GDP,2034,15.0,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2018,8516.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2019,8504.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2020,9156.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2021,9296.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2022,10817.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2023,11237.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2024,11697.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2025,12644.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2026,13632.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2027,14031.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2028,14778.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2029,15641.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2030,16609.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2031,17702.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2032,18942.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2033,20357.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S),2034,21982.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2019,47.6,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2020,47.2,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2021,46.2,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2022,44.3,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2023,45.7,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2024,47.2,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2025,44.6,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2026,44.1,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2027,43.6,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2028,43.7,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2029,44.1,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2030,44.5,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2031,45.3,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2032,46.2,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2033,47.5,percent,2026 Vol 1,Table 1,3
+2026,Operational Component (PE and G&S): % of Total Expenditure,2034,48.9,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2019,-0.1,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2020,7.7,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2021,1.5,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2022,16.4,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2023,3.9,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2024,4.1,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2025,8.1,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2026,7.8,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2027,2.9,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2028,5.3,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2029,5.8,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2030,6.2,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2031,6.6,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2032,7.0,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2033,7.5,percent,2026 Vol 1,Table 1,3
+2026,PE and GS Growth rate,2034,8.0,percent,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2018,5198.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2019,5424.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2020,5831.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2021,6094.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2022,6490.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2023,6934.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2024,7201.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2025,7801.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2026,8193.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2027,8577.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2028,9066.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2029,9634.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2030,10293.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2031,11060.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2032,11955.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2033,13005.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Compensation of Employees,2034,14242.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Teachers, police and health sector",2023,3616.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Teachers, police and health sector",2024,3890.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Teachers, police and health sector",2025,3968.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Teachers, police and health sector",2026,4213.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Teachers, police and health sector",2027,4477.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Teachers, police and health sector",2028,4791.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Teachers, police and health sector",2029,5174.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Teachers, police and health sector",2030,5639.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Teachers, police and health sector",2031,6203.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Teachers, police and health sector",2032,6886.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Teachers, police and health sector",2033,7712.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Teachers, police and health sector",2034,8715.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2019,65793.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2020,67701.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2021,68078.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2022,69320.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2023,70377.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2024,71702.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2025,74955.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2026,77204.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2027,79520.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2028,82701.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2029,86836.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2030,92046.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2031,98489.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2032,106368.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2033,115941.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of teachers,2034,127535.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2019,11844.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2020,12972.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2021,14252.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2022,16453.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2023,17164.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2024,17652.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2025,17784.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2026,18140.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2027,18684.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2028,19431.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2029,20403.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2030,21627.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2031,23141.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2032,24992.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2033,27241.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of health sector workers,2034,29966.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2019,7084.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2020,6828.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2021,6767.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2022,6288.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2023,6431.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2024,6349.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2025,6450.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2026,6750.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2027,7250.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2028,8170.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2029,9090.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2030,10010.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2031,10930.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2032,11850.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2033,12770.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Number of police,2034,13690.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2024,1520.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2025,1640.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2026,1719.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2027,1771.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2028,1877.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2029,1990.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2030,2109.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2031,2236.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2032,2370.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2033,2512.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Other core CoE (includes key PFM, NTRA and revenue collection agencies)",2034,2663.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-core CoE,2024,1791.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-core CoE,2025,2193.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-core CoE,2026,2261.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-core CoE,2027,2329.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-core CoE,2028,2399.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-core CoE,2029,2471.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-core CoE,2030,2545.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-core CoE,2031,2621.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-core CoE,2032,2700.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-core CoE,2033,2781.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Non-core CoE,2034,2864.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2018,3317.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2019,3080.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2020,3325.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2021,3202.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2022,4327.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2023,4303.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2024,4496.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2025,4842.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2026,5438.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2027,5454.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2028,5711.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2029,6007.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2030,6315.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2031,6641.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2032,6987.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2033,7352.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Goods and Services,2034,7740.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GTFS (1),2020,392.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GTFS (1),2021,339.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GTFS (1),2022,890.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GTFS (1),2023,764.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GTFS (1),2024,851.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GTFS (1),2025,860.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GTFS (1),2026,905.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GTFS (1),2027,941.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GTFS (1),2028,997.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GTFS (1),2029,1057.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GTFS (1),2030,1120.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GTFS (1),2031,1188.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GTFS (1),2032,1259.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GTFS (1),2033,1334.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GTFS (1),2034,1414.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,HELP and TESAS (1),2021,61.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,HELP and TESAS (1),2022,95.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,HELP and TESAS (1),2023,136.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,HELP and TESAS (1),2024,135.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,HELP and TESAS (1),2025,152.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,HELP and TESAS (1),2026,157.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,HELP and TESAS (1),2027,163.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,HELP and TESAS (1),2028,173.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,HELP and TESAS (1),2029,184.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,HELP and TESAS (1),2030,195.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,HELP and TESAS (1),2031,206.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,HELP and TESAS (1),2032,219.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,HELP and TESAS (1),2033,232.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,HELP and TESAS (1),2034,246.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Medical Supplies (1),2020,234.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Medical Supplies (1),2021,217.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Medical Supplies (1),2022,201.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Medical Supplies (1),2023,237.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Medical Supplies (1),2024,209.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Medical Supplies (1),2025,240.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Medical Supplies (1),2026,267.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Medical Supplies (1),2027,278.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Medical Supplies (1),2028,295.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Medical Supplies (1),2029,312.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Medical Supplies (1),2030,331.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Medical Supplies (1),2031,351.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Medical Supplies (1),2032,372.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Medical Supplies (1),2033,394.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Medical Supplies (1),2034,418.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Health functional grants,2024,113.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Health functional grants,2025,137.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Health functional grants,2026,154.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Health functional grants,2027,178.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Health functional grants,2028,180.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Health functional grants,2029,207.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Health functional grants,2030,232.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Health functional grants,2031,260.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Health functional grants,2032,291.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Health functional grants,2033,326.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Health functional grants,2034,365.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Public Health Commodities - includes vaccines (1),2024,33.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Public Health Commodities - includes vaccines (1),2025,56.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Public Health Commodities - includes vaccines (1),2026,85.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Public Health Commodities - includes vaccines (1),2027,88.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Public Health Commodities - includes vaccines (1),2028,94.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Public Health Commodities - includes vaccines (1),2029,99.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Public Health Commodities - includes vaccines (1),2030,105.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Public Health Commodities - includes vaccines (1),2031,111.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Public Health Commodities - includes vaccines (1),2032,118.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Public Health Commodities - includes vaccines (1),2033,125.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Public Health Commodities - includes vaccines (1),2034,133.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Rental (1),2022,281.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Rental (1),2023,455.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Rental (1),2024,349.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Rental (1),2025,342.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Rental (1),2026,350.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Rental (1),2027,364.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Rental (1),2028,386.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Rental (1),2029,409.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Rental (1),2030,434.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Rental (1),2031,460.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Rental (1),2032,487.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Rental (1),2033,517.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Rental (1),2034,548.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Utilities (1),2022,265.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Utilities (1),2023,223.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Utilities (1),2024,238.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Utilities (1),2025,225.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Utilities (1),2026,250.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Utilities (1),2027,260.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Utilities (1),2028,276.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Utilities (1),2029,292.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Utilities (1),2030,310.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Utilities (1),2031,328.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Utilities (1),2032,348.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Utilities (1),2033,369.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Utilities (1),2034,391.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Defence, Police & CIS (1)",2023,253.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Defence, Police & CIS (1)",2024,385.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Defence, Police & CIS (1)",2025,315.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Defence, Police & CIS (1)",2026,412.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Defence, Police & CIS (1)",2027,429.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Defence, Police & CIS (1)",2028,455.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Defence, Police & CIS (1)",2029,482.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Defence, Police & CIS (1)",2030,511.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Defence, Police & CIS (1)",2031,541.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Defence, Police & CIS (1)",2032,574.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Defence, Police & CIS (1)",2033,608.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,"Defence, Police & CIS (1)",2034,645.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Economic and Infrastructure Sector (1),2024,156.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Economic and Infrastructure Sector (1),2025,126.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Economic and Infrastructure Sector (1),2026,103.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Economic and Infrastructure Sector (1),2027,107.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Economic and Infrastructure Sector (1),2028,113.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Economic and Infrastructure Sector (1),2029,120.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Economic and Infrastructure Sector (1),2030,127.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Economic and Infrastructure Sector (1),2031,135.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Economic and Infrastructure Sector (1),2032,143.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Economic and Infrastructure Sector (1),2033,152.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Economic and Infrastructure Sector (1),2034,161.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Arrears,2023,209.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Arrears,2024,261.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Arrears,2025,300.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Arrears,2026,300.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Arrears,2027,300.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Arrears,2028,300.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Arrears,2029,300.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Arrears,2030,300.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Arrears,2031,300.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Arrears,2032,300.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Arrears,2033,300.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Arrears,2034,300.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Contingency Fund and PM/NEC decisions/Govt Ob.,2023,230.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Contingency Fund and PM/NEC decisions/Govt Ob.,2024,350.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Contingency Fund and PM/NEC decisions/Govt Ob.,2025,368.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Contingency Fund and PM/NEC decisions/Govt Ob.,2026,530.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Contingency Fund and PM/NEC decisions/Govt Ob.,2027,370.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Contingency Fund and PM/NEC decisions/Govt Ob.,2028,389.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Contingency Fund and PM/NEC decisions/Govt Ob.,2029,408.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Contingency Fund and PM/NEC decisions/Govt Ob.,2030,428.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Contingency Fund and PM/NEC decisions/Govt Ob.,2031,450.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Contingency Fund and PM/NEC decisions/Govt Ob.,2032,472.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Contingency Fund and PM/NEC decisions/Govt Ob.,2033,496.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Contingency Fund and PM/NEC decisions/Govt Ob.,2034,521.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2018,3317.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2019,2454.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2020,2709.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2021,3202.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2022,2595.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2023,1796.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2024,1598.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2025,1722.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2026,1925.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2027,1975.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2028,2054.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2029,2137.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2030,2222.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2031,2311.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2032,2403.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2033,2500.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Other G&S,2034,2600.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2018,52.8,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2019,47.6,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2020,47.2,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2021,46.2,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2022,44.3,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2023,45.7,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2024,47.2,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2025,44.6,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2026,44.1,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2027,43.6,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2028,43.7,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2029,44.1,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2030,44.5,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2031,45.3,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2032,46.2,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2033,47.5,percent,2026 Vol 1,Table 1,3
+2026,CoE and G&S % of Total Expenditure,2034,48.9,percent,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2018,1016.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2019,1114.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2020,1175.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2021,1279.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2022,1123.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2023,1350.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2024,1515.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2025,1848.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2026,2044.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2027,2367.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2028,2398.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2029,2755.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2030,3086.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2031,3456.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2032,3871.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2033,4336.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Transfers,2034,4856.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2018,504.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2019,501.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2020,588.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2021,558.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2022,445.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2023,523.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2024,535.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2025,706.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2026,770.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2027,891.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2028,903.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2029,1038.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2030,1162.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2031,1302.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2032,1458.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2033,1633.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Provincial Functional Grants,2034,1829.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2018,512.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2019,612.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2020,587.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2021,721.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2022,677.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2023,827.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2024,980.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2025,1142.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2026,1274.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2027,1475.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2028,1495.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2029,1718.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2030,1924.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2031,2155.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2032,2413.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2033,2703.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers,2034,3027.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2018,6.3,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2019,6.2,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2020,6.1,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2021,6.4,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2022,4.6,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2023,5.5,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2024,6.1,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2025,6.5,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2026,6.6,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2027,7.4,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2028,7.1,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2029,7.8,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2030,8.3,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2031,8.8,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2032,9.5,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2033,10.1,percent,2026 Vol 1,Table 1,3
+2026,GST & BMT Transfers: % of Total Expenditure,2034,10.8,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2018,1935.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2019,2147.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2020,2165.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2021,2255.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2022,2579.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2023,2770.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2024,2964.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2025,3523.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2026,3723.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2027,4048.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2028,4025.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2029,3822.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2030,3739.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2031,3319.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2032,2736.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2033,1965.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service),2034,994.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2018,12.0,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2019,12.0,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2020,11.2,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2021,11.2,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2022,10.6,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2023,11.3,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2024,12.0,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2025,12.4,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2026,12.0,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2027,12.6,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2028,11.9,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2029,10.8,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2030,10.0,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2031,8.5,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2032,6.7,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2033,4.6,percent,2026 Vol 1,Table 1,3
+2026,Interest Payment (Debt Service): % of Total Expenditure,2034,2.2,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2018,4668.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2019,6088.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2020,6901.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2021,7301.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2022,9872.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2023,9258.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2024,8581.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2025,10343.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2026,10866.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2027,11005.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2028,11768.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2029,12318.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2030,12893.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2031,13495.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2032,14126.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2033,14786.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component,2034,15479.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2018,28.9,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2019,34.1,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2020,35.6,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2021,36.3,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2022,40.5,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2023,37.6,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2024,34.7,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2025,36.5,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2026,35.1,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2027,34.2,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2028,34.8,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2029,34.7,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2030,34.5,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2031,34.5,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2032,34.5,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2033,34.5,percent,2026 Vol 1,Table 1,3
+2026,Capital Investment Component: % of Total Expenditure,2034,34.5,percent,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2018,2041.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2019,3001.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2020,3909.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2021,3946.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2022,6952.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2023,7066.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2024,6402.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2025,7617.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2026,7697.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2027,7774.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2028,8413.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2029,8833.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2030,9275.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2031,9739.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2032,10226.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2033,10737.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,GoPNG PIP+SIP,2034,11274.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2018,12.6,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2019,16.8,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2020,20.2,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2021,19.6,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2022,28.5,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2023,28.7,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2024,25.9,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2025,26.9,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2026,24.9,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2027,24.2,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2028,24.9,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2029,24.9,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2030,24.8,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2031,24.9,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2032,25.0,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2033,25.0,percent,2026 Vol 1,Table 1,3
+2026,PIP+SIP as share of Budget,2034,25.1,percent,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2018,792.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2019,1312.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2020,1568.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2021,1494.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2022,1448.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2023,1033.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2024,999.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2025,1226.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2026,1226.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2027,1238.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2028,1313.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2029,1391.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2030,1475.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2031,1563.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2032,1657.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2033,1756.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Concessional Loans,2034,1862.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2018,1836.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2019,1776.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2020,1425.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2021,1862.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2022,1472.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2023,1159.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2024,1180.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2025,1500.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2026,1943.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2027,1993.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2028,2043.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2029,2093.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2030,2143.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2031,2193.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2032,2243.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2033,2293.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Donor Support Grants,2034,2343.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Revenue retained by NTRA Agencies,2026,650.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Revenue retained by NTRA Agencies,2027,728.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Revenue retained by NTRA Agencies,2028,815.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Revenue retained by NTRA Agencies,2029,913.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Revenue retained by NTRA Agencies,2030,1023.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Revenue retained by NTRA Agencies,2031,1146.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Revenue retained by NTRA Agencies,2032,1283.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Revenue retained by NTRA Agencies,2033,1437.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Revenue retained by NTRA Agencies,2034,1609.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2018,-2048.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2019,-4172.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2020,-7305.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2021,-6270.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2022,-5852.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2023,-4805.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2024,-3930.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2025,-2949.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2026,-1608.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2027,13.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2028,1379.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2029,4704.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2030,6755.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2031,9371.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2032,12398.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2033,15610.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus),2034,19276.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2018,-2.6,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2019,-5.0,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2020,-8.9,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2021,-6.8,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2022,-5.3,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2023,-4.3,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2024,-3.2,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2025,-2.2,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2026,-1.1,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2027,0.0,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2028,0.8,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2029,2.5,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2030,3.4,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2031,4.2,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2032,5.2,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2033,6.0,percent,2026 Vol 1,Table 1,3
+2026,BUDGET BALANCE (Deficit to Surplus): % of GDP,2034,6.8,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2018,6.6,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2019,6.8,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2020,5.9,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2021,5.1,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2022,5.1,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2023,5.0,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2024,5.0,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2025,5.7,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2026,5.8,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2027,6.1,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2028,6.1,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2029,5.9,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2030,6.2,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2031,6.2,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2032,6.2,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2033,6.2,percent,2026 Vol 1,Table 1,3
+2026,Average Interest Cost,2034,6.2,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2018,29121.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2019,33667.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2020,40168.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2021,48173.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2022,53680.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2023,57944.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2024,61658.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2025,64608.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2026,66216.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2027,66202.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2028,64823.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2029,60119.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2030,53364.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2031,43993.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2032,31595.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2033,15985.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026),2034,-3291.0,kina_m_or_count,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2018,36.7,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2019,40.2,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2020,48.7,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2021,52.6,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2022,48.3,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2023,52.0,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2024,50.9,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2025,48.4,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2026,45.5,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2027,42.0,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2028,37.6,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2029,32.2,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2030,26.5,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2031,19.9,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2032,13.2,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2033,6.1,percent,2026 Vol 1,Table 1,3
+2026,Debt (peak in 2026): % of GDP (passed peak in 2023),2034,-1.2,percent,2026 Vol 1,Table 1,3
