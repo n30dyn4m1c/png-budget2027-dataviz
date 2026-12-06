@@ -1,0 +1,58 @@
+# CLAUDE.md
+
+## What this is
+An independent, open, checked dataset of PNG's National Budget, built only from PNG Treasury documents, plus an interactive scrollytelling site (Pudding-style) and a DevPolicy Blog post series that use it. Currently covers the 2027 Budget with the 2026 Budget as comparison baseline; backfill to ~2020 is planned. Audience: policy researchers, officials, donors, journalists, informed civil society.
+
+Live site: https://n30dyn4m1c.github.io/png-budget2027-dataviz/ (GitHub Pages, `main`, root).
+
+## Stack
+- Python 3.11+, matplotlib 3.11.2, pandas 3.0.5, numpy 2.5.3 (`requirements.txt`). Static post figures are matplotlib (not plotly, despite the original plan).
+- Site: plain HTML/CSS/JS, no build step. D3 v7.9.0 and d3-sankey 0.12.3 vendored in `site/vendor/`.
+- Font: Inter if installed, else DejaVu Sans.
+
+## Run / build / test / deploy
+```bash
+pip install -r requirements.txt
+python scripts/build_data.py          # source CSVs -> data/figures/*.csv (4 post figures)
+python scripts/check.py               # reconciliation checks -> data/checks.csv; exits non-zero on any FAIL
+python scripts/make_figures.py        # figures/*.png|svg (1000px, @2x, SVG)
+python scripts/build_detail.py        # drill-down CSVs, data/sankeymatic/*.txt, site/data.js|json
+python scripts/make_detail_figures.py # figures/detailed/
+python scripts/build_site_data.py     # site/explore.json, site/explore-data.js
+python -m http.server                 # preview at http://localhost:8000
+```
+- `check.py` is the test suite (287 checks: ok / noted / FAIL). Run it after any data change.
+- `scripts/extract_tables.py` needs `pdftotext` copies of Budget volumes in `raw/` (gitignored). Its CSVs are committed.
+- Deploy = merge to `main`; Pages serves root. No CI.
+
+## Structure
+- `index.html` site: guess opener -> 4 scrollies (whole budget, 13-yr plan, per person, capital) -> "Explore it yourself" tabs (revenue, spending, projects, provinces, debt, plan) -> data/method.
+- `site/story.js` scrollies, guess, tabs, Save image (PNG 2x / SVG). `site/explore.js` chart kit + explorer chapters. `site/site.js` flow diagrams. `site/site.css`.
+- `data/source/` values typed from Budget volumes (doc, table, page columns). `data/figures/` what each figure draws. `data/sankeymatic/` SankeyMATIC text. `data/checks.csv`, `data/sources.csv`.
+- `scripts/common.py` paths, palette, chart style, source credit.
+- `figures/` post figures; `figures/detailed/` static drill-downs.
+
+## Conventions
+- Every number traces to a Treasury document, table and page. No Budget PDFs in repo (`*.pdf`, `raw/` gitignored).
+- Units: Vol 1 in kina millions; Vol 2/3 in thousands. Store in kina millions.
+- Use Vol 1 tables for revenue (Vol 2A Table 2A is stale). Use one vintage per figure; label vintage.
+- Interest = spending. Loan principal/refinancing (K21.8bn) is excluded from flows. Only one flow diagram in posts.
+- Colours fixed by meaning (see `scripts/common.py`): orange resource tax, blue other tax, red interest, aqua projects/assets, violet running costs, yellow provinces/transfers, green donor grants, grey other.
+- Site is Sankey/visual-first: no on-page tables; full tables as CSV downloads. All charts interactive with Save image.
+- Licences: code MIT, data/figures CC BY 4.0. Keep vendored D3 licences.
+
+## How I want you to work
+- I am not a budget/economics expert: proceed on your own analytical recommendations; don't ask me to choose technical options.
+- Strict 80/20: only the few highest-impact insights/charts. Don't add more Sankeys.
+- Don't repeat PwC/KPMG/Deloitte coverage (surplus K250m, debt-to-GDP 40%, Papua LNG, rollover, sector shares, interest-vs-health as headline).
+- Independent: never use, cross-check against, build on or position against ANU/DevPolicy's PNG budget database.
+- Writing voice: plain language, humble "the Budget documents show…", explain every term, credit Big4. See docs/REFERENCE.md.
+- Disclose AI use everywhere: "AI helped extract the tables; every figure is checked against Treasury's tables (287 checks)."
+- Never invent figures. New derived figures must be flagged for my spot-check (I check with Grok too).
+- Posts follow DevPolicy's style guide, not my 2020 Medium posts.
+
+## Docs
+- docs/STATUS.md: what's done, next, known problems. Read first.
+- docs/DECISIONS.md: decisions and what was rejected.
+- docs/ARCHITECTURE.md: data model, scripts, site components.
+- docs/REFERENCE.md: key figures, data quirks, DevPolicy rules, voice, disclosures.
