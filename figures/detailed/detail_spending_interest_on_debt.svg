@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-04T02:26:53.652423</dc:date>
+    <dc:date>2026-12-07T00:28:00.039918</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -35,7 +35,7 @@ C 173.2032 120.47037 173.2032 108.433333 305.856 108.433333
 L 305.856 251.055212 
 C 173.2032 251.055212 173.2032 263.092249 40.5504 263.092249 
 z
-" clip-path="url(#pfd78962001)" style="fill: #ec4647; opacity: 0.38"/>
+" clip-path="url(#p29bce57b52)" style="fill: #ec4647; opacity: 0.38"/>
    </g>
    <g id="patch_3">
     <path d="M 40.5504 263.092249 
@@ -43,7 +43,7 @@ C 173.2032 263.092249 173.2032 263.092249 305.856 263.092249
 L 305.856 357.888576 
 C 173.2032 357.888576 173.2032 357.888576 40.5504 357.888576 
 z
-" clip-path="url(#pfd78962001)" style="fill: #ec4647; opacity: 0.38"/>
+" clip-path="url(#p29bce57b52)" style="fill: #ec4647; opacity: 0.38"/>
    </g>
    <g id="patch_4">
     <path d="M 40.5504 357.888576 
@@ -51,7 +51,7 @@ C 173.2032 357.888576 173.2032 369.925613 305.856 369.925613
 L 305.856 371.766667 
 C 173.2032 371.766667 173.2032 359.72963 40.5504 359.72963 
 z
-" clip-path="url(#pfd78962001)" style="fill: #ec4647; opacity: 0.38"/>
+" clip-path="url(#p29bce57b52)" style="fill: #ec4647; opacity: 0.38"/>
    </g>
    <g id="patch_5">
     <path d="M 35.136 359.72963 
@@ -59,7 +59,7 @@ L 40.5504 359.72963
 L 40.5504 120.47037 
 L 35.136 120.47037 
 z
-" clip-path="url(#pfd78962001)" style="fill: #191919"/>
+" clip-path="url(#p29bce57b52)" style="fill: #191919"/>
    </g>
    <g id="patch_6">
     <path d="M 305.856 251.055212 
@@ -67,7 +67,7 @@ L 311.2704 251.055212
 L 311.2704 108.433333 
 L 305.856 108.433333 
 z
-" clip-path="url(#pfd78962001)" style="fill: #ec4647"/>
+" clip-path="url(#p29bce57b52)" style="fill: #ec4647"/>
    </g>
    <g id="patch_7">
     <path d="M 305.856 357.888576 
@@ -75,7 +75,7 @@ L 311.2704 357.888576
 L 311.2704 263.092249 
 L 305.856 263.092249 
 z
-" clip-path="url(#pfd78962001)" style="fill: #ec4647"/>
+" clip-path="url(#p29bce57b52)" style="fill: #ec4647"/>
    </g>
    <g id="patch_8">
     <path d="M 305.856 371.766667 
@@ -83,7 +83,7 @@ L 311.2704 371.766667
 L 311.2704 369.925613 
 L 305.856 369.925613 
 z
-" clip-path="url(#pfd78962001)" style="fill: #ec4647"/>
+" clip-path="url(#p29bce57b52)" style="fill: #ec4647"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; fill: #191919" transform="translate(35.136 102.798652)">Interest on debt</text>
@@ -109,11 +109,11 @@ z
    <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 405.838786)">Each agency's budget includes its share of government, donor and loan-funded projects.</text>
    <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 421.201796)">Loan repayments (K21,827.2m) are not shown.</text>
    <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 435.970868)">Source: PNG Treasury, 2027 National Budget, Volume 2A, Table 1; Volume 2D, vote 299.</text>
-   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 451.344628)">Analysis by the author with Claude (Anthropic). Data and code: github.com/n30dyn4m1c/png-budget2027-dataviz</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 451.344628)">AI helped extract the tables; every figure is checked against Treasury's tables (386 checks). Data and code: github.com/n30dyn4m1c/png-budget2027-dataviz</text>
   </g>
  </g>
  <defs>
-  <clipPath id="pfd78962001">
+  <clipPath id="p29bce57b52">
    <rect x="21.6" y="90" width="676.8" height="284.4"/>
   </clipPath>
  </defs>

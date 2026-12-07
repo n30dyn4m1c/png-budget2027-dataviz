@@ -318,7 +318,8 @@
   }
 
   // Let the explorer chapters (site/explore.js) reuse the drill-down.
-  window.KINA = { Explorer: Explorer, COLOR: COLOR, showTip: showTip, hideTip: hideTip, addLabel: addLabel, wrap: wrap };
+  window.KINA = { Explorer: Explorer, COLOR: COLOR, showTip: showTip, hideTip: hideTip, addLabel: addLabel, wrap: wrap,
+    charts: { whole: { set: setWholeStep } } };
 
   /* ---------------------------------------------------------------- boot */
   function redraw() { drawWhole(); explorers.forEach(function (e) { e.draw(); }); }

@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## What this is
-An independent, open, checked dataset of PNG's National Budget, built only from PNG Treasury documents, plus an interactive scrollytelling site (Pudding-style) and a DevPolicy Blog post series that use it. Currently covers the 2027 Budget with the 2026 Budget as comparison baseline; backfill to ~2020 is planned. Audience: policy researchers, officials, donors, journalists, informed civil society.
+An independent, open, checked dataset of PNG's National Budget, built only from PNG Treasury documents, plus an interactive discussion paper (the site, edition 2027.2, written to DevPolicy Discussion Paper standard) and a DevPolicy Blog post series that use it. Currently covers the 2027 Budget with the 2026 Budget as comparison baseline; backfill to ~2020 is planned. Audience: policy researchers, officials, donors, journalists, informed civil society.
 
 Live site: https://n30dyn4m1c.github.io/png-budget2027-dataviz/ (GitHub Pages, `main`, root).
 
@@ -19,15 +19,18 @@ python scripts/make_figures.py        # figures/*.png|svg (1000px, @2x, SVG)
 python scripts/build_detail.py        # drill-down CSVs, data/sankeymatic/*.txt, site/data.js|json
 python scripts/make_detail_figures.py # figures/detailed/
 python scripts/build_site_data.py     # site/explore.json, site/explore-data.js
+python scripts/build_paper_data.py    # paper analysis: data/figures/paper_*.csv, data/derived_figures.csv, site/paper.json|paper-data.js
+python scripts/check.py               # run again: also writes site/checks-data.js (counts shown on the site)
 python -m http.server                 # preview at http://localhost:8000
 ```
-- `check.py` is the test suite (287 checks: ok / noted / FAIL). Run it after any data change.
+- `check.py` is the test suite (386 checks: ok / noted / FAIL). Run it after any data change.
 - `scripts/extract_tables.py` needs `pdftotext` copies of Budget volumes in `raw/` (gitignored). Its CSVs are committed.
 - Deploy = merge to `main`; Pages serves root. No CI.
 
 ## Structure
-- `index.html` site: guess opener -> 4 scrollies (whole budget, 13-yr plan, per person, capital) -> "Explore it yourself" tabs (revenue, spending, projects, provinces, debt, plan) -> data/method.
-- `site/story.js` scrollies, guess, tabs, Save image (PNG 2x / SVG). `site/explore.js` chart kit + explorer chapters. `site/site.js` flow diagrams. `site/site.css`.
+- `index.html` interactive discussion paper: abstract, key findings (robustness-tagged), Sections 1-13 with Figures 1-14 (view buttons, "Show the numbers" tables), Section 14 explorer tabs (revenue, spending, projects, provinces, debt, plan), Appendices A-G (checks, quirks, derived-figure register, glossary, references, downloads, citation). Old anchors #whole #plan #person #capital kept.
+- `site/story.js` Figures 1/3/7/9 views, tabs, Save image (PNG 2x / SVG). `site/paper.js` new paper figures, tables, appendices, TOC. `site/explore.js` chart kit (`KINA.kit`) + explorer chapters. `site/site.js` flow diagrams. `site/site.css`.
+- `data/derived_figures.csv` register of every number the author derived (D01-D29, P01-P03): formula, inputs, sources, spot-check status. Cite as [[Dxx]] in paper text.
 - `data/source/` values typed from Budget volumes (doc, table, page columns). `data/figures/` what each figure draws. `data/sankeymatic/` SankeyMATIC text. `data/checks.csv`, `data/sources.csv`.
 - `scripts/common.py` paths, palette, chart style, source credit.
 - `figures/` post figures; `figures/detailed/` static drill-downs.
@@ -38,7 +41,7 @@ python -m http.server                 # preview at http://localhost:8000
 - Use Vol 1 tables for revenue (Vol 2A Table 2A is stale). Use one vintage per figure; label vintage.
 - Interest = spending. Loan principal/refinancing (K21.8bn) is excluded from flows. Only one flow diagram in posts.
 - Colours fixed by meaning (see `scripts/common.py`): orange resource tax, blue other tax, red interest, aqua projects/assets, violet running costs, yellow provinces/transfers, green donor grants, grey other.
-- Site is Sankey/visual-first: no on-page tables; full tables as CSV downloads. All charts interactive with Save image.
+- Site is visual-first: tables only collapsed under figures ("Show the numbers") and in appendices; full tables as CSV downloads. All charts interactive with Save image.
 - Licences: code MIT, data/figures CC BY 4.0. Keep vendored D3 licences.
 
 ## How I want you to work
@@ -47,8 +50,8 @@ python -m http.server                 # preview at http://localhost:8000
 - Don't repeat PwC/KPMG/Deloitte coverage (surplus K250m, debt-to-GDP 40%, Papua LNG, rollover, sector shares, interest-vs-health as headline).
 - Independent: never use, cross-check against, build on or position against ANU/DevPolicy's PNG budget database.
 - Writing voice: plain language, humble "the Budget documents show…", explain every term, credit Big4. See docs/REFERENCE.md.
-- Disclose AI use everywhere: "AI helped extract the tables; every figure is checked against Treasury's tables (287 checks)."
-- Never invent figures. New derived figures must be flagged for my spot-check (I check with Grok too).
+- Disclose AI use everywhere: "AI helped extract the tables; every figure is checked against Treasury's tables (386 checks)." The site reads the count from site/checks-data.js.
+- Never invent figures. New derived figures must be flagged for my spot-check (I check with Grok too): add them to the register in `scripts/build_paper_data.py` with status "new: awaiting author spot-check".
 - Posts follow DevPolicy's style guide, not my 2020 Medium posts.
 
 ## Docs

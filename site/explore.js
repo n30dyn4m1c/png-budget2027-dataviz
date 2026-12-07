@@ -609,6 +609,12 @@
     }
   }
 
+  // Let the discussion-paper figures (site/paper.js) reuse this chart kit.
+  if (window.KINA) {
+    window.KINA.kit = { lineChart: lineChart, columns: columns, legend: legend, toggle: toggle, kshort: kshort, km: km, esc: esc,
+      onResize: function (f) { redraws.push(f); } };
+  }
+
   [planExplorer, dividends, taxExpenditures, partners, economic, projects, provinces, debt].forEach(function (f) {
     try { f(); } catch (e) { if (window.console) console.error(e); }
   });

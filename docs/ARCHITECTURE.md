@@ -12,6 +12,9 @@ Treasury PDFs (not committed)
   -> build_detail.py    -> data/figures/detail_*.csv, data/sankeymatic/*.txt, site/data.json + site/data.js (window.BUDGET)
                         -> make_detail_figures.py -> figures/detailed/
   -> build_site_data.py -> site/explore.json + site/explore-data.js (window.EXPLORE)
+  -> build_paper_data.py -> data/figures/paper_*.csv (12), data/derived_figures.csv,
+                            site/paper.json + site/paper-data.js (window.PAPER)
+  -> check.py (again)   -> site/checks-data.js (window.CHECKS: total, ok, noted, failed, rows)
   -> index.html + site/*.js (D3) -> GitHub Pages (main, root)
 ```
 
@@ -43,7 +46,15 @@ Figure tables (`data/figures/`): fig1_budget_flows (source, target, value_kina_m
 `data/checks.csv`: check, computed, published, gap, tolerance, status (ok/noted/FAIL), published_in, note.
 `data/sources.csv`: id (2027-v1, 2027-v3a, 2026-v1, 2026-v3a, census-2024), year, document, tables_used, units, url, retrieved, note.
 
+`data/derived_figures.csv`: id (D01-D29 new, P01-P03 earlier), section, statement, value, unit, formula, inputs, sources, status. Built by `reg()` in `build_paper_data.py`. Text cites them as `<a class="d" href="#d-Dxx">`.
+Paper tables (`data/figures/paper_*`): revenue_vintages, plan_revision, balances, outturn_2025, per_person_alternatives, capital_definitions, interest_burden, interest_sensitivity, debt_ratios, gross_financing, provinces, tax_expenditure_benchmarks.
+
 ## Site
+- **Edition 2027.2 (discussion paper).** `index.html`: header metadata, side TOC (scrollspy), abstract, `#findings`, `#reading`, Sections `#s1`-`#s13` with figures `#fig-1`-`#fig-14` (each `.fig` has `.fig-title`, optional `.views[data-chart]` buttons with `data-view`/`data-note`, `figure.chart`, `.view-note`, notes, `.source`, `details` table, CSV link), `#explore` (Section 14), appendices `#app-a`-`#app-g` (`#checks-table`, `#checks-noted`, `#derived-table`, `#data`). Old anchors `#whole #plan #person #capital` kept as spans. Script order: d3, sankey, data.js, explore-data.js, paper-data.js, checks-data.js, site.js, explore.js, paper.js, story.js.
+- `site/paper.js`: figures 2, 4, 5, 6, 8, 10-14 (`bars()` SVG helper, `tableView()`), registers chart setters in `KINA.charts` (revision, balances, debtratios), fills `[data-count]` from CHECKS, appendix tables, TOC scrollspy, opens `<details>` before print.
+- `site/story.js`: `initViews()` drives every `.views` button group via `KINA.charts[name].set(view)`; Figures 1, 3, 7, 9 (former scrollies) are driven this way. Export title/source come from the `.fig`.
+- `site/explore.js` exposes `KINA.kit` (lineChart, columns, legend, toggle, kshort, km, esc, onResize) for paper.js.
+- Earlier edition (2027.1) below, for reference.
 - `index.html`: sections `#guess`, `#whole`, `#plan`, `#person`, `#capital`, `#explore` (tabs `explore-revenue|spending|projects|provinces|debt|plan`), `#data`, `#method`. Tabs deep-link via URL hash.
 - `site/data.js` -> `window.BUDGET` keys: whole, revenue, spending, partners, perPerson, plans, capital.
 - `site/explore-data.js` -> `window.EXPLORE` keys: plan, revenue_history, tax_expenditures, tax_expenditure_items, dividends, arrears, debt_stock, debt_financing, debt_risk, agencies, economic, pip, provinces, sector_funding.

@@ -1,0 +1,12 @@
+group,component,plan_2026_y2034,plan_2027_y2034,change_y2034,change_cum_2027_2034,effect_on_balance_y2034,effect_on_balance_cum
+revenue,Tax other than mining and petroleum,43033.0,35108.0,-7925.0,-30884.0,-7925.0,-30884.0
+revenue,Mining and petroleum tax,8739.0,8580.0,-159.0,5129.0,-159.0,5129.0
+revenue,"Mining, petroleum and gas dividends",4822.0,2799.0,-2023.0,-13011.0,-2023.0,-13011.0
+revenue,Agency revenue and other non-tax,5258.0,4197.0,-1061.0,-5571.0,-1061.0,-5571.0
+revenue,Donor grants,2343.0,2343.0,0.0,0.0,0.0,0.0
+expenditure,"Wages, goods and services",21982.0,22365.0,383.0,2495.0,-383.0,-2495.0
+expenditure,Transfers to provinces,4856.0,4149.0,-707.0,-2153.0,707.0,2153.0
+expenditure,Interest,994.0,2479.0,1485.0,728.0,-1485.0,-728.0
+expenditure,Capital investment (PIP),15479.0,20206.0,4727.0,10032.0,-4727.0,-10032.0
+expenditure,Agencies spending revenue they keep,1609.0,1452.0,-157.0,-763.0,157.0,763.0
+expenditure,Tax-debt swap and rounding (in total only),0.0,0.0,0.0,788.4,0.0,-788.4

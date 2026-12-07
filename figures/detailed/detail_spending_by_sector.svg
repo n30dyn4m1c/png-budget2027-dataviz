@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-04T02:26:51.794211</dc:date>
+    <dc:date>2026-12-07T00:27:57.970311</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -35,7 +35,7 @@ C 173.2032 143.844444 173.2032 107.733333 305.856 107.733333
 L 305.856 159.367672 
 C 173.2032 159.367672 173.2032 195.478783 40.5504 195.478783 
 z
-" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2; opacity: 0.38"/>
+" clip-path="url(#p7a07cf2bb6)" style="fill: #6a4ce2; opacity: 0.38"/>
    </g>
    <g id="patch_3">
     <path d="M 40.5504 195.478783 
@@ -43,7 +43,7 @@ C 173.2032 195.478783 173.2032 171.404709 305.856 171.404709
 L 305.856 205.166229 
 C 173.2032 205.166229 173.2032 229.240303 40.5504 229.240303 
 z
-" clip-path="url(#p5bb06febd0)" style="fill: #f2a600; opacity: 0.38"/>
+" clip-path="url(#p7a07cf2bb6)" style="fill: #f2a600; opacity: 0.38"/>
    </g>
    <g id="patch_4">
     <path d="M 40.5504 229.240303 
@@ -51,7 +51,7 @@ C 173.2032 229.240303 173.2032 217.203266 305.856 217.203266
 L 305.856 250.360442 
 C 173.2032 250.360442 173.2032 262.397479 40.5504 262.397479 
 z
-" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2; opacity: 0.38"/>
+" clip-path="url(#p7a07cf2bb6)" style="fill: #6a4ce2; opacity: 0.38"/>
    </g>
    <g id="patch_5">
     <path d="M 40.5504 262.397479 
@@ -59,7 +59,7 @@ C 173.2032 262.397479 173.2032 262.397479 305.856 262.397479
 L 305.856 285.770121 
 C 173.2032 285.770121 173.2032 285.770121 40.5504 285.770121 
 z
-" clip-path="url(#p5bb06febd0)" style="fill: #ec4647; opacity: 0.38"/>
+" clip-path="url(#p7a07cf2bb6)" style="fill: #ec4647; opacity: 0.38"/>
    </g>
    <g id="patch_6">
     <path d="M 40.5504 285.770121 
@@ -67,7 +67,7 @@ C 173.2032 285.770121 173.2032 297.807158 305.856 297.807158
 L 305.856 315.578376 
 C 173.2032 315.578376 173.2032 303.541339 40.5504 303.541339 
 z
-" clip-path="url(#p5bb06febd0)" style="fill: #00b894; opacity: 0.38"/>
+" clip-path="url(#p7a07cf2bb6)" style="fill: #00b894; opacity: 0.38"/>
    </g>
    <g id="patch_7">
     <path d="M 40.5504 303.541339 
@@ -75,7 +75,7 @@ C 173.2032 303.541339 173.2032 327.615413 305.856 327.615413
 L 305.856 342.225942 
 C 173.2032 342.225942 173.2032 318.151868 40.5504 318.151868 
 z
-" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2; opacity: 0.38"/>
+" clip-path="url(#p7a07cf2bb6)" style="fill: #6a4ce2; opacity: 0.38"/>
    </g>
    <g id="patch_8">
     <path d="M 40.5504 318.151868 
@@ -83,7 +83,7 @@ C 173.2032 318.151868 173.2032 354.262979 305.856 354.262979
 L 305.856 361.066667 
 C 173.2032 361.066667 173.2032 324.955556 40.5504 324.955556 
 z
-" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2; opacity: 0.38"/>
+" clip-path="url(#p7a07cf2bb6)" style="fill: #6a4ce2; opacity: 0.38"/>
    </g>
    <g id="patch_9">
     <path d="M 35.136 324.955556 
@@ -91,7 +91,7 @@ L 40.5504 324.955556
 L 40.5504 143.844444 
 L 35.136 143.844444 
 z
-" clip-path="url(#p5bb06febd0)" style="fill: #191919"/>
+" clip-path="url(#p7a07cf2bb6)" style="fill: #191919"/>
    </g>
    <g id="patch_10">
     <path d="M 305.856 159.367672 
@@ -99,7 +99,7 @@ L 311.2704 159.367672
 L 311.2704 107.733333 
 L 305.856 107.733333 
 z
-" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2"/>
+" clip-path="url(#p7a07cf2bb6)" style="fill: #6a4ce2"/>
    </g>
    <g id="patch_11">
     <path d="M 305.856 205.166229 
@@ -107,7 +107,7 @@ L 311.2704 205.166229
 L 311.2704 171.404709 
 L 305.856 171.404709 
 z
-" clip-path="url(#p5bb06febd0)" style="fill: #f2a600"/>
+" clip-path="url(#p7a07cf2bb6)" style="fill: #f2a600"/>
    </g>
    <g id="patch_12">
     <path d="M 305.856 250.360442 
@@ -115,7 +115,7 @@ L 311.2704 250.360442
 L 311.2704 217.203266 
 L 305.856 217.203266 
 z
-" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2"/>
+" clip-path="url(#p7a07cf2bb6)" style="fill: #6a4ce2"/>
    </g>
    <g id="patch_13">
     <path d="M 305.856 285.770121 
@@ -123,7 +123,7 @@ L 311.2704 285.770121
 L 311.2704 262.397479 
 L 305.856 262.397479 
 z
-" clip-path="url(#p5bb06febd0)" style="fill: #ec4647"/>
+" clip-path="url(#p7a07cf2bb6)" style="fill: #ec4647"/>
    </g>
    <g id="patch_14">
     <path d="M 305.856 315.578376 
@@ -131,7 +131,7 @@ L 311.2704 315.578376
 L 311.2704 297.807158 
 L 305.856 297.807158 
 z
-" clip-path="url(#p5bb06febd0)" style="fill: #00b894"/>
+" clip-path="url(#p7a07cf2bb6)" style="fill: #00b894"/>
    </g>
    <g id="patch_15">
     <path d="M 305.856 342.225942 
@@ -139,7 +139,7 @@ L 311.2704 342.225942
 L 311.2704 327.615413 
 L 305.856 327.615413 
 z
-" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2"/>
+" clip-path="url(#p7a07cf2bb6)" style="fill: #6a4ce2"/>
    </g>
    <g id="patch_16">
     <path d="M 305.856 361.066667 
@@ -147,7 +147,7 @@ L 311.2704 361.066667
 L 311.2704 354.262979 
 L 305.856 354.262979 
 z
-" clip-path="url(#p5bb06febd0)" style="fill: #6a4ce2"/>
+" clip-path="url(#p7a07cf2bb6)" style="fill: #6a4ce2"/>
    </g>
    <g id="text_1">
     <text style="font-weight: 700; font-size: 10px; font-family: 'Inter'; fill: #191919" transform="translate(35.136 126.292726)">Total spending (excl. loan repayments)</text>
@@ -186,11 +186,11 @@ z
    <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 406.012802)">left out; interest is shown as its own branch. Sectors follow Volume 2A, which counts teacher salaries under Provinces and</text>
    <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 421.168202)">excludes GST passed to provinces and agencies' own revenue (K2,130.9m together), so totals differ from Volume 1.</text>
    <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 435.970868)">Source: PNG Treasury, 2027 National Budget, Volume 2A, Table 1; Volume 2D, vote 299.</text>
-   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 451.344628)">Analysis by the author with Claude (Anthropic). Data and code: github.com/n30dyn4m1c/png-budget2027-dataviz</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 451.344628)">AI helped extract the tables; every figure is checked against Treasury's tables (386 checks). Data and code: github.com/n30dyn4m1c/png-budget2027-dataviz</text>
   </g>
  </g>
  <defs>
-  <clipPath id="p5bb06febd0">
+  <clipPath id="p7a07cf2bb6">
    <rect x="21.6" y="90" width="676.8" height="273.6"/>
   </clipPath>
  </defs>

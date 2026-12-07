@@ -1,0 +1,6 @@
+measure,spending_kina_m,population,kina_per_person,source,kind
+"Headline: all 2027 spending, census population",33123.2,10185363,3252,Vol 1 Table 7; 2024 census,headline
+Excluding interest on debt,29120.2,10185363,2859,Vol 1 Table 7,definition
+"Core cash budget: excluding in-kind donor grants, the tax-debt swap and agencies' retained revenue",29689.3,10185363,2915,Vol 1 Table 7,definition
+"All spending, population grown 2% a year for 3 years",33123.2,10808789,3064,assumption,population
+"All spending, population grown 3% a year for 3 years",33123.2,11129821,2976,assumption,population
