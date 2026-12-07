@@ -1,162 +1,597 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Following the kina: PNG's 2027 National Budget</title>
-<meta name="description" content="Interactive flow diagrams of Papua New Guinea's 2027 National Budget: where the money comes from, where it goes, and how Treasury's long-term plan has changed. Open data and code.">
+<title>Following the kina: an open, checked reading of Papua New Guinea's 2027 National Budget</title>
+<meta name="description" content="An interactive discussion paper on Papua New Guinea's 2027 National Budget: revenue, the 13-year fiscal plan, 2025 outcomes, spending per person, the capital budget, debt, provinces and tax expenditures. Every number is traced to a Treasury table and reconciled by automated checks. Open data and code.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Following the kina: an open, checked reading of PNG's 2027 National Budget">
+<meta property="og:description" content="What Treasury's own tables show about revenue, the long-term plan, debt and the provinces. Open data, every number traced and checked.">
+<meta property="og:url" content="https://n30dyn4m1c.github.io/png-budget2027-dataviz/">
+<meta property="og:image" content="https://n30dyn4m1c.github.io/png-budget2027-dataviz/figures/post1_fig1_budget_flows@2x.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="citation_title" content="Following the kina: an open, checked reading of Papua New Guinea's 2027 National Budget">
+<meta name="citation_publication_date" content="2026/12/07">
 <link rel="stylesheet" href="site/site.css">
 </head>
 <body>
-<header class="hero">
-  <p class="kicker">Papua New Guinea · 2027 National Budget</p>
-  <h1>Following the kina</h1>
-  <p class="dek">The government plans to collect K33.4 billion in 2027 and spend K33.1 billion. Where does it come from, where does it go, and what do Treasury's own plans say about the years after?</p>
-  <p class="byline">Analysis by the author with Claude (Anthropic) · All numbers from PNG Treasury's Budget documents · <a href="#method">How this was made</a></p>
-  <p class="scroll-cue" aria-hidden="true">Scroll ↓</p>
+
+<header class="paper-head">
+  <p class="kicker">Discussion paper · Interactive edition · Papua New Guinea 2027 National Budget</p>
+  <h1>Following the kina: an open, checked reading of Papua New Guinea's 2027 National Budget</h1>
+  <p class="subtitle">What Treasury's own tables show about revenue, the long-term fiscal plan, budget outcomes, spending, debt and the provinces, with every number traced to its source table and every calculation open to checking.</p>
+  <dl class="meta">
+    <div><dt>Author</dt><dd>Independent researcher (byline to be confirmed)</dd></div>
+    <div><dt>Version</dt><dd>2027.2 review draft, 7 December 2026 (<a href="#app-g">history</a>)</dd></div>
+    <div><dt>Sources</dt><dd>PNG Treasury, 2026 and 2027 National Budgets; NSO, 2024 Census (<a href="#app-e">references</a>)</dd></div>
+    <div><dt>Verification</dt><dd><span data-count="total">386</span> automated checks: <span data-count="ok">378</span> pass, <span data-count="noted">8</span> record gaps in Treasury's own tables, <span data-count="failed">0</span> fail (<a href="#app-a">Appendix A</a>)</dd></div>
+    <div><dt>AI use</dt><dd>AI helped extract the tables; every figure is checked against Treasury's tables (<span data-count="total">386</span> checks). <a href="#app-g">Disclosure</a></dd></div>
+    <div><dt>Licence</dt><dd>Text, data and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code MIT</dd></div>
+  </dl>
 </header>
-<nav class="toc" aria-label="Contents">
-  <a href="#guess">Start</a><a href="#whole">The whole budget</a><a href="#plan">The plan</a><a href="#person">Per person</a><a href="#capital">Projects</a><a href="#explore">Explore it yourself</a><a href="#method">Method</a>
+
+<div class="paper-wrap">
+<nav class="side-toc" aria-label="Contents">
+  <details open>
+    <summary>Contents</summary>
+    <div class="toc-lists">
+    <p>Paper</p>
+    <ol>
+      <li><a href="#abstract">Abstract and key findings</a></li>
+      <li><a href="#s1">1 Introduction and questions</a></li>
+      <li><a href="#s2">2 Background</a></li>
+      <li><a href="#s3">3 Data and approach</a></li>
+      <li><a href="#s4">4 Revenue</a></li>
+      <li><a href="#s5">5 The plan, a year apart</a></li>
+      <li><a href="#s6">6 Budget meets outcome: 2025</a></li>
+      <li><a href="#s7">7 What the spending buys</a></li>
+      <li><a href="#s8">8 The capital budget</a></li>
+      <li><a href="#s9">9 Debt</a></li>
+      <li><a href="#s10">10 Provinces and tax breaks</a></li>
+      <li><a href="#s11">11 Presentational choices</a></li>
+      <li><a href="#s12">12 Limitations</a></li>
+      <li><a href="#s13">13 Conclusions</a></li>
+      <li><a href="#explore">14 Data explorer</a></li>
+    </ol>
+    <p>Appendices</p>
+    <ol>
+      <li><a href="#app-a">A Data, methods, checks</a></li>
+      <li><a href="#app-b">B Data quirks</a></li>
+      <li><a href="#app-c">C Derived figures</a></li>
+      <li><a href="#app-d">D Glossary</a></li>
+      <li><a href="#app-e">E References</a></li>
+      <li><a href="#data">F Downloads</a></li>
+      <li><a href="#app-g">G Version, citation, disclosure</a></li>
+    </ol>
+    <div class="tools">
+      <a href="#" onclick="window.print();return false;">Print or save as PDF</a><br>
+      <a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz/issues">Report an error</a><br>
+      <a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz">Data and code</a>
+    </div>
+    </div>
+  </details>
 </nav>
 
-<main>
+<main class="paper">
 
-<section class="prose" id="guess">
-  <h2>First, a guess</h2>
-  <p>Of every K100 the government plans to spend in 2027, how much do you think goes on <strong>interest on its debt</strong>?</p>
-  <div class="guess-ui">
-    <label for="guess-input" class="visually-hidden">Your guess, in kina out of every K100</label>
-    <input id="guess-input" type="range" min="0" max="30" step="1" value="5">
-    <output for="guess-input">K5</output>
-    <button type="button">Show me</button>
+<!-- ============================================================ FRONT MATTER -->
+<section id="abstract">
+  <div class="abstract">
+    <h2>Abstract</h2>
+    <p>Papua New Guinea's 2027 National Budget plans revenue and grants of K33.4 billion, spending of K33.1 billion and a surplus of K250 million, the first planned surplus since 2010. This paper reads the Budget through Treasury's own tables, typed into open data and reconciled by <span data-count="total">386</span> automated checks, and asks six questions about revenue, the long-term fiscal plan, budget outcomes, what spending buys, debt and the provinces.</p>
+    <p>Four results stand out. First, the 2027 revenue estimate is 44% above the 2025 outcome, and mining and petroleum revenue supplies 29% of it. Second, between the 2026 and 2027 Budgets Treasury's 13-year plan lost K16.9 billion of surplus in 2034: two-thirds through lower revenue, which reflects a lower assumed tax ratio rather than a smaller economy, and one-third through higher capital and interest spending. Third, beneath the headline surplus the Budget runs a non-resource primary deficit of about 4.6% of non-resource GDP, which the new plan keeps near 3% to 2034. Fourth, in 2025, the latest year with outcomes, spending adjusted to a revenue shortfall mainly by cutting capital investment and provincial function grants, while wages were paid in full.</p>
+    <p>The paper also shows that two common readings depend on presentation. The fall in the asset-building share of the "capital" budget (from 49% to 40%) largely disappears on a broader definition of capital. And interest takes a smaller share of revenue in 2027 than in 2018, although it has doubled in kina. All data, code and checks are open; every figure the author derived is numbered and listed with its formula.</p>
   </div>
-  <div class="guess-chart chart nosave"></div>
-  <p class="guess-result" hidden></p>
-  <noscript><p>The answer: about K12 of every K100, more than health gets (about K10).</p></noscript>
+
+  <h2 id="findings" style="margin-top:2rem">Key findings</h2>
+  <p class="small">Each finding links to its section, figure and data. The robustness label says how much the finding depends on choices of definition or on a single year, not whether the arithmetic is right: all of it is checked.</p>
+  <ol class="findings">
+    <li>
+      <p><strong>The 2027 revenue estimate rests on a large jump, and on resources.</strong> Treasury expects K33.4 billion, 44% more than the K23.2 billion collected in 2025 <a class="d" href="#d-D04" title="Author's calculation D04: formula in Appendix C">D4</a>. Mining and petroleum tax and dividends supply K9.7 billion, or 29% <a class="d" href="#d-D01" title="Author's calculation D01: formula in Appendix C">D1</a> <a class="d" href="#d-D02" title="Author's calculation D02: formula in Appendix C">D2</a>. Tax from the rest of the economy is projected to grow in line with the non-resource economy; most of the jump is mining and petroleum tax, which more than doubles. <span class="robust high">Robustness: high</span></p>
+      <p class="links"><a href="#s4">Section 4</a> · <a href="#fig-2">Figure 2</a> · <a href="data/figures/paper_revenue_vintages.csv">data</a></p>
+    </li>
+    <li>
+      <p><strong>Treasury's long-term plan was rewritten in a year.</strong> The surplus planned for 2034 fell from K19.3 billion to K2.4 billion <a class="d" href="#d-D06" title="Author's calculation D06: formula in Appendix C">D6</a>. Two-thirds of the change (K11.2 billion) is lower revenue, mostly K7.9 billion less tax from outside mining and petroleum, although projected 2034 GDP is almost unchanged: the plan now assumes that tax collects a smaller share of the economy <a class="d" href="#d-D27" title="Author's calculation D27: formula in Appendix C">D27</a>. One-third (K5.7 billion) is higher spending, mostly on capital and interest <a class="d" href="#d-D07" title="Author's calculation D07: formula in Appendix C">D7</a>. Over 2027 to 2034, higher mining and petroleum tax (+K5.1 billion) is more than offset by lower resource dividends (−K13.0 billion) <a class="d" href="#d-D09" title="Author's calculation D09: formula in Appendix C">D9</a>. <span class="robust high">Robustness: high</span></p>
+      <p class="links"><a href="#s5">Section 5</a> · <a href="#fig-3">Figure 3</a> · <a href="#fig-4">Figure 4</a> · <a href="data/figures/paper_plan_revision.csv">data</a></p>
+    </li>
+    <li>
+      <p><strong>A surplus on top, a deficit underneath.</strong> Before interest, the 2027 Budget has a primary surplus of K4.3 billion (2.4% of GDP) <a class="d" href="#d-D11" title="Author's calculation D11: formula in Appendix C">D11</a>. Without mining and petroleum revenue it has a non-resource primary deficit of K5.4 billion, 4.6% of non-resource GDP <a class="d" href="#d-D12" title="Author's calculation D12: formula in Appendix C">D12</a>. The 2027 plan keeps that deficit near 3% to 2034; last year's plan had it turning to surplus by 2031. <span class="robust medium">Robustness: medium (depends on what counts as resource revenue)</span></p>
+      <p class="links"><a href="#s5-3">Section 5.3</a> · <a href="#fig-5">Figure 5</a> · <a href="data/figures/paper_balances.csv">data</a></p>
+    </li>
+    <li>
+      <p><strong>When revenue fell short in 2025, capital and the provinces took the cut.</strong> Revenue came in 8.6% below the estimate printed a year earlier, and spending 7.9% below. Capital investment absorbed 79% of the spending shortfall <a class="d" href="#d-D15" title="Author's calculation D15: formula in Appendix C">D15</a>; provincial function grants were half paid; wages were paid in full. <span class="robust medium">Robustness: medium (one year, compared with a late-year estimate)</span></p>
+      <p class="links"><a href="#s6">Section 6</a> · <a href="#fig-6">Figure 6</a> · <a href="data/figures/paper_outturn_2025.csv">data</a></p>
+    </li>
+    <li>
+      <p><strong>About half of the "capital" budget is recurrent-type spending, and its reported fall in asset-building is mostly a matter of classification.</strong> In both 2026 and 2027, about 47% of the K10.7 billion Public Investment Program goes on goods, services, current transfers and wages. The share classed as capital formation fell from 48.8% to 40.3%, but capital transfers rose from K470 million to K1,349 million; counting both, the asset-related share is 53.2% and 52.9% <a class="d" href="#d-D17" title="Author's calculation D17: formula in Appendix C">D17</a>. <span class="robust high">Robustness: high for the 47%</span> <span class="robust low">low for the fall</span></p>
+      <p class="links"><a href="#s8">Section 8</a> · <a href="#fig-9">Figure 9</a> · <a href="#fig-10">Figure 10</a> · <a href="data/figures/paper_capital_definitions.csv">data</a></p>
+    </li>
+    <li>
+      <p><strong>Debt is lighter in interest than often implied, but heavier in refinancing and in assumptions.</strong> Interest takes 12.0% of revenue, less than in 2018 (13.7%) or at the 2020 peak (17.9%) <a class="d" href="#d-D18" title="Author's calculation D18: formula in Appendix C">D18</a>. But debt is 60% of non-resource GDP <a class="d" href="#d-D19" title="Author's calculation D19: formula in Appendix C">D19</a>; new borrowing in 2027 is 12.4% of GDP, three-quarters of it Treasury bills <a class="d" href="#d-D21" title="Author's calculation D21: formula in Appendix C">D21</a>; and the projected decline assumes falling interest costs and no exchange-rate losses, which in 2019 to 2025 added a net K4.1 billion to debt <a class="d" href="#d-D13" title="Author's calculation D13: formula in Appendix C">D13</a> <a class="d" href="#d-D22" title="Author's calculation D22: formula in Appendix C">D22</a>. <span class="robust medium">Robustness: medium</span></p>
+      <p class="links"><a href="#s9">Section 9</a> · <a href="#fig-11">Figure 11</a> · <a href="#fig-12">Figure 12</a> · <a href="data/figures/paper_debt_ratios.csv">data</a></p>
+    </li>
+  </ol>
+
+  <h2 id="reading" style="margin-top:2.2rem">How to read this paper</h2>
+  <ul>
+    <li><strong>In five minutes:</strong> the abstract and key findings above. Each links to its evidence.</li>
+    <li><strong>In an hour:</strong> Sections 1 to 13. Each opens with an "In brief" box. Figures have <em>views</em> (buttons under the chart) and a <em>Show the numbers</em> table; every figure can be saved as an image with its source.</li>
+    <li><strong>As a reference:</strong> the <a href="#explore">data explorer</a> (every agency, project, tax break, province and debt instrument), the appendices (data lineage, every check, Treasury's inconsistencies, every derived figure with its formula) and the <a href="#data">CSV downloads</a>.</li>
+  </ul>
+  <p class="small"><strong>Conventions.</strong> <span class="src">(V1 T11)</span> means 2027 Budget, Volume 1, Table 11; Budgets other than 2027 are named, for example <span class="src">(2026 V1 T1)</span>. Values are in kina (K), nominal, and as budgeted rather than spent unless called an outcome. A small grey reference such as <a class="d" href="#d-D12" title="Author's calculation D12: formula in Appendix C">D12</a> marks a figure the author calculated from Treasury's tables; <a href="#app-c">Appendix C</a> gives its formula and inputs. Figures without a D reference are printed by Treasury, or are simple sums of printed lines.</p>
+  <div class="callout">
+    <p><strong>Changes from the earlier edition.</strong> This edition replaces the scrollytelling site of 6 December 2026. Two of its statements are revised here: "less than half the capital budget builds assets, down from 49%" now reports the definitional caveat in <a href="#s8-3">Section 8.3</a>; and "the plan now leans more on resource revenue" holds for 2027 but not for 2034 (<a href="#s5-2">Section 5.2</a>). The guessing game has been removed.</p>
+  </div>
 </section>
 
-<section class="prose">
-  <p>To see why, it helps to look at the whole budget at once. Every kina coming in is on the left; every kina going out is on the right. The width of each band is its size.</p>
+<!-- ============================================================ 1 -->
+<section id="s1">
+  <h2><span class="n">1</span>Introduction and research questions</h2>
+  <p class="lead">Papua New Guinea's National Budget is published as a set of PDF volumes running to well over a thousand pages. The documents are detailed and, on the whole, internally consistent. But they are hard to use as data. Related numbers sit in different volumes, in different units (Volume 1 reports millions of kina, Volumes 2 and 3 thousands), and at different vintages. Some tables are out of date by the time they are printed. Comparing one Budget with the next, or a plan with what happened, means retyping tables by hand.</p>
+  <p>Commentaries by PwC, KPMG and Deloitte summarise each Budget's headlines quickly and well, and this paper does not repeat them: it credits them where it touches the same ground. Its contribution is different. It reads the 2027 Budget as data, lines it up against the 2026 Budget, and asks what Treasury's own tables show when they are combined: a plan compared with the previous year's plan, an estimate compared with the outcome, one table checked against another, and a headline number compared with what it would be under another reasonable definition.</p>
+  <p>The paper is written for people who use PNG's public finances in their work: officials in Treasury, Finance and the National Planning department, parliamentarians and their staff, development partners, researchers and students of Pacific public finance, journalists and civil society. It assumes some familiarity with budgets but explains each term on first use, and collects them in a <a href="#app-d">glossary</a>.</p>
+  <h3 id="s1-1"><span class="n">1.1</span>Research questions</h3>
+  <ol class="rq">
+    <li><strong>Revenue.</strong> Where does the 2027 money come from, how much depends on mining and petroleum, and how does the 2027 estimate compare with recent outcomes? (<a href="#s4">Section 4</a>)</li>
+    <li><strong>The plan.</strong> How did Treasury's 13-year fiscal plan change between the 2026 and 2027 Budgets, and which components account for the change? (<a href="#s5">Section 5</a>)</li>
+    <li><strong>Outcomes.</strong> When the budget met reality in 2025, which lines adjusted? (<a href="#s6">Section 6</a>)</li>
+    <li><strong>Spending.</strong> What does the 2027 spending buy, by type, by sector and per person, and how sensitive are those measures to definitions? What share of the "capital" budget creates assets? (<a href="#s7">Sections 7</a> and <a href="#s8">8</a>)</li>
+    <li><strong>Debt.</strong> How heavy is the debt on different measures, and what does its projected decline assume? (<a href="#s9">Section 9</a>)</li>
+    <li><strong>Distribution.</strong> How are grants shared across provinces, and how much revenue is given up through tax breaks? (<a href="#s10">Section 10</a>)</li>
+  </ol>
+  <h3><span class="n">1.2</span>Contribution and scope</h3>
+  <p>The paper makes three contributions. The first is an open, reusable dataset: the main tables of the 2026 and 2027 Budgets in CSV files, each number tied to its table and page, reconciled by automated checks that also record where Treasury's own tables disagree. The second is a set of cross-vintage comparisons that a single Budget cannot show. The third is a systematic test of presentational choices: where the answer depends on how a number is defined, the paper shows the alternatives side by side and says which conclusions survive.</p>
+  <p>The paper does not forecast, does not judge whether spending is good value, and does not assess policy choices. It uses no data from outside Treasury's Budget documents and the National Statistical Office's 2024 Census, so it makes no comparisons with other countries. It is independent: it was not commissioned and it does not draw on other budget databases. Where the documents do not explain something, the paper says so rather than guessing.</p>
+  <p>Sections 2 and 3 set out the background and the method. Sections 4 to 10 present the analysis. Section 11 evaluates the presentational choices, Section 12 sets out limitations, and Section 13 concludes. Section 14 is the interactive data explorer, and the appendices document data, checks, quirks and every derived figure.</p>
 </section>
 
-<section class="scrolly" id="whole">
-  <div class="scrolly-graphic">
-    <figure class="chart" id="whole-chart" aria-describedby="whole-caption">
+<!-- ============================================================ 2 -->
+<section id="s2">
+  <h2><span class="n">2</span>Background: the Budget, its documents and recent fiscal history</h2>
+  <div class="inbrief"><p>In brief</p><ul>
+    <li>The Budget has two presentations: a fiscal one (Volume 1, K33.1 billion of spending) and an appropriation one (Volume 2A, K52.8 billion, which includes repaying loan principal). This paper uses the fiscal one.</li>
+    <li>Deficits have narrowed every year since 2020 (8.9% of GDP); 2027 plans a surplus of 0.1% of GDP.</li>
+  </ul></div>
+  <h3 id="s2-1"><span class="n">2.1</span>The documents</h3>
+  <p>The National Budget is presented to Parliament each November for the following year. This paper uses four of its volumes. <strong>Volume 1</strong>, <em>Economic and Development Policies</em>, holds the fiscal tables: the 13-year fiscal plan <span class="src">(V1 T1)</span>, revenue <span class="src">(V1 T6, T10–T16)</span>, expenditure <span class="src">(V1 T7)</span>, spending by sector <span class="src">(V1 T22)</span>, tax expenditures <span class="src">(V1 T26–T29)</span>, debt <span class="src">(V1 T33–T36)</span>, dividends <span class="src">(V1 T40)</span> and grants to provinces <span class="src">(V1 Appendix 1)</span>. <strong>Volume 2A</strong> sets out spending by agency (Table 1) and by economic item (Table 2), and <strong>Volume 2D</strong> details vote 299, Public Debt Charges. <strong>Volumes 3A and 3B</strong> list the Public Investment Program project by project.</p>
+  <p>Each Budget also reprints earlier years. The 2027 Budget shows outcomes to 2025, figures for 2026 and the 2027 Budget itself. This is what makes cross-vintage comparison possible, but it also creates seams: the "2026" column of the 2027 Budget's Table 1 reprints the original 2026 Budget, not the Supplementary Budget passed during 2026. Debt at the end of 2026, for example, is K66.2 billion in <span class="src">(V1 T1)</span> and K70.1 billion in <span class="src">(V1 T8)</span> and <span class="src">(V1 T33)</span>. The paper never computes growth rates across that seam.</p>
+  <h3 id="s2-2"><span class="n">2.2</span>Two presentations of one Budget</h3>
+  <p>Volume 1's fiscal tables show revenue and grants of K33,373.2 million, spending of K33,123.2 million and a surplus of K250.0 million <span class="src">(V1 T6–T8)</span>. Volume 2A's Table 1 totals K52,844.3 million. The difference is mainly vote 299, Public Debt Charges (K25,829.9 million), which includes K21,827.2 million of loan principal, most of it short-term Treasury bills that fall due and are replaced within the year <span class="src">(Vol 2D vote 299)</span>.</p>
+  <p>The two presentations answer different questions. The appropriation presentation shows what Parliament authorises to be paid out. The fiscal presentation follows the logic of the IMF's <em>Government Finance Statistics Manual</em> (IMF 2014): interest is an expense, because it is the cost of borrowing, while repaying principal is a financing transaction, because it reduces a debt rather than buying goods or services. This paper uses the fiscal presentation throughout and evaluates the choice in <a href="#s11">Section 11</a>.</p>
+  <h3 id="s2-3"><span class="n">2.3</span>Recent fiscal history</h3>
+  <p>The 2027 Budget's Table 1 tells the story of the past decade in a few lines. The deficit widened from 2.6% of GDP in 2018 to 8.9% in 2020, the year of COVID-19, and has narrowed every year since: 6.8% in 2021, 5.3%, 4.3%, 3.3% and 2.1% in 2025. The 2026 Budget planned 1.1%, and 2027 plans a surplus of 0.1% of GDP <span class="src">(V1 T1)</span>. PwC and KPMG note that this is the first planned surplus since 2010, and Deloitte compares the timing with the PNG LNG construction years.</p>
+  <p>Debt rose from K29.1 billion (36.7% of GDP) in 2018 to K68.5 billion (50.2%) at the end of 2025, and is planned at K69.8 billion (40.0%) at the end of 2027 <span class="src">(V1 T1, T33)</span>. Revenue fell to 14.7% of GDP in 2020 and is planned at 19.1% in 2027 <span class="src">(V1 T1)</span>. National elections are due in 2027, so almost all of the 13-year plan will be carried out, or revised, by governments not yet formed.</p>
+  <h3 id="s2-4"><span class="n">2.4</span>The 2027 Budget at a glance</h3>
+  <p>Figure 1 shows the whole Budget as a flow: every kina of revenue on the left, every kina of spending on the right, with band widths proportional to value. It is the only flow (Sankey) diagram in the paper's argument; the explorer in Section 14 has more.</p>
+  <span id="whole"></span>
+  <div class="fig" id="fig-1">
+    <p class="fig-title"><span class="fig-no">Figure 1.</span>The 2027 Budget in one picture: revenue and grants to spending and surplus</p>
+    <p class="fig-sub">Kina millions, 2027 Budget. Interest is spending; repaying loan principal is not.</p>
+    <div class="views" data-chart="whole" hidden>
+      <button type="button" data-view="all" aria-pressed="true" data-note="K33.4 billion of revenue and grants on the left flows to K33.1 billion of spending and a K250 million surplus on the right.">All flows</button>
+      <button type="button" data-view="resource_tax" data-note="<strong>Mining and petroleum tax, K8.2 billion,</strong> is the largest single source, about one kina in four. Last year's plan expected K4.9 billion for 2027.">Mining and petroleum tax</button>
+      <button type="button" data-view="interest" data-note="<strong>Interest, K4.0 billion,</strong> is 12.1% of spending. Repaying the loans themselves (K21.8 billion, mostly Treasury bills rolled over) is financing and is not shown.">Interest</button>
+      <button type="button" data-view="projects" data-note="<strong>Projects, K10.7 billion,</strong> paid for by government, donor grants and loans. Section 8 shows what they buy.">Projects</button>
+      <button type="button" data-view="ink" data-note="<strong>The K250 million surplus</strong> is the thin black band at the bottom right: less than 1% of revenue.">Surplus</button>
+    </div>
+    <figure class="chart" id="whole-chart">
       <img src="figures/post1_fig1_budget_flows.png" alt="Flow diagram of the 2027 Budget: K33.4 billion of revenue on the left flows through the total to spending on the right, with a K250 million surplus as a thin line.">
     </figure>
-  </div>
-  <div class="scrolly-steps">
-    <div class="step" data-step="all">
-      <h2>The whole budget on one page</h2>
-      <p>On the left is every kina the government expects to receive in 2027. On the right is where it is planned to go. The width of each band shows its size.</p>
-    </div>
-    <div class="step" data-step="resource_tax">
-      <p><strong>Mining and petroleum tax is the biggest single source:</strong> K8.2 billion, about one kina in every four. In last year's Budget, Treasury expected K4.9 billion from it in 2027.</p>
-    </div>
-    <div class="step" data-step="interest">
-      <p><strong>Interest on the government's debt costs K4.0 billion.</strong> That is more than the whole health budget (K3.4 billion in Treasury's sector table).</p>
-    </div>
-    <div class="step" data-step="projects">
-      <p><strong>K10.7 billion goes to projects,</strong> paid for by the government, donors and loans. This is often called the "capital" budget. <a href="#capital">Less than half of it builds assets.</a></p>
-    </div>
-    <div class="step" data-step="ink">
-      <p><strong>The K250 million surplus is the thin black line</strong> at the bottom right. It is the first planned surplus in years, and it is small next to the flows around it.</p>
-    </div>
-    <div class="step" data-step="note">
-      <p class="small">What is left out: repaying the loans themselves (about K21.8 billion in 2027, mostly short-term Treasury bills rolled over) is borrowing and repaying, not spending. Loan-funded projects count as spending; the loans that pay for them do not count as income. The K785 million tax swap is counted on both sides.</p>
-      <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 6, 7, 11 and 13 to 16.</p>
-    </div>
+    <p class="view-note" aria-live="polite"></p>
+    <p class="notes">Notes: Loan-funded projects count as spending; the loans that pay for them are not income. The K785.0 million tax-debt swap is counted in both revenue and spending, as Treasury presents it; so are K1,993.0 million of donor grants, 99% of them given in kind. Alternatives are evaluated in <a href="#s11">Section 11</a>.</p>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 6, 7, 11 and 13 to 16.</p>
+    <p class="fig-links"><a href="#fig-1">Link to this figure</a><a href="data/figures/fig1_budget_flows.csv">Data (CSV)</a><a href="data/sankeymatic/post1_fig1_whole_budget.txt">SankeyMATIC file</a></p>
   </div>
 </section>
 
-<section class="prose">
-  <p>The 2027 Budget shows a small surplus for the first time in years. But a big part of the 2027 money comes from one place: tax on mining and petroleum. Each Budget also prints Treasury's plan for the next eight years, so we can compare this year's plan with last year's.</p>
+<!-- ============================================================ 3 -->
+<section id="s3">
+  <h2><span class="n">3</span>Data and approach</h2>
+  <div class="inbrief"><p>In brief</p><ul>
+    <li>24 source tables from the 2026 and 2027 Budgets and the 2024 Census, each row tied to its table and page; <span data-count="total">386</span> checks reconcile them with Treasury's printed totals.</li>
+    <li>The analysis is descriptive and accounting-based: shares, exact decompositions, comparisons between vintages, and sensitivity tests. Every figure the author calculated is numbered and listed.</li>
+  </ul></div>
+  <h3 id="s3-1"><span class="n">3.1</span>Data</h3>
+  <p>The dataset holds 24 source tables typed or extracted from the 2026 and 2027 Budget volumes and the 2024 Census. Every row records the document, table and page it came from. Coverage includes every revenue line <span class="src">(V1 T6, T10–T16)</span>, every one of 178 agencies with figures from 2025 to 2030 <span class="src">(Vol 2A T1)</span>, every one of 514 project lines in the Public Investment Program <span class="src">(Vol 3A, 3B)</span>, all 68 lines of the 13-year plan in both Budgets <span class="src">(V1 T1; 2026 V1 T1)</span>, the debt tables <span class="src">(V1 T33–T36)</span>, 30 tax-expenditure items <span class="src">(V1 T29)</span> and grants to 22 provinces <span class="src">(V1 Appendix 1)</span>. Population figures are the final counts of the 2024 Census (NSO 2025). Values are stored in kina millions. <a href="#app-a">Appendix A</a> describes the lineage from PDF to chart.</p>
+  <h3 id="s3-2"><span class="n">3.2</span>Verification</h3>
+  <p>A script runs <span data-count="total">386</span> checks every time the data are rebuilt. They confirm that parts add up to the totals Treasury prints, that the same number agrees across tables, that each year of the 13-year plan satisfies revenue minus spending equals the balance, that the components of Table 1 add up to its totals, and that the paper's own decompositions are exact. A check that fails stops the build. A check that shows a gap in Treasury's own tables is recorded as "noted" with an explanation; there are <span data-count="noted">8</span>. Where tables disagree, the text says which one is used. All checks are listed and searchable in <a href="#app-a">Appendix A</a>.</p>
+  <h3 id="s3-3"><span class="n">3.3</span>Derived figures</h3>
+  <p>A figure Treasury prints is quoted with its table. A figure the author calculated from Treasury's numbers (a share, a ratio, a difference between vintages, a sensitivity) is a <em>derived figure</em>. Each has an identifier (D1 to D29), a formula and its inputs in <a href="#app-c">Appendix C</a> and in <a href="data/derived_figures.csv">derived_figures.csv</a>. New derived figures are marked as awaiting the author's independent spot-check until that check is done.</p>
+  <h3 id="s3-4"><span class="n">3.4</span>Methods</h3>
+  <p>The analysis uses five simple tools, chosen because every step can be checked by hand.</p>
+  <ul>
+    <li><strong>Exact decomposition.</strong> Treasury's Table 1 builds total revenue from five lines and total spending from five lines (the paper checks this identity for every year of both Budgets). A change between two plans can therefore be split exactly into the contribution of each line, with no residual other than the one-off tax-debt swap.</li>
+    <li><strong>Vintage comparison.</strong> The same year as seen in two Budgets: a projection against a later projection (<a href="#s5">Section 5</a>), or an estimate against the outcome (<a href="#s6">Section 6</a>). The second is similar in spirit to the budget reliability indicators of the PEFA framework (PEFA Secretariat 2016), which compare outturns with the original budget; here the comparison is with the estimate printed late in the year, because the original 2025 Budget is not yet in the dataset.</li>
+    <li><strong>Underlying balances.</strong> The primary balance (before interest) and the non-resource primary balance (before interest, without resource revenue), standard measures for resource-rich countries (IMF 2012; Baunsgaard and others 2012).</li>
+    <li><strong>Alternative denominators.</strong> Debt and revenue relative to total GDP, to non-resource GDP and to revenue; spending per person under several definitions.</li>
+    <li><strong>Sensitivity tests.</strong> First-round effects of holding the interest rate at its 2027 level, of a fall in the kina, and of population growth since the census. These are illustrations, not forecasts.</li>
+  </ul>
+  <h3 id="s3-5"><span class="n">3.5</span>Two definitions used throughout</h3>
+  <p><strong>Resource revenue</strong> means mining and petroleum tax <span class="src">(V1 T11)</span> plus mining, petroleum and gas dividends <span class="src">(V1 T15)</span>. This is narrow: it leaves out royalties passed to provinces and landowners, and the income tax and GST paid by people and firms working in or supplying the resource sector. It therefore understates how much the Budget depends on resources. <strong>Non-resource GDP</strong> is Treasury's own series in <span class="src">(V1 T1)</span>.</p>
 </section>
 
-<section class="scrolly" id="plan" data-story="plan">
-  <div class="scrolly-graphic">
-    <figure class="chart" aria-describedby="plan-src"><div id="plan-story"><img src="figures/post1_fig2_fiscal_plans.png" alt="Tax and debt in the 2026 and 2027 Budgets' 13-year plans."></div></figure>
+<!-- ============================================================ 4 -->
+<section id="s4">
+  <h2><span class="n">4</span>Revenue: where the money comes from</h2>
+  <div class="inbrief"><p>In brief</p><ul>
+    <li>Revenue and grants of K33.4 billion: K28.0 billion of tax, K3.4 billion of other revenue and K2.0 billion of donor grants, almost all given in kind.</li>
+    <li>Resource revenue is 28.9% of the total <a class="d" href="#d-D02" title="Author's calculation D02: formula in Appendix C">D2</a>, down from 32.3% in the 2026 Supplementary Budget <a class="d" href="#d-D03" title="Author's calculation D03: formula in Appendix C">D3</a>: higher mining and petroleum tax, lower dividends.</li>
+    <li>The 2027 estimate is 43.6% above the 2025 outcome <a class="d" href="#d-D04" title="Author's calculation D04: formula in Appendix C">D4</a>. Tax from outside mining and petroleum grows in line with the non-resource economy; mining and petroleum tax more than doubles.</li>
+  </ul></div>
+  <h3 id="s4-1"><span class="n">4.1</span>Composition</h3>
+  <p>The 2027 Budget expects K33,373.2 million of revenue and grants: K27,984.0 million of tax, K3,396.2 million of other (non-tax) revenue and K1,993.0 million of donor grants <span class="src">(V1 T6)</span>. The five largest lines are mining and petroleum tax (K8,153.1 million), personal income tax (K5,994.7 million), company tax (K4,570.0 million), GST net of refunds (K4,542.5 million, after K1,214.1 million of refunds) and excise duty (K1,634.1 million) <span class="src">(V1 T11, T13)</span>.</p>
+  <p>Donor grants deserve a note. Only K24.1 million of the K1,993.0 million arrives as cash; the rest is given in kind, as projects that development partners manage and pay for directly <span class="src">(V1 T16)</span>. Treasury records the same amount as revenue and as spending, so in-kind grants raise both totals without changing the balance. <a href="#s11">Section 11</a> shows what the Budget looks like without them.</p>
+  <h3 id="s4-2"><span class="n">4.2</span>Dependence on resources</h3>
+  <p>Mining and petroleum tax and mining, petroleum and gas dividends together supply K9,653.1 million in 2027 <a class="d" href="#d-D01" title="Author's calculation D01: formula in Appendix C">D1</a>, or 28.9% of revenue and grants <a class="d" href="#d-D02" title="Author's calculation D02: formula in Appendix C">D2</a>. Figure 2 shows how that share has moved across four vintages of the same tables: 21.7% in the 2025 outcome, 26.3% in the 2026 Budget, 32.3% in the 2026 Supplementary Budget and 28.9% in 2027 <a class="d" href="#d-D03" title="Author's calculation D03: formula in Appendix C">D3</a>.</p>
+  <p>Two things stand out. First, the jump in mining and petroleum tax happened during 2026, not in 2027: the 2026 Budget expected K4,850.0 million, the Supplementary Budget K7,905.1 million, and 2027 assumes K8,153.1 million, slightly more again <span class="src">(V1 T11)</span>. Second, dividends moved the other way. Mining, petroleum and gas dividends were budgeted at K2,850.0 million for 2026, revised to K1,988.8 million, and are K1,500.0 million for 2027 <span class="src">(V1 T15)</span>. Treasury's dividend table shows why caution is warranted: of K3,000.0 million of dividends budgeted from state holding companies in 2026, the revised estimate is K2,139.3 million and K743.7 million had been received by October; Kumul Petroleum Holdings was budgeted to pay K2,000.0 million and had paid K400.0 million <span class="src">(V1 T40)</span>. The 2027 Budget leans more on tax from resource companies and less on dividends from state-owned ones.</p>
+  <div class="fig" id="fig-2">
+    <p class="fig-title"><span class="fig-no">Figure 2.</span>Revenue and grants by source, four vintages</p>
+    <p class="fig-sub">Kina millions. The label above each column gives the total and the resource share (mining and petroleum tax plus resource dividends).</p>
+    <figure class="chart" id="fig2-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/figures/paper_revenue_vintages.csv">Download the data</a>.</p></figure>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 10, 11, 15 and 16. Author's calculation of shares <a class="d" href="#d-D03" title="Author's calculation D03: formula in Appendix C">D3</a>.</p>
+    <details><summary>Show the numbers</summary><div id="fig2-table"></div></details>
+    <p class="fig-links"><a href="#fig-2">Link to this figure</a><a href="data/figures/paper_revenue_vintages.csv">Data (CSV)</a></p>
   </div>
-  <div class="scrolly-steps">
-    <div class="step" data-step="tax">
-      <h2>Treasury's plan, a year apart</h2>
-      <p>In this year's plan, tax from <strong class="c-resource">mining and petroleum</strong> jumps in 2027 and then levels off. <strong class="c-blue">All other tax</strong> keeps climbing to 2034.</p>
+  <h3 id="s4-3"><span class="n">4.3</span>The size of the step up</h3>
+  <p>The 2027 estimate is 43.6% above the K23,234.5 million collected in 2025 <a class="d" href="#d-D04" title="Author's calculation D04: formula in Appendix C">D4</a>; tax revenue is 40.6% higher. Treasury's estimate of nominal GDP grows 27.9% over the same two years <a class="d" href="#d-D05" title="Author's calculation D05: formula in Appendix C">D5</a>. Decomposing the increase shows where the risk sits. Tax from outside mining and petroleum rises 23.8% over 2025 to 2027, almost exactly in line with Treasury's projection of the non-resource economy (23.4%) <a class="d" href="#d-D04" title="Author's calculation D04: formula in Appendix C">D4</a>. Mining and petroleum tax rises 2.1 times. That line also drove the revision to the economy itself: the 2027 Budget puts 2027 resource GDP at K57.7 billion, against K44.7 billion in the 2026 Budget's plan <span class="src">(V1 T1; 2026 V1 T1)</span>.</p>
+  <p>The forecast risk is therefore concentrated in a single line that depends on world prices and on a handful of projects' production schedules, both outside the government's control. Section 6 shows that in 2025, revenue came in at 91.4% of the estimate printed only a year earlier <a class="d" href="#d-D14" title="Author's calculation D14: formula in Appendix C">D14</a>. The documents do not set out a range for the revenue forecast, so this paper cannot say how wide the risk is, only where it lies.</p>
+  <p>On Treasury's own measures, tax is 16.0% of GDP in 2027 and total revenue 19.1% <span class="src">(V1 T1)</span>.</p>
+</section>
+
+<!-- ============================================================ 5 -->
+<section id="s5">
+  <h2><span class="n">5</span>The 13-year plan, a year apart</h2>
+  <div class="inbrief"><p>In brief</p><ul>
+    <li>The 2034 surplus in Treasury's plan fell from K19.3 billion to K2.4 billion in one Budget <a class="d" href="#d-D06" title="Author's calculation D06: formula in Appendix C">D6</a>. Lower revenue explains two-thirds, higher spending one-third <a class="d" href="#d-D07" title="Author's calculation D07: formula in Appendix C">D7</a>.</li>
+    <li>The lower revenue is not a smaller economy: 2034 GDP is almost unchanged, but tax is assumed to collect a smaller share of it <a class="d" href="#d-D27" title="Author's calculation D27: formula in Appendix C">D27</a>.</li>
+    <li>Beneath the surplus is a non-resource primary deficit of 4.6% of non-resource GDP in 2027 <a class="d" href="#d-D12" title="Author's calculation D12: formula in Appendix C">D12</a>.</li>
+  </ul></div>
+  <h3 id="s5-1"><span class="n">5.1</span>What Table 1 is</h3>
+  <p>Table 1 of each Budget's Volume 1 is Treasury's 13-year fiscal plan: 68 lines covering GDP, revenue, spending, the balance, debt, staff numbers and selected spending items, from 2018 to 2034. Years to 2025 are outcomes; later years are the Budget and projections. Because each Budget prints a new Table 1, the 2026 and 2027 versions can be compared line by line. Figure 3 shows the lines that changed most; any of the 68 can be compared in the <a href="#explore-plan" data-open="explore-plan">explorer</a>.</p>
+  <span id="plan"></span>
+  <div class="fig" id="fig-3">
+    <p class="fig-title"><span class="fig-no">Figure 3.</span>Tax and debt in Treasury's 13-year plan: the 2026 Budget against the 2027 Budget</p>
+    <p class="fig-sub">Kina. Solid lines: 2027 Budget plan; dashed: 2026 Budget plan. Shaded: plan years.</p>
+    <div class="views" data-chart="plan" hidden>
+      <button type="button" data-view="tax" data-note="In the 2027 plan, mining and petroleum tax jumps in 2027 and then levels off, while all other tax keeps rising to 2034.">This year's plan</button>
+      <button type="button" data-view="mpt" data-note="A year ago Treasury expected <strong>K4.9 billion</strong> of mining and petroleum tax in 2027; it now expects <strong>K8.2 billion</strong>.">Mining and petroleum tax revised</button>
+      <button type="button" data-view="other" aria-pressed="true" data-note="All other tax now grows more slowly: <strong>K35.1 billion</strong> in 2034 against <strong>K43.0 billion</strong> in last year's plan, K7.9 billion less in a single year.">Other tax revised</button>
+      <button type="button" data-view="debt" data-note="Last year's plan had debt fully repaid by 2034 (it printed −K3.3 billion, which is the arithmetic of its surpluses, since gross debt cannot be negative). This year's plan has <strong>K56.0 billion</strong> owed.">Debt</button>
     </div>
-    <div class="step" data-step="mpt">
-      <p>A year ago, Treasury expected only <strong>K4.9 billion</strong> from mining and petroleum in 2027 (dashed line). This year it expects <strong>K8.2 billion</strong>. The 2027 windfall is new.</p>
+    <figure class="chart" id="plan-chart"><div id="plan-story"><img src="figures/post1_fig2_fiscal_plans.png" alt="Tax and debt in the 2026 and 2027 Budgets' 13-year plans."></div></figure>
+    <p class="view-note" aria-live="polite"></p>
+    <p class="source">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 1, Table 1. Years to 2025 are outcomes; 2026 is the 2026 Budget as reprinted in each Table 1.</p>
+    <p class="fig-links"><a href="#fig-3">Link to this figure</a><a href="data/figures/fig2_fiscal_plans.csv">Data (CSV)</a><a href="data/source/fiscal_plan_full.csv">All 68 lines (CSV)</a></p>
+  </div>
+  <h3 id="s5-2"><span class="n">5.2</span>Why the 2034 surplus shrank</h3>
+  <p>The 2026 Budget's plan had surpluses rising every year to K19,276 million in 2034, 6.8% of GDP. The 2027 Budget's plan has a surplus of K2,377 million in 2034, 0.8% of GDP <span class="src">(V1 T1; 2026 V1 T1)</span>: K16,899 million less <a class="d" href="#d-D06" title="Author's calculation D06: formula in Appendix C">D6</a>. Because Table 1's revenue and spending totals are exact sums of their parts, the change can be split exactly (Figure 4).</p>
+  <p>On the revenue side, which accounts for K11,168 million, two-thirds of the change, the largest item is tax from outside mining and petroleum: K7,925 million less in 2034. Resource dividends are K2,023 million lower, agency and other non-tax revenue K1,061 million lower, and mining and petroleum tax K159 million lower. On the spending side, which accounts for K5,730 million, capital investment is K4,727 million higher and interest K1,485 million higher, partly offset by lower transfers to provinces <a class="d" href="#d-D07" title="Author's calculation D07: formula in Appendix C">D7</a>.</p>
+  <p>The lower revenue does not come from a smaller economy. Projected 2034 GDP is only 1.0% lower in the new plan. What changed is the assumed tax ratio: tax from outside mining and petroleum falls from 19.6% to 15.9% of non-resource GDP in 2034, and Treasury's printed tax-to-GDP ratio for 2034 from 18.3% to 15.6% <a class="d" href="#d-D27" title="Author's calculation D27: formula in Appendix C">D27</a>. The documents do not say why. Plausible readings include more cautious assumptions after years in which revenue fell short of budget, the cost of tax measures, or a different view of how fast the tax base grows with the economy. The paper cannot distinguish them.</p>
+  <p>Summing over every plan year from 2027 to 2034 tells the same story more strongly. The new plan has K55.5 billion less in cumulative surpluses: K44.3 billion less revenue and K11.1 billion more spending <a class="d" href="#d-D08" title="Author's calculation D08: formula in Appendix C">D8</a>. And it qualifies a common reading of the 2027 Budget. Mining and petroleum tax is higher in the new plan, by K5.1 billion over the eight years, but resource dividends are lower by K13.0 billion, so resource revenue as a whole is lower <a class="d" href="#d-D09" title="Author's calculation D09: formula in Appendix C">D9</a>. By 2034 the resource share of revenue is about 21% in both plans <a class="d" href="#d-D10" title="Author's calculation D10: formula in Appendix C">D10</a>. The new plan leans more on resources in 2027, not in the long run.</p>
+  <div class="fig" id="fig-4">
+    <p class="fig-title"><span class="fig-no">Figure 4.</span>What changed the planned balance: each component's effect, 2027 plan against 2026 plan</p>
+    <p class="fig-sub">Kina billions. Bars to the left worsen the balance (lower revenue or higher spending); to the right, improve it.</p>
+    <div class="views" data-chart="revision" hidden>
+      <button type="button" data-view="y2034" aria-pressed="true" data-note="In 2034 alone the planned surplus is <strong>K16.9 billion</strong> smaller: K11.2 billion from revenue, K5.7 billion from spending.">2034</button>
+      <button type="button" data-view="cum" data-note="Over all eight plan years the surpluses are <strong>K55.5 billion</strong> smaller in total. Higher mining and petroleum tax (+K5.1 billion) is outweighed by lower resource dividends (−K13.0 billion).">Sum of 2027 to 2034</button>
     </div>
-    <div class="step" data-step="other">
-      <p>But Treasury now expects all other tax to grow more slowly. By 2034 the new plan has <strong>K35.1 billion</strong>, against <strong>K43.0 billion</strong> in last year's plan: <strong>K7.9 billion less</strong> in a single year.</p>
+    <figure class="chart" id="fig4-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/figures/paper_plan_revision.csv">Download the data</a>.</p></figure>
+    <p class="view-note" aria-live="polite"></p>
+    <p class="notes">Notes: The components are Table 1's own lines and add exactly to its totals (checked for every year). Table 1's spending lines leave out the one-off K785.0 million tax-debt swap in 2027, which appears in the cumulative view as a separate row.</p>
+    <p class="source">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 1, Table 1. Author's decomposition <a class="d" href="#d-D06" title="Author's calculation D06: formula in Appendix C">D6</a> <a class="d" href="#d-D07" title="Author's calculation D07: formula in Appendix C">D7</a> <a class="d" href="#d-D08" title="Author's calculation D08: formula in Appendix C">D8</a> <a class="d" href="#d-D09" title="Author's calculation D09: formula in Appendix C">D9</a>.</p>
+    <details><summary>Show the numbers</summary><div id="fig4-table"></div></details>
+    <p class="fig-links"><a href="#fig-4">Link to this figure</a><a href="data/figures/paper_plan_revision.csv">Data (CSV)</a></p>
+  </div>
+  <h3 id="s5-3"><span class="n">5.3</span>Underlying balances</h3>
+  <p>The headline balance mixes three things: the cost of past borrowing (interest), volatile and exhaustible resource revenue, and everything else. Separating them is standard practice in analysing resource-rich countries (IMF 2012; Baunsgaard and others 2012).</p>
+  <p>The <strong>primary balance</strong>, the balance before interest, shows whether current revenue covers current non-interest spending. In 2027 it is a surplus of K4,253 million, 2.4% of GDP <a class="d" href="#d-D11" title="Author's calculation D11: formula in Appendix C">D11</a>, up from a small surplus in 2025 and a deficit of K5.1 billion in 2020 <span class="src">(V1 T1)</span>. The <strong>non-resource primary balance</strong> also takes out resource revenue. It shows how far spending other than interest relies on mining and petroleum. In 2027 it is a deficit of K5,400 million, 4.6% of non-resource GDP <a class="d" href="#d-D12" title="Author's calculation D12: formula in Appendix C">D12</a>.</p>
+  <p>Figure 5 shows how the two plans differ on these measures. The 2027 plan holds the overall surplus at about 0.8% of GDP every year from 2028 to 2034 <span class="src">(V1 T1)</span>, which looks like a target rather than a forecast; the primary surplus slowly narrows; and the non-resource primary deficit stays near 3% of non-resource GDP to 2034. The 2026 plan, by contrast, had the non-resource primary balance turning to surplus by 2031 and reaching about 3% of non-resource GDP in 2034 <a class="d" href="#d-D12" title="Author's calculation D12: formula in Appendix C">D12</a>. In other words, last year's plan envisaged a Budget that would eventually pay for all non-interest spending from non-resource revenue; this year's plan does not.</p>
+  <div class="fig" id="fig-5">
+    <p class="fig-title"><span class="fig-no">Figure 5.</span>Three balances in the two plans, 2018 to 2034</p>
+    <p class="fig-sub">Per cent of GDP (overall and primary) or of non-resource GDP (non-resource primary).</p>
+    <div class="views" data-chart="balances" hidden>
+      <button type="button" data-view="overall" data-note="The headline balance: deficits narrowing since 2020, then surpluses. The 2027 plan holds about 0.8% of GDP from 2028.">Overall balance</button>
+      <button type="button" data-view="primary" data-note="Before interest: a surplus since 2025, <strong>2.4% of GDP in 2027</strong>, narrowing slowly in the 2027 plan.">Primary balance</button>
+      <button type="button" data-view="nrpb" aria-pressed="true" data-note="Before interest and without resource revenue: a deficit of <strong>4.6% of non-resource GDP in 2027</strong>. The 2026 plan had it turning positive by 2031; the 2027 plan keeps it near −3%.">Non-resource primary balance</button>
     </div>
-    <div class="step" data-step="debt">
-      <p>That changes the path of the <strong class="c-red">debt</strong>. Last year's plan had it fully repaid by 2034. This year's plan still has <strong>K56.0 billion</strong> owed.</p>
-    </div>
-    <div class="step" data-step="end">
-      <p>The 2027 Budget says these are choices for the next government. You can <a href="#explore-plan" data-open="explore-plan">compare any line of the plan</a> further down.</p>
-      <p class="source" id="plan-src">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 1, Table 1. Years to 2025 are outcomes; 2026 is the latest Budget estimate. <a href="data/figures/fig2_fiscal_plans.csv">Download the data</a></p>
-    </div>
+    <figure class="chart" id="fig5-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/figures/paper_balances.csv">Download the data</a>.</p></figure>
+    <p class="view-note" aria-live="polite"></p>
+    <p class="notes">Notes: Resource revenue is mining and petroleum tax plus resource dividends, as printed in Table 1. Dividends are not printed for years before 2022, so the non-resource balance starts in 2022. Years to 2025 are outcomes.</p>
+    <p class="source">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 1, Table 1. Author's calculation <a class="d" href="#d-D11" title="Author's calculation D11: formula in Appendix C">D11</a> <a class="d" href="#d-D12" title="Author's calculation D12: formula in Appendix C">D12</a>.</p>
+    <details><summary>Show the numbers</summary><div id="fig5-table"></div></details>
+    <p class="fig-links"><a href="#fig-5">Link to this figure</a><a href="data/figures/paper_balances.csv">Data (CSV)</a></p>
   </div>
 </section>
 
-<section class="prose">
-  <p>Budgets are measured in billions, which are hard to picture. So let's bring it down to one person.</p>
+<!-- ============================================================ 6 -->
+<section id="s6">
+  <h2><span class="n">6</span>Budget meets outcome: 2025</h2>
+  <div class="inbrief"><p>In brief</p><ul>
+    <li>Revenue in 2025 came in at 91.4% of the estimate printed in the 2026 Budget, spending at 92.1% <a class="d" href="#d-D14" title="Author's calculation D14: formula in Appendix C">D14</a>; the deficit was on target.</li>
+    <li>Capital investment absorbed 79% of the spending shortfall; provincial function grants were half paid; wages were paid in full <a class="d" href="#d-D15" title="Author's calculation D15: formula in Appendix C">D15</a>.</li>
+  </ul></div>
+  <p>The 2026 Budget, presented in November 2025, printed an estimate for the whole of 2025. The 2027 Budget prints the outcome. Comparing the two shows how the Budget adjusted when revenue fell short in the last weeks of the year and in final accounting (Figure 6).</p>
+  <p>Revenue came in K2,173 million below the estimate, at 91.4%, and spending K2,242 million below, at 92.1% <a class="d" href="#d-D14" title="Author's calculation D14: formula in Appendix C">D14</a>. The deficit was K2,880.6 million against an estimated K2,949 million <span class="src">(V1 T1; 2026 V1 T1)</span>: the deficit target held because spending was cut by about as much as revenue fell short. On the revenue side, the largest shortfalls in proportion were agency and other non-tax revenue (55.9% of the estimate) and resource dividends (78.9%); tax, both from mining and petroleum and from the rest of the economy, came in at 93.9%.</p>
+  <p>The composition of the spending shortfall is the more informative result. Capital investment was K1,763 million below the estimate, 83.0% of it, accounting for 79% of the whole spending shortfall <a class="d" href="#d-D15" title="Author's calculation D15: formula in Appendix C">D15</a>. Government-funded projects came in at 80.5% and loan-funded projects at 78.9%. Provincial function grants, the grants that pay for health, education, roads and other services run by provincial governments, came in at K352 million against K706 million, 49.9%. By contrast, wages were 100.7% of the estimate, goods and services 98.2%, interest 96.6% and GST passed on to provinces 103.2%. Payments of arrears were 189.0% of the estimate (K567 million against K300 million), consistent with Treasury's arrears table, which reports K566.4 million spent from a revised appropriation of K600.4 million <span class="src">(V1 T23)</span>.</p>
+  <div class="fig" id="fig-6">
+    <p class="fig-title"><span class="fig-no">Figure 6.</span>2025 outcomes as a percentage of the 2025 estimate printed a year earlier</p>
+    <p class="fig-sub">Per cent. 100% = as estimated in the 2026 Budget. Bars to the left came in below the estimate.</p>
+    <figure class="chart" id="fig6-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/figures/paper_outturn_2025.csv">Download the data</a>.</p></figure>
+    <p class="notes">Notes: Estimates are the 2025 column of the 2026 Budget's Table 1; outcomes the 2025 column of the 2027 Budget's Table 1. "Arrears payments" are payments of past unpaid bills. The 2027 Budget's 2025 spending lines add to K8 million more than its printed total (Appendix B).</p>
+    <p class="source">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 1, Table 1. Author's calculation <a class="d" href="#d-D14" title="Author's calculation D14: formula in Appendix C">D14</a> <a class="d" href="#d-D15" title="Author's calculation D15: formula in Appendix C">D15</a>.</p>
+    <details><summary>Show the numbers</summary><div id="fig6-table"></div></details>
+    <p class="fig-links"><a href="#fig-6">Link to this figure</a><a href="data/figures/paper_outturn_2025.csv">Data (CSV)</a></p>
+  </div>
+  <p>This pattern, in which wages and interest are protected and capital and transfers to lower levels of government absorb shortfalls, is a familiar one in public financial management: wages and interest are contractual and hard to cut within a year, while projects can be slowed and grants delayed. The PEFA framework treats it as a question of the composition of outturns (PEFA Secretariat 2016, indicator PI-2). For readers of the 2027 Budget it has a practical implication. The parts of the Budget most exposed to a revenue shortfall in 2027 are the capital budget (<a href="#s8">Section 8</a>) and the provincial grants (<a href="#s10">Section 10</a>), and the 2027 plan's rising capital spending in later years would be similarly exposed.</p>
+  <p>Three caveats apply. This is one year. The comparison is with an estimate made late in the year, so it probably understates the gap from the original 2025 Budget passed in late 2024. And Table 1 is aggregated, so it cannot show which projects or provinces were cut. Adding the 2020 to 2026 Budgets to the dataset will allow the comparison with original budgets, year by year.</p>
 </section>
 
-<section class="scrolly" id="person" data-story="person">
-  <div class="scrolly-graphic">
-    <figure class="chart"><div id="person-story"><img src="figures/post2_fig1_per_person.png" alt="Kina per person by area of spending."></div></figure>
+<!-- ============================================================ 7 -->
+<section id="s7">
+  <h2><span class="n">7</span>What the spending buys</h2>
+  <div class="inbrief"><p>In brief</p><ul>
+    <li>Wages and goods and services take 44.4% of spending, capital investment 32.4%, interest 12.1% <span class="src">(V1 T1)</span>.</li>
+    <li>About K3,250 a person; between K2,860 and K3,060 on four alternative definitions <a class="d" href="#d-D16" title="Author's calculation D16: formula in Appendix C">D16</a>.</li>
+    <li>Sector totals depend on classification: teacher salaries (K2.6 billion) sit in Education in one table and Provinces in another.</li>
+  </ul></div>
+  <h3 id="s7-1"><span class="n">7.1</span>By type of spending</h3>
+  <p>Treasury's economic classification <span class="src">(V1 T7)</span> splits the K33,123.2 million into wages and salaries (K8,562.8 million), goods and services (K6,155.5 million, plus the K785.0 million tax-debt swap shown separately), interest (K4,003.0 million), transfers to provinces (K770.0 million of function grants and K1,475.0 million of GST and betting tax passed on), capital investment (K10,716.0 million: K7,497.0 million government-funded, K1,993.0 million donor grants and K1,226.0 million loan-funded) and K655.9 million that agencies spend from revenue they keep. Table 1 prints the shares: wages plus goods and services 44.4% of spending, capital investment 32.4% and interest 12.1% <span class="src">(V1 T1)</span>.</p>
+  <h3 id="s7-2"><span class="n">7.2</span>By sector, and the classification problem</h3>
+  <p>By sector <span class="src">(V1 T22)</span>, the largest totals are administration (K4,813.8 million), education (K4,688.7 million), a cross-cutting pool (K4,029.1 million), interest (K4,002.8 million), health (K3,434.9 million) and provinces (K3,091.5 million), followed by transport, law and justice, the economic sector, utilities and community and culture. Table 22 leaves out the GST and betting tax passed to provinces and agencies' retained revenue; adding them back reconciles it to total spending (checked).</p>
+  <p>Two features limit what sector totals can say. The cross-cutting pool, K4,029.1 million and mostly goods and services (K3,411.3 million), is held centrally and not yet assigned to sectors, so every sector total is a lower bound on what the sector will finally spend. And classification differs between tables. Table 22 counts teacher salaries, about K2.6 billion (K2,608.1 million in <span class="src">(V1 Appendix 1 T1.A)</span>), under Education; Volume 2A's Table 1 counts them under Provinces, whose sector total there is K5,782 million. This paper uses Table 22 for per-person figures, following Treasury's official classification, and Volume 2A for the agency explorer, and labels each. Because the 2026 Budget's Provinces sector included GST transfers and the 2027 one does not, the paper makes no sector comparisons between the two years; Deloitte likewise warns that large sector changes reflect reclassification.</p>
+  <h3 id="s7-3"><span class="n">7.3</span>Per person</h3>
+  <p>Divided by the 10,185,363 people counted in the 2024 Census, 2027 spending comes to K3,252 a person <a class="d" href="#d-P01" title="Author's calculation P01: formula in Appendix C">P1</a>. Figure 7 splits that by area: administration K473, education K460, the cross-cutting pool K396, interest K393 and health K337.</p>
+  <span id="person"></span>
+  <div class="fig" id="fig-7">
+    <p class="fig-title"><span class="fig-no">Figure 7.</span>2027 spending per person, by area</p>
+    <p class="fig-sub">Kina per person counted in the 2024 Census.</p>
+    <div class="views" data-chart="person" hidden>
+      <button type="button" data-view="total" data-note="Spread across 10.2 million people, the 2027 Budget comes to about <strong>K3,250 a person</strong>.">Total</button>
+      <button type="button" data-view="split" aria-pressed="true" data-note="By area, following Treasury's sector table. Administration and education are the largest.">By area</button>
+      <button type="button" data-view="edu-health" data-note="About <strong>K460 a person</strong> on education and <strong>K337</strong> on health.">Education and health</button>
+      <button type="button" data-view="interest" data-note="Interest comes to <strong>K393 a person</strong>, more than health. Section 9.2 puts this comparison in context.">Interest and health</button>
+    </div>
+    <figure class="chart" id="person-chart"><div id="person-story"><img src="figures/post2_fig1_per_person.png" alt="Kina per person by area of spending."></div></figure>
+    <p class="view-note" aria-live="polite"></p>
+    <p class="notes">Notes: Budgeted, not spent. Some health and education spending sits in other sectors and in the cross-cutting pool. No comparison with 2026 because of reclassification. Loan repayments are not counted.</p>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 7 and 22; National Statistical Office, 2024 Census.</p>
+    <p class="fig-links"><a href="#fig-7">Link to this figure</a><a href="data/figures/fig3_per_person.csv">Data (CSV)</a></p>
   </div>
-  <div class="scrolly-steps">
-    <div class="step" data-step="total">
-      <h2>What it means per person</h2>
-      <p>The 2024 census counted 10.2 million people. Spread across all of them, the 2027 Budget comes to about <strong>K3,250 a person</strong>.</p>
+  <p>How sensitive is K3,252 to definitions? Figure 8 recalculates it four ways <a class="d" href="#d-D16" title="Author's calculation D16: formula in Appendix C">D16</a>. Leaving out interest, which buys no current services, gives K2,859. A "core cash" measure, leaving out in-kind donor grants, the tax-debt swap and agencies' retained revenue (none of which passes through the government's main account as spending decided in the Budget), gives K2,915. Using the census count for 2027 overstates spending per person if the population has grown since census night; with illustrative growth of 2% or 3% a year for three years, the figure is K3,064 or K2,976. On any of these definitions the answer is between about K2,850 and K3,250 a person a year.</p>
+  <div class="fig" id="fig-8">
+    <p class="fig-title"><span class="fig-no">Figure 8.</span>2027 spending per person under five definitions</p>
+    <p class="fig-sub">Kina per person.</p>
+    <figure class="chart" id="fig8-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/figures/paper_per_person_alternatives.csv">Download the data</a>.</p></figure>
+    <p class="notes">Notes: Core cash budget = total spending less in-kind donor grants (K1,993.0m), the tax-debt swap (K785.0m) and agencies' retained revenue (K655.9m). Population growth rates are assumptions for illustration, not projections; a projection from the National Statistical Office would replace them.</p>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Table 7; National Statistical Office, 2024 Census. Author's calculation <a class="d" href="#d-D16" title="Author's calculation D16: formula in Appendix C">D16</a>.</p>
+    <details><summary>Show the numbers</summary><div id="fig8-table"></div></details>
+    <p class="fig-links"><a href="#fig-8">Link to this figure</a><a href="data/figures/paper_per_person_alternatives.csv">Data (CSV)</a></p>
+  </div>
+  <h3 id="s7-4"><span class="n">7.4</span>The workforce in the plan</h3>
+  <p>Table 1 also prints staff numbers. The 2027 plan assumes that between 2027 and 2034 the number of teachers grows by 60% (from 79,520 to 127,535), police by 89% (from 7,250 to 13,690) and health workers by 60% (from 18,684 to 29,966), and that the wage bill grows by 68%, faster than total revenue (59%) <a class="d" href="#d-D28" title="Author's calculation D28: formula in Appendix C">D28</a> <span class="src">(V1 T1)</span>. The staff numbers are identical in both Budgets' plans, so they are best read as policy targets carried forward rather than costed forecasts. Read together with the lower revenue path in Section 5, they imply that the room for capital and other spending in later years depends heavily on whether revenue meets the plan.</p>
+</section>
+
+<!-- ============================================================ 8 -->
+<section id="s8">
+  <h2><span class="n">8</span>The capital budget</h2>
+  <div class="inbrief"><p>In brief</p><ul>
+    <li>The Public Investment Program (PIP) is K10.7 billion: K7.5 billion government-funded, K2.0 billion donor grants and K1.2 billion loans.</li>
+    <li>About 47% of it is recurrent-type spending in both 2026 and 2027. The fall in "capital formation" from 48.8% to 40.3% is matched by a rise in capital transfers <a class="d" href="#d-D17" title="Author's calculation D17: formula in Appendix C">D17</a>.</li>
+    <li>In 2025, capital came in at 83% of the estimate: the capital budget is the Budget's shock absorber.</li>
+  </ul></div>
+  <h3 id="s8-1"><span class="n">8.1</span>Size and financing</h3>
+  <p>The PIP, often called the capital or development budget, is K10,715.9 million in 2027, slightly less than K10,866.0 million in 2026 <span class="src">(Vol 3A T4)</span>. It is financed by K7,497.0 million of government funds, K1,993.0 million of donor grants and K1,226.0 million of concessional loans <span class="src">(V1 T7)</span>. (Volume 1's text on page 60 gives the government-funded PIP as K6,257.0 million; its tables give K7,497.0 million, which this paper uses.) Volumes 3A and 3B list 514 project lines with their funding source, objective and location; all are in the <a href="#explore-projects" data-open="explore-projects">explorer</a>.</p>
+  <p>Transport has the largest capital budget, K2,499.5 million, of which K734.5 million is loan-funded <span class="src">(V1 T22)</span>. By partner <span class="src">(V1 T21)</span>, Australia provides the most (K1,398.0 million, almost all grants), followed by the Asian Development Bank (K815.9 million, mostly loans), the United Nations (K190.0 million), the European Union (K144.5 million), the Australian Infrastructure Financing Facility for the Pacific (K140.5 million), Japan (K118.6 million) and Bank South Pacific (K110.0 million, a commercial bank loan). Treasury's partner rows add up to less than its printed totals, by K58.9 million of grants, K248.4 million of loans and K122.0 million of counterpart funds.</p>
+  <h3 id="s8-2"><span class="n">8.2</span>What it buys</h3>
+  <p>Volume 3A's Table 4 classifies the PIP by economic item. In 2027, K4,322.3 million (40.3%) is capital formation, that is, building or buying roads, buildings, equipment and other fixed assets. K4,482.7 million (41.8%) is goods and services, K1,349.0 million (12.6%) capital transfers, K547.5 million (5.1%) current transfers, and K14.4 million wages and existing assets <span class="src">(Vol 3A T4)</span> (Figure 9).</p>
+  <span id="capital"></span>
+  <div class="fig" id="fig-9">
+    <p class="fig-title"><span class="fig-no">Figure 9.</span>What the Public Investment Program pays for, 2026 and 2027</p>
+    <p class="fig-sub">Share of the PIP by economic item.</p>
+    <div class="views" data-chart="capital" hidden>
+      <button type="button" data-view="total" data-note="The PIP is <strong>K10.7 billion</strong> in 2027, a little less than in 2026.">Totals</button>
+      <button type="button" data-view="assets" data-note="Capital formation, building assets: <strong>K4.3 billion (40%)</strong> in 2027, against 49% in 2026. Section 8.3 shows why this fall needs care.">Capital formation</button>
+      <button type="button" data-view="running" data-note="Goods and services: <strong>K4.5 billion (42%)</strong>. This can include design, supervision and maintenance that projects need.">Goods and services</button>
+      <button type="button" data-view="all" aria-pressed="true" data-note="All items. Grants and transfers combine capital transfers (grants to others to build assets) and current transfers.">All items</button>
     </div>
-    <div class="step" data-step="split">
-      <p>Here is how that splits up by area. Administration and education are the largest.</p>
+    <figure class="chart" id="capital-chart"><div id="capital-story"><img src="figures/post2_fig2_capital_budget.png" alt="What the capital budget pays for, 2026 and 2027."></div></figure>
+    <p class="view-note" aria-live="polite"></p>
+    <p class="source">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 3A, Table 4.</p>
+    <p class="fig-links"><a href="#fig-9">Link to this figure</a><a href="data/figures/fig4_capital_budget.csv">Data (CSV)</a></p>
+  </div>
+  <h3 id="s8-3"><span class="n">8.3</span>Definitions matter</h3>
+  <p>The earlier edition of this site and its draft post reported that "less than half the capital budget builds assets, down from 49% in 2026". The narrow share did fall, from 48.8% to 40.3%. But over the same year, capital formation fell by K985.5 million while capital transfers rose by K879.0 million <span class="src">(Vol 3A T4)</span>. Capital transfers are grants to other bodies, such as provincial governments, statutory authorities or state enterprises, to build or buy assets themselves (IMF 2014). On a broad definition that counts capital formation, capital transfers and purchases of existing assets, the asset-related share is 53.2% in 2026 and 52.9% in 2027: essentially unchanged <a class="d" href="#d-D17" title="Author's calculation D17: formula in Appendix C">D17</a> (Figure 10).</p>
+  <p>The tables cannot say whether the shift reflects a change in how projects are delivered (more through other bodies) or a change in how they are classified. Either way, the robust finding is the other half of the picture: about 47% of the PIP, in both years, is goods and services, current transfers and wages. That does not mean it is wasted. Projects need design, supervision and maintenance, and some goods and services may in practice create assets. It does mean that the K10.7 billion headline overstates what the Budget classifies as investment, by a similar margin in both years.</p>
+  <div class="fig" id="fig-10">
+    <p class="fig-title"><span class="fig-no">Figure 10.</span>How much of the PIP is "capital"? Three definitions, 2026 and 2027</p>
+    <p class="fig-sub">Per cent of the PIP.</p>
+    <figure class="chart" id="fig10-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/figures/paper_capital_definitions.csv">Download the data</a>.</p></figure>
+    <p class="source">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 3A, Table 4. Author's calculation <a class="d" href="#d-D17" title="Author's calculation D17: formula in Appendix C">D17</a> <a class="d" href="#d-P02" title="Author's calculation P02: formula in Appendix C">P2</a>.</p>
+    <details><summary>Show the numbers</summary><div id="fig10-table"></div></details>
+    <p class="fig-links"><a href="#fig-10">Link to this figure</a><a href="data/figures/paper_capital_definitions.csv">Data (CSV)</a></p>
+  </div>
+  <h3 id="s8-4"><span class="n">8.4</span>Execution</h3>
+  <p>The PIP is also the part of the Budget that gives way first. In 2025, capital investment came in at 83.0% of the estimate printed in the 2026 Budget and absorbed 79% of the spending shortfall (<a href="#s6">Section 6</a>). The 2027 plan raises capital investment from K10.7 billion in 2027 to K20.2 billion in 2034 <span class="src">(V1 T1)</span>, and much of the higher spending in the new plan (Section 5.2) is capital. Whether that happens depends on revenue meeting the plan.</p>
+</section>
+
+<!-- ============================================================ 9 -->
+<section id="s9">
+  <h2><span class="n">9</span>Debt: burden, refinancing and assumptions</h2>
+  <div class="inbrief"><p>In brief</p><ul>
+    <li>Debt is 40.0% of GDP but 59.8% of non-resource GDP, and twice a year's revenue <a class="d" href="#d-D19" title="Author's calculation D19: formula in Appendix C">D19</a>.</li>
+    <li>Interest takes a smaller share of revenue than in 2018 <a class="d" href="#d-D18" title="Author's calculation D18: formula in Appendix C">D18</a>, but the Budget must raise new borrowing worth 12.4% of GDP in 2027 <a class="d" href="#d-D21" title="Author's calculation D21: formula in Appendix C">D21</a>, and the plan moves debt towards short-term Treasury bills <a class="d" href="#d-D20" title="Author's calculation D20: formula in Appendix C">D20</a>.</li>
+    <li>The projected decline assumes falling interest costs and no valuation losses; neither held in the past <a class="d" href="#d-D13" title="Author's calculation D13: formula in Appendix C">D13</a> <a class="d" href="#d-D22" title="Author's calculation D22: formula in Appendix C">D22</a>.</li>
+  </ul></div>
+  <h3 id="s9-1"><span class="n">9.1</span>How big is the debt?</h3>
+  <p>Gross government debt is planned at K69,820.6 million at the end of 2027, against K70,070.5 million at the end of 2026 <span class="src">(V1 T33)</span>. In kina it barely moves, falling by about the size of the surplus. As a share of GDP it falls from 43.6% to 40.0%, mostly because Treasury's estimate of nominal GDP rises sharply, as PwC points out.</p>
+  <p>GDP is not the only reasonable denominator. In a resource economy, a large part of GDP is produced by a few projects whose income largely accrues to foreign investors and is taxed under specific regimes; non-resource GDP is a closer measure of the base from which most tax is raised (IMF 2012). Measured against non-resource GDP, debt at the end of 2027 is 59.8%; measured against a year's revenue and grants, it is 209% <a class="d" href="#d-D19" title="Author's calculation D19: formula in Appendix C">D19</a>. All three measures fall in Treasury's projections (Figure 12), but the level depends heavily on the choice.</p>
+  <h3 id="s9-2"><span class="n">9.2</span>The interest burden</h3>
+  <p>Interest costs K4,003.0 million in 2027 <span class="src">(V1 T7)</span>: K2,386.0 million on domestic debt, K1,585.9 million on foreign debt and K30.8 million of borrowing charges <span class="src">(Vol 2D vote 299)</span>. That is more than the health sector total, a comparison all three accounting-firm commentaries chart. It is accurate, but it answers a narrow question, and other measures give a different picture (Figure 11). Interest has roughly doubled in kina since 2018 (K1,935 million), but revenue has grown faster: interest takes 12.0% of revenue and grants in 2027, against 13.7% in 2018 and 17.9% at the 2020 peak <a class="d" href="#d-D18" title="Author's calculation D18: formula in Appendix C">D18</a>. As a share of spending it is 12.1%, about the same as in 2018 (12.0%) <span class="src">(V1 T1)</span>. Both plans have it falling further, to 4.7% of revenue in 2034 in the new plan, against 1.5% in the old <a class="d" href="#d-D18" title="Author's calculation D18: formula in Appendix C">D18</a>.</p>
+  <div class="fig" id="fig-11">
+    <p class="fig-title"><span class="fig-no">Figure 11.</span>Interest as a share of revenue and of spending, 2018 to 2034</p>
+    <p class="fig-sub">Per cent.</p>
+    <figure class="chart" id="fig11-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/figures/paper_interest_burden.csv">Download the data</a>.</p></figure>
+    <p class="notes">Notes: Revenue includes grants. Years to 2025 are outcomes. The decline after 2027 depends on Treasury's assumed average interest cost, which falls from 6.0% in 2027 to 4.2% from 2031 (Section 9.4).</p>
+    <p class="source">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 1, Table 1. Author's calculation <a class="d" href="#d-D18" title="Author's calculation D18: formula in Appendix C">D18</a>.</p>
+    <details><summary>Show the numbers</summary><div id="fig11-table"></div></details>
+    <details><summary>Sensitivity: interest at the 2027 rate</summary><div id="fig11-sens"></div></details>
+    <p class="fig-links"><a href="#fig-11">Link to this figure</a><a href="data/figures/paper_interest_burden.csv">Data (CSV)</a><a href="data/figures/paper_interest_sensitivity.csv">Sensitivity (CSV)</a></p>
+  </div>
+  <h3 id="s9-3"><span class="n">9.3</span>Refinancing</h3>
+  <p>The larger debt question in 2027 is not interest but refinancing. The Budget repays K21,827.2 million of principal: K18,441.5 million on domestic debt, mostly Treasury bills, and K3,385.7 million on foreign debt <span class="src">(Vol 2D vote 299)</span>, the same total as in Table 34 (checked). To do so, and to fund nothing else (the surplus covers the small net repayment), it must borrow K21,577.1 million, 12.4% of GDP; Treasury bills are 77% of that <a class="d" href="#d-D21" title="Author's calculation D21: formula in Appendix C">D21</a> <span class="src">(V1 T34)</span>. The IMF's framework for debt sustainability in countries that borrow from markets uses gross financing needs as a core indicator of rollover risk (IMF 2013); for PNG, what matters in practice is the depth of the domestic market and its banks' appetite for government paper, which the Budget documents do not show.</p>
+  <p>Treasury's risk indicators show 28.0% of debt maturing within a year, an average time to maturity of 4.5 years, 52.3% of debt in foreign currency and a weighted average interest rate of 6.2% <span class="src">(V1 T36)</span>. The projections go further. Treasury bills grow from K13,268.6 million in 2027 to K25,772.0 million in 2032, while Treasury bonds shrink from K19,318.3 million to K7,930.7 million <span class="src">(V1 T33)</span>. On the paper's calculation, the Treasury-bill share of debt rises from 19.0% to 42.5% <a class="d" href="#d-D20" title="Author's calculation D20: formula in Appendix C">D20</a>. (Treasury's own risk table puts the 2027 share at 18.4%; the small difference is probably one of definition.) A US$500 million sovereign bond (K2,127.7 million) falls due in 2028, and the extraordinary loans that funded budget support in recent years fall from K19,358.3 million to K11,043.5 million by 2032 as they are repaid <span class="src">(V1 T33, T34)</span>. KPMG discusses the rollover risk in detail.</p>
+  <div class="fig" id="fig-12">
+    <p class="fig-title"><span class="fig-no">Figure 12.</span>Debt on different measures, and the shift to short-term debt, 2025 to 2032</p>
+    <p class="fig-sub">Per cent.</p>
+    <div class="views" data-chart="debtratios" hidden>
+      <button type="button" data-view="measures" aria-pressed="true" data-note="Debt is <strong>40.0% of GDP</strong> but <strong>59.8% of non-resource GDP</strong> at the end of 2027. Both fall in Treasury's projections.">Size: two denominators</button>
+      <button type="button" data-view="maturity" data-note="Treasury bills rise from <strong>19.0% of debt in 2027 to 42.5% in 2032</strong>, and make up a growing share of each year's new borrowing.">Maturity: Treasury bills</button>
     </div>
-    <div class="step" data-step="edu-health">
-      <p>About <strong class="c-blue">K460 a person</strong> goes on education and <strong class="c-yellow">K337</strong> on health.</p>
-    </div>
-    <div class="step" data-step="interest">
-      <p>Interest on debt comes to <strong class="c-red">K393 a person</strong>. That is more than health.</p>
-      <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 7 and 22; National Statistical Office, 2024 Census. Loan repayments are not counted as spending. <a href="data/figures/fig3_per_person.csv">Download the data</a></p>
-    </div>
+    <figure class="chart" id="fig12-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/figures/paper_debt_ratios.csv">Download the data</a>.</p></figure>
+    <p class="view-note" aria-live="polite"></p>
+    <p class="notes">Notes: Debt and GDP from Table 33; non-resource GDP from Table 1. 2026 ratios to non-resource GDP are omitted because Table 1's 2026 column reprints the 2026 Budget.</p>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 1, 33 and 34. Author's calculation <a class="d" href="#d-D19" title="Author's calculation D19: formula in Appendix C">D19</a> <a class="d" href="#d-D20" title="Author's calculation D20: formula in Appendix C">D20</a> <a class="d" href="#d-D21" title="Author's calculation D21: formula in Appendix C">D21</a>.</p>
+    <details><summary>Show the numbers</summary><div id="fig12-table"></div></details>
+    <p class="fig-links"><a href="#fig-12">Link to this figure</a><a href="data/figures/paper_debt_ratios.csv">Data (CSV)</a><a href="data/figures/paper_gross_financing.csv">Gross financing (CSV)</a></p>
+  </div>
+  <h3 id="s9-4"><span class="n">9.4</span>What the projected decline assumes</h3>
+  <p>Treasury projects debt falling from 40.0% of GDP in 2027 to 20.0% in 2034 <span class="src">(V1 T1)</span>. Four assumptions sit underneath that path, and the tables allow each to be examined.</p>
+  <ul>
+    <li><strong>The surpluses happen.</strong> Section 6 shows that in 2025 the deficit target held only because capital and provincial grants were cut. The plan's surpluses depend on the revenue path in Section 5.</li>
+    <li><strong>Interest costs fall.</strong> Treasury's average interest cost (interest divided by the previous year's debt) falls from 6.0% in 2027 to 4.2% from 2031 <span class="src">(V1 T1)</span>, while the debt mix shifts towards Treasury bills. If the rate stayed at its 2027 level, interest would be about K5.9 billion higher over 2028 to 2034, before any knock-on effect on debt <a class="d" href="#d-D22" title="Author's calculation D22: formula in Appendix C">D22</a>. Another table of the same Budget points the other way: Volume 2A's Table 2 projects interest rising to K4,437.9 million in 2030, K864 million more than Table 1 <a class="d" href="#d-D29" title="Author's calculation D29: formula in Appendix C">D29</a>.</li>
+    <li><strong>No valuation changes.</strong> In both plans, projected debt changes each year by exactly minus the balance, with no allowance for exchange-rate movements or other adjustments (checked for every year from 2028 to 2034). History has been different: from 2019 to 2025, debt rose by a net K4,126 million more than the deficits alone imply <a class="d" href="#d-D13" title="Author's calculation D13: formula in Appendix C">D13</a>, including an exchange-rate revaluation of external loans of K3,117.7 million in 2025 <span class="src">(V1 T33)</span>.</li>
+    <li><strong>The kina holds.</strong> With 52.3% of debt in foreign currency <span class="src">(V1 T36)</span>, each 1% fall in the kina against the currencies PNG owes in adds roughly K365 million to debt <a class="d" href="#d-D23" title="Author's calculation D23: formula in Appendix C">D23</a>.</li>
+  </ul>
+  <p>None of this means the projection is wrong. It means the projected decline is a central path with risks that are mostly, though not all, on one side.</p>
+</section>
+
+<!-- ============================================================ 10 -->
+<section id="s10">
+  <h2><span class="n">10</span>Provinces and tax breaks</h2>
+  <div class="inbrief"><p>In brief</p><ul>
+    <li>Service-delivery grants per person range from K39 (Morobe) to K426 (Manus), and are lower where provinces have more revenue of their own, consistent with an equalising design <a class="d" href="#d-D24" title="Author's calculation D24: formula in Appendix C">D24</a>.</li>
+    <li>Tax breaks cost K6.4 billion in 2025, 32% of tax revenue; half is GST zero-rating, mostly of exports. On a benchmark that excludes it, 16% <a class="d" href="#d-D26" title="Author's calculation D26: formula in Appendix C">D26</a>.</li>
+  </ul></div>
+  <h3 id="s10-1"><span class="n">10.1</span>Provinces</h3>
+  <p>Volume 1's Appendix 1, prepared with the National Economic and Fiscal Commission (NEFC), sets out what the national government passes to each province in 2027 <span class="src">(V1 Appendix 1)</span>: K3,115.5 million of personnel grants, including K2,608.1 million of teacher salaries; K978.4 million of goods and services grants, the "function grants" that pay for service delivery; and, as NEFC estimates based on 2025 collections, K1,443.8 million of GST passed on, K154.7 million of mining and petroleum royalties and dividends (K104.7 million of it to Western Province), K88.5 million of own-source revenue and K7.3 million of betting tax.</p>
+  <p>Figure 13 compares, for the 20 provinces funded under the standard arrangements, service-delivery grants per person with own and shared revenue per person (GST, betting tax, royalties and own-source revenue). Grants per person range from K39 in Morobe to K426 in Manus, with a median of K120 <a class="d" href="#d-D24" title="Author's calculation D24: formula in Appendix C">D24</a>. They tend to be lower where own revenue is higher: the rank correlation is −0.49. That is consistent with the design of the function grants under the intergovernmental financing reforms of 2009, which aim to fund the gap between what services cost in each province and the revenue it can raise itself (Intergovernmental Relations (Functions and Funding) Act 2009; NEFC). Provincial governments' whole budgets (their votes, including projects) vary less, from K441 a person in Madang to K1,448 in Manus, with a median of K581 <a class="d" href="#d-D25" title="Author's calculation D25: formula in Appendix C">D25</a>; smaller provinces receive more per person, as fixed costs would lead one to expect.</p>
+  <div class="fig" id="fig-13">
+    <p class="fig-title"><span class="fig-no">Figure 13.</span>Provinces: service-delivery grants against own and shared revenue, per person, 2027</p>
+    <p class="fig-sub">Kina per person counted in the 2024 Census. Circle area shows population. Hover or tap for each province.</p>
+    <figure class="chart" id="fig13-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/figures/paper_provinces.csv">Download the data</a>.</p></figure>
+    <p class="notes">Notes: Service-delivery grants are Appendix 1's goods and services grants (provincial and local-level government). Own and shared revenue are NEFC estimates. NCD and the Autonomous Region of Bougainville are funded under different arrangements and are left out. The grants are budgeted: in 2025 provincial function grants were half paid (Section 6).</p>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Appendix 1 (NEFC) and Volume 2A, Table 1; National Statistical Office, 2024 Census. Author's calculation <a class="d" href="#d-D24" title="Author's calculation D24: formula in Appendix C">D24</a> <a class="d" href="#d-D25" title="Author's calculation D25: formula in Appendix C">D25</a>.</p>
+    <details><summary>Show the numbers</summary><div id="fig13-table"></div></details>
+    <p class="fig-links"><a href="#fig-13">Link to this figure</a><a href="data/figures/paper_provinces.csv">Data (CSV)</a></p>
+  </div>
+  <p>Three cautions apply. Per-person grants say nothing about the cost of delivering services, which differs greatly between, say, a remote highlands district and a coastal town; NEFC's cost estimates would be needed for that. The census count is the only population base used. And the grants are budgeted: the 2025 outcome suggests that what provinces actually receive can be much less (Section 6).</p>
+  <h3 id="s10-2"><span class="n">10.2</span>Tax expenditures</h3>
+  <p>Tax expenditures are revenue the government chooses not to collect through exemptions, concessional rates, deductions, credits and holidays. Treasury's statement, based on estimates by the Internal Revenue Commission and PNG Customs, puts them at K6,366.2 million in 2025, up from K3,651.2 million in 2024 <span class="src">(V1 T26)</span>: 32.0% of 2025 tax revenue <a class="d" href="#d-D26" title="Author's calculation D26: formula in Appendix C">D26</a>.</p>
+  <p>The total depends on the benchmark, the "normal" tax system against which a concession is measured (OECD 2010). GST tax expenditures, K3,793.1 million, are larger than the K3,557.8 million of net GST actually collected in 2025 <span class="src">(V1 T13, T26)</span>. Most of that is K3,099.7 million of "zero-rating on certain supplies" <span class="src">(V1 T29)</span>, mainly exports. Many countries treat zero-rating of exports as part of a normal destination-based GST rather than as a concession. On that benchmark, tax expenditures are K3,266.5 million, 16.4% of tax revenue <a class="d" href="#d-D26" title="Author's calculation D26: formula in Appendix C">D26</a> (Figure 14).</p>
+  <p>Company income tax expenditures jumped from K858.6 million in 2024 to K2,517.8 million in 2025 <span class="src">(V1 T26)</span>, driven by amortisation of capital expenditure (K833.3 million, nil in 2024), the dividend exemption (K618.6 million, up from K45.8 million) and the infrastructure development tax credit (K613.5 million) <span class="src">(V1 T29)</span>. Jumps of this size may reflect changes in how the estimates are made as much as changes in the concessions. Treasury revises earlier years' estimates between Budgets, so this paper uses only the latest vintage and draws no conclusions about trends.</p>
+  <div class="fig" id="fig-14">
+    <p class="fig-title"><span class="fig-no">Figure 14.</span>Tax expenditures in 2025 under two benchmarks</p>
+    <p class="fig-sub">Kina millions and per cent of 2025 tax revenue.</p>
+    <figure class="chart" id="fig14-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/figures/paper_tax_expenditure_benchmarks.csv">Download the data</a>.</p></figure>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 10, 26 and 29. Author's calculation <a class="d" href="#d-D26" title="Author's calculation D26: formula in Appendix C">D26</a>.</p>
+    <details><summary>Show the numbers</summary><div id="fig14-table"></div></details>
+    <p class="fig-links"><a href="#fig-14">Link to this figure</a><a href="data/figures/paper_tax_expenditure_benchmarks.csv">Data (CSV)</a><a href="#explore-revenue" data-open="explore-revenue">Every tax break, in the explorer</a></p>
   </div>
 </section>
 
-<section class="prose">
-  <p>One of those areas is the "capital" budget, the Public Investment Program. It is often described as money for building things. Treasury's own breakdown tells a more mixed story.</p>
+<!-- ============================================================ 11 -->
+<section id="s11">
+  <h2><span class="n">11</span>Presentational choices, evaluated</h2>
+  <p>Every picture of a budget rests on choices about what to count and how. The earlier edition of this site made several, documented in the project's decision log. For a reference work they need to be explicit and tested. Table 1 sets out each choice, the main alternative, what difference the alternative makes, and whether the choice remains the right one for an academic reference.</p>
+  <p class="table-title">Table 1. Presentational choices and their effects</p>
+  <div class="table-wrap">
+  <table class="tbl choices">
+    <thead><tr><th>Choice</th><th>This paper</th><th>Main alternative</th><th>Effect of the alternative</th><th>Verdict</th></tr></thead>
+    <tbody>
+      <tr><td>Interest and principal</td><td>Interest is spending; repaying principal (K21.8bn) is financing and is left out of flows.</td><td>Show vote 299 in full, as in Volume 2A (K52.8bn total).</td><td>Debt charges of K25.8bn would be about half of all spending and swamp every sector.</td><td><strong>Keep.</strong> Matches GFS (IMF 2014) and Volume 1. Report gross financing needs alongside (Section 9.3), so refinancing is not hidden.</td></tr>
+      <tr><td>Tax-debt swap</td><td>K785.0m counted in both revenue and spending, as Treasury does.</td><td>Net it out of both.</td><td>Both totals fall by K785.0m; the balance is unchanged.</td><td><strong>Keep, flagged.</strong> Excluded in the "core cash" measure (Figure 8).</td></tr>
+      <tr><td>In-kind donor grants</td><td>K1,993.0m counted as revenue and spending.</td><td>Exclude, since the government does not control the spending.</td><td>Both totals fall by K1,993.0m; per-person spending falls (Figure 8).</td><td><strong>Keep in totals</strong> (GFS records grants in kind); show the core-cash alternative.</td></tr>
+      <tr><td>Agencies' retained revenue</td><td>K655.9m included in spending <span class="src">(V1 T7)</span>; outside Table 22's sectors.</td><td>Exclude, or assign to sectors.</td><td>Small; sector totals unchanged.</td><td><strong>Keep;</strong> shown separately in per-person figures.</td></tr>
+      <tr><td>Sector classification</td><td>Table 22 (teacher salaries in Education) for per-person; Volume 2A (in Provinces) for the explorer.</td><td>One classification throughout.</td><td>K2.6bn moves between Education and Provinces.</td><td><strong>Keep both, labelled.</strong> No sector comparisons with 2026.</td></tr>
+      <tr><td>Population base</td><td>2024 Census count, 10,185,363.</td><td>Projected 2027 population.</td><td>K2,976 to K3,064 a person at 2% to 3% growth, against K3,252.</td><td><strong>Keep the census</strong> (observed, not modelled); show the range; adopt an NSO projection when published.</td></tr>
+      <tr><td>Vintage</td><td>One vintage per figure, labelled; 2026 shown as reprinted in each Table 1.</td><td>Splice the latest figure for every year.</td><td>Spliced series mix plans and outcomes and break growth rates.</td><td><strong>Keep.</strong> Never compute growth across the Table 1 seam.</td></tr>
+      <tr><td>Nominal kina</td><td>No adjustment for inflation.</td><td>Real terms, or per cent of GDP.</td><td>Growth rates over time would be lower in real terms.</td><td><strong>Partly change:</strong> ratios to GDP now shown where Treasury prints GDP. Real terms need a price series; deferred to the backfill.</td></tr>
+      <tr><td>Capital</td><td>Earlier edition: capital formation only.</td><td>Broad: plus capital transfers and existing assets.</td><td>The 2026–27 fall from 49% to 40% becomes 53% to 53%.</td><td><strong>Change:</strong> report both definitions (Section 8.3).</td></tr>
+      <tr><td>Resource revenue</td><td>Mining and petroleum tax plus resource dividends.</td><td>Add royalties, and resource-related GST and income tax.</td><td>Higher resource share; not estimable from the Budget tables.</td><td><strong>Keep, stated as a lower bound.</strong></td></tr>
+      <tr><td>Debt denominator</td><td>GDP, as Treasury reports.</td><td>Non-resource GDP; revenue.</td><td>40.0% becomes 59.8% or 209%.</td><td><strong>Change:</strong> show all three (Figure 12).</td></tr>
+      <tr><td>Tax-expenditure benchmark</td><td>Treasury's, which counts GST zero-rating.</td><td>Exclude export zero-rating.</td><td>K6.4bn (32% of tax) becomes K3.3bn (16%).</td><td><strong>Show both;</strong> no year-on-year claims.</td></tr>
+      <tr><td>Budget against outcome</td><td>2027 figures are budgeted.</td><td>Use outcomes.</td><td>2025 outcomes were 91% (revenue) and 92% (spending) of the late estimate.</td><td><strong>Keep, labelled;</strong> compare with outcomes as years are added (Section 6).</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small">Source: author's assessment; numbers from Sections 4 to 10.</p>
 </section>
 
-<section class="scrolly" id="capital" data-story="capital">
-  <div class="scrolly-graphic">
-    <figure class="chart"><div id="capital-story"><img src="figures/post2_fig2_capital_budget.png" alt="What the capital budget pays for, 2026 and 2027."></div></figure>
-  </div>
-  <div class="scrolly-steps">
-    <div class="step" data-step="total">
-      <h2>What the "capital" budget pays for</h2>
-      <p>The Public Investment Program is <strong>K10.7 billion</strong> in 2027, a little less than in 2026.</p>
-    </div>
-    <div class="step" data-step="assets">
-      <p>Treasury's breakdown puts <strong class="c-aqua">K4.3 billion (40%)</strong> on building roads, buildings and other assets. In 2026 it was 49%.</p>
-    </div>
-    <div class="step" data-step="running">
-      <p>The largest part now goes on <strong class="c-violet">goods and services</strong>: K4.5 billion, or 42%. Some grants and transfers may also end up building assets.</p>
-    </div>
-    <div class="step" data-step="all">
-      <p>You can see who pays for these projects, and <a href="#explore-projects" data-open="explore-projects">every one of the 514 projects</a>, further down.</p>
-      <p class="source">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 3A, Table 4. <a href="data/figures/fig4_capital_budget.csv">Download the data</a></p>
-    </div>
-  </div>
+<!-- ============================================================ 12 -->
+<section id="s12">
+  <h2><span class="n">12</span>Limitations and uncertainty</h2>
+  <p>The paper's conclusions are only as good as the documents and the methods. The main limitations, roughly in order of importance, are these.</p>
+  <ol>
+    <li><strong>Budgets are plans.</strong> All 2027 figures are budgeted. In 2025, outcomes were 91% (revenue) and 92% (spending) of an estimate made late in the year. Treasury publishes no range around its forecasts, and the paper does not produce one.</li>
+    <li><strong>Two Budgets only.</strong> The cross-vintage comparisons rest on one revision of the plan and one year of outcomes. The paper cannot say whether the 2027 revision, or the 2025 pattern of adjustment, is typical. Adding the 2020 to 2026 Budgets is the most valuable next step.</li>
+    <li><strong>Treasury's own inconsistencies.</strong> Eight checks record gaps in Treasury's tables, and <a href="#app-b">Appendix B</a> lists further quirks: tables that disagree, stale tables, text that contradicts tables. None changes a conclusion here, but they limit precision at the level of single lines.</li>
+    <li><strong>Transcription and placement.</strong> AI helped extract the large tables; every total is reconciled. Where a printed table leaves years blank (in Volume 2A Table 1 and Volumes 3A and 3B), the split between years was placed so that totals reconcile, and such rows are marked ≈ in the explorer. Five-year project totals and all 2027 sector totals are exact.</li>
+    <li><strong>Derived figures await spot-check.</strong> The new derived figures in <a href="#app-c">Appendix C</a> are marked as awaiting the author's independent check, and should be cited with that status until it is updated.</li>
+    <li><strong>Definitions.</strong> Resource revenue, capital and the population base all involve choices; Section 11 shows their effects. The non-resource primary balance in particular is sensitive to the definition of resource revenue.</li>
+    <li><strong>What the Budget does not show.</strong> Outcomes by agency and project; the stock of unpaid bills (arrears) as opposed to payments of them; the finances of state-owned enterprises and the Kumul holding companies beyond their dividends; trust accounts; and the cost of delivering services in each province. Conclusions about these are outside the paper's scope.</li>
+    <li><strong>Projections and sensitivities.</strong> All projections are Treasury's. The paper's sensitivity tests are first-round illustrations: higher interest would, for example, also raise later debt and interest, which the tests ignore.</li>
+  </ol>
 </section>
 
+<!-- ============================================================ 13 -->
+<section id="s13">
+  <h2><span class="n">13</span>Conclusions and implications</h2>
+  <h3><span class="n">13.1</span>Answers to the research questions</h3>
+  <p class="table-title">Table 2. Summary of answers</p>
+  <div class="table-wrap">
+  <table class="tbl">
+    <thead><tr><th>Question</th><th>Answer</th><th>Confidence</th></tr></thead>
+    <tbody>
+      <tr><td>Q1 Revenue</td><td>K33.4bn, 29% from resources; 44% above the 2025 outcome, with most of the step up in mining and petroleum tax. Tax from outside resources grows with the non-resource economy.</td><td>High on the arithmetic; the forecast is uncertain and its risk is concentrated in one line.</td></tr>
+      <tr><td>Q2 Plan</td><td>2034 surplus K16.9bn smaller: two-thirds lower revenue (a lower assumed tax ratio), one-third higher capital and interest spending. Resource share by 2034 unchanged.</td><td>High: an exact decomposition of Treasury's tables.</td></tr>
+      <tr><td>Q3 Outcomes</td><td>In 2025, capital and provincial function grants absorbed the shortfall; wages and interest were protected.</td><td>Medium: one year, against a late estimate.</td></tr>
+      <tr><td>Q4 Spending</td><td>About K3,250 a person (K2,860 to K3,060 on other definitions). About 47% of the PIP is recurrent-type; the reported fall in asset-building is mostly classification.</td><td>High for the levels; low for the year-on-year change in capital.</td></tr>
+      <tr><td>Q5 Debt</td><td>Interest burden below 2018 relative to revenue; but debt is 60% of non-resource GDP, refinancing needs are 12.4% of GDP, and the projected decline assumes falling interest costs and no valuation losses.</td><td>Medium: depends on assumptions the paper can test only partially.</td></tr>
+      <tr><td>Q6 Distribution</td><td>Service-delivery grants per person vary about elevenfold and are lower where provinces have more own revenue. Tax expenditures are 16% to 32% of tax revenue depending on the benchmark.</td><td>Medium: costs of services and the benchmark are outside the tables.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3><span class="n">13.2</span>Implications</h3>
+  <p>For readers of the Budget, the main lesson is to look beneath the headline. The K250 million surplus is real progress after a deficit of 8.9% of GDP in 2020, and it should be recognised as such. But it coexists with a non-resource primary deficit of 4.6% of non-resource GDP, a refinancing need of 12.4% of GDP, and a long-term plan that in one year moved from paying down all debt to keeping K56 billion of it. Claims about the capital budget and about interest should state their definitions.</p>
+  <p>For the presentation of the Budget, the documents suggest a few changes that would make them easier to use and to hold to account. They are offered for discussion, not as findings:</p>
+  <ul>
+    <li>label each column of Table 1 with its vintage (original Budget, supplementary, outcome) and reconcile Table 1's current-year debt and GDP with Tables 8 and 33;</li>
+    <li>add a statement of changes since the previous Budget's plan, splitting each revision into its components as Figure 4 does;</li>
+    <li>print the primary and non-resource primary balances, which Table 1 already has the inputs for;</li>
+    <li>compare each year's outcome with the original budget line by line, in the spirit of the PEFA budget reliability indicators;</li>
+    <li>explain the classification of PIP spending between capital formation and capital transfers, and any change in it between years;</li>
+    <li>state the benchmark used for tax expenditures, and show the effect of treating export zero-rating as part of the benchmark;</li>
+    <li>align the interest projections in Volume 1 Table 1 and Volume 2A Table 2.</li>
+  </ul>
+  <p>For research, the priority is time depth. With the 2020 to 2026 Budgets added, each year will have three versions in the data (as planned, as revised and as it turned out), allowing a systematic study of what PNG's Budgets promise and what they deliver, of which lines adjust when revenue falls short, and of how far the provinces' grants are actually paid.</p>
+  <h3><span class="n">13.3</span>Open questions</h3>
+  <ul>
+    <li>Why did Treasury lower the assumed ratio of non-resource tax to the economy? Which measures, assumptions or outcomes drove it?</li>
+    <li>Does the shift from capital formation to capital transfers in the PIP reflect delivery through other bodies, or reclassification?</li>
+    <li>What interest rate path underlies Table 1, and why does it differ from Volume 2A's projections?</li>
+    <li>How much of each province's function grant was paid in 2025, and which services were affected?</li>
+    <li>What benchmark do the Internal Revenue Commission and Customs use for tax expenditures, and why did company tax expenditures nearly triple in 2025?</li>
+  </ul>
+</section>
+
+<!-- ============================================================ 14 EXPLORER -->
 <section class="explore" id="explore">
   <div class="explore-head">
-    <p class="kicker">Explore it yourself</p>
-    <h2>Every line, as a flow</h2>
-    <p>Pick a topic. Click any band to open it up, from the big picture down to single agencies, projects, tax breaks and provinces. Hover or tap for values. Every chart can be saved as an image.</p>
+    <h2><span class="n">14</span>Data explorer</h2>
+    <p>The full dataset behind the paper, as interactive charts. Pick a topic. Click any band to open it up, from the big picture down to single agencies, projects, tax breaks and provinces. Hover or tap for values. Every chart can be saved as an image, and every table downloaded as CSV.</p>
   </div>
-  <div class="tabs" role="tablist" aria-label="Explore by topic"><button type="button" role="tab" data-tab="explore-revenue">Revenue</button><button type="button" role="tab" data-tab="explore-spending">Spending</button><button type="button" role="tab" data-tab="explore-projects">Projects</button><button type="button" role="tab" data-tab="explore-provinces">Provinces</button><button type="button" role="tab" data-tab="explore-debt">Debt</button><button type="button" role="tab" data-tab="explore-plan">13-year plan</button></div>
+<div class="tabs" role="tablist" aria-label="Explore by topic"><button type="button" role="tab" data-tab="explore-revenue">Revenue</button><button type="button" role="tab" data-tab="explore-spending">Spending</button><button type="button" role="tab" data-tab="explore-projects">Projects</button><button type="button" role="tab" data-tab="explore-provinces">Provinces</button><button type="button" role="tab" data-tab="explore-debt">Debt</button><button type="button" role="tab" data-tab="explore-plan">13-year plan</button></div>
 <div class="tabpanel" id="explore-revenue" role="tabpanel" aria-label="Revenue">
 <section class="block" id="revenue">
   <h2>Where the revenue comes from</h2>
@@ -174,7 +609,7 @@
 </section>
 <section class="block" id="tax-expenditures">
   <h2>Tax the government chose not to collect</h2>
-  <p>Tax breaks ("tax expenditures") cost about a third as much as the tax actually collected in 2025. On the left is the tax given up; on the right, the kind of break. Below, click a tax to see every break in it.</p>
+  <p>Tax breaks ("tax expenditures") cost about a third as much as the tax actually collected in 2025. About half of that is GST zero-rating, mostly on exports, which many countries treat as standard GST practice rather than a concession (see <a href="#s10-2">Section 10.2</a>). On the left is the tax given up; on the right, the kind of break. Below, click a tax to see every break in it.</p>
   <figure class="chart" id="tax-exp-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/tax_expenditures.csv">Download the data</a>.</p></figure>
   <figure class="chart" id="tax-exp-items"></figure>
   <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 26 to 29 (PNG Customs Service and Internal Revenue Commission). Six items that are zero in every year are left out. <a href="data/source/tax_expenditures.csv">Summary data</a> · <a href="data/source/tax_expenditure_items.csv">All items</a></p>
@@ -267,44 +702,161 @@
 </div>
 </section>
 
+<!-- ============================================================ APPENDICES -->
+<section id="app-a">
+  <h2>Appendix A. Data, methods and checks</h2>
+  <h3>A.1 Lineage: from PDF to chart</h3>
+  <ol>
+    <li>Treasury publishes the Budget volumes as PDFs (not stored in the repository).</li>
+    <li>Large tables are converted to text with <code>pdftotext</code> and parsed by <code>scripts/extract_tables.py</code>; smaller tables are typed. Both are stored in <code>data/source/</code>, one CSV per table, each row with document, table and page.</li>
+    <li><code>scripts/build_data.py</code>, <code>build_detail.py</code> and <code>build_site_data.py</code> build what each chart draws (<code>data/figures/</code>, <code>site/*.json</code>).</li>
+    <li><code>scripts/build_paper_data.py</code> builds this paper's analysis (<code>data/figures/paper_*.csv</code>) and the register of derived figures (<code>data/derived_figures.csv</code>).</li>
+    <li><code>scripts/check.py</code> runs every reconciliation check, writes <code>data/checks.csv</code>, and stops the build if any check fails.</li>
+  </ol>
+  <p>To reproduce everything: install Python 3.11 and the packages in <code>requirements.txt</code>, then run the scripts in the order given in the repository's README. The site needs no build step.</p>
+  <h3>A.2 Checks</h3>
+  <p>The build runs <span data-count="total">386</span> checks: <span data-count="ok">378</span> pass within tolerance (K1 million for most sums; K5 million for Table 1, which rounds to whole millions), <span data-count="noted">8</span> record a gap in Treasury's own tables, and <span data-count="failed">0</span> fail. The noted gaps are:</p>
+  <div id="checks-noted"><p class="noscript-note">This list needs JavaScript. <a href="data/checks.csv">Download all checks</a>.</p></div>
+  <details><summary>All checks, searchable</summary><div id="checks-table"><p class="noscript-note"><a href="data/checks.csv">Download all checks (CSV)</a>.</p></div></details>
+</section>
+
+<section id="app-b">
+  <h2>Appendix B. Data quirks in Treasury's documents</h2>
+  <p>Inconsistencies and quirks found while building the dataset, and how each is handled. None affects a conclusion of this paper.</p>
+  <div class="table-wrap">
+  <table class="tbl">
+    <thead><tr><th>Where</th><th>Quirk</th><th>Handling</th></tr></thead>
+    <tbody>
+      <tr><td>Units</td><td>Volume 1 in kina millions; Volumes 2 and 3 in thousands.</td><td>All stored in kina millions.</td></tr>
+      <tr><td>V1 T1, 2026 column</td><td>Reprints the original 2026 Budget, not the Supplementary (debt K66.2bn vs K70.1bn in T8 and T33).</td><td>No growth rates across the seam; 2026 ratios to non-resource GDP omitted.</td></tr>
+      <tr><td>V1 T1, 2021</td><td>Revenue minus spending differs from the printed balance by K226m, in both Budgets.</td><td>Noted check; not used.</td></tr>
+      <tr><td>V1 T1, 2024 and 2025 (2027 Budget)</td><td>Spending parts sum to K81m less (2024) and K8m more (2025) than the printed totals.</td><td>Noted checks; Figure 6 uses each printed line.</td></tr>
+      <tr><td>V1 T1, 2027</td><td>Spending parts leave out the K785.0m tax-debt swap included in the total.</td><td>Shown as a separate row in Figure 4.</td></tr>
+      <tr><td>V1 T1 labels</td><td>"Debt (peak in 2026)" and "% of GDP (passed peak in 2023)", although the printed ratio is higher in 2021 (52.6%) than 2023 (52.4%).</td><td>Labels quoted as printed; values used.</td></tr>
+      <tr><td>V1 T1 vs Vol 2A T2</td><td>Interest projections differ by K377m to K864m a year in 2028–2030 <a class="d" href="#d-D29" title="Author's calculation D29: formula in Appendix C">D29</a>.</td><td>Table 1 used; difference reported in Section 9.4.</td></tr>
+      <tr><td>V1 T33 vs T36</td><td>Treasury-bill share of debt 19.0% (from T33) vs 18.4% (T36).</td><td>T33 used for the projection; T36 quoted for 2027.</td></tr>
+      <tr><td>Vol 2A Table 2A</td><td>Revenue table stale and misaligned.</td><td>Volume 1 Tables 6 and 10–16 used for revenue.</td></tr>
+      <tr><td>Vol 2A T1 vs T2</td><td>T2 total (K52,547.6m) below T1 (K52,844.3m) by K296.7m; T3's 2030 column repeats 2029.</td><td>T1 used.</td></tr>
+      <tr><td>Goods and services</td><td>K6,155.5m (T7, swap separate), K6,940.7m (T19), K7,710.7m (T22).</td><td>Table named with each use.</td></tr>
+      <tr><td>V1 p.60</td><td>Text gives the government-funded PIP as K6,257.0m; tables give K7,497.0m.</td><td>Tables used.</td></tr>
+      <tr><td>V1 T20, T13, T32</td><td>T20 labels a 16.3% increase as a "decrease"; T13 and T32 titles carry wrong years.</td><td>Values used; labels ignored.</td></tr>
+      <tr><td>V1 T21</td><td>Partner rows short of printed totals by K58.9m (grants), K248.4m (loans), K122.0m (counterpart).</td><td>Shown as "not assigned to a partner".</td></tr>
+      <tr><td>V1 Appendix 1</td><td>Totals omit NCD's K3.849m town services grant and Bougainville's K156.0m personnel grants in places.</td><td>Noted checks; counted once.</td></tr>
+      <tr><td>Vol 2D vote 299</td><td>Creditor lines combine interest and principal.</td><td>Economic items used to separate them.</td></tr>
+      <tr><td>Vol 3A/3B</td><td>Two projects titled "Infrastructure Development Grant (Papua LNG)", K100m each (PIP 06211 and 06635): possible duplicate.</td><td>Both kept, as printed; unconfirmed.</td></tr>
+      <tr><td>Tax expenditures</td><td>Earlier years revised between Budgets.</td><td>Latest vintage only; no trend claims.</td></tr>
+      <tr><td>2026 vs 2027 sectors</td><td>2026 Provinces sector includes GST transfers (T19); 2027 does not.</td><td>No sector comparisons across years.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="app-c">
+  <h2>Appendix C. Register of derived figures</h2>
+  <p>Every figure in the paper that Treasury does not print, with its formula, inputs and source tables. Identifiers beginning with P were checked for the earlier edition; those beginning with D are new and marked as awaiting the author's independent spot-check until it is done. The same register is in <a href="data/derived_figures.csv">derived_figures.csv</a>, and <code>scripts/build_paper_data.py</code> recalculates it from the source tables.</p>
+  <div id="derived-table" class="tbl-scroll"><p class="noscript-note">This table needs JavaScript. <a href="data/derived_figures.csv">Download the register (CSV)</a>.</p></div>
+</section>
+
+<section id="app-d">
+  <h2>Appendix D. Glossary</h2>
+  <dl class="glossary">
+    <dt>Appropriation</dt><dd>Parliament's legal authority to pay out money, by vote (agency). Volume 2A's totals are appropriations and include loan principal.</dd>
+    <dt>Arrears</dt><dd>Bills the government owes but has not paid. "Arrears payments" in Table 1 are payments of such bills, not the stock owed.</dd>
+    <dt>Capital formation</dt><dd>Spending to build or buy fixed assets such as roads, buildings and equipment (IMF 2014).</dd>
+    <dt>Capital transfer</dt><dd>A grant to another body (a province, authority or enterprise) to build or buy assets itself.</dd>
+    <dt>Concessional loan</dt><dd>A loan on better than market terms, usually from a development bank or partner government.</dd>
+    <dt>Cross-cutting pool</dt><dd>Spending held centrally in Table 22 and not yet assigned to a sector.</dd>
+    <dt>Function grants</dt><dd>National grants to provincial and local-level governments for specific services (health, education, transport maintenance and others), set with the National Economic and Fiscal Commission.</dd>
+    <dt>GFS</dt><dd>Government Finance Statistics, the IMF's international framework for classifying government finances (IMF 2014).</dd>
+    <dt>Gross financing need</dt><dd>What the government must borrow in a year: the deficit (if any) plus loan principal falling due.</dd>
+    <dt>In-kind grant</dt><dd>Aid delivered as goods, services or projects rather than cash; recorded as both revenue and spending.</dd>
+    <dt>MPT</dt><dd>Mining and petroleum taxes: company income tax and related taxes paid by mining and petroleum projects <span class="src">(V1 T11)</span>.</dd>
+    <dt>Non-resource GDP</dt><dd>GDP excluding mining, oil and gas output, as estimated by Treasury <span class="src">(V1 T1)</span>.</dd>
+    <dt>Non-resource primary balance</dt><dd>Revenue minus spending, before interest and leaving out resource revenue. A deficit shows how far non-interest spending relies on resource revenue.</dd>
+    <dt>NTRA retained revenue</dt><dd>Fees that agencies keep and spend under the Non-Tax Revenue Administration Act.</dd>
+    <dt>PIP</dt><dd>Public Investment Program: the project, or "capital", budget in Volumes 3A and 3B.</dd>
+    <dt>Primary balance</dt><dd>Revenue minus spending before interest.</dd>
+    <dt>Sankey diagram</dt><dd>A flow diagram in which the width of each band is proportional to its value.</dd>
+    <dt>Supplementary Budget</dt><dd>A revised budget passed during the year.</dd>
+    <dt>Tax-debt swap</dt><dd>A K785.0 million bookkeeping transaction in 2027 settling liabilities against taxes owed; recorded as both tax revenue and spending.</dd>
+    <dt>Tax expenditure</dt><dd>Revenue given up through exemptions, concessional rates, deductions, credits or holidays, measured against a benchmark tax system (OECD 2010).</dd>
+    <dt>13-year plan</dt><dd>Volume 1 Table 1: Treasury's fiscal plan from 2018 to 2034, reprinted in each Budget.</dd>
+    <dt>Treasury bill</dt><dd>Short-term government borrowing, repaid within a year and usually replaced by new bills ("rolled over").</dd>
+    <dt>Vintage</dt><dd>The Budget in which a figure was printed. The same year can have several vintages: planned, revised, outcome.</dd>
+    <dt>Vote</dt><dd>An agency's numbered appropriation; vote 299 is Public Debt Charges.</dd>
+  </dl>
+</section>
+
+<section id="app-e">
+  <h2>Appendix E. References</h2>
+  <h3>Primary sources</h3>
+  <ul class="refs">
+    <li>Department of Treasury, Papua New Guinea (2025). <em>2026 National Budget</em>, Volumes 1 (Economic and Development Policies) and 3A (Public Investment Program). Port Moresby. <a href="https://www.treasury.gov.pg/budget/annual-budgets/2026-annual-budget/">treasury.gov.pg</a></li>
+    <li>Department of Treasury, Papua New Guinea (2026). <em>2027 National Budget</em>, Volumes 1, 2A, 2D, 3A and 3B. Port Moresby. <a href="https://www.treasury.gov.pg/">treasury.gov.pg</a></li>
+    <li>National Statistical Office, Papua New Guinea (2025). <em>2024 National Population Census: Final Figures</em>. Port Moresby. <a href="https://png.unfpa.org/sites/default/files/pub-pdf/2025-11/2024-National-Population-Census-Final-Figures%20%281%29.pdf">PDF</a></li>
+    <li><em>Intergovernmental Relations (Functions and Funding) Act 2009</em> (Papua New Guinea).</li>
+  </ul>
+  <h3>Budget commentaries</h3>
+  <ul class="refs">
+    <li>Deloitte Papua New Guinea (2026). <em>Has the reckoning arrived?</em> 2027 National Budget commentary.</li>
+    <li>KPMG Papua New Guinea (2026). 2027 National Budget commentary.</li>
+    <li>PwC Papua New Guinea (2026). 2027 National Budget commentary.</li>
+  </ul>
+  <h3>Methods and frameworks</h3>
+  <ul class="refs">
+    <li>Baunsgaard, T., M. Villafuerte, M. Poplawski-Ribeiro and C. Richmond (2012). <em>Fiscal Frameworks for Resource Rich Developing Countries</em>. IMF Staff Discussion Note SDN/12/04. Washington, DC: International Monetary Fund.</li>
+    <li>IMF (2012). <em>Macroeconomic Policy Frameworks for Resource-Rich Developing Countries</em>. IMF Policy Paper. Washington, DC: International Monetary Fund.</li>
+    <li>IMF (2013). <em>Staff Guidance Note for Public Debt Sustainability Analysis in Market-Access Countries</em>. Washington, DC: International Monetary Fund.</li>
+    <li>IMF (2014). <em>Government Finance Statistics Manual 2014</em>. Washington, DC: International Monetary Fund.</li>
+    <li>OECD (2010). <em>Tax Expenditures in OECD Countries</em>. Paris: OECD Publishing.</li>
+    <li>PEFA Secretariat (2016). <em>Framework for Assessing Public Financial Management</em>. Washington, DC: PEFA Secretariat.</li>
+  </ul>
+  <p class="small">Links to the three commentaries will be added when their permanent addresses are confirmed.</p>
+</section>
+
 <section class="block" id="data">
-  <h2>Data</h2>
-  <p>Every number on this page, as CSV files. Free to reuse under CC BY 4.0 with credit.</p>
+  <h2>Appendix F. Downloads</h2>
+  <p>Every number in this paper, as CSV files. Free to reuse under CC BY 4.0 with credit.</p>
   <ul class="downloads">
-    <li><a href="data/checks.csv">checks.csv</a>: the 287 reconciliation checks and their results</li>
-    <li><a href="data/sources.csv">sources.csv</a>: the Budget documents used</li>
+    <li><strong>Verification:</strong> <a href="data/checks.csv">checks.csv</a> (every reconciliation check and its result) · <a href="data/derived_figures.csv">derived_figures.csv</a> (every derived figure, with formula) · <a href="data/sources.csv">sources.csv</a> (the documents used)</li>
+    <li><strong>This paper's analysis:</strong> <a href="data/figures/paper_revenue_vintages.csv">paper_revenue_vintages</a>, <a href="data/figures/paper_plan_revision.csv">paper_plan_revision</a>, <a href="data/figures/paper_balances.csv">paper_balances</a>, <a href="data/figures/paper_outturn_2025.csv">paper_outturn_2025</a>, <a href="data/figures/paper_per_person_alternatives.csv">paper_per_person_alternatives</a>, <a href="data/figures/paper_capital_definitions.csv">paper_capital_definitions</a>, <a href="data/figures/paper_interest_burden.csv">paper_interest_burden</a>, <a href="data/figures/paper_interest_sensitivity.csv">paper_interest_sensitivity</a>, <a href="data/figures/paper_debt_ratios.csv">paper_debt_ratios</a>, <a href="data/figures/paper_gross_financing.csv">paper_gross_financing</a>, <a href="data/figures/paper_provinces.csv">paper_provinces</a>, <a href="data/figures/paper_tax_expenditure_benchmarks.csv">paper_tax_expenditure_benchmarks</a></li>
     <li>Full tables, extracted from the Budget volumes with table and page: <a href="data/source/agency_2025_2030.csv">agency_2025_2030.csv</a> (178 agencies), <a href="data/source/pip_projects_2027_2031.csv">pip_projects_2027_2031.csv</a> (514 projects), <a href="data/source/economic_classification_2025_2030.csv">economic_classification_2025_2030.csv</a>, <a href="data/source/fiscal_plan_full.csv">fiscal_plan_full.csv</a> (every line of the 13-year plan, both Budgets), <a href="data/source/revenue_history.csv">revenue_history.csv</a>, <a href="data/source/tax_expenditures.csv">tax_expenditures.csv</a>, <a href="data/source/tax_expenditure_items.csv">tax_expenditure_items.csv</a>, <a href="data/source/dividends.csv">dividends.csv</a>, <a href="data/source/arrears.csv">arrears.csv</a>, <a href="data/source/debt_stock.csv">debt_stock.csv</a>, <a href="data/source/debt_financing.csv">debt_financing.csv</a>, <a href="data/source/debt_risk.csv">debt_risk.csv</a>, <a href="data/source/provincial_grants_2027.csv">provincial_grants_2027.csv</a>, <a href="data/source/population_provinces.csv">population_provinces.csv</a></li>
     <li>Post figure tables, typed from the Budget with table and page: <a href="data/source/agency_2027.csv">agency_2027.csv</a>, <a href="data/source/debt_service_2027.csv">debt_service_2027.csv</a>, <a href="data/source/expenditure_2027.csv">expenditure_2027.csv</a>, <a href="data/source/fiscal_plan_13yr.csv">fiscal_plan_13yr.csv</a>, <a href="data/source/partners_2027.csv">partners_2027.csv</a>, <a href="data/source/pip_economic.csv">pip_economic.csv</a>, <a href="data/source/population.csv">population.csv</a>, <a href="data/source/revenue_2027.csv">revenue_2027.csv</a>, <a href="data/source/revenue_detail_2027.csv">revenue_detail_2027.csv</a>, <a href="data/source/sector_2027.csv">sector_2027.csv</a></li>
     <li>SankeyMATIC files, ready to paste into <a href="https://sankeymatic.com/build/">sankeymatic.com</a>: <a href="data/sankeymatic/detail_revenue.txt">detail_revenue</a>, <a href="data/sankeymatic/detail_spending_administration.txt">detail_spending_administration</a>, <a href="data/sankeymatic/detail_spending_by_sector.txt">detail_spending_by_sector</a>, <a href="data/sankeymatic/detail_spending_economic.txt">detail_spending_economic</a>, <a href="data/sankeymatic/detail_spending_infrastructure.txt">detail_spending_infrastructure</a>, <a href="data/sankeymatic/detail_spending_interest_on_debt.txt">detail_spending_interest_on_debt</a>, <a href="data/sankeymatic/detail_spending_law_and_order.txt">detail_spending_law_and_order</a>, <a href="data/sankeymatic/detail_spending_provinces.txt">detail_spending_provinces</a>, <a href="data/sankeymatic/detail_spending_social_services.txt">detail_spending_social_services</a>, <a href="data/sankeymatic/post1_fig1_whole_budget.txt">post1_fig1_whole_budget</a></li>
-    <li><a href="site/data.json">data.json</a> and <a href="site/explore.json">explore.json</a>: everything the interactive charts draw</li>
+    <li><a href="site/data.json">data.json</a>, <a href="site/explore.json">explore.json</a> and <a href="site/paper.json">paper.json</a>: everything the interactive charts draw</li>
   </ul>
 </section>
 
-<section class="block method" id="method">
-  <h2>How this was made</h2>
-  <p>The author used Claude, an AI model made by Anthropic, to help extract and analyse figures from the 2026 and 2027 PNG Budget documents and to prepare the charts. Every figure was reconciled against the published Treasury tables: a script runs 287 checks, and the results are in <a href="data/checks.csv">checks.csv</a>. The analysis and conclusions are the author's own.</p>
-  <p>Some printed tables leave years blank, and a text copy of a PDF cannot show which years are blank. Where that happens the numbers were placed so that every agency and sector adds up to the totals Treasury prints, and the diagrams mark those rows with ≈. Five-year project totals and all 2027 sector totals are exact.</p>
-  <p>All figures are as budgeted, not as spent. Values are in nominal kina. Some Treasury tables disagree with each other by small amounts; where that happens the figure notes say which table is used.</p>
-  <ul class="downloads">
-    <li><a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz">Repository: data, code and reproduction guide</a></li>
-    <li><a href="#data">All data on this page</a></li>
-    <li><a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz/tree/main/data/source">Source tables as typed from the Budget, with table and page</a></li>
-    <li><a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz/tree/main/data/figures">Data behind each chart</a></li>
-    <li><a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz/tree/main/data/sankeymatic">SankeyMATIC files for every flow diagram</a></li>
-    <li><a href="data/sources.csv">List of Budget documents used</a></li>
+<section id="app-g">
+  <h2>Appendix G. Version, citation and disclosure</h2>
+  <h3>How to cite</h3>
+  <p>[Author name] (2026). <em>Following the kina: an open, checked reading of Papua New Guinea's 2027 National Budget</em>. Interactive discussion paper, version 2027.2 (review draft). https://n30dyn4m1c.github.io/png-budget2027-dataviz/. Data: https://github.com/n30dyn4m1c/png-budget2027-dataviz (CC BY 4.0). [A DOI will be added on release.]</p>
+  <p>To cite a figure, use its number and link, for example <a href="#fig-4">#fig-4</a>; to cite a derived figure, use its identifier, for example D12.</p>
+  <h3>Version history</h3>
+  <ul>
+    <li><strong>2027.2 (7 December 2026, review draft).</strong> Rebuilt as a discussion paper: research questions, background, method, ten new analytical figures, evaluation of presentational choices, limitations, appendices with every check and derived figure. 99 new checks (<span data-count="total">386</span> in all). Revised two statements of the earlier edition (Sections 5.2 and 8.3).</li>
+    <li><strong>2027.1 (6 December 2026).</strong> Scrollytelling edition with four story charts and the data explorer; 287 checks.</li>
   </ul>
-  <p class="small">Data and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. Charts drawn with <a href="https://d3js.org/">D3</a> and <a href="https://github.com/d3/d3-sankey">d3-sankey</a>. Corrections are welcome as <a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz/issues">GitHub issues</a>.</p>
+  <h3>Disclosure</h3>
+  <p>The author used Claude, an AI model made by Anthropic, to help extract figures from the 2026 and 2027 Budget documents, write the code and draft text. Every figure is reconciled against the published Treasury tables by the checks in Appendix A, and every derived figure is listed with its formula in Appendix C. The analysis and conclusions are the author's own. The work is independent and unfunded.</p>
+  <h3>Corrections</h3>
+  <p>Errors can be reported as <a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz/issues">GitHub issues</a>. Corrections will be listed in the version history above with the date and what changed.</p>
+  <p class="small">Charts drawn with <a href="https://d3js.org/">D3</a> and <a href="https://github.com/d3/d3-sankey">d3-sankey</a>. Text, data and figures: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT.</p>
 </section>
 
 </main>
+</div>
 
 <div id="tooltip" role="tooltip" hidden></div>
 <script src="site/vendor/d3.v7.9.0.min.js"></script>
 <script src="site/vendor/d3-sankey.v0.12.3.min.js"></script>
 <script src="site/data.js"></script>
-<script src="site/site.js"></script>
 <script src="site/explore-data.js"></script>
+<script src="site/paper-data.js"></script>
+<script src="site/checks-data.js"></script>
+<script src="site/site.js"></script>
 <script src="site/explore.js"></script>
+<script src="site/paper.js"></script>
 <script src="site/story.js"></script>
 </body>
 </html>

@@ -35,6 +35,15 @@ KNOWN.update({
         "Table 1.B's printed total leaves out Bougainville's K156.0m personnel grants, which Table 1.A includes.",
 })
 
+KNOWN.update({
+    "Table 1 identity, 2027 plan 2027: spending parts = total spending":
+        "Table 1's spending parts leave out the one-off K785.0m tax-debt swap, which is in the 2027 total only (Table 7 shows it).",
+    "Table 1 identity, 2027 plan 2024: spending parts = total spending":
+        "The 2027 Budget's Table 1 prints 2024 parts summing to K81m less than the printed 2024 total; the 2026 Budget's Table 1 adds up. Not used in any figure.",
+    "Table 1 identity, 2027 plan 2025: spending parts = total spending":
+        "The 2027 Budget's Table 1 prints 2025 spending parts summing to K8m more than the printed 2025 total (rounding cannot explain more than about K3m). Figure 5 uses each printed line as it stands.",
+})
+
 checks = []
 
 
@@ -120,9 +129,16 @@ def main():
 
     detail_checks(check)
     explorer_checks(check)
+    paper_checks(check)
 
     out = pd.DataFrame(checks)
     out.to_csv(ROOT / "data" / "checks.csv", index=False)
+    # The site's verification appendix reads the same results (window.CHECKS).
+    import json
+    summary = dict(total=len(out), ok=int((out["status"] == "ok").sum()), noted=int((out["status"] == "noted").sum()),
+                   failed=int((out["status"] == "FAIL").sum()),
+                   rows=out.where(out.notna(), None).to_dict(orient="records"))
+    (ROOT / "site" / "checks-data.js").write_text("window.CHECKS=" + json.dumps(summary, separators=(",", ":")) + ";\n")
     failed = out[out["status"] == "FAIL"]
     noted = out[out["status"] == "noted"]
     print(f"{len(out)} checks: {len(out) - len(failed) - len(noted)} ok, {len(noted)} noted (gaps in Treasury's own tables), {len(failed)} failed")
@@ -299,6 +315,76 @@ def explorer_checks(check):
     pop = pd.read_csv(SOURCE / "population_provinces.csv")
     check("Province populations sum to national census total (thousands)", pop["population_2024"].sum() / 1000,
           10185.363, "NSO 2024 census Table 1", tol=0.001)
+
+
+def paper_checks(check):
+    """Checks for the derived analysis in the discussion-paper edition (build_paper_data.py)."""
+    import json
+    import numpy as np
+
+    fp = pd.read_csv(SOURCE / "fiscal_plan_full.csv")
+
+    def t1(b, line, y):
+        s = fp[(fp["budget"] == b) & (fp["line"] == line) & (fp["year"] == y)]["value"]
+        return float(s.iloc[0]) if len(s) else np.nan
+
+    rev_parts = ["Tax Revenue Minus MPT", "MPT", "NTRA and other", "Resource Dividends", "Grants"]
+    exp_parts = ["Operational Component (PE and G&S)", "Provincial Transfers", "Interest Payment (Debt Service)",
+                 "Capital Investment Component", "Revenue retained by NTRA Agencies"]
+    # Table 1's structure: these parts add up to the printed totals (so the revision decomposition is exact).
+    for b in (2026, 2027):
+        for y in range(2018, 2035):
+            check(f"Table 1 identity, {b} plan {y}: revenue parts = total revenue",
+                  sum(np.nan_to_num(t1(b, l, y)) for l in rev_parts), t1(b, "Total Revenue", y), f"{b} Vol 1 Table 1", tol=5)
+            check(f"Table 1 identity, {b} plan {y}: spending parts = total spending",
+                  sum(np.nan_to_num(t1(b, l, y)) for l in exp_parts), t1(b, "Total Expenditure", y), f"{b} Vol 1 Table 1", tol=5)
+        # Projected debt moves by exactly minus the balance: no exchange-rate or other adjustments are assumed.
+        for y in range(2028, 2035):
+            check(f"{b} plan {y}: projected debt change = minus the balance",
+                  t1(b, "Debt (peak in 2026)", y) - t1(b, "Debt (peak in 2026)", y - 1),
+                  -t1(b, "BUDGET BALANCE (Deficit to Surplus)", y), f"{b} Vol 1 Table 1", tol=2)
+
+    pr = pd.read_csv(FIGDATA / "paper_plan_revision.csv")
+    for col, yrs in (("change_y2034", [2034]), ("change_cum_2027_2034", range(2027, 2035))):
+        for grp, line in (("revenue", "Total Revenue"), ("expenditure", "Total Expenditure")):
+            check(f"Plan revision ({col}): {grp} parts sum to the change in {line}",
+                  pr.loc[pr["group"] == grp, col].sum(), sum(t1(2027, line, y) - t1(2026, line, y) for y in yrs),
+                  "2026 and 2027 Vol 1 Table 1", tol=5)
+        eff = "effect_on_balance_y2034" if col == "change_y2034" else "effect_on_balance_cum"
+        check(f"Plan revision ({col}): effects sum to the change in the balance", pr[eff].sum(),
+              sum(t1(2027, "BUDGET BALANCE (Deficit to Surplus)", y) - t1(2026, "BUDGET BALANCE (Deficit to Surplus)", y) for y in yrs),
+              "2026 and 2027 Vol 1 Table 1", tol=10)
+
+    rv = pd.read_csv(FIGDATA / "paper_revenue_vintages.csv")
+    for r in rv.itertuples():
+        check(f"Revenue by vintage ({r.vintage}): parts sum to total revenue and grants",
+              r.mining_petroleum_tax + r.other_tax + r.resource_dividends + r.other_non_tax + r.grants, r.total,
+              "2027 Vol 1 Tables 10, 11, 15, 16")
+
+    cd = pd.read_csv(FIGDATA / "paper_capital_definitions.csv")
+    for r in cd.itertuples():
+        check(f"Capital definitions ({r.budget}): broad + recurrent-type shares = 100%",
+              r.broad_share_pct + r.recurrent_type_share_pct, 100.0, f"{r.budget} Vol 3A Table 4", tol=0.15)
+
+    fin = pd.read_csv(SOURCE / "debt_financing.csv")
+    borrow = fin.loc[fin["flow"] == "borrowing", "y2027"].sum()
+    repay = -fin.loc[fin["flow"] == "repayment", "y2027"].sum()
+    check("Table 34 2027: gross borrowing - repayments = minus the surplus", borrow - repay, -250.0, "2027 Vol 1 Tables 8, 34")
+    check("Table 34 2027 repayments = Vol 2D vote 299 principal (domestic + foreign)", repay, 18441.5 + 3385.7,
+          "2027 Vol 1 Table 34 vs Vol 2D vote 299")
+
+    prov = pd.DataFrame(json.loads((ROOT / "site" / "explore.json").read_text())["provinces"])
+    parts = prov[["grants_and_transfers", "gst_transfer", "bookmakers_tax", "mining_petroleum_royalties_dividends",
+                  "own_source_revenue"]].sum(axis=1)
+    check("Provinces: grants + GST + betting tax + royalties + own revenue = total resources (all provinces)",
+          parts.sum(), prov["total_resources"].sum(), "2027 Vol 1 Appendix 1 Table 2", tol=0.05)
+
+    pp = pd.read_csv(FIGDATA / "paper_per_person_alternatives.csv")
+    check("Per person: headline = Fig 3 total / census population", pp.loc[0, "kina_per_person"],
+          round(33123.2e6 / 10185363), "2027 Vol 1 Table 7; 2024 census", tol=0.5)
+    tei = pd.read_csv(SOURCE / "tax_expenditure_items.csv")
+    check("Tax expenditures 2025: GST items sum to the GST tax-head total",
+          tei.loc[tei["tax"] == "GST", "y2025"].sum(), 3793.1, "2027 Vol 1 Tables 26, 29")
 
 
 if __name__ == "__main__":

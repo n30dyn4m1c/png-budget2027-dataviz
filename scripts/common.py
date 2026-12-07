@@ -42,7 +42,7 @@ PALETTE = {
     "surface": "#ffffff",
 }
 
-SOURCE_CREDIT = "Analysis by the author with Claude (Anthropic). Data and code: github.com/n30dyn4m1c/png-budget2027-dataviz"
+SOURCE_CREDIT = "AI helped extract the tables; every figure is checked against Treasury's tables (386 checks). Data and code: github.com/n30dyn4m1c/png-budget2027-dataviz"
 
 # Width 1,000 px at 100 dpi (DevPolicy feature width); PNG also exported at 2x.
 FIG_WIDTH_IN = 10.0

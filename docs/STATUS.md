@@ -1,17 +1,22 @@
-# Status (as of 6 Dec 2026)
+# Status (as of 7 Dec 2026)
 
 ## Built and working
 - Repo on `main` (PR 1 merged 4 Dec; PR 2 merged 6 Dec). GitHub Pages is live.
 - 2027 data (+2026 comparison) in 24 source CSVs, 7 figure CSVs, 10 SankeyMATIC files.
-- `check.py`: 287 checks, 0 fail, 5 noted (gaps in Treasury's own tables, see REFERENCE).
+- `check.py`: 386 checks, 0 fail, 8 noted (gaps in Treasury's own tables, see REFERENCE).
+- **7 Dec (branch `claude/png-budget-academic-dataviz-vmeays`, PR open): site rebuilt as an interactive discussion paper (edition 2027.2, review draft).** Research questions, background, method, Sections 4-10 analysis with 14 figures (views + "Show the numbers" tables), presentational choices evaluated, limitations, conclusions, explorer, Appendices A-G. New `scripts/build_paper_data.py` (12 paper_*.csv, `data/derived_figures.csv` register D01-D29), `site/paper.js`, 99 new checks. Guess opener removed. Brief: `docs/discussion-paper.md`.
 - Four post figures (matplotlib, 1000px/2x/SVG) and static drill-downs in `figures/detailed/`.
-- Interactive site: guess opener, four scrollies, six explorer tabs, Save image on every chart, method and data section.
+- Interactive site: discussion paper (above), six explorer tabs, Save image on every chart.
 - Comms package (findings box, ~860-word DevPolicy post, social kit, 18 site recs): `docs/communication-package.md` (Claude Doc copy: https://claude.ai/artifact/XA2U7jtmEvjvTUfRYcgsj3)
 
 ## In progress
 - Nothing is being built. The user plans to upload 2020-2026 Budgets (may lack supplementary budgets).
 
 ## Next, in priority order
+Your manual tasks are collected in `docs/CHECKLIST-FOR-HUMAN.md`.
+0. **User spot-check of derived figures D01-D29** (`data/derived_figures.csv`, Appendix C on the site), then set status to "checked <date>" in `scripts/build_paper_data.py`. Priority: D17 and D10 (they revise earlier claims), D12, D15, D24.
+0. Fill paper placeholders: byline (header + Appendix G citation), DOI, links to the PwC/KPMG/Deloitte commentaries; verify Appendix E references (IMF/OECD/PEFA titles and years); ask one PNG public-finance reader to review.
+0. Post figure 2 (`figures/post2_fig2_capital_budget`) title "Less than half of the capital budget builds assets" and headline finding (2) in DECISIONS need the D17 caveat (broad share ~53% both years) before any post.
 1. Fix site accuracy points (below) and reposition hero around open data; add findings box with CSV links (comms package recs 1-3, 6-7).
 2. Update AI wording everywhere (byline, method, README, Save-image footer in `site/story.js`).
 3. Make it citable: CITATION.cff, "How to cite" line, first release tag (e.g. v2027.1), Zenodo DOI (user must connect Zenodo).
@@ -25,11 +30,9 @@
 11. ~3 months after launch: check downloads, citations, issues.
 
 ## Known bugs and problems
-- `index.html` says "first planned surplus in years" (twice); should be "first since 2010".
-- `site/story.js` guess result says "Most people guess lower." with no data behind it. Comms package also proposes changing the guess question to the capital budget (K40 of K100).
-- Tax-breaks section doesn't say about half of K6.4bn is GST zero-rating, mostly on exports.
+(Fixed 7 Dec: "first since 2010" wording, guess-result claim, GST zero-rating note, AI wording in byline/export footer/SOURCE_CREDIT, per-person caveats now in Figure 8 notes.)
+- Vol 2A T2 and Vol 1 T1 interest projections disagree by K0.4-0.9bn a year 2028-2030 [D29]; paper uses Vol 1 T1.
 - Per-person source line should say: budgeted not spent; some health spending outside sector total; no 2026 comparison (reclassification).
-- AI wording still "Analysis by the author with Claude (Anthropic)" (`index.html` byline, `site/story.js` export footer, `scripts/common.py` SOURCE_CREDIT).
 - `data/sources.csv`: 2027 volumes link to Treasury home page; direct link TODO.
 - New derived figures in the comms package need the user's spot-check: balance before interest (+K0.5bn 2025 to +K4.3bn 2027), mining/petroleum dividends ~K1.6bn below last year's plan, interest roughly doubled since 2018.
 - Two PIPs both titled "Infrastructure Development Grant (Papua LNG)" K100m each (06211, 06635): possible duplicate, unconfirmed.

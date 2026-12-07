@@ -1,9 +1,9 @@
-/* Following the kina: the story layer.
-   - a "guess first" opener
-   - three scrollytelling charts (the 13-year plan, spending per person, the capital budget)
-     whose state changes as each step scrolls into view
-   - tabs for the "Explore it yourself" section
-   - a "Save image" button on every chart (PNG at 2x, or SVG), for the blog posts
+/* Following the kina: the figure layer of the discussion paper.
+   - three annotated charts (the 13-year plan, spending per person, the capital budget) with
+     named "views": buttons under each figure switch the view and show its note, so every
+     state of a figure is stable, citable and reachable without scrolling (initViews)
+   - tabs for the data explorer
+   - a "Save image" button on every chart (PNG at 2x, or SVG) with figure title, source and credit
    Plain D3, no build step. Data come from site/data.js (window.BUDGET). */
 (function () {
   "use strict";
@@ -21,42 +21,6 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var DUR = reduce ? 0 : 650;
   function W(el) { return Math.max(300, el.clientWidth || 700); }
-
-  /* ------------------------------------------------------------------ 0. Guess first */
-  function guess() {
-    var el = document.getElementById("guess");
-    if (!el) return;
-    var interest = 4003.0, health = 3434.9, total = 33123.2; // Vol 1 Table 7 (interest, total); Table 22 (health)
-    var actual = 100 * interest / total, healthPer = 100 * health / total;
-    var input = el.querySelector("input"), out = el.querySelector("output"), btn = el.querySelector("button");
-    var res = el.querySelector(".guess-result"), chart = el.querySelector(".guess-chart");
-    input.addEventListener("input", function () { out.textContent = "K" + input.value; });
-    btn.addEventListener("click", function () {
-      var g = +input.value;
-      btn.disabled = true; input.disabled = true;
-      var rows = [
-        { label: "Your guess", v: g, color: C.ink2 },
-        { label: "Interest on debt", v: actual, color: C.red },
-        { label: "Health, for comparison", v: healthPer, color: C.yellow }
-      ];
-      var w = W(chart), lw = Math.min(170, w * 0.38), h = rows.length * 44 + 10;
-      var x = d3.scaleLinear().domain([0, Math.max(20, g)]).range([0, w - lw - 60]);
-      var svg = d3.select(chart).append("svg").attr("viewBox", [0, 0, w, h]).attr("role", "img")
-        .attr("aria-label", "Your guess K" + g + " against the actual K" + f1(actual) + " of every K100 spent going on interest");
-      var row = svg.selectAll("g").data(rows).join("g").attr("transform", function (d, i) { return "translate(0," + (i * 44 + 8) + ")"; });
-      row.append("text").attr("x", lw - 10).attr("y", 15).attr("text-anchor", "end").attr("class", "lab").text(function (d) { return d.label; });
-      row.append("rect").attr("x", lw).attr("height", 22).attr("rx", 2).attr("fill", function (d) { return d.color; }).attr("width", 0)
-        .transition().duration(DUR).delay(function (d, i) { return i * 250; }).attr("width", function (d) { return Math.max(2, x(d.v)); });
-      row.append("text").attr("class", "val").attr("y", 16).attr("x", function (d) { return lw + Math.max(2, x(d.v)) + 6; })
-        .style("opacity", 0).text(function (d) { return "K" + (d.label === "Your guess" ? f0(d.v) : f1(d.v)); })
-        .transition().delay(function (d, i) { return DUR + i * 250; }).style("opacity", 1);
-      var diff = g - actual;
-      res.innerHTML = "<strong>About K12 of every K100</strong> goes on interest on the government's debt. That is more than health gets (about K10). " +
-        (Math.abs(diff) < 2 ? "You were close." : diff < 0 ? "Most people guess lower." : "That is less than you guessed.") +
-        " Scroll on to see where the rest goes.";
-      res.hidden = false;
-    });
-  }
 
   /* ------------------------------------------------------------------ 1. The 13-year plan, a year apart */
   var plan = (function () {
@@ -282,6 +246,28 @@
 
   /* ------------------------------------------------------------------ scrolly engine for the story charts */
   var charts = { plan: plan, person: person, capital: capital };
+  function chartFor(name) { return charts[name] || (window.KINA && window.KINA.charts && window.KINA.charts[name]); }
+
+  /* Figure views: <div class="views" data-chart="plan"><button data-view="mpt" data-note="...">…</button></div>
+     A button with aria-pressed="true" in the HTML is the default view. */
+  function initViews() {
+    document.querySelectorAll(".views[data-chart]").forEach(function (box) {
+      var name = box.getAttribute("data-chart");
+      var wrap = box.closest(".fig");
+      var note = wrap && wrap.querySelector(".view-note");
+      var buttons = box.querySelectorAll("button[data-view]");
+      function show(btn, instant) {
+        buttons.forEach(function (b) { b.setAttribute("aria-pressed", b === btn); });
+        var ch = chartFor(name);
+        if (ch && ch.set) ch.set(btn.getAttribute("data-view"), instant);
+        if (note) note.innerHTML = btn.getAttribute("data-note") || "";
+      }
+      buttons.forEach(function (b) { b.addEventListener("click", function () { show(b); }); });
+      var first = box.querySelector('button[aria-pressed="true"]') || buttons[0];
+      if (first) show(first, true);
+      box.hidden = false;
+    });
+  }
   function initSteps() {
     document.querySelectorAll(".scrolly[data-story]").forEach(function (sec) {
       var ch = charts[sec.getAttribute("data-story")];
@@ -345,9 +331,12 @@
     var clone = live.cloneNode(true);
     inline(live, clone);
     clone.querySelectorAll(".more").forEach(function (m) { m.remove(); }); // the "▸ open" hints mean nothing in a picture
-    var section = fig.closest("section, .scrolly");
-    var title = section && section.querySelector("h2") ? section.querySelector("h2").textContent.trim() : "";
-    var src = section && section.querySelector(".source") ? section.querySelector(".source").textContent.split(/ Download| Summary data| Grants data| Debt stock data/)[0].trim() : "";
+    var section = fig.closest(".fig") || fig.closest("section, .scrolly");
+    var head = section && (section.querySelector(".fig-title") || section.querySelector("h2"));
+    var title = head ? head.textContent.replace(/\s+/g, " ").trim() : "";
+    var view = section && section.querySelector('.views button[aria-pressed="true"]');
+    if (view && view !== section.querySelector(".views button")) title += " (" + view.textContent.trim() + ")";
+    var src = section && section.querySelector(".source") ? section.querySelector(".source").textContent.split(/ Download| Data:| Summary data| Grants data| Debt stock data/)[0].replace(/\s+/g, " ").trim() : "";
     var crumbs = fig.querySelector(".crumbs button[aria-current='true']");
     if (crumbs && crumbs.textContent && crumbs.textContent.trim() !== "All") title += (title ? ": " : "") + crumbs.textContent.trim();
     var top = title ? 44 : 10, bottom = 46, pad = 16;
@@ -366,7 +355,8 @@
       t.textContent = title; out.appendChild(t);
     }
     while (clone.firstChild) out.appendChild(clone.firstChild);
-    var lines = [src, "Analysis by the author with Claude (Anthropic) · github.com/n30dyn4m1c/png-budget2027-dataviz · CC BY 4.0"];
+    var nChecks = window.CHECKS ? window.CHECKS.total : "";
+    var lines = [src, "Data: PNG Treasury Budget tables · github.com/n30dyn4m1c/png-budget2027-dataviz · AI-assisted extraction, " + nChecks + " checks · CC BY 4.0"];
     lines.forEach(function (l, i) {
       if (!l) return;
       var s = document.createElementNS(ns, "text");
@@ -376,7 +366,7 @@
     return { svg: new XMLSerializer().serializeToString(out), w: w + 2 * pad, h: h + top + bottom };
   }
   function slug(fig) {
-    var s = fig.closest("section, .scrolly");
+    var s = fig.closest(".fig") || fig.closest("section, .scrolly");
     return "png-budget-2027-" + ((s && s.id) || fig.id || "chart");
   }
   function download(href, name) {
@@ -417,9 +407,9 @@
   }
 
   /* ------------------------------------------------------------------ boot */
-  guess();
   [plan, person, capital].forEach(function (c) { if (c) c.draw(); });
   initSteps();
+  initViews();
   initTabs();
   initSave();
   var lastW = window.innerWidth, timer;
