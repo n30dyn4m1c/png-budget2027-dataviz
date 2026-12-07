@@ -56,6 +56,7 @@ python -m http.server                 # preview at http://localhost:8000
 
 ## Docs
 - docs/STATUS.md: what's done, next, known problems. Read first.
+- docs/CHECKLIST-FOR-HUMAN.md: things the user must do or check by hand (derived-figure spot-checks, placeholders, references). Add to it when work creates a manual task; tick items the user reports done.
 - docs/DECISIONS.md: decisions and what was rejected.
 - docs/ARCHITECTURE.md: data model, scripts, site components.
 - docs/REFERENCE.md: key figures, data quirks, DevPolicy rules, voice, disclosures.

@@ -13,6 +13,7 @@
 - Nothing is being built. The user plans to upload 2020-2026 Budgets (may lack supplementary budgets).
 
 ## Next, in priority order
+Your manual tasks are collected in `docs/CHECKLIST-FOR-HUMAN.md`.
 0. **User spot-check of derived figures D01-D29** (`data/derived_figures.csv`, Appendix C on the site), then set status to "checked <date>" in `scripts/build_paper_data.py`. Priority: D17 and D10 (they revise earlier claims), D12, D15, D24.
 0. Fill paper placeholders: byline (header + Appendix G citation), DOI, links to the PwC/KPMG/Deloitte commentaries; verify Appendix E references (IMF/OECD/PEFA titles and years); ask one PNG public-finance reader to review.
 0. Post figure 2 (`figures/post2_fig2_capital_budget`) title "Less than half of the capital budget builds assets" and headline finding (2) in DECISIONS need the D17 caveat (broad share ~53% both years) before any post.

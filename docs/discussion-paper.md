@@ -176,7 +176,7 @@ No tolerance was loosened to make a check pass. The site reads these counts from
 ### 4.4 Derived figures needing the author's spot-check
 All entries D01-D29 in `data/derived_figures.csv` (Appendix C on the site) have the status `new: awaiting author spot-check`. Check these first:
 - **D17**: the broad capital share is 53.2% and 52.9%. It revises the earlier headline "40%, down from 49%".
-- **D10**: the resource share in 2034 is 21.5% against 21.1%. It qualifies "leans more on resources".
+- **D10**: the resource share in 2034 is 21.1% (2026 plan) against 21.5% (2027 plan), about the same. It qualifies "leans more on resources".
 - **D12**: the non-resource primary balance is −4.6% of non-resource GDP.
 - **D15**: capital took 78.6% of the 2025 shortfall.
 - **D24 and D25**: provincial per-person figures and Spearman −0.49.

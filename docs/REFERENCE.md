@@ -54,7 +54,7 @@ PwC, KPMG, Deloitte ("Has the reckoning arrived?"): rollover, debt-to-GDP denomi
 ## Discussion-paper figures (7 Dec, edition 2027.2; all in `data/derived_figures.csv`, awaiting spot-check)
 - Resource revenue K9,653.1m, 28.9% of revenue [D01-D02]; revenue +43.6% on 2025 outcome [D04].
 - 2034 planned balance −K16,899m between plans: revenue −K11,168m (other tax −K7,925m), spending +K5,730m (capital +K4,727m, interest +K1,485m) [D06-D07]; other tax/non-resource GDP 2034 19.6% -> 15.9% [D27].
-- Resource share 2034 21.5% (2026 plan) vs 21.1% (2027 plan) [D10]: "leans more on resources" true for 2027 only.
+- Resource share 2034 21.1% (2026 plan) vs 21.5% (2027 plan), about the same [D10]: "leans more on resources" true for 2027 only.
 - Primary balance +K4,253m (2.4% GDP) [D11]; non-resource primary balance −K5,400m (−4.6% non-resource GDP) [D12].
 - 2025 outturn: revenue 91.4%, spending 92.1% of estimate; capital took 78.6% of the shortfall, provincial function grants 49.9% paid, wages 100.7% [D14-D15].
 - Interest/revenue 13.7% (2018), 17.9% (2020), 12.0% (2027) [D18]; debt 59.8% of non-resource GDP, 209% of revenue [D19]; gross borrowing K21,577.1m (12.4% GDP) [D21].
