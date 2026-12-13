@@ -139,6 +139,9 @@ def main():
                    failed=int((out["status"] == "FAIL").sum()),
                    rows=out.where(out.notna(), None).to_dict(orient="records"))
     (ROOT / "site" / "checks-data.js").write_text("window.CHECKS=" + json.dumps(summary, separators=(",", ":")) + ";\n")
+    # The counts alone, loaded with the page (the full list above is loaded only when a reader opens "Audit & Data").
+    counts = {k: summary[k] for k in ("total", "ok", "noted", "failed")}
+    (ROOT / "site" / "checks-summary.js").write_text("window.CHECKS_SUMMARY=" + json.dumps(counts, separators=(",", ":")) + ";\n")
     failed = out[out["status"] == "FAIL"]
     noted = out[out["status"] == "noted"]
     print(f"{len(out)} checks: {len(out) - len(failed) - len(noted)} ok, {len(noted)} noted (gaps in Treasury's own tables), {len(failed)} failed")

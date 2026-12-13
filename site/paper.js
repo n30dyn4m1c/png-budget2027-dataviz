@@ -4,7 +4,9 @@
    - "Show the numbers" tables under each figure, built from the same rows the chart draws
    - Appendix A (every reconciliation check, from window.CHECKS) and Appendix C (the register of
      derived figures, from window.PAPER.derived)
-   - contents scrollspy, live check counts, and print support (all <details> open)
+   - live check counts (from site/checks-summary.js) and print support (all <details> open)
+   - Appendix A's full check list needs site/checks-data.js, which is loaded only when a reader opens
+     "Audit & Data" (KINA.whenData("checks", ...)); the contents rail and scrollspy are in site/router.js
    Charts register a view setter in KINA.charts so the shared view buttons (site/story.js) drive them.
    Plain D3, no build step. Without JavaScript the text, sources and CSV links remain. */
 (function () {
@@ -14,26 +16,12 @@
 
   /* ------------------------------------------------------------------ apparatus that needs no chart data */
   function counts() {
-    var c = window.CHECKS;
+    var c = window.CHECKS || window.CHECKS_SUMMARY;
     if (!c) return;
     document.querySelectorAll("[data-count]").forEach(function (el) {
       var k = el.getAttribute("data-count");
-      if (c[k] != null) el.textContent = d3 ? d3.format(",")(c[k]) : c[k];
+      if (c[k] != null) el.textContent = window.d3 ? d3.format(",")(c[k]) : c[k];
     });
-  }
-  function scrollspy() {
-    var links = document.querySelectorAll(".side-toc a[href^='#']");
-    if (!links.length || !("IntersectionObserver" in window)) return;
-    var map = {};
-    links.forEach(function (a) { map[a.getAttribute("href").slice(1)] = a; });
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        links.forEach(function (a) { a.classList.remove("on"); });
-        if (map[e.target.id]) map[e.target.id].classList.add("on");
-      });
-    }, { rootMargin: "-10% 0px -80% 0px" });
-    Object.keys(map).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
   function printing() {
     window.addEventListener("beforeprint", function () {
@@ -44,19 +32,24 @@
     });
   }
   counts();
-  scrollspy();
   printing();
+  // Print the whole paper, with the full check list: load it first, then open the print dialog.
+  if (K) K.print = function () {
+    var go = function () { setTimeout(function () { window.print(); }, 60); };
+    if (K.need) K.need("checks").then(go, go); else go();
+  };
 
   if (!window.d3 || !P || !K || !K.kit) return;
   var kit = K.kit;
   var C = {
-    resource: "#f47230", resource2: "#f9a875", blue: "#257de0", red: "#ec4647", aqua: "#00b894", violet: "#6a4ce2",
-    yellow: "#f2a600", green: "#008a17", grey: "#9a9a9a", light: "#d9d9d9", ink: "#191919", ink2: "#5c5c5c"
+    resource: "#e0601f", resource2: "#f9a875", blue: "#257de0", red: "#ec4647", aqua: "#009e7f", violet: "#6a4ce2",
+    yellow: "#b7791f", green: "#008a17", grey: "#8a8a8a", light: "#d9d9d9", ink: "#191919", ink2: "#5c5c5c"
   };
   var f0 = d3.format(",.0f"), f1 = d3.format(",.1f");
   function pct(v, d) { return v == null ? "–" : d3.format("." + (d == null ? 1 : d) + "f")(v) + "%"; }
   function kbn(v) { return (v < 0 ? "−" : v > 0 ? "+" : "") + "K" + f1(Math.abs(v) / 1000) + "bn"; }
   function km(v) { return v == null ? "–" : (v < 0 ? "−" : "") + "K" + f1(Math.abs(v)) + "m"; }
+  function sf0(v) { return v == null ? "–" : (v > 0 ? "+" : v < 0 ? "−" : "") + f0(Math.abs(v)); }
   function esc(s) { return kit.esc(s); }
   function tip(evt, html) { K.showTip(evt, html); }
   function untip() { K.hideTip(); }
@@ -80,7 +73,14 @@
     t.append("tbody").selectAll("tr").data(rows).join("tr").attr("class", function (r) { return r._cls || null; })
       .selectAll("td").data(function (r) { return cols.map(function (c) { return { c: c, r: r }; }); }).join("td")
       .attr("class", function (d) { return d.c.num ? "num" : null; })
-      .html(function (d) { var v = d.r[d.c.key]; return d.c.fmt ? d.c.fmt(v, d.r) : esc(v == null ? "–" : v); });
+      .html(function (d) {
+        var v = d.r[d.c.key], txt = d.c.fmt ? d.c.fmt(v, d.r) : esc(v == null ? "–" : v);
+        // Year-on-year variance: teal ▲ / plum ▼, never interest red (see --var-up / --var-down).
+        if (d.c.variance && typeof v === "number" && Math.abs(v) >= 0.05) {
+          return '<span class="' + (v > 0 ? "var-up" : "var-down") + '">' + txt + '<span class="visually-hidden">' + (v > 0 ? " (up)" : " (down)") + "</span></span>";
+        }
+        return txt;
+      });
   }
 
   /* Horizontal bars in SVG (so Save image works). rows: {label, value, color, text, head, total, note}
@@ -210,8 +210,8 @@
       { key: "group", label: "Side" }, { key: "component", label: "Component" },
       { key: "plan_2026_y2034", label: "2034, 2026 plan", num: true, fmt: f0 },
       { key: "plan_2027_y2034", label: "2034, 2027 plan", num: true, fmt: f0 },
-      { key: "change_y2034", label: "Change 2034", num: true, fmt: f0 },
-      { key: "change_cum_2027_2034", label: "Change, sum 2027–34", num: true, fmt: f0 }
+      { key: "change_y2034", label: "Change 2034", num: true, fmt: sf0, variance: true },
+      { key: "change_cum_2027_2034", label: "Change, sum 2027–34", num: true, fmt: sf0, variance: true }
     ], rows, "Kina millions. Source: 2026 and 2027 Vol 1 Table 1. The swap row is the residual between Table 1's spending total and its parts.");
   })();
 
@@ -281,7 +281,7 @@
     tableView("fig6-table", [
       { key: "line", label: "Line" }, { key: "estimate_2026_budget", label: "2025 estimate (2026 Budget)", num: true, fmt: f0 },
       { key: "outcome_2027_budget", label: "2025 outcome (2027 Budget)", num: true, fmt: f0 },
-      { key: "gap", label: "Gap", num: true, fmt: f0 }, { key: "outcome_pct_of_estimate", label: "Outcome as % of estimate", num: true, fmt: function (v) { return pct(v); } }
+      { key: "gap", label: "Gap", num: true, fmt: sf0, variance: true }, { key: "outcome_pct_of_estimate", label: "Outcome as % of estimate", num: true, fmt: function (v) { return pct(v); } }
     ], P.outturn_2025, "Kina millions. Source: 2026 and 2027 Vol 1 Table 1, 2025 columns.");
   })();
 
@@ -487,12 +487,14 @@
   })();
 
   /* ================================================================== Appendix A: every reconciliation check */
-  (function () {
+  K.whenData("checks", function () {
     var el = document.getElementById("checks-table");
     var CH = window.CHECKS;
     if (!el || !CH) return;
     el.innerHTML = "";
     var noted = CH.rows.filter(function (r) { return r.status !== "ok"; });
+    var nb = document.getElementById("checks-noted");
+    if (nb) nb.innerHTML = "";
     tableView("checks-noted", [
       { key: "check", label: "Check" }, { key: "computed", label: "Computed", num: true, fmt: f1 }, { key: "published", label: "Printed", num: true, fmt: f1 },
       { key: "gap", label: "Gap", num: true, fmt: f1 }, { key: "published_in", label: "Table" }, { key: "note", label: "Explanation" }
@@ -518,5 +520,5 @@
     }
     inp.on("input", function () { render(this.value); });
     render("");
-  })();
+  });
 })();

@@ -16,8 +16,29 @@
 <link rel="stylesheet" href="site/site.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="paper-head">
+<!-- Top bar: reading depth. Without JavaScript the links are plain anchors and the whole paper shows. -->
+<div class="topbar" id="topbar">
+  <button type="button" class="rail-toggle" id="rail-toggle" aria-controls="rail" aria-expanded="true" title="Contents">
+    <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span class="visually-hidden">Contents</span>
+  </button>
+  <a class="tb-brand" href="#abstract" data-mode-link="brief">Following the kina <span>PNG Budget 2027</span></a>
+  <nav class="modes" aria-label="Reading depth">
+    <a href="#abstract" data-mode-link="brief" title="Abstract, key findings, Figure 1 and the headline answers">Brief</a>
+    <a href="#s1" data-mode-link="paper" title="The full discussion paper, Sections 1 to 13">Paper</a>
+    <a href="#explore" data-mode-link="explorer" title="Every agency, project, province, tax break and debt instrument">Explorer</a>
+    <a href="#app-a" data-mode-link="audit" title="Checks, Treasury's inconsistencies, derived figures, glossary, references, downloads, citation">Audit<span class="amp"> &amp; Data</span></a>
+  </nav>
+  <!-- Reserved for later phases; empty and take no space until then. -->
+  <div class="tb-slots">
+    <div class="tb-slot" id="slot-search" data-phase="2" aria-hidden="true"></div>
+    <div class="tb-slot" id="slot-units" data-phase="3" aria-hidden="true"></div>
+  </div>
+</div>
+
+<header class="paper-head" data-modes="brief paper">
   <p class="kicker">Discussion paper · Interactive edition · Papua New Guinea 2027 National Budget</p>
   <h1>Following the kina: an open, checked reading of Papua New Guinea's 2027 National Budget</h1>
   <p class="subtitle">What Treasury's own tables show about revenue, the long-term fiscal plan, budget outcomes, spending, debt and the provinces, with every number traced to its source table and every calculation open to checking.</p>
@@ -32,51 +53,80 @@
 </header>
 
 <div class="paper-wrap">
-<nav class="side-toc" aria-label="Contents">
-  <details open>
-    <summary>Contents</summary>
-    <div class="toc-lists">
-    <p>Paper</p>
+<nav class="rail" id="rail" aria-label="Contents">
+  <div class="rail-head">
+    <p class="rail-title">Contents</p>
+    <button type="button" class="rail-close" id="rail-close" aria-label="Hide contents" title="Hide contents">
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16"><path d="M12.5 4.5 7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="rail-body">
+  <div class="rail-group" data-mode="brief">
+    <p class="rail-mode"><a href="#abstract" data-mode-link="brief">Brief</a></p>
     <ol>
-      <li><a href="#abstract">Abstract and key findings</a></li>
-      <li><a href="#s1">1 Introduction and questions</a></li>
-      <li><a href="#s2">2 Background</a></li>
-      <li><a href="#s3">3 Data and approach</a></li>
-      <li><a href="#s4">4 Revenue</a></li>
-      <li><a href="#s5">5 The plan, a year apart</a></li>
-      <li><a href="#s6">6 Budget meets outcome: 2025</a></li>
-      <li><a href="#s7">7 What the spending buys</a></li>
-      <li><a href="#s8">8 The capital budget</a></li>
-      <li><a href="#s9">9 Debt</a></li>
-      <li><a href="#s10">10 Provinces and tax breaks</a></li>
-      <li><a href="#s11">11 Presentational choices</a></li>
-      <li><a href="#s12">12 Limitations</a></li>
-      <li><a href="#s13">13 Conclusions</a></li>
-      <li><a href="#explore">14 Data explorer</a></li>
+      <li><a href="#abstract" data-mode-link="brief"><span class="q">What is this paper about?</span><span class="s">Abstract</span></a></li>
+      <li><a href="#findings" data-mode-link="brief"><span class="q">What are the six findings?</span><span class="s">Key findings, with robustness</span></a></li>
+      <li><a href="#fig-1" data-mode-link="brief"><span class="q">Where does every kina go?</span><span class="s">Figure 1</span></a></li>
+      <li><a href="#takeaways" data-mode-link="brief"><span class="q">What is the short answer?</span><span class="s">Headline takeaways</span></a></li>
     </ol>
-    <p>Appendices</p>
+  </div>
+  <div class="rail-group" data-mode="paper">
+    <p class="rail-mode"><a href="#s1" data-mode-link="paper">Paper</a></p>
     <ol>
-      <li><a href="#app-a">A Data, methods, checks</a></li>
-      <li><a href="#app-b">B Data quirks</a></li>
-      <li><a href="#app-c">C Derived figures</a></li>
-      <li><a href="#app-d">D Glossary</a></li>
-      <li><a href="#app-e">E References</a></li>
-      <li><a href="#data">F Downloads</a></li>
-      <li><a href="#app-g">G Version, citation, disclosure</a></li>
+      <li><a href="#abstract" data-mode-link="paper"><span class="q">What does the paper find?</span><span class="s">Abstract and key findings</span></a></li>
+      <li><a href="#s1" data-mode-link="paper"><span class="q">What does it ask?</span><span class="s">1 Introduction</span></a></li>
+      <li><a href="#s2" data-mode-link="paper"><span class="q">What is in the Budget documents?</span><span class="s">2 Background</span></a></li>
+      <li><a href="#s3" data-mode-link="paper"><span class="q">Where do the numbers come from?</span><span class="s">3 Data and approach</span></a></li>
+      <li><a href="#s4" data-mode-link="paper"><span class="q">Where does the money come from?</span><span class="s">4 Revenue</span></a></li>
+      <li><a href="#s5" data-mode-link="paper"><span class="q">Why did the long-term plan change?</span><span class="s">5 The plan, a year apart</span></a></li>
+      <li class="sub"><a href="#s5-3" data-mode-link="paper"><span class="q">Is the K250m surplus real?</span><span class="s">5.3 Underlying balances</span></a></li>
+      <li><a href="#s6" data-mode-link="paper"><span class="q">What gave way when revenue fell short?</span><span class="s">6 Budget meets outcome: 2025</span></a></li>
+      <li><a href="#s7" data-mode-link="paper"><span class="q">What does the spending buy?</span><span class="s">7 Spending, per person</span></a></li>
+      <li><a href="#s8" data-mode-link="paper"><span class="q">What actually builds assets?</span><span class="s">8 The capital budget</span></a></li>
+      <li><a href="#s9" data-mode-link="paper"><span class="q">Where is the debt cliff?</span><span class="s">9 Debt and refinancing</span></a></li>
+      <li><a href="#s10-1" data-mode-link="paper"><span class="q">Where does my province rank?</span><span class="s">10.1 Provinces</span></a></li>
+      <li class="sub"><a href="#s10-2" data-mode-link="paper"><span class="q">What do tax breaks cost?</span><span class="s">10.2 Tax expenditures</span></a></li>
+      <li><a href="#s11" data-mode-link="paper"><span class="q">Does presentation change the story?</span><span class="s">11 Presentational choices</span></a></li>
+      <li><a href="#s12" data-mode-link="paper"><span class="q">How sure can we be?</span><span class="s">12 Limitations</span></a></li>
+      <li><a href="#s13" data-mode-link="paper"><span class="q">So what?</span><span class="s">13 Conclusions</span></a></li>
     </ol>
-    <div class="tools">
-      <a href="#" onclick="window.print();return false;">Print or save as PDF</a><br>
-      <a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz/issues">Report an error</a><br>
-      <a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz">Data and code</a>
-    </div>
-    </div>
-  </details>
+  </div>
+  <div class="rail-group" data-mode="explorer">
+    <p class="rail-mode"><a href="#explore" data-mode-link="explorer">Explorer</a></p>
+    <ol>
+      <li><a href="#explore-revenue" data-mode-link="explorer"><span class="q">Where does every kina come from?</span><span class="s">Revenue</span></a></li>
+      <li><a href="#explore-spending" data-mode-link="explorer"><span class="q">Which agency spends what?</span><span class="s">Spending</span></a></li>
+      <li><a href="#explore-projects" data-mode-link="explorer"><span class="q">Which projects are funded?</span><span class="s">Projects</span></a></li>
+      <li><a href="#explore-provinces" data-mode-link="explorer"><span class="q">What does each province get?</span><span class="s">Provinces</span></a></li>
+      <li><a href="#explore-debt" data-mode-link="explorer"><span class="q">What does the government owe?</span><span class="s">Debt</span></a></li>
+      <li><a href="#explore-plan" data-mode-link="explorer"><span class="q">How did any line of the plan change?</span><span class="s">13-year plan</span></a></li>
+    </ol>
+  </div>
+  <div class="rail-group" data-mode="audit">
+    <p class="rail-mode"><a href="#app-a" data-mode-link="audit">Audit &amp; Data</a></p>
+    <ol>
+      <li><a href="#app-a" data-mode-link="audit"><span class="q">Do the numbers add up?</span><span class="s">A Data, methods, checks</span></a></li>
+      <li><a href="#app-b" data-mode-link="audit"><span class="q">Where do Treasury's tables disagree?</span><span class="s">B Data quirks</span></a></li>
+      <li><a href="#app-c" data-mode-link="audit"><span class="q">How was each figure calculated?</span><span class="s">C Derived figures</span></a></li>
+      <li><a href="#app-d" data-mode-link="audit"><span class="q">What does this term mean?</span><span class="s">D Glossary</span></a></li>
+      <li><a href="#app-e" data-mode-link="audit"><span class="q">What are the sources?</span><span class="s">E References</span></a></li>
+      <li><a href="#data" data-mode-link="audit"><span class="q">Can I download the data?</span><span class="s">F Downloads</span></a></li>
+      <li><a href="#app-g" data-mode-link="audit"><span class="q">How do I cite this?</span><span class="s">G Version, citation, disclosure</span></a></li>
+    </ol>
+  </div>
+  <div class="tools">
+    <a href="#" data-action="print">Print or save as PDF</a><br>
+    <a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz/issues">Report an error</a><br>
+    <a href="https://github.com/n30dyn4m1c/png-budget2027-dataviz">Data and code</a>
+  </div>
+  </div>
 </nav>
+<div class="rail-scrim" id="rail-scrim" hidden></div>
 
-<main class="paper">
+<main class="paper" id="main" tabindex="-1">
 
 <!-- ============================================================ FRONT MATTER -->
-<section id="abstract">
+<section id="abstract" data-modes="brief paper">
   <div class="abstract">
     <h2>Abstract</h2>
     <p>Papua New Guinea's 2027 National Budget plans revenue and grants of K33.4 billion, spending of K33.1 billion and a surplus of K250 million, the first planned surplus since 2010. This paper reads the Budget through Treasury's own tables, typed into open data and reconciled by <span data-count="total">386</span> automated checks, and asks six questions about revenue, the long-term fiscal plan, budget outcomes, what spending buys, debt and the provinces.</p>
@@ -126,7 +176,7 @@
 </section>
 
 <!-- ============================================================ 1 -->
-<section id="s1">
+<section id="s1" data-modes="paper">
   <h2><span class="n">1</span>Introduction and research questions</h2>
   <p class="lead">Papua New Guinea's National Budget is published as a set of PDF volumes running to well over a thousand pages. The documents are detailed and, on the whole, internally consistent. But they are hard to use as data. Related numbers sit in different volumes, in different units (Volume 1 reports millions of kina, Volumes 2 and 3 thousands), and at different vintages. Some tables are out of date by the time they are printed. Comparing one Budget with the next, or a plan with what happened, means retyping tables by hand.</p>
   <p>Commentaries by PwC, KPMG and Deloitte summarise each Budget's headlines quickly and well, and this paper does not repeat them: it credits them where it touches the same ground. Its contribution is different. It reads the 2027 Budget as data, lines it up against the 2026 Budget, and asks what Treasury's own tables show when they are combined: a plan compared with the previous year's plan, an estimate compared with the outcome, one table checked against another, and a headline number compared with what it would be under another reasonable definition.</p>
@@ -147,7 +197,7 @@
 </section>
 
 <!-- ============================================================ 2 -->
-<section id="s2">
+<section id="s2" data-modes="paper brief-part">
   <h2><span class="n">2</span>Background: the Budget, its documents and recent fiscal history</h2>
   <div class="inbrief"><p>In brief</p><ul>
     <li>The Budget has two presentations: a fiscal one (Volume 1, K33.1 billion of spending) and an appropriation one (Volume 2A, K52.8 billion, which includes repaying loan principal). This paper uses the fiscal one.</li>
@@ -164,8 +214,9 @@
   <p>Debt rose from K29.1 billion (36.7% of GDP) in 2018 to K68.5 billion (50.2%) at the end of 2025, and is planned at K69.8 billion (40.0%) at the end of 2027 <span class="src">(V1 T1, T33)</span>. Revenue fell to 14.7% of GDP in 2020 and is planned at 19.1% in 2027 <span class="src">(V1 T1)</span>. National elections are due in 2027, so almost all of the 13-year plan will be carried out, or revised, by governments not yet formed.</p>
   <h3 id="s2-4"><span class="n">2.4</span>The 2027 Budget at a glance</h3>
   <p>Figure 1 shows the whole Budget as a flow: every kina of revenue on the left, every kina of spending on the right, with band widths proportional to value. It is the only flow (Sankey) diagram in the paper's argument; the explorer in Section 14 has more.</p>
+  <h2 class="brief-only" data-brief>The 2027 Budget at a glance</h2>
   <span id="whole"></span>
-  <div class="fig" id="fig-1">
+  <div class="fig" id="fig-1" data-brief>
     <p class="fig-title"><span class="fig-no">Figure 1.</span>The 2027 Budget in one picture: revenue and grants to spending and surplus</p>
     <p class="fig-sub">Kina millions, 2027 Budget. Interest is spending; repaying loan principal is not.</p>
     <div class="views" data-chart="whole" hidden>
@@ -186,7 +237,7 @@
 </section>
 
 <!-- ============================================================ 3 -->
-<section id="s3">
+<section id="s3" data-modes="paper">
   <h2><span class="n">3</span>Data and approach</h2>
   <div class="inbrief"><p>In brief</p><ul>
     <li>24 source tables from the 2026 and 2027 Budgets and the 2024 Census, each row tied to its table and page; <span data-count="total">386</span> checks reconcile them with Treasury's printed totals.</li>
@@ -212,7 +263,7 @@
 </section>
 
 <!-- ============================================================ 4 -->
-<section id="s4">
+<section id="s4" data-modes="paper">
   <h2><span class="n">4</span>Revenue: where the money comes from</h2>
   <div class="inbrief"><p>In brief</p><ul>
     <li>Revenue and grants of K33.4 billion: K28.0 billion of tax, K3.4 billion of other revenue and K2.0 billion of donor grants, almost all given in kind.</li>
@@ -240,7 +291,7 @@
 </section>
 
 <!-- ============================================================ 5 -->
-<section id="s5">
+<section id="s5" data-modes="paper">
   <h2><span class="n">5</span>The 13-year plan, a year apart</h2>
   <div class="inbrief"><p>In brief</p><ul>
     <li>The 2034 surplus in Treasury's plan fell from K19.3 billion to K2.4 billion in one Budget <a class="d" href="#d-D06" title="Author's calculation D06: formula in Appendix C">D6</a>. Lower revenue explains two-thirds, higher spending one-third <a class="d" href="#d-D07" title="Author's calculation D07: formula in Appendix C">D7</a>.</li>
@@ -305,7 +356,7 @@
 </section>
 
 <!-- ============================================================ 6 -->
-<section id="s6">
+<section id="s6" data-modes="paper">
   <h2><span class="n">6</span>Budget meets outcome: 2025</h2>
   <div class="inbrief"><p>In brief</p><ul>
     <li>Revenue in 2025 came in at 91.4% of the estimate printed in the 2026 Budget, spending at 92.1% <a class="d" href="#d-D14" title="Author's calculation D14: formula in Appendix C">D14</a>; the deficit was on target.</li>
@@ -328,7 +379,7 @@
 </section>
 
 <!-- ============================================================ 7 -->
-<section id="s7">
+<section id="s7" data-modes="paper">
   <h2><span class="n">7</span>What the spending buys</h2>
   <div class="inbrief"><p>In brief</p><ul>
     <li>Wages and goods and services take 44.4% of spending, capital investment 32.4%, interest 12.1% <span class="src">(V1 T1)</span>.</li>
@@ -373,7 +424,7 @@
 </section>
 
 <!-- ============================================================ 8 -->
-<section id="s8">
+<section id="s8" data-modes="paper">
   <h2><span class="n">8</span>The capital budget</h2>
   <div class="inbrief"><p>In brief</p><ul>
     <li>The Public Investment Program (PIP) is K10.7 billion: K7.5 billion government-funded, K2.0 billion donor grants and K1.2 billion loans.</li>
@@ -416,7 +467,7 @@
 </section>
 
 <!-- ============================================================ 9 -->
-<section id="s9">
+<section id="s9" data-modes="paper">
   <h2><span class="n">9</span>Debt: burden, refinancing and assumptions</h2>
   <div class="inbrief"><p>In brief</p><ul>
     <li>Debt is 40.0% of GDP but 59.8% of non-resource GDP, and twice a year's revenue <a class="d" href="#d-D19" title="Author's calculation D19: formula in Appendix C">D19</a>.</li>
@@ -467,7 +518,7 @@
 </section>
 
 <!-- ============================================================ 10 -->
-<section id="s10">
+<section id="s10" data-modes="paper">
   <h2><span class="n">10</span>Provinces and tax breaks</h2>
   <div class="inbrief"><p>In brief</p><ul>
     <li>Service-delivery grants per person range from K39 (Morobe) to K426 (Manus), and are lower where provinces have more revenue of their own, consistent with an equalising design <a class="d" href="#d-D24" title="Author's calculation D24: formula in Appendix C">D24</a>.</li>
@@ -501,7 +552,7 @@
 </section>
 
 <!-- ============================================================ 11 -->
-<section id="s11">
+<section id="s11" data-modes="paper">
   <h2><span class="n">11</span>Presentational choices, evaluated</h2>
   <p>Every picture of a budget rests on choices about what to count and how. The earlier edition of this site made several, documented in the project's decision log. For a reference work they need to be explicit and tested. Table 1 sets out each choice, the main alternative, what difference the alternative makes, and whether the choice remains the right one for an academic reference.</p>
   <p class="table-title">Table 1. Presentational choices and their effects</p>
@@ -529,7 +580,7 @@
 </section>
 
 <!-- ============================================================ 12 -->
-<section id="s12">
+<section id="s12" data-modes="paper">
   <h2><span class="n">12</span>Limitations and uncertainty</h2>
   <p>The paper's conclusions are only as good as the documents and the methods. The main limitations, roughly in order of importance, are these.</p>
   <ol>
@@ -545,11 +596,13 @@
 </section>
 
 <!-- ============================================================ 13 -->
-<section id="s13">
+<section id="s13" data-modes="paper brief-part">
   <h2><span class="n">13</span>Conclusions and implications</h2>
-  <h3><span class="n">13.1</span>Answers to the research questions</h3>
-  <p class="table-title">Table 2. Summary of answers</p>
-  <div class="table-wrap">
+  <h2 class="brief-only" id="takeaways" data-brief>Headline takeaways</h2>
+  <p class="brief-only" data-brief>The paper's short answers to its six research questions, from <a href="#s13">Section 13</a>. Each is argued, with its evidence and caveats, in the <a href="#s1" data-mode-link="paper">full paper</a>; every number is checked in <a href="#app-a" data-mode-link="audit">Audit &amp; Data</a>.</p>
+  <h3 data-brief><span class="n">13.1</span>Answers to the research questions</h3>
+  <p class="table-title" data-brief>Table 2. Summary of answers</p>
+  <div class="table-wrap" data-brief>
   <table class="tbl">
     <thead><tr><th>Question</th><th>Answer</th><th>Confidence</th></tr></thead>
     <tbody>
@@ -586,9 +639,10 @@
 </section>
 
 <!-- ============================================================ 14 EXPLORER -->
-<section class="explore" id="explore">
+<section class="explore" id="explore" data-modes="explorer">
   <div class="explore-head">
     <h2><span class="n">14</span>Data explorer</h2>
+    <p class="lazy-note" data-lazy="explore" role="status"><span class="l-idle">The explorer's full dataset (about 420 KB) loads when you open this mode.</span><span class="l-loading">Loading the full dataset (about 420 KB)…</span><span class="l-error">The dataset did not load. Check your connection and <a href="#explore">try again</a>, or use the CSV links under each chart.</span></p>
     <p>The full dataset behind the paper, as interactive charts. Pick a topic. Click any band to open it up, from the big picture down to single agencies, projects, tax breaks and provinces. Hover or tap for values. Every chart can be saved as an image, and every table downloaded as CSV.</p>
   </div>
 <div class="tabs" role="tablist" aria-label="Explore by topic"><button type="button" role="tab" data-tab="explore-revenue">Revenue</button><button type="button" role="tab" data-tab="explore-spending">Spending</button><button type="button" role="tab" data-tab="explore-projects">Projects</button><button type="button" role="tab" data-tab="explore-provinces">Provinces</button><button type="button" role="tab" data-tab="explore-debt">Debt</button><button type="button" role="tab" data-tab="explore-plan">13-year plan</button></div>
@@ -703,7 +757,7 @@
 </section>
 
 <!-- ============================================================ APPENDICES -->
-<section id="app-a">
+<section id="app-a" data-modes="audit">
   <h2>Appendix A. Data, methods and checks</h2>
   <h3>A.1 Lineage: from PDF to chart</h3>
   <ol>
@@ -716,11 +770,12 @@
   <p>To reproduce everything: install Python 3.11 and the packages in <code>requirements.txt</code>, then run the scripts in the order given in the repository's README. The site needs no build step.</p>
   <h3>A.2 Checks</h3>
   <p>The build runs <span data-count="total">386</span> checks: <span data-count="ok">378</span> pass within tolerance (K1 million for most sums; K5 million for Table 1, which rounds to whole millions), <span data-count="noted">8</span> record a gap in Treasury's own tables, and <span data-count="failed">0</span> fail. The noted gaps are:</p>
-  <div id="checks-noted"><p class="noscript-note">This list needs JavaScript. <a href="data/checks.csv">Download all checks</a>.</p></div>
+  <p class="lazy-note" data-lazy="checks" role="status"><span class="l-idle">The full list of checks (about 75 KB) loads when you open Audit &amp; Data.</span><span class="l-loading">Loading every check (about 75 KB)…</span><span class="l-error">The checks did not load. <a href="data/checks.csv">Download all checks (CSV)</a>.</span></p>
+  <div id="checks-noted" class="table-wrap"><p class="noscript-note">This list needs JavaScript. <a href="data/checks.csv">Download all checks</a>.</p></div>
   <details><summary>All checks, searchable</summary><div id="checks-table"><p class="noscript-note"><a href="data/checks.csv">Download all checks (CSV)</a>.</p></div></details>
 </section>
 
-<section id="app-b">
+<section id="app-b" data-modes="audit">
   <h2>Appendix B. Data quirks in Treasury's documents</h2>
   <p>Inconsistencies and quirks found while building the dataset, and how each is handled. None affects a conclusion of this paper.</p>
   <div class="table-wrap">
@@ -751,13 +806,13 @@
   </div>
 </section>
 
-<section id="app-c">
+<section id="app-c" data-modes="audit">
   <h2>Appendix C. Register of derived figures</h2>
   <p>Every figure in the paper that Treasury does not print, with its formula, inputs and source tables. Identifiers beginning with P were checked for the earlier edition; those beginning with D are new and marked as awaiting the author's independent spot-check until it is done. The same register is in <a href="data/derived_figures.csv">derived_figures.csv</a>, and <code>scripts/build_paper_data.py</code> recalculates it from the source tables.</p>
   <div id="derived-table" class="tbl-scroll"><p class="noscript-note">This table needs JavaScript. <a href="data/derived_figures.csv">Download the register (CSV)</a>.</p></div>
 </section>
 
-<section id="app-d">
+<section id="app-d" data-modes="audit">
   <h2>Appendix D. Glossary</h2>
   <dl class="glossary">
     <dt>Appropriation</dt><dd>Parliament's legal authority to pay out money, by vote (agency). Volume 2A's totals are appropriations and include loan principal.</dd>
@@ -787,7 +842,7 @@
   </dl>
 </section>
 
-<section id="app-e">
+<section id="app-e" data-modes="audit">
   <h2>Appendix E. References</h2>
   <h3>Primary sources</h3>
   <ul class="refs">
@@ -814,7 +869,7 @@
   <p class="small">Links to the three commentaries will be added when their permanent addresses are confirmed.</p>
 </section>
 
-<section class="block" id="data">
+<section class="block" id="data" data-modes="audit">
   <h2>Appendix F. Downloads</h2>
   <p>Every number in this paper, as CSV files. Free to reuse under CC BY 4.0 with credit.</p>
   <ul class="downloads">
@@ -827,7 +882,7 @@
   </ul>
 </section>
 
-<section id="app-g">
+<section id="app-g" data-modes="audit">
   <h2>Appendix G. Version, citation and disclosure</h2>
   <h3>How to cite</h3>
   <p>[Author name] (2026). <em>Following the kina: an open, checked reading of Papua New Guinea's 2027 National Budget</em>. Interactive discussion paper, version 2027.2 (review draft). https://n30dyn4m1c.github.io/png-budget2027-dataviz/. Data: https://github.com/n30dyn4m1c/png-budget2027-dataviz (CC BY 4.0). [A DOI will be added on release.]</p>
@@ -848,15 +903,18 @@
 </div>
 
 <div id="tooltip" role="tooltip" hidden></div>
+<!-- Loaded with the page: the Brief and Paper data only. site/explore-data.js and site/checks-data.js
+     are loaded on demand by site/core.js when a reader opens Explorer or Audit & Data. -->
+<script src="site/core.js"></script>
 <script src="site/vendor/d3.v7.9.0.min.js"></script>
 <script src="site/vendor/d3-sankey.v0.12.3.min.js"></script>
 <script src="site/data.js"></script>
-<script src="site/explore-data.js"></script>
 <script src="site/paper-data.js"></script>
-<script src="site/checks-data.js"></script>
+<script src="site/checks-summary.js"></script>
 <script src="site/site.js"></script>
 <script src="site/explore.js"></script>
 <script src="site/paper.js"></script>
 <script src="site/story.js"></script>
+<script src="site/router.js"></script>
 </body>
 </html>

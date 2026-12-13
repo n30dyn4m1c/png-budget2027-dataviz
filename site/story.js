@@ -10,8 +10,8 @@
   if (!window.d3 || !window.BUDGET) return;
   var B = window.BUDGET;
   var C = {
-    resource: "#f47230", blue: "#257de0", red: "#ec4647", aqua: "#00b894", violet: "#6a4ce2",
-    yellow: "#f2a600", green: "#008a17", grey: "#9a9a9a", light: "#d9d9d9", ink: "#191919", ink2: "#5c5c5c"
+    resource: "#e0601f", blue: "#257de0", red: "#ec4647", aqua: "#009e7f", violet: "#6a4ce2",
+    yellow: "#b7791f", green: "#008a17", grey: "#8a8a8a", light: "#d9d9d9", ink: "#191919", ink2: "#5c5c5c"
   };
   var POP = 10185363;
   var f0 = d3.format(",.0f"), f1 = d3.format(",.1f");
@@ -250,6 +250,9 @@
 
   /* Figure views: <div class="views" data-chart="plan"><button data-view="mpt" data-note="...">…</button></div>
      A button with aria-pressed="true" in the HTML is the default view. */
+  // KINA.views[figureId](viewName) sets a figure's view; used by site/router.js for #paper/fig-3?view=debt.
+  var K = window.KINA = window.KINA || {};
+  K.views = K.views || {};
   function initViews() {
     document.querySelectorAll(".views[data-chart]").forEach(function (box) {
       var name = box.getAttribute("data-chart");
@@ -262,9 +265,16 @@
         if (ch && ch.set) ch.set(btn.getAttribute("data-view"), instant);
         if (note) note.innerHTML = btn.getAttribute("data-note") || "";
       }
-      buttons.forEach(function (b) { b.addEventListener("click", function () { show(b); }); });
+      buttons.forEach(function (b) {
+        b.addEventListener("click", function () { show(b); if (K.onView && wrap) K.onView(wrap.id, b.getAttribute("data-view")); });
+      });
       var first = box.querySelector('button[aria-pressed="true"]') || buttons[0];
-      if (first) show(first, true);
+      if (first) { show(first, true); box.setAttribute("data-default", first.getAttribute("data-view")); }
+      if (wrap && wrap.id) K.views[wrap.id] = function (v) {
+        var b = box.querySelector('button[data-view="' + v + '"]');
+        if (b) show(b, true);
+        return !!b;
+      };
       box.hidden = false;
     });
   }
@@ -287,28 +297,23 @@
 
   /* ------------------------------------------------------------------ tabs for "Explore it yourself" */
   // Hidden panels keep their width (see .tabpanel in site.css), so the charts in them are drawn at the right size.
+  // The URL hash (#explorer/<tab>/...) is owned by site/router.js: it calls KINA.showTab and listens via KINA.onTab.
   function initTabs() {
     var nav = document.querySelector(".tabs");
     if (!nav) return;
     var buttons = nav.querySelectorAll("button[data-tab]");
-    function show(id, scroll) {
-      buttons.forEach(function (b) { b.setAttribute("aria-selected", b.getAttribute("data-tab") === id); });
+    function show(id) {
+      var ok = false;
+      buttons.forEach(function (b) { var on = b.getAttribute("data-tab") === id; ok = ok || on; b.setAttribute("aria-selected", on); });
+      if (!ok) return false;
       document.querySelectorAll(".tabpanel").forEach(function (p) { p.classList.toggle("on", p.id === id); });
-      if (scroll) document.getElementById("explore").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      return true;
     }
-    buttons.forEach(function (b) { b.addEventListener("click", function () { show(b.getAttribute("data-tab")); history.replaceState(null, "", "#" + b.getAttribute("data-tab")); }); });
-    function fromHash() {
-      var t = location.hash && document.getElementById(location.hash.slice(1));
-      if (!t) return;
-      var panel = t.closest(".tabpanel");
-      if (panel) { show(panel.id); if (t !== panel) setTimeout(function () { t.scrollIntoView(); }, 50); else show(panel.id, true); }
-    }
-    window.addEventListener("hashchange", fromHash);
-    document.querySelectorAll("a[data-open]").forEach(function (a) {
-      a.addEventListener("click", function (e) { e.preventDefault(); show(a.getAttribute("data-open"), true); });
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () { var id = b.getAttribute("data-tab"); show(id); if (K.onTab) K.onTab(id); });
     });
+    K.showTab = show;
     show(buttons[0].getAttribute("data-tab"));
-    fromHash();
   }
 
   /* ------------------------------------------------------------------ save any chart as an image */
@@ -355,7 +360,8 @@
       t.textContent = title; out.appendChild(t);
     }
     while (clone.firstChild) out.appendChild(clone.firstChild);
-    var nChecks = window.CHECKS ? window.CHECKS.total : "";
+    var CS = window.CHECKS || window.CHECKS_SUMMARY;
+    var nChecks = CS ? CS.total : "";
     var lines = [src, "Data: PNG Treasury Budget tables · github.com/n30dyn4m1c/png-budget2027-dataviz · AI-assisted extraction, " + nChecks + " checks · CC BY 4.0"];
     lines.forEach(function (l, i) {
       if (!l) return;

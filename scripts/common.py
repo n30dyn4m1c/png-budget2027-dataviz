@@ -8,9 +8,18 @@ keeps the same meaning in every figure:
     interest on debt          -> red
     projects / building assets-> aqua
     running costs             -> violet
-    provinces / transfers     -> yellow
+    provinces / transfers     -> ochre (was a light yellow)
     grants from donors        -> green
     everything else           -> grey
+
+WCAG 2.1 AA audit (edition 2027.3). Every category fill has at least 3:1 contrast
+with white (criterion 1.4.11, graphical objects). The old yellow #f2a600 (2.05:1),
+aqua #00b894 (2.54:1), orange #f47230 (2.88:1) and grey #9a9a9a (2.81:1) failed and
+were darkened, keeping their hue. Text in a category colour uses the *_text shades,
+which reach 4.5:1 (criterion 1.4.3). site/site.css and site/core.js use the same values.
+
+Year-on-year variance has its own pair, so a fall is never drawn in interest red:
+up = deep teal, down = plum, always with a glyph (▲ / ▼) as well as colour.
 """
 
 from pathlib import Path
@@ -27,14 +36,23 @@ FIGURES = ROOT / "figures"
 POPULATION_FILE = SOURCE / "population.csv"
 
 PALETTE = {
-    "resource_tax": "#f47230",  # orange
-    "other_tax": "#257de0",  # blue
-    "interest": "#ec4647",  # red
-    "projects": "#00b894",  # aqua
-    "running": "#6a4ce2",  # violet
-    "provinces": "#f2a600",  # yellow
-    "grants": "#008a17",  # green
-    "neutral": "#9a9a9a",  # grey
+    "resource_tax": "#e0601f",  # orange, 3.6:1 on white
+    "other_tax": "#257de0",  # blue, 4.1:1
+    "interest": "#ec4647",  # red, 3.8:1
+    "projects": "#009e7f",  # aqua, 3.4:1
+    "running": "#6a4ce2",  # violet, 5.6:1
+    "provinces": "#b7791f",  # ochre, 3.6:1 (was yellow #f2a600, 2.1:1)
+    "grants": "#008a17",  # green, 4.5:1
+    "neutral": "#8a8a8a",  # grey, 3.5:1
+    # Text shades (4.5:1 or more on white) for words set in a category colour.
+    "resource_tax_text": "#b34a10",
+    "other_tax_text": "#1f6fc9",
+    "interest_text": "#c73a3b",
+    "projects_text": "#007a62",
+    "provinces_text": "#8f5d00",
+    # Year-on-year variance: never interest red.
+    "variance_up": "#0f6b7a",  # deep teal, 6.2:1
+    "variance_down": "#8b1e5b",  # plum, 8.6:1
     "neutral_light": "#d4d4d4",
     "ink": "#191919",
     "ink_secondary": "#5c5c5c",
