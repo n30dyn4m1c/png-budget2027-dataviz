@@ -83,18 +83,21 @@ def spending_tree():
     return df, principal
 
 
+# Spelling slips in the printed agency names, fixed for display only (also used by the search index).
+NAME_FIXES = {
+    "Small & Medium Entreprises Corporation": "Small & Medium Enterprises Corporation",
+    "Kokonas Indastry Kopration": "Kokonas Indastri Koporesen",
+    "Civil Aviation Safty Authority": "Civil Aviation Safety Authority",
+    "Office of Library and Archiives": "Office of Library and Archives",
+    "Morobe PHA": "Morobe Provincial Health Authority",
+    "Dept of Defence": "Department of Defence",
+    "Treasury and Finance - Public Debt Charges": "Public Debt Charges",
+}
+
+
 def tidy_names(df):
     """Fix spelling slips in the printed agency names, for display only."""
-    fixes = {
-        "Small & Medium Entreprises Corporation": "Small & Medium Enterprises Corporation",
-        "Kokonas Indastry Kopration": "Kokonas Indastri Koporesen",
-        "Civil Aviation Safty Authority": "Civil Aviation Safety Authority",
-        "Office of Library and Archiives": "Office of Library and Archives",
-        "Morobe PHA": "Morobe Provincial Health Authority",
-        "Dept of Defence": "Department of Defence",
-        "Treasury and Finance - Public Debt Charges": "Public Debt Charges",
-    }
-    df["child"] = df["child"].replace(fixes)
+    df["child"] = df["child"].replace(NAME_FIXES)
     return df
 
 

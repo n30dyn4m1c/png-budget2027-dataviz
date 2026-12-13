@@ -4,14 +4,22 @@ Reads the source tables in data/source/ and writes site/explore.json, plus
 site/explore-data.js (the same data as `window.EXPLORE`, so the page also works when
 opened straight from disk).
 
+Also writes the omni-search index, site/search-index.json and site/search-index.js
+(`window.SEARCH`, loaded only when a reader opens search or an entity profile). See
+search_index() for the schema.
+
 Run:  python scripts/build_site_data.py   (after extract_tables.py)
 """
 
+import csv
+import html as htmllib
 import json
+import re
 
 import pandas as pd
 
 import common
+from build_detail import NAME_FIXES
 from common import SOURCE
 
 SITE = common.ROOT / "site"
@@ -134,6 +142,231 @@ def main():
     (SITE / "explore.json").write_text(text, encoding="utf-8")
     (SITE / "explore-data.js").write_text("window.EXPLORE=" + text + ";\n", encoding="utf-8")
     print(f"site/explore.json written ({len(text) // 1024} KB)")
+
+    idx = search_index(data)
+    text = json.dumps(idx, separators=(",", ":"), ensure_ascii=False)
+    (SITE / "search-index.json").write_text(text, encoding="utf-8")
+    (SITE / "search-index.js").write_text("window.SEARCH=" + text + ";\n", encoding="utf-8")
+    print(f"site/search-index.json written ({len(text) // 1024} KB): "
+          + ", ".join(f"{k} {v}" for k, v in idx["counts"].items()))
+
+# ---------------------------------------------------------------------------- omni-search index
+#
+# site/search-index.json (and search-index.js = window.SEARCH). One object:
+#   schema    1
+#   counts    rows per type (check.py compares them with the source tables)
+#   src       provenance per type: file (data/source/...), doc, table, page (None when the source
+#             table records no page), note
+#   totals    budget totals the drawer quotes shares of (all from the source tables)
+#   prov_avg  per-person averages for the provinces (derived; register D30)
+#   project_types, placements   lookup lists for the project rows' "type" and "placement" indexes
+#   <type>    {"f": [field names], "r": [[row], ...]} for agency, project, province, taxbreak, plan,
+#             figure, glossary. Every row starts with "id"; "x" is the row's index in the matching
+#             EXPLORE array (site/explore-data.js) and "ln" its line number in the source CSV
+#             (header = line 1), so the drawer can quote and copy the exact source row.
+# Ids: agency = vote ("245"); project = "<vote>-<pip>" or "<vote>-<slug of name>" when no PIP number
+# is printed; province = slug ("east-sepik", "ncd"); taxbreak = slug of tax and item; plan = slug of
+# the Table 1 line; figure = element id ("fig-4"); glossary = element id ("g-vote").
+
+YEARS_AG = [2025, 2026, 2027, 2028, 2029, 2030]
+
+
+def slug(t):
+    t = str(t).lower().replace("&", " and ").replace("'", "").replace("’", "")
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def csv_lines(name, key):
+    """Line number (header = 1) of each data row in a source CSV, keyed by key(row)."""
+    out = {}
+    with open(SOURCE / name, newline="", encoding="utf-8") as fh:
+        rd = csv.DictReader(fh)
+        for row in rd:
+            out.setdefault(key(row), rd.line_num)
+    return out
+
+
+def table(fields, rows):
+    return dict(f=fields, r=rows)
+
+
+def pct(a, b):
+    return None if not b else round(100 * a / b, 1)
+
+
+def search_index(data):
+    agr = pd.read_csv(SOURCE / "agency_2025_2030.csv", dtype={"vote": str})
+    sec_tot = {r.sector: r for r in agr[agr["agency"] == "SECTOR TOTAL"].itertuples()}
+    tot26 = round(sum(r.y2026_appropriation for r in sec_tot.values()), 1)
+    tot27 = round(sum(r.y2027_budget for r in sec_tot.values()), 1)
+
+    # ---- agencies (Vol 2A Table 1)
+    ln_ag = csv_lines("agency_2025_2030.csv", lambda r: (r["sector"], r["vote"], r["agency"]))
+    pip = data["pip"]
+    pip_by_vote = {}
+    for i, p in enumerate(pip):
+        pip_by_vote.setdefault(p["vote"], []).append(i)
+    sector_raw = {SECTOR_NAMES.get(k, k): k for k in sec_tot}
+    agencies = []
+    for i, a in enumerate(data["agencies"]):
+        st = sec_tot[sector_raw[a["sector"]]]
+        v = a["v"]
+        p27 = round(sum(pip[j]["v"][0] or 0 for j in pip_by_vote.get(a["vote"], [])), 1)
+        agencies.append([a["vote"], a["agency"], NAME_FIXES.get(a["agency"], ""), a["sector"], v, int(a["placed"]),
+                         None if v[1] is None or v[2] is None else round(v[2] - v[1], 1),
+                         None if not v[1] or v[2] is None else round(100 * (v[2] - v[1]) / v[1], 1),
+                         pct(v[2] or 0, st.y2027_budget), pct(v[2] or 0, tot27),
+                         len(pip_by_vote.get(a["vote"], [])), p27, i,
+                         ln_ag[(sector_raw[a["sector"]], a["vote"], a["agency"])]])
+    # aka: the display spelling the spending explorer uses (build_detail.NAME_FIXES), "" if the same
+    ag_fields = ["id", "name", "aka", "sector", "v", "placed", "chg", "chg_pct", "share_sector", "share_total",
+                 "n_projects", "pip2027", "x", "ln"]
+
+    # ---- projects (Vol 3A/3B agency project schedules)
+    pr = pd.read_csv(SOURCE / "pip_projects_2027_2031.csv", dtype={"vote": str, "pip": str}).fillna("")
+    agency_pip27 = {v: sum(pip[j]["v"][0] or 0 for j in js) for v, js in pip_by_vote.items()}
+    placements = list(dict.fromkeys(pr["placement"]))  # rows store an index into this list
+    types = ["", "Capital investment", "Capacity building"]
+    used, projects = set(), []
+    for i, (p, raw) in enumerate(zip(pip, pr.itertuples())):
+        pid = f'{p["vote"]}-{p["pip"]}' if p["pip"] else f'{p["vote"]}-{slug(p["project"])[:48]}'
+        assert pid not in used, pid
+        used.add(pid)
+        projects.append([pid, p["project"], p["vote"], p["pip"], types.index(p["type"]), p["location"],
+                         p["funding"], p["v"], p["total"], placements.index(raw.placement),
+                         pct(p["v"][0] or 0, agency_pip27.get(p["vote"])), i, i + 2])
+    # agency name and sector come from the agency row with the same vote; type and placement are indexes
+    pr_fields = ["id", "name", "vote", "pip", "type", "location", "funding", "v", "total",
+                 "placement", "share_agency_pip", "x", "ln"]
+
+    # ---- provinces (Vol 1 Appendix 1; Vol 2A Table 1; census)
+    ln_pg = csv_lines("provincial_grants_2027.csv", lambda r: r["province"])
+    ln_pop = csv_lines("population_provinces.csv", lambda r: r["province"])
+    ag_by_vote = {a["vote"]: a for a in data["agencies"]}
+    comp = [  # same groups as the Provinces explorer (site/explore.js)
+        ("Teacher salaries", ["teacher_salaries", "teacher_leave_fares"], "personnel"),
+        ("Public servant salaries and allowances", ["ps_salaries", "ps_leave_fares", "village_court_allowances",
+                                                    "land_mediation_allowances"], "personnel"),
+        ("Health function grant", ["health_function_grant"], "goods"),
+        ("Education function grant", ["education_function_grant"], "goods"),
+        ("Transport maintenance grant", ["transport_maintenance_grant"], "goods"),
+        ("Other function and administration grants", ["primary_production_grant", "village_courts_grant",
+                                                      "land_mediation_grant", "other_service_delivery_grant",
+                                                      "administration_grant"], "goods"),
+        ("Grants to local-level governments", ["total_llg_grants"], "goods"),
+        ("GST passed on", ["gst_transfer"], "own"),
+        ("Mining and petroleum royalties and dividends", ["mining_petroleum_royalties_dividends"], "own"),
+        ("Bookmakers' tax and own-source revenue", ["bookmakers_tax", "own_source_revenue"], "own"),
+    ]
+    P = pd.DataFrame(data["provinces"])
+    P["own_revenue"] = P[["gst_transfer", "bookmakers_tax", "mining_petroleum_royalties_dividends",
+                          "own_source_revenue"]].sum(axis=1)
+    P["service_pp"] = P["subtotal_goods_services"] * 1e6 / P["population_2024"]
+    P["vote_pp"] = P["y2027_budget"] * 1e6 / P["population_2024"]
+    P["resources_pp"] = P["total_resources"] * 1e6 / P["population_2024"]
+    P["comparable"] = ~P["province"].isin(["NCD", "Bougainville"])
+    Q = P[P["comparable"]]
+    rank_s = Q["service_pp"].rank(ascending=False, method="min")
+    rank_v = Q["vote_pp"].rank(ascending=False, method="min")
+    pop_all, pop_q = P["population_2024"].sum(), Q["population_2024"].sum()
+    prov_avg = dict(  # register D30 (build_paper_data.py)
+        service_pp_all=round(P["subtotal_goods_services"].sum() * 1e6 / pop_all, 1),
+        service_pp_20=round(Q["subtotal_goods_services"].sum() * 1e6 / pop_q, 1),
+        vote_pp_all=round(P["y2027_budget"].sum() * 1e6 / pop_all, 1),
+        vote_pp_20=round(Q["y2027_budget"].sum() * 1e6 / pop_q, 1),
+        resources_pp_all=round(P["total_resources"].sum() * 1e6 / pop_all, 1),
+        service_pp_20_median=round(Q["service_pp"].round(0).median(), 1),
+        vote_pp_20_median=round(Q["vote_pp"].round(0).median(), 1),
+    )
+    flags = {  # the gaps check.py records as "noted" in Treasury's own Appendix 1 tables
+        "NCD": ["Appendix 1 omission: Table 1.A prints NCD's K3.849m town services grant under personnel as well, "
+                "and Table 1.B's printed total leaves it out although its note 2 puts it in the urban local-level "
+                "government column. It is counted once here, as a goods and services grant.",
+                "NCD is outside the function grant system, so it is not ranked against the 20 provinces."],
+        "Bougainville": ["Appendix 1 omission: Table 1.B's printed total recurrent grants leave out Bougainville's "
+                         "K156.0m personnel grants, which Table 1.A includes. They are counted here.",
+                         "Bougainville's goods and services grants are paid as one block through its own vote, so "
+                         "it is not ranked against the 20 provinces."],
+    }
+    provinces = []
+    for i, r in P.iterrows():
+        a = ag_by_vote[r["vote"]]
+        parts = [[lab, round(sum(float(r[c]) for c in cols), 4), grp] for lab, cols, grp in comp]
+        v = a["v"]
+        provinces.append([slug(r["province"]), r["province"], r["vote"], a["agency"], v,
+                          None if not v[1] else round(v[2] - v[1], 1),
+                          None if not v[1] else round(100 * (v[2] - v[1]) / v[1], 1),
+                          int(r["population_2024"]), parts,
+                          round(float(r["subtotal_personnel"]), 4), round(float(r["subtotal_goods_services"]), 4),
+                          round(float(r["total_recurrent_grants"]), 4), round(float(r["own_revenue"]), 4),
+                          round(float(r["total_resources"]), 4),
+                          round(float(r["service_pp"]), 1), round(float(r["vote_pp"]), 1),
+                          round(float(r["resources_pp"]), 1),
+                          int(rank_s[i]) if r["comparable"] else None, int(rank_v[i]) if r["comparable"] else None,
+                          int(len(Q)), bool(r["comparable"]), flags.get(r["province"], []),
+                          i, ln_pg[r["province"]], ln_pop[r["province"]],
+                          next(j for j, x in enumerate(data["agencies"]) if x["vote"] == r["vote"])])
+    pv_fields = ["id", "name", "vote", "agency", "v", "chg", "chg_pct", "pop", "parts", "personnel", "goods",
+                 "recurrent", "own_revenue", "total_resources", "service_pp", "vote_pp", "resources_pp",
+                 "rank_service", "rank_vote", "n_ranked", "comparable", "flags", "x", "ln", "ln_pop", "ag_x"]
+
+    # ---- tax expenditure items (Vol 1 Table 29)
+    te = pd.read_csv(SOURCE / "tax_expenditures.csv")
+    head_tot = {r.category.lower(): r.y2025 for r in te[te["breakdown"] == "Tax head"].itertuples()}
+    all_tot = head_tot["total revenue forgone"]
+    taxes = []
+    for i, t in enumerate(data["tax_expenditure_items"]):
+        ht = head_tot.get(t["tax"].lower()) or head_tot.get("goods and services tax" if t["tax"] == "GST" else "")
+        taxes.append([slug(t["tax"] + " " + t["item"]), t["item"], t["tax"], [t["y2023"], t["y2024"], t["y2025"]],
+                      None if not t["y2024"] else round(100 * (t["y2025"] - t["y2024"]) / t["y2024"], 1),
+                      round(t["y2025"] - t["y2024"], 1), pct(t["y2025"], ht), ht, pct(t["y2025"], all_tot),
+                      t["doc"] if "doc" in t else "2027 Vol 1", t["table"], t["page"], i, i + 2])
+    tx_fields = ["id", "name", "tax", "v", "chg_pct", "chg", "share_head", "head_total", "share_total", "doc",
+                 "table", "page", "x", "ln"]
+
+    # ---- 13-year plan lines (Vol 1 Table 1)
+    plan_rows = []
+    for l in data["plan"]["lines"]:
+        d = l["data"]
+        plan_rows.append([slug(l["name"]), l["name"], l["unit"], (d.get("2027") or {}).get("2027"),
+                          (d.get("2026") or {}).get("2027"), sorted(d)])
+    pl_fields = ["id", "name", "unit", "y2027_in_2027", "y2027_in_2026", "budgets"]
+
+    # ---- figures and glossary terms (from the paper itself)
+    page = (common.ROOT / "index.html").read_text(encoding="utf-8")
+    clean = lambda t: re.sub(r"\s+", " ", htmllib.unescape(re.sub(r"<[^>]+>", "", t))).strip()
+    figs = [[fid, int(no), clean(title)] for fid, no, title in
+            re.findall(r'<div class="fig" id="(fig-\d+)"[^>]*>\s*<p class="fig-title"><span class="fig-no">Figure (\d+)\.</span>(.*?)</p>',
+                       page, flags=re.S)]
+    gloss = [[gid, clean(term), clean(dd)] for gid, term, dd in
+             re.findall(r'<dt id="(g-[^"]+)">(.*?)</dt><dd>(.*?)</dd>', page, flags=re.S)]
+
+    src = dict(
+        agency=dict(file="data/source/agency_2025_2030.csv", doc="2027 Vol 2A", page=None,
+                    table="Table 1, Sectoral Classification of Expenditure by Agency",
+                    note="2025 actual, 2026 appropriation, 2027 Budget, 2028-2030 projections; kina millions."),
+        project=dict(file="data/source/pip_projects_2027_2031.csv", doc="2027 Vol 3A and 3B", page=None,
+                     table="Agency project schedules (by vote) and PIP project profiles",
+                     note="Rows marked 'agency total from Table 3' come from Vol 3A Table 3 (Summary by Sector by Agency)."),
+        province=dict(file="data/source/provincial_grants_2027.csv", doc="2027 Vol 1", page=None,
+                      table="Appendix 1 Tables 1.A, 1.B and 2",
+                      note="Provincial vote (2025-2030) from 2027 Vol 2A Table 1; population from the NSO 2024 census "
+                           "Final Figures, Table 1, page 5 (data/source/population_provinces.csv)."),
+        taxbreak=dict(file="data/source/tax_expenditure_items.csv", doc="2027 Vol 1", table="Table 29", page=81,
+                      note="Revenue forgone, kina millions; head totals from Table 26 (page 80)."),
+        plan=dict(file="data/source/fiscal_plan_full.csv", doc="2026 and 2027 Vol 1", table="Table 1", page=3, note=""),
+    )
+    counts = dict(agency=len(agencies), project=len(projects), province=len(provinces), taxbreak=len(taxes),
+                  plan=len(plan_rows), figure=len(figs), glossary=len(gloss))
+    sectors = {SECTOR_NAMES.get(k, k): [r.y2026_appropriation, r.y2027_budget] for k, r in sec_tot.items()}
+    return dict(schema=1, counts=counts, src=src,
+                totals=dict(budget_2026=tot26, budget_2027=tot27, sectors=sectors, tax_2025=all_tot,
+                            pip_2027=round(sum(p["v"][0] or 0 for p in pip), 1)),
+                prov_avg=prov_avg,
+                agency=table(ag_fields, agencies), project=table(pr_fields, projects),
+                province=table(pv_fields, provinces), taxbreak=table(tx_fields, taxes),
+                plan=table(pl_fields, plan_rows), project_types=types, placements=placements, figure=table(["id", "no", "name"], figs),
+                glossary=table(["id", "name", "def"], gloss))
 
 
 if __name__ == "__main__":

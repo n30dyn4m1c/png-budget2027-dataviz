@@ -46,8 +46,8 @@
     <div><dt>Author</dt><dd>Independent researcher (byline to be confirmed)</dd></div>
     <div><dt>Version</dt><dd>2027.2 review draft, 7 December 2026 (<a href="#app-g">history</a>)</dd></div>
     <div><dt>Sources</dt><dd>PNG Treasury, 2026 and 2027 National Budgets; NSO, 2024 Census (<a href="#app-e">references</a>)</dd></div>
-    <div><dt>Verification</dt><dd><span data-count="total">386</span> automated checks: <span data-count="ok">378</span> pass, <span data-count="noted">8</span> record gaps in Treasury's own tables, <span data-count="failed">0</span> fail (<a href="#app-a">Appendix A</a>)</dd></div>
-    <div><dt>AI use</dt><dd>AI helped extract the tables; every figure is checked against Treasury's tables (<span data-count="total">386</span> checks). <a href="#app-g">Disclosure</a></dd></div>
+    <div><dt>Verification</dt><dd><span data-count="total">418</span> automated checks: <span data-count="ok">410</span> pass, <span data-count="noted">8</span> record gaps in Treasury's own tables, <span data-count="failed">0</span> fail (<a href="#app-a">Appendix A</a>)</dd></div>
+    <div><dt>AI use</dt><dd>AI helped extract the tables; every figure is checked against Treasury's tables (<span data-count="total">418</span> checks). <a href="#app-g">Disclosure</a></dd></div>
     <div><dt>Licence</dt><dd>Text, data and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code MIT</dd></div>
   </dl>
 </header>
@@ -129,7 +129,7 @@
 <section id="abstract" data-modes="brief paper">
   <div class="abstract">
     <h2>Abstract</h2>
-    <p>Papua New Guinea's 2027 National Budget plans revenue and grants of K33.4 billion, spending of K33.1 billion and a surplus of K250 million, the first planned surplus since 2010. This paper reads the Budget through Treasury's own tables, typed into open data and reconciled by <span data-count="total">386</span> automated checks, and asks six questions about revenue, the long-term fiscal plan, budget outcomes, what spending buys, debt and the provinces.</p>
+    <p>Papua New Guinea's 2027 National Budget plans revenue and grants of K33.4 billion, spending of K33.1 billion and a surplus of K250 million, the first planned surplus since 2010. This paper reads the Budget through Treasury's own tables, typed into open data and reconciled by <span data-count="total">418</span> automated checks, and asks six questions about revenue, the long-term fiscal plan, budget outcomes, what spending buys, debt and the provinces.</p>
     <p>Four results stand out. First, the 2027 revenue estimate is 44% above the 2025 outcome, and mining and petroleum revenue supplies 29% of it. Second, between the 2026 and 2027 Budgets Treasury's 13-year plan lost K16.9 billion of surplus in 2034: two-thirds through lower revenue, which reflects a lower assumed tax ratio rather than a smaller economy, and one-third through higher capital and interest spending. Third, beneath the headline surplus the Budget runs a non-resource primary deficit of about 4.6% of non-resource GDP, which the new plan keeps near 3% to 2034. Fourth, in 2025, the latest year with outcomes, spending adjusted to a revenue shortfall mainly by cutting capital investment and provincial function grants, while wages were paid in full.</p>
     <p>The paper also shows that two common readings depend on presentation. The fall in the asset-building share of the "capital" budget (from 49% to 40%) largely disappears on a broader definition of capital. And interest takes a smaller share of revenue in 2027 than in 2018, although it has doubled in kina. All data, code and checks are open; every figure the author derived is numbered and listed with its formula.</p>
   </div>
@@ -240,15 +240,15 @@
 <section id="s3" data-modes="paper">
   <h2><span class="n">3</span>Data and approach</h2>
   <div class="inbrief"><p>In brief</p><ul>
-    <li>24 source tables from the 2026 and 2027 Budgets and the 2024 Census, each row tied to its table and page; <span data-count="total">386</span> checks reconcile them with Treasury's printed totals.</li>
+    <li>24 source tables from the 2026 and 2027 Budgets and the 2024 Census, each row tied to its table and page; <span data-count="total">418</span> checks reconcile them with Treasury's printed totals.</li>
     <li>The analysis is descriptive and accounting-based: shares, exact decompositions, comparisons between vintages, and sensitivity tests. Every figure the author calculated is numbered and listed.</li>
   </ul></div>
   <h3 id="s3-1"><span class="n">3.1</span>Data</h3>
   <p>The dataset holds 24 source tables typed or extracted from the 2026 and 2027 Budget volumes and the 2024 Census. Every row records the document, table and page it came from. Coverage includes every revenue line <span class="src">(V1 T6, T10–T16)</span>, every one of 178 agencies with figures from 2025 to 2030 <span class="src">(Vol 2A T1)</span>, every one of 514 project lines in the Public Investment Program <span class="src">(Vol 3A, 3B)</span>, all 68 lines of the 13-year plan in both Budgets <span class="src">(V1 T1; 2026 V1 T1)</span>, the debt tables <span class="src">(V1 T33–T36)</span>, 30 tax-expenditure items <span class="src">(V1 T29)</span> and grants to 22 provinces <span class="src">(V1 Appendix 1)</span>. Population figures are the final counts of the 2024 Census (NSO 2025). Values are stored in kina millions. <a href="#app-a">Appendix A</a> describes the lineage from PDF to chart.</p>
   <h3 id="s3-2"><span class="n">3.2</span>Verification</h3>
-  <p>A script runs <span data-count="total">386</span> checks every time the data are rebuilt. They confirm that parts add up to the totals Treasury prints, that the same number agrees across tables, that each year of the 13-year plan satisfies revenue minus spending equals the balance, that the components of Table 1 add up to its totals, and that the paper's own decompositions are exact. A check that fails stops the build. A check that shows a gap in Treasury's own tables is recorded as "noted" with an explanation; there are <span data-count="noted">8</span>. Where tables disagree, the text says which one is used. All checks are listed and searchable in <a href="#app-a">Appendix A</a>.</p>
+  <p>A script runs <span data-count="total">418</span> checks every time the data are rebuilt. They confirm that parts add up to the totals Treasury prints, that the same number agrees across tables, that each year of the 13-year plan satisfies revenue minus spending equals the balance, that the components of Table 1 add up to its totals, and that the paper's own decompositions are exact. A check that fails stops the build. A check that shows a gap in Treasury's own tables is recorded as "noted" with an explanation; there are <span data-count="noted">8</span>. Where tables disagree, the text says which one is used. All checks are listed and searchable in <a href="#app-a">Appendix A</a>.</p>
   <h3 id="s3-3"><span class="n">3.3</span>Derived figures</h3>
-  <p>A figure Treasury prints is quoted with its table. A figure the author calculated from Treasury's numbers (a share, a ratio, a difference between vintages, a sensitivity) is a <em>derived figure</em>. Each has an identifier (D1 to D29), a formula and its inputs in <a href="#app-c">Appendix C</a> and in <a href="data/derived_figures.csv">derived_figures.csv</a>. New derived figures are marked as awaiting the author's independent spot-check until that check is done.</p>
+  <p>A figure Treasury prints is quoted with its table. A figure the author calculated from Treasury's numbers (a share, a ratio, a difference between vintages, a sensitivity) is a <em>derived figure</em>. Each has an identifier (D1 to D30), a formula and its inputs in <a href="#app-c">Appendix C</a> and in <a href="data/derived_figures.csv">derived_figures.csv</a>. New derived figures are marked as awaiting the author's independent spot-check until that check is done.</p>
   <h3 id="s3-4"><span class="n">3.4</span>Methods</h3>
   <p>The analysis uses five simple tools, chosen because every step can be checked by hand.</p>
   <ul>
@@ -769,7 +769,7 @@
   </ol>
   <p>To reproduce everything: install Python 3.11 and the packages in <code>requirements.txt</code>, then run the scripts in the order given in the repository's README. The site needs no build step.</p>
   <h3>A.2 Checks</h3>
-  <p>The build runs <span data-count="total">386</span> checks: <span data-count="ok">378</span> pass within tolerance (K1 million for most sums; K5 million for Table 1, which rounds to whole millions), <span data-count="noted">8</span> record a gap in Treasury's own tables, and <span data-count="failed">0</span> fail. The noted gaps are:</p>
+  <p>The build runs <span data-count="total">418</span> checks: <span data-count="ok">410</span> pass within tolerance (K1 million for most sums; K5 million for Table 1, which rounds to whole millions), <span data-count="noted">8</span> record a gap in Treasury's own tables, and <span data-count="failed">0</span> fail. The noted gaps are:</p>
   <p class="lazy-note" data-lazy="checks" role="status"><span class="l-idle">The full list of checks (about 75 KB) loads when you open Audit &amp; Data.</span><span class="l-loading">Loading every check (about 75 KB)…</span><span class="l-error">The checks did not load. <a href="data/checks.csv">Download all checks (CSV)</a>.</span></p>
   <div id="checks-noted" class="table-wrap"><p class="noscript-note">This list needs JavaScript. <a href="data/checks.csv">Download all checks</a>.</p></div>
   <details><summary>All checks, searchable</summary><div id="checks-table"><p class="noscript-note"><a href="data/checks.csv">Download all checks (CSV)</a>.</p></div></details>
@@ -815,30 +815,30 @@
 <section id="app-d" data-modes="audit">
   <h2>Appendix D. Glossary</h2>
   <dl class="glossary">
-    <dt>Appropriation</dt><dd>Parliament's legal authority to pay out money, by vote (agency). Volume 2A's totals are appropriations and include loan principal.</dd>
-    <dt>Arrears</dt><dd>Bills the government owes but has not paid. "Arrears payments" in Table 1 are payments of such bills, not the stock owed.</dd>
-    <dt>Capital formation</dt><dd>Spending to build or buy fixed assets such as roads, buildings and equipment (IMF 2014).</dd>
-    <dt>Capital transfer</dt><dd>A grant to another body (a province, authority or enterprise) to build or buy assets itself.</dd>
-    <dt>Concessional loan</dt><dd>A loan on better than market terms, usually from a development bank or partner government.</dd>
-    <dt>Cross-cutting pool</dt><dd>Spending held centrally in Table 22 and not yet assigned to a sector.</dd>
-    <dt>Function grants</dt><dd>National grants to provincial and local-level governments for specific services (health, education, transport maintenance and others), set with the National Economic and Fiscal Commission.</dd>
-    <dt>GFS</dt><dd>Government Finance Statistics, the IMF's international framework for classifying government finances (IMF 2014).</dd>
-    <dt>Gross financing need</dt><dd>What the government must borrow in a year: the deficit (if any) plus loan principal falling due.</dd>
-    <dt>In-kind grant</dt><dd>Aid delivered as goods, services or projects rather than cash; recorded as both revenue and spending.</dd>
-    <dt>MPT</dt><dd>Mining and petroleum taxes: company income tax and related taxes paid by mining and petroleum projects <span class="src">(V1 T11)</span>.</dd>
-    <dt>Non-resource GDP</dt><dd>GDP excluding mining, oil and gas output, as estimated by Treasury <span class="src">(V1 T1)</span>.</dd>
-    <dt>Non-resource primary balance</dt><dd>Revenue minus spending, before interest and leaving out resource revenue. A deficit shows how far non-interest spending relies on resource revenue.</dd>
-    <dt>NTRA retained revenue</dt><dd>Fees that agencies keep and spend under the Non-Tax Revenue Administration Act.</dd>
-    <dt>PIP</dt><dd>Public Investment Program: the project, or "capital", budget in Volumes 3A and 3B.</dd>
-    <dt>Primary balance</dt><dd>Revenue minus spending before interest.</dd>
-    <dt>Sankey diagram</dt><dd>A flow diagram in which the width of each band is proportional to its value.</dd>
-    <dt>Supplementary Budget</dt><dd>A revised budget passed during the year.</dd>
-    <dt>Tax-debt swap</dt><dd>A K785.0 million bookkeeping transaction in 2027 settling liabilities against taxes owed; recorded as both tax revenue and spending.</dd>
-    <dt>Tax expenditure</dt><dd>Revenue given up through exemptions, concessional rates, deductions, credits or holidays, measured against a benchmark tax system (OECD 2010).</dd>
-    <dt>13-year plan</dt><dd>Volume 1 Table 1: Treasury's fiscal plan from 2018 to 2034, reprinted in each Budget.</dd>
-    <dt>Treasury bill</dt><dd>Short-term government borrowing, repaid within a year and usually replaced by new bills ("rolled over").</dd>
-    <dt>Vintage</dt><dd>The Budget in which a figure was printed. The same year can have several vintages: planned, revised, outcome.</dd>
-    <dt>Vote</dt><dd>An agency's numbered appropriation; vote 299 is Public Debt Charges.</dd>
+    <dt id="g-appropriation">Appropriation</dt><dd>Parliament's legal authority to pay out money, by vote (agency). Volume 2A's totals are appropriations and include loan principal.</dd>
+    <dt id="g-arrears">Arrears</dt><dd>Bills the government owes but has not paid. "Arrears payments" in Table 1 are payments of such bills, not the stock owed.</dd>
+    <dt id="g-capital-formation">Capital formation</dt><dd>Spending to build or buy fixed assets such as roads, buildings and equipment (IMF 2014).</dd>
+    <dt id="g-capital-transfer">Capital transfer</dt><dd>A grant to another body (a province, authority or enterprise) to build or buy assets itself.</dd>
+    <dt id="g-concessional-loan">Concessional loan</dt><dd>A loan on better than market terms, usually from a development bank or partner government.</dd>
+    <dt id="g-cross-cutting-pool">Cross-cutting pool</dt><dd>Spending held centrally in Table 22 and not yet assigned to a sector.</dd>
+    <dt id="g-function-grants">Function grants</dt><dd>National grants to provincial and local-level governments for specific services (health, education, transport maintenance and others), set with the National Economic and Fiscal Commission.</dd>
+    <dt id="g-gfs">GFS</dt><dd>Government Finance Statistics, the IMF's international framework for classifying government finances (IMF 2014).</dd>
+    <dt id="g-gross-financing-need">Gross financing need</dt><dd>What the government must borrow in a year: the deficit (if any) plus loan principal falling due.</dd>
+    <dt id="g-in-kind-grant">In-kind grant</dt><dd>Aid delivered as goods, services or projects rather than cash; recorded as both revenue and spending.</dd>
+    <dt id="g-mpt">MPT</dt><dd>Mining and petroleum taxes: company income tax and related taxes paid by mining and petroleum projects <span class="src">(V1 T11)</span>.</dd>
+    <dt id="g-non-resource-gdp">Non-resource GDP</dt><dd>GDP excluding mining, oil and gas output, as estimated by Treasury <span class="src">(V1 T1)</span>.</dd>
+    <dt id="g-non-resource-primary-balance">Non-resource primary balance</dt><dd>Revenue minus spending, before interest and leaving out resource revenue. A deficit shows how far non-interest spending relies on resource revenue.</dd>
+    <dt id="g-ntra-retained-revenue">NTRA retained revenue</dt><dd>Fees that agencies keep and spend under the Non-Tax Revenue Administration Act.</dd>
+    <dt id="g-pip">PIP</dt><dd>Public Investment Program: the project, or "capital", budget in Volumes 3A and 3B.</dd>
+    <dt id="g-primary-balance">Primary balance</dt><dd>Revenue minus spending before interest.</dd>
+    <dt id="g-sankey-diagram">Sankey diagram</dt><dd>A flow diagram in which the width of each band is proportional to its value.</dd>
+    <dt id="g-supplementary-budget">Supplementary Budget</dt><dd>A revised budget passed during the year.</dd>
+    <dt id="g-tax-debt-swap">Tax-debt swap</dt><dd>A K785.0 million bookkeeping transaction in 2027 settling liabilities against taxes owed; recorded as both tax revenue and spending.</dd>
+    <dt id="g-tax-expenditure">Tax expenditure</dt><dd>Revenue given up through exemptions, concessional rates, deductions, credits or holidays, measured against a benchmark tax system (OECD 2010).</dd>
+    <dt id="g-13-year-plan">13-year plan</dt><dd>Volume 1 Table 1: Treasury's fiscal plan from 2018 to 2034, reprinted in each Budget.</dd>
+    <dt id="g-treasury-bill">Treasury bill</dt><dd>Short-term government borrowing, repaid within a year and usually replaced by new bills ("rolled over").</dd>
+    <dt id="g-vintage">Vintage</dt><dd>The Budget in which a figure was printed. The same year can have several vintages: planned, revised, outcome.</dd>
+    <dt id="g-vote">Vote</dt><dd>An agency's numbered appropriation; vote 299 is Public Debt Charges.</dd>
   </dl>
 </section>
 
@@ -889,7 +889,7 @@
   <p>To cite a figure, use its number and link, for example <a href="#fig-4">#fig-4</a>; to cite a derived figure, use its identifier, for example D12.</p>
   <h3>Version history</h3>
   <ul>
-    <li><strong>2027.2 (7 December 2026, review draft).</strong> Rebuilt as a discussion paper: research questions, background, method, ten new analytical figures, evaluation of presentational choices, limitations, appendices with every check and derived figure. 99 new checks (<span data-count="total">386</span> in all). Revised two statements of the earlier edition (Sections 5.2 and 8.3).</li>
+    <li><strong>2027.2 (7 December 2026, review draft).</strong> Rebuilt as a discussion paper: research questions, background, method, ten new analytical figures, evaluation of presentational choices, limitations, appendices with every check and derived figure. 99 new checks (<span data-count="total">418</span> in all). Revised two statements of the earlier edition (Sections 5.2 and 8.3).</li>
     <li><strong>2027.1 (6 December 2026).</strong> Scrollytelling edition with four story charts and the data explorer; 287 checks.</li>
   </ul>
   <h3>Disclosure</h3>
@@ -915,6 +915,8 @@
 <script src="site/explore.js"></script>
 <script src="site/paper.js"></script>
 <script src="site/story.js"></script>
+<script src="site/entity-drawer.js"></script>
+<script src="site/search.js"></script>
 <script src="site/router.js"></script>
 </body>
 </html>

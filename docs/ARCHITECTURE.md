@@ -46,7 +46,9 @@ Figure tables (`data/figures/`): fig1_budget_flows (source, target, value_kina_m
 `data/checks.csv`: check, computed, published, gap, tolerance, status (ok/noted/FAIL), published_in, note.
 `data/sources.csv`: id (2027-v1, 2027-v3a, 2026-v1, 2026-v3a, census-2024), year, document, tables_used, units, url, retrieved, note.
 
-`data/derived_figures.csv`: id (D01-D29 new, P01-P03 earlier), section, statement, value, unit, formula, inputs, sources, status. Built by `reg()` in `build_paper_data.py`. Text cites them as `<a class="d" href="#d-Dxx">`.
+`site/search-index.json` / `search-index.js` (`window.SEARCH`): omni-search index and entity-profile data, built by `search_index()` in `build_site_data.py`; schema in that function's comment and in CLAUDE.md (Phase 2 handoff). `site/search.js` (Ctrl/Cmd+K modal) and `site/entity-drawer.js` (profiles, `KINA.openEntityDrawer(type, id)`) read it.
+
+`data/derived_figures.csv`: id (D01-D30 new, P01-P03 earlier), section, statement, value, unit, formula, inputs, sources, status. Built by `reg()` in `build_paper_data.py`. Text cites them as `<a class="d" href="#d-Dxx">`.
 Paper tables (`data/figures/paper_*`): revenue_vintages, plan_revision, balances, outturn_2025, per_person_alternatives, capital_definitions, interest_burden, interest_sensitivity, debt_ratios, gross_financing, provinces, tax_expenditure_benchmarks.
 
 ## Site

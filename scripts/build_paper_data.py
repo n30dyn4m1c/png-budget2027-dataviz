@@ -404,6 +404,13 @@ reg("D25", "10", "Provincial government budget (vote) per person, 20 provinces: 
     q["vote_pp"].median(), "kina", "Vol 2A Table 1 provincial vote / 2024 census population",
     f"range K{q.vote_pp.min():.0f} ({q.loc[q.vote_pp.idxmin()].province}) to K{q.vote_pp.max():.0f} ({q.loc[q.vote_pp.idxmax()].province})",
     "2027 Vol 2A Table 1; 2024 census Table 1")
+avg_s20 = q["subtotal_goods_services"].sum() * 1e6 / q["population_2024"].sum()
+avg_sall = prov["subtotal_goods_services"].sum() * 1e6 / prov["population_2024"].sum()
+avg_v20 = q["y2027_budget"].sum() * 1e6 / q["population_2024"].sum()
+reg("D30", "14", "Entity profiles: provincial service-delivery grants per person, 20-province average (total / population)",
+    avg_s20, "kina", "Sum of goods and services grants (Appendix 1 Table 1.B) / sum of 2024 census population, 20 provinces",
+    f"20 provinces K{avg_s20:.1f}; all 22 K{avg_sall:.1f}; provincial vote per person, 20 provinces K{avg_v20:.1f}",
+    "2027 Vol 1 Appendix 1 Table 1.B; 2027 Vol 2A Table 1; 2024 census Table 1")
 
 # ------------------------------------------------------------------ 8. tax expenditures under two benchmarks (Vol 1 Tables 26, 29)
 te_tot = te[(te["breakdown"] == "Tax head") & (te["category"] == "Total revenue forgone")]["y2025"].iloc[0]

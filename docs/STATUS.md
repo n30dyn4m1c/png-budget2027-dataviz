@@ -9,6 +9,8 @@
 - Interactive site: discussion paper (above), six explorer tabs, Save image on every chart.
 - Comms package (findings box, ~860-word DevPolicy post, social kit, 18 site recs): `docs/communication-package.md` (Claude Doc copy: https://claude.ai/artifact/XA2U7jtmEvjvTUfRYcgsj3)
 
+- **13 Dec (edition 2027.3, phase 2 of 6):** Ctrl/Cmd+K omni-search over every agency, project line, province, tax break, plan line, figure and glossary term (`site/search.js`, lazy index `site/search-index.js|json`), and deep-linkable entity profiles (`site/entity-drawer.js`, `#entity/<type>/<id>`) with multi-year bars, shares, province ranks, Appendix 1 omission flags and a Source footer (volume, table, page, CSV line, Copy link, copy/download the CSV row). `check.py`: 418 checks (32 new search-index checks), 0 fail. New derived figure D30.
+
 ## In progress
 - Nothing is being built. The user plans to upload 2020-2026 Budgets (may lack supplementary budgets).
 

@@ -21,7 +21,8 @@
 
   var BUNDLES = {
     explore: { src: "site/explore-data.js", global: "EXPLORE", size: "about 420 KB" },
-    checks: { src: "site/checks-data.js", global: "CHECKS", size: "about 75 KB" }
+    checks: { src: "site/checks-data.js", global: "CHECKS", size: "about 75 KB" },
+    search: { src: "site/search-index.js", global: "SEARCH", size: "about 170 KB" }
   };
   var state = {}, hooks = {}, promises = {};
 
