@@ -1,15 +1,18 @@
 /* Following the kina: the explorer chapters (every table, searchable and sortable).
    Plain D3, no build step. Data come from site/explore-data.js (window.EXPLORE), which
    scripts/build_site_data.py writes from the reconciled CSVs in data/source/.
-   Without JavaScript each chapter shows its caption and a link to the CSV. */
+   Without JavaScript each chapter shows its caption and a link to the CSV.
+   Lazy loading (edition 2027.3): the chart kit below is defined at once, because the paper's
+   figures (site/paper.js) use it. The chapters need explore-data.js (about 420 KB), which is
+   loaded only when a reader opens Explorer mode: KINA.whenData("explore", ...) at the end. */
 (function () {
   "use strict";
-  if (!window.d3 || !window.EXPLORE) return;
+  if (!window.d3) return;
 
-  var E = window.EXPLORE;
+  var E; // window.EXPLORE, set when the bundle arrives
   var C = {
-    resource: "#f47230", blue: "#257de0", red: "#ec4647", aqua: "#00b894", violet: "#6a4ce2",
-    yellow: "#f2a600", green: "#008a17", grey: "#9a9a9a", ink: "#191919", ink2: "#5c5c5c", rule: "#e6e6e6"
+    resource: "#e0601f", blue: "#257de0", red: "#ec4647", aqua: "#009e7f", violet: "#6a4ce2",
+    yellow: "#b7791f", green: "#008a17", grey: "#8a8a8a", ink: "#191919", ink2: "#5c5c5c", rule: "#e6e6e6"
   };
   var tip = document.getElementById("tooltip");
   var f1 = d3.format(",.1f"), f0 = d3.format(",.0f"), fp = d3.format("+.0%");
@@ -611,11 +614,16 @@
 
   // Let the discussion-paper figures (site/paper.js) reuse this chart kit.
   if (window.KINA) {
-    window.KINA.kit = { lineChart: lineChart, columns: columns, legend: legend, toggle: toggle, kshort: kshort, km: km, esc: esc,
+    window.KINA.kit = { hbars: hbars, lineChart: lineChart, columns: columns, legend: legend, toggle: toggle, kshort: kshort, km: km, esc: esc,
       onResize: function (f) { redraws.push(f); } };
   }
 
-  [planExplorer, dividends, taxExpenditures, partners, economic, projects, provinces, debt].forEach(function (f) {
-    try { f(); } catch (e) { if (window.console) console.error(e); }
-  });
+  function chapters() {
+    E = window.EXPLORE;
+    [planExplorer, dividends, taxExpenditures, partners, economic, projects, provinces, debt].forEach(function (f) {
+      try { f(); } catch (e) { if (window.console) console.error(e); }
+    });
+  }
+  if (window.KINA && window.KINA.whenData) window.KINA.whenData("explore", chapters);
+  else if (window.EXPLORE) chapters();
 })();

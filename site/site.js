@@ -8,8 +8,8 @@
 
   var B = window.BUDGET;
   var COLOR = {
-    resource_tax: "#f47230", other_tax: "#257de0", interest: "#ec4647", projects: "#00b894",
-    running: "#6a4ce2", provinces: "#f2a600", grants: "#008a17", neutral: "#9a9a9a", ink: "#191919"
+    resource_tax: "#e0601f", other_tax: "#257de0", interest: "#ec4647", projects: "#009e7f",
+    running: "#6a4ce2", provinces: "#b7791f", grants: "#008a17", neutral: "#8a8a8a", ink: "#191919"
   };
   var tip = document.getElementById("tooltip");
   var fmtNum = d3.format(",.1f");
@@ -192,7 +192,31 @@
     value[tree.root] = d3.sum(children[tree.root], function (c) { return value[c]; });
     this.el = el; this.root = tree.root; this.children = children; this.value = value; this.parent = parent;
     this.colorOf = colorOf; this.note = note; this.focus = tree.root;
+    // The router (site/router.js) finds drill-downs here to restore and share their state.
+    var K = window.KINA || {};
+    (K.explorers = K.explorers || []).push(this);
   }
+
+  // Tell the router the reader moved to another node (not called on redraws).
+  Explorer.prototype.changed = function () {
+    var K = window.KINA;
+    if (K && K.onDrill) K.onDrill(this);
+  };
+
+  // Open the node whose path of label slugs (below the root) matches; returns false if none does.
+  Explorer.prototype.focusPath = function (slugs, slugify) {
+    var n = this.root, self = this;
+    for (var i = 0; i < slugs.length; i++) {
+      var kids = this.children[n] || [];
+      var next = kids.filter(function (k) { return slugify(self.lab(k)) === slugs[i] || slugify(k) === slugs[i]; })[0];
+      if (!next) break;
+      n = next;
+    }
+    if (!this.children[n]) n = this.parent[n] || this.root; // leaves are shown inside their parent
+    this.focus = n;
+    this.draw();
+    return n !== this.root || !slugs.length;
+  };
 
   // Node ids must be unique; a node may show a shorter label (e.g. "Teacher salaries" in each province).
   Explorer.prototype.lab = function (n) { return this.labels[n] || n; };
@@ -227,7 +251,7 @@
       if (i) crumbs.append("span").attr("class", "sep").attr("aria-hidden", "true").text("›");
       crumbs.append("button").attr("type", "button").attr("aria-current", n === focus ? "true" : null)
         .text(n === self.root ? "All" : self.lab(n))
-        .on("click", function () { if (n !== focus) { self.focus = n; self.draw(); } });
+        .on("click", function () { if (n !== focus) { self.focus = n; self.draw(); self.changed(); } });
     });
 
     var svg = d3.select(el).append("svg").attr("viewBox", [0, 0, W, H]).attr("role", "group")
@@ -285,6 +309,7 @@
     this.focus = n;
     hideTip();
     this.draw();
+    this.changed();
     var nav = this.el.querySelector(".crumbs button[aria-current='true']");
     if (nav) nav.focus({ preventScroll: true });
   };
@@ -318,8 +343,11 @@
   }
 
   // Let the explorer chapters (site/explore.js) reuse the drill-down.
-  window.KINA = { Explorer: Explorer, COLOR: COLOR, showTip: showTip, hideTip: hideTip, addLabel: addLabel, wrap: wrap,
-    charts: { whole: { set: setWholeStep } } };
+  // site/core.js created window.KINA first; add to it rather than replace it.
+  var KN = window.KINA = window.KINA || {};
+  KN.Explorer = Explorer; KN.COLOR = COLOR; KN.showTip = showTip; KN.hideTip = hideTip; KN.addLabel = addLabel; KN.wrap = wrap;
+  KN.charts = KN.charts || {};
+  KN.charts.whole = { set: setWholeStep };
 
   /* ---------------------------------------------------------------- boot */
   function redraw() { drawWhole(); explorers.forEach(function (e) { e.draw(); }); }
