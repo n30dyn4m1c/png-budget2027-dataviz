@@ -130,6 +130,7 @@ def main():
     detail_checks(check)
     explorer_checks(check)
     paper_checks(check)
+    search_checks(check)
 
     out = pd.DataFrame(checks)
     out.to_csv(ROOT / "data" / "checks.csv", index=False)
@@ -388,6 +389,68 @@ def paper_checks(check):
     tei = pd.read_csv(SOURCE / "tax_expenditure_items.csv")
     check("Tax expenditures 2025: GST items sum to the GST tax-head total",
           tei.loc[tei["tax"] == "GST", "y2025"].sum(), 3793.1, "2027 Vol 1 Tables 26, 29")
+
+
+def search_checks(check):
+    """The omni-search index (site/search-index.json, build_site_data.py) holds every source row once."""
+    import json
+    import re
+
+    idx = json.loads((ROOT / "site" / "search-index.json").read_text(encoding="utf-8"))
+    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    ag = pd.read_csv(SOURCE / "agency_2025_2030.csv", dtype={"vote": str})
+    fp = pd.read_csv(SOURCE / "fiscal_plan_full.csv")
+    expected = dict(
+        agency=(int((ag["agency"] != "SECTOR TOTAL").sum()), "2027 Vol 2A Table 1 (agency_2025_2030.csv)"),
+        project=(len(pd.read_csv(SOURCE / "pip_projects_2027_2031.csv")), "2027 Vol 3A/3B (pip_projects_2027_2031.csv)"),
+        province=(len(pd.read_csv(SOURCE / "provincial_grants_2027.csv")), "2027 Vol 1 Appendix 1 (provincial_grants_2027.csv)"),
+        taxbreak=(len(pd.read_csv(SOURCE / "tax_expenditure_items.csv")), "2027 Vol 1 Table 29 (tax_expenditure_items.csv)"),
+        plan=(fp["line"].nunique(), "2026 and 2027 Vol 1 Table 1 (fiscal_plan_full.csv)"),
+        figure=(len(re.findall(r'<div class="fig" id="fig-\d+"', page)), "index.html figures"),
+        glossary=(len(re.findall(r"<dt id=\"g-", page)), "index.html Appendix D"),
+    )
+    for typ, (n, ref) in expected.items():
+        rows = idx[typ]["r"]
+        check(f"Search index: {typ} rows = source rows", len(rows), n, ref, tol=0)
+        check(f"Search index: {typ} ids are unique", len({r[0] for r in rows}), len(rows), "site/search-index.json", tol=0)
+        check(f"Search index: {typ} count field = rows", idx["counts"][typ], len(rows), "site/search-index.json", tol=0)
+    check("Search index: provinces = census provinces", len(idx["province"]["r"]),
+          len(pd.read_csv(SOURCE / "population_provinces.csv")), "NSO 2024 census Table 1", tol=0)
+
+    # Values in the index are the source values, row for row.
+    F = {t: {f: i for i, f in enumerate(idx[t]["f"])} for t in ("agency", "project", "province", "taxbreak")}
+    a27 = dict(zip(ag["vote"], ag["y2027_budget"]))
+    check("Search index: agency 2027 values = Vol 2A Table 1 (sum of absolute differences)",
+          sum(abs((r[F["agency"]["v"]][2] or 0) - a27[r[0]]) for r in idx["agency"]["r"]), 0.0, "2027 Vol 2A Table 1", tol=0.05)
+    pr = pd.read_csv(SOURCE / "pip_projects_2027_2031.csv")
+    check("Search index: project 2027 values sum = source table", sum(r[F["project"]["v"]][0] or 0 for r in idx["project"]["r"]),
+          pr["y2027"].sum(), "2027 Vol 3A/3B", tol=0.05)
+    check("Search index: project 2027 total = Vol 3A Table 1 PIP total", idx["totals"]["pip_2027"],
+          814.9 + 2801.5 + 1487.5 + 465.0 + 3284.6 + 1862.5, "2027 Vol 3A Table 1 (rounding)")
+    check("Search index: budget total 2027 (sum of sector totals) = Vol 2A Table 1 printed total", idx["totals"]["budget_2027"],
+          52844.3, "2027 Vol 2A Table 1 (rounding)")
+    ti = pd.read_csv(SOURCE / "tax_expenditure_items.csv")
+    check("Search index: tax break 2025 values sum = Table 29 items", sum(r[F["taxbreak"]["v"]][2] for r in idx["taxbreak"]["r"]),
+          ti["y2025"].sum(), "2027 Vol 1 Table 29", tol=0.05)
+    pv = {r[F["province"]["id"]]: r for r in idx["province"]["r"]}
+    pg = pd.read_csv(SOURCE / "provincial_grants_2027.csv")
+    check("Search index: province grant parts sum = personnel + goods and services + own and shared revenue",
+          sum(sum(x[1] for x in r[F["province"]["parts"]]) for r in pv.values()),
+          (pg["total_recurrent_grants"] + pg["gst_transfer"] + pg["bookmakers_tax"] + pg["mining_petroleum_royalties_dividends"]
+           + pg["own_source_revenue"]).sum(), "2027 Vol 1 Appendix 1 Tables 1.A, 1.B, 2", tol=0.05)
+    paper_pv = pd.read_csv(FIGDATA / "paper_provinces.csv")
+    check("Search index: province service grants per person = Figure 13 data (largest gap, kina)",
+          max(abs(pv[re.sub(r"[^a-z0-9]+", "-", r.province.lower()).strip("-")][F["province"]["service_pp"]] - r.service_grants_pp)
+              for r in paper_pv.itertuples()), 0.0, "data/figures/paper_provinces.csv", tol=0.5)
+    pa = idx["prov_avg"]
+    check("Search index: 20-province median of service grants per person = D24", pa["service_pp_20_median"],
+          paper_pv.loc[paper_pv["comparable"], "service_grants_pp"].median(), "data/derived_figures.csv D24", tol=0.01)
+    check("Search index: 20-province average service grants per person = total / population (D30)", pa["service_pp_20"],
+          paper_pv.loc[paper_pv["comparable"], "subtotal_goods_services"].sum() * 1e6
+          / paper_pv.loc[paper_pv["comparable"], "population_2024"].sum(), "derived (D30)", tol=0.05)
+    ranks = sorted(r[F["province"]["rank_service"]] for r in pv.values() if r[F["province"]["comparable"]])
+    check("Search index: 20 provinces ranked, NCD and Bougainville not ranked", len(ranks),
+          len([r for r in pv.values() if r[F["province"]["rank_service"]] is not None]), "derived", tol=0)
 
 
 if __name__ == "__main__":

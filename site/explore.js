@@ -236,6 +236,12 @@
       .style("background", function (r) { return r.color || C.blue; });
     track.append("span").attr("class", "hb-val").html(function (r) { return r.text || kshort(r.value); });
     if (opt.onHover) li.on("pointermove", function (evt, r) { showTip(evt, opt.onHover(r)); }).on("pointerleave", hideTip);
+    if (opt.onClick) {
+      li.classed("clickable", true).attr("tabindex", 0).attr("role", "button")
+        .attr("aria-label", function (r) { return r.label + ", " + (r.text || kshort(r.value)).replace(/<[^>]+>/g, "") + ". Open profile"; })
+        .on("click", function (evt, r) { hideTip(); opt.onClick(r); })
+        .on("keydown", function (evt, r) { if (evt.key === "Enter" || evt.key === " ") { evt.preventDefault(); opt.onClick(r); } });
+    }
     return ol;
   }
 
@@ -288,6 +294,13 @@
       note.text(txt + " Years up to 2025 are outcomes; 2026 is the latest Budget estimate in each table.");
     }
     function set(v) { cur = v; sel.property("value", v); draw(); }
+    // Router and search: #explorer/plan/<line-slug> shows that line (slug as KINA.slugify).
+    if (window.KINA) window.KINA.planLine = function (key) {
+      var sl = window.KINA.slugify || function (t) { return t; };
+      var hit = lines.filter(function (l) { return l.name === key || sl(l.name) === key; })[0];
+      if (hit) set(hit.name);
+      return !!hit;
+    };
     draw();
     redraws.push(draw);
   }
@@ -370,10 +383,12 @@
     return svg;
   }
 
-  function explorer(id, tree, colorOf, note) {
+  // entityOf(node, path) -> { type, key } makes nodes open their profile (site/entity-drawer.js).
+  function explorer(id, tree, colorOf, note, entityOf) {
     var el = host(id);
     if (!el || !window.KINA) return;
     var ex = new KINA.Explorer(el, tree, colorOf, note || function () { return ""; });
+    if (entityOf) ex.entityOf = entityOf;
     ex.draw();
     redraws.push(function () { ex.draw(); });
   }
@@ -415,10 +430,12 @@
     // Every tax break, by tax.
     var used = {}, links = [];
     var taxName = { "GST": "Goods and services tax", "Company income tax": "Company income tax", "Excise tax": "Excise tax", "Import duty": "Import duty" };
-    E.tax_expenditure_items.forEach(function (r) {
+    var taxEntity = {};
+    E.tax_expenditure_items.forEach(function (r, i) {
       if (!(r.y2025 > 0)) return;
-      var parent = taxName[r.tax];
-      links.push({ parent: parent, child: unique(cap(r.item), used, r.tax), label: cap(r.item), value_kina_m: r.y2025 });
+      var parent = taxName[r.tax], child = unique(cap(r.item), used, r.tax);
+      taxEntity[child] = { type: "taxbreak", key: { x: i } };
+      links.push({ parent: parent, child: child, label: cap(r.item), value_kina_m: r.y2025 });
     });
     Object.keys(taxName).forEach(function (k) {
       var v = d3.sum(links.filter(function (l) { return l.parent === taxName[k]; }), function (l) { return l.value_kina_m; });
@@ -426,7 +443,8 @@
     });
     explorer("tax-exp-items", { root: "Tax breaks 2025", rootLabel: "Tax given up, 2025", links: links },
       function (n, path) { return colors[(path[1] || "").toLowerCase()] || colors[path[1]] || C.blue; },
-      function (f) { return f === "Tax breaks 2025" ? "Click a tax to see each tax break in it. Tax breaks worth less than K0.1m in 2025 are left out." : ""; });
+      function (f) { return f === "Tax breaks 2025" ? "Click a tax to see each tax break in it, then a tax break for its profile. Tax breaks worth less than K0.1m in 2025 are left out." : ""; },
+      function (n) { return taxEntity[n] || null; });
   }
 
   // Partners: who gives, how, and into the development budget.
@@ -500,16 +518,20 @@
         links.push({ parent: sector, child: id, label: a, value_kina_m: v });
       });
     });
-    E.pip.forEach(function (p) {
+    var entity = {};
+    E.pip.forEach(function (p, i) {
       if (!(p.v[0] > 0)) return;
       var parent = agencyOf[p.agency + "|" + p.sector];
-      links.push({ parent: parent, child: unique(p.project + " ·" + p.pip + p.vote, used, p.agency),
-        label: p.project + (p.exact ? "" : " ≈"), value_kina_m: p.v[0] });
+      var child = unique(p.project + " ·" + p.pip + p.vote, used, p.agency);
+      entity[child] = { type: "project", key: { x: i } };
+      entity[parent] = { type: "agency", key: p.vote };
+      links.push({ parent: parent, child: child, label: p.project + (p.exact ? "" : " ≈"), value_kina_m: p.v[0] });
     });
     var col = { "Infrastructure": C.aqua, "Provinces": C.yellow };
     explorer("projects-chart", { root: "Projects 2027", rootLabel: "Projects, 2027", links: links },
       function (n, path) { return col[path[1]] || C.violet; },
-      function (f) { return f === "Projects 2027" ? "Click a sector, then an agency, to see each project. ≈ marks a project whose split between years is inferred." : ""; });
+      function (f) { return f === "Projects 2027" ? "Click a sector, then an agency, to see each project; click a project for its profile. ≈ marks a project whose split between years is inferred." : ""; },
+      function (n) { return entity[n] || null; });
   }
 
   // Provinces: what each province receives, and from where.
@@ -528,7 +550,8 @@
     ];
     var colorOfPart = {};
     parts.forEach(function (x) { colorOfPart[x[0]] = x[2]; });
-    var root = "Provinces 2027", links = [];
+    var root = "Provinces 2027", links = [], provIndex = {};
+    E.provinces.forEach(function (p, i) { provIndex[p.province] = i; });
     E.provinces.forEach(function (p) {
       var kids = parts.map(function (x) { return { label: x[0], v: x[1](p) }; }).filter(function (k) { return k.v > 0.05; });
       links.push({ parent: root, child: p.province, value_kina_m: d3.sum(kids, function (k) { return k.v; }) });
@@ -544,19 +567,20 @@
         if (f === "NCD") return "NCD is outside the function grant system: it gets a town services grant (shown as a local-level government grant) and most of the GST.";
         if (f === "Bougainville") return "Bougainville's goods and services grants are paid as one block through its own vote, so only salaries are shown here.";
         return "";
-      });
+      },
+      function (n, path) { return path.length >= 2 ? { type: "province", key: { x: provIndex[path[1]] } } : null; });
     // Per person: the provincial government budget (Vol 2A vote).
     var el = host("provinces-chart");
     if (!el) return;
     var box = d3.select(el).append("div").node();
     var draw = function () {
       box.innerHTML = "";
-      hbars(box, E.provinces.map(function (p) {
+      hbars(box, E.provinces.map(function (p, i) {
         var pp = p.y2027_budget * 1e6 / p.population_2024;
-        return { label: p.province, value: pp, text: "K" + f0(pp), p: p, color: p.province === "NCD" || p.province === "Bougainville" ? C.grey : C.yellow };
+        return { label: p.province, value: pp, text: "K" + f0(pp), p: p, i: i, color: p.province === "NCD" || p.province === "Bougainville" ? C.grey : C.yellow };
       }).sort(function (a, b) { return b.value - a.value; }), { compact: true, onHover: function (r) {
-        return "<b>" + r.label + "</b>" + km(r.p.y2027_budget) + " for " + f0(r.p.population_2024) + " people";
-      } });
+        return "<b>" + r.label + "</b>" + km(r.p.y2027_budget) + " for " + f0(r.p.population_2024) + " people<br>Click for the profile";
+      }, onClick: window.KINA && window.KINA.openEntityDrawer ? function (r) { window.KINA.openEntityDrawer("province", { x: r.i }); } : null });
     };
     draw();
     redraws.push(draw);

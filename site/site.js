@@ -228,7 +228,7 @@
   };
 
   Explorer.prototype.draw = function () {
-    var self = this, el = this.el, focus = this.focus;
+    var self = this, el = this.el, focus = this.focus, K0 = window.KINA || {};
     var kids = (this.children[focus] || []).slice().sort(function (a, b) { return self.value[b] - self.value[a]; });
     var W = el.clientWidth || 800;
     var narrow = W < 560;
@@ -300,6 +300,24 @@
         (self.children[d.name] && d.name !== focus ? "<br>Click to open" : ""));
     }).on("mouseleave", hideTip);
 
+    // Entity profiles (site/entity-drawer.js): leaves that are an agency, project, province or tax break
+    // open their profile; a focused node that is one gets a "Profile" button next to the breadcrumbs.
+    if (this.entityOf && K0.openEntityDrawer) {
+      var ent = function (n) { return self.entityOf(n, self.path(n)); };
+      var fe = focus !== self.root && ent(focus);
+      if (fe) {
+        crumbs.append("button").attr("type", "button").attr("class", "crumb-profile")
+          .text("Profile ›").attr("aria-label", "Open the profile of " + self.lab(focus))
+          .on("click", function () { K0.openEntityDrawer(fe.type, fe.key); });
+      }
+      var leaves = node.filter(function (d) { return d.name !== focus && !self.children[d.name] && ent(d.name); });
+      leaves.classed("clickable", true).attr("tabindex", 0).attr("role", "button")
+        .attr("aria-label", function (d) { return self.lab(d.name) + ", " + kinaM(self.value[d.name]) + ". Open profile"; })
+        .on("click", function (evt, d) { var e = ent(d.name); hideTip(); K0.openEntityDrawer(e.type, e.key); })
+        .on("keydown", function (evt, d) { if (evt.key === "Enter" || evt.key === " ") { evt.preventDefault(); var e = ent(d.name); K0.openEntityDrawer(e.type, e.key); } });
+      leaves.each(function () { d3.select(this).select(".val").append("tspan").attr("class", "more").text("  ▸ profile"); });
+    }
+
     var hint = d3.select(el).append("p").attr("class", "hint");
     hint.text(this.note(focus));
   };
@@ -334,11 +352,16 @@
     if (rev) explorers.push(new Explorer(rev, B.revenue, revColor, function (f) {
       return f === B.revenue.root ? "Click Taxes, Other revenue or Grants to open them." : "";
     }));
-    if (sp) explorers.push(new Explorer(sp, B.spending, spendColor, function (f) {
-      if (f === B.spending.root) return "Not shown: K" + fmtNum(B.spending.principal_excluded) + "m of loan repayments (refinancing). Click a sector to see its agencies.";
-      if (f === "Interest on debt") return "Interest only. Repaying the loans themselves (K" + fmtNum(B.spending.principal_excluded) + "m) is not shown.";
-      return "";
-    }));
+    if (sp) {
+      var spx = new Explorer(sp, B.spending, spendColor, function (f) {
+        if (f === B.spending.root) return "Not shown: K" + fmtNum(B.spending.principal_excluded) + "m of loan repayments (refinancing). Click a sector to see its agencies, then an agency for its profile.";
+        if (f === "Interest on debt") return "Interest only. Repaying the loans themselves (K" + fmtNum(B.spending.principal_excluded) + "m) is not shown.";
+        return "";
+      });
+      // Agencies (sector > agency) open their profile; they are matched by name in the search index.
+      spx.entityOf = function (n, path) { return path.length === 3 && path[1] !== "Interest on debt" ? { type: "agency", key: spx.lab(n) } : null; };
+      explorers.push(spx);
+    }
     explorers.forEach(function (e) { e.draw(); });
   }
 

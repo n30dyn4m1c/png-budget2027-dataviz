@@ -69,6 +69,8 @@ The same list, with formulas, is in Appendix C of the site and in `data/derived_
   - Wage bill +68%, against revenue +59%.
   - *Vol 1 Table 1 (the staff-number lines).*
 - [ ] **D29 Two interest projections disagree.** Vol 2A Table 2 is higher than Vol 1 Table 1 by +377 (2028), +752 (2029) and +864 (2030). *Read both tables.*
+- [ ] **D30 Provincial per-person averages (entity profiles, edition 2027.3).** Service-delivery grants per person, 20 provinces: total ÷ population = **K108.0** (all 22: K96.4). Provincial vote per person, 20 provinces: **K552.8** (all 22: K567.7). The province profiles compare each province with these. *Vol 1 Appendix 1 Table 1.B; Vol 2A Table 1; census.*
+- [ ] **Entity profiles: spot-check three by hand.** Open the site, press Ctrl+K (Cmd+K on a Mac) and open: one agency (e.g. Department of Health, vote 240), one province (e.g. Manus) and one tax break (e.g. GST zero-rating). Compare the 2027 figure, the change from 2026, the shares and the 2025–2030 bars with the PDF table named in the Source footer. Shares and changes are calculated from the source rows; the PDF does not print them.
 
 ### A2. Fill the placeholders on the site
 - [ ] **Byline.** The header says "Independent researcher (byline to be confirmed)". Appendix G's citation starts "[Author name]". Both are in `index.html`. Also add a `<meta name="citation_author" content="…">` tag next to `citation_title` in the page head (there is none yet).

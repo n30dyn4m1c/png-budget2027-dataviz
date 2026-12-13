@@ -1,1 +1,1 @@
-window.CHECKS_SUMMARY={"total":386,"ok":378,"noted":8,"failed":0};
+window.CHECKS_SUMMARY={"total":418,"ok":410,"noted":8,"failed":0};

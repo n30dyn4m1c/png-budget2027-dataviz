@@ -16,6 +16,10 @@
      #explorer/<tab>                       tab: revenue | spending | projects | provinces | debt | plan
      #explorer/<tab>/<node>/<node>...      drill-down path of label slugs, e.g. #explorer/projects/health
      #explorer/<tab>/<block-id>            a chart block inside a tab, e.g. #explorer/revenue/dividends
+     #explorer/plan/<line-slug>            a line of the 13-year plan, e.g. #explorer/plan/total-revenue
+     #entity/<type>/<id>                   entity profile drawer (site/entity-drawer.js) over the current mode
+                                           (Explorer on a fresh load): agency/245, project/201-05611,
+                                           province/east-sepik, taxbreak/gst-zero-rating-on-certain-supplies
    Legacy anchors (#s5, #fig-4, #whole, #plan, #person, #capital, #explore-plan, #d-D12, #app-a, #data ...)
    still work: the router finds the element, picks the mode it shows in, and rewrites the hash.
 
@@ -29,7 +33,7 @@
   var LABEL = { brief: "Brief", paper: "Paper", explorer: "Explorer", audit: "Audit & Data" };
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var mobile = window.matchMedia ? window.matchMedia("(max-width: 768px)") : { matches: false };
-  var mode = null, lastHash = null;
+  var mode = null, lastHash = null, preEntity = null;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -86,6 +90,11 @@
     var segs = h.split("/").filter(Boolean).map(function (x) { try { return decodeURIComponent(x); } catch (e) { return x; } });
     var st = { mode: "brief", target: null, tab: null, nodes: [], params: params };
     if (!segs.length) return st;
+    if (segs[0] === "entity" && segs[1] && segs[2]) {
+      st.mode = mode || "explorer";
+      st.entity = { type: segs[1], id: segs.slice(2).join("/") };
+      return st;
+    }
     if (MODES.indexOf(segs[0]) >= 0) {
       st.mode = segs[0];
       if (st.mode === "explorer") {
@@ -112,6 +121,7 @@
     return st;
   }
   function format(st) {
+    if (st.entity) return "#entity/" + st.entity.type + "/" + encodeURIComponent(st.entity.id);
     var h = "#" + st.mode;
     if (st.mode === "explorer") {
       if (st.tab) h += "/" + st.tab;
@@ -149,6 +159,15 @@
 
   function apply(st, opt) {
     opt = opt || {};
+    if (st.entity) {
+      if (!isEntity(lastHash)) preEntity = lastHash || "#" + st.mode;
+      setMode(st.mode);
+      lastHash = format(st);
+      if (st.mode === "explorer" && K.showTab && !$(".tabpanel.on")) K.showTab("explore-" + currentTab());
+      if (K.renderEntity) K.renderEntity(st.entity.type, st.entity.id);
+      return;
+    }
+    if (K.hideEntityDrawer) K.hideEntityDrawer();
     var changed = setMode(st.mode);
     lastHash = format(st);
     if (st.mode === "explorer") {
@@ -157,7 +176,8 @@
       markRail();
       var after = function () {
         var panel = panelOf(key), ex = panel && primaryExplorer(panel);
-        if (ex && st.nodes && st.nodes.length) ex.focusPath(st.nodes, slugify);
+        if (key === "plan" && st.nodes && st.nodes.length && K.planLine) K.planLine(st.nodes[0]);
+        else if (ex && st.nodes && st.nodes.length) ex.focusPath(st.nodes, slugify);
         if (!opt.scroll) return;
         if (st.target) scrollToEl(document.getElementById(st.target));
         else if (ex && st.nodes && st.nodes.length) scrollToEl(ex.el.closest(".block") || ex.el);
@@ -238,9 +258,16 @@
     closeDrawer();
     go(st, true);
   });
+  function isEntity(h) { return /^#entity\//.test(h || ""); }
   function onNav() {
     if (location.hash === lastHash) return;
     var st = parse(location.hash);
+    // Back from a profile to the page it was opened on: just close the drawer, keep the scroll position.
+    if (isEntity(lastHash) && !st.entity && (location.hash || "") === (preEntity || "")) {
+      lastHash = location.hash;
+      if (K.hideEntityDrawer) K.hideEntityDrawer();
+      return;
+    }
     var canon = format(st);
     if (canon !== location.hash && location.hash) { try { history.replaceState(null, "", canon); } catch (e) { /* ignore */ } }
     apply(st, { scroll: true });
@@ -401,5 +428,14 @@
     apply(start, { scroll: false });
     lastHash = "";
   }
-  K.router = { parse: parse, format: format, go: function (h) { go(parse(h), true); }, mode: function () { return mode; } };
+  // Close the profile drawer (its close button, Esc, the scrim): back to the hash it was opened from.
+  function closeEntity() {
+    var back = preEntity != null ? preEntity : "#" + (mode || "brief");
+    if (!back || back === "#") back = "#" + (mode || "brief");
+    lastHash = back;
+    try { history.pushState(null, "", back); } catch (e) { /* ignore */ }
+    if (K.hideEntityDrawer) K.hideEntityDrawer();
+  }
+  K.router = { parse: parse, format: format, go: function (h) { go(parse(h), true); }, mode: function () { return mode; },
+    closeEntity: closeEntity };
 })();
