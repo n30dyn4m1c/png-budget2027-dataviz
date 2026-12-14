@@ -2,7 +2,7 @@
 
 An interactive discussion paper, open data and code on Papua New Guinea's 2027 National Budget (with the 2026 Budget as comparison), plus figures for DevPolicy Blog posts. Every number in the figures comes from the PNG Treasury's published Budget documents. Each one is typed into a CSV with its table and page, and a script checks it against the totals Treasury prints.
 
-AI helped extract the tables; every figure is checked against Treasury's tables (386 checks). See [How this was made](#how-this-was-made).
+AI helped extract the tables; every figure is checked against Treasury's tables (535 checks). See [How this was made](#how-this-was-made).
 
 ## 👉 Main page: https://n30dyn4m1c.github.io/png-budget2027-dataviz/
 
@@ -90,7 +90,7 @@ These choices follow Treasury's own presentation in Volume 1, Table 7. They are 
 
 ## Checks
 
-`scripts/check.py` runs 386 checks and writes the results to [data/checks.csv](data/checks.csv). For example: the revenue lines add up to Treasury's totals; revenue minus spending equals the K250m surplus; both sides of Figure 1 balance; Table 22 plus the transfers it leaves out equals total spending; and the capital budget categories add up to the Volume 3A total. Gaps under K1m are rounding in Treasury's own tables.
+`scripts/check.py` runs 535 checks and writes the results to [data/checks.csv](data/checks.csv). For example: the revenue lines add up to Treasury's totals; revenue minus spending equals the K250m surplus; both sides of Figure 1 balance; Table 22 plus the transfers it leaves out equals total spending; and the capital budget categories add up to the Volume 3A total. Gaps under K1m are rounding in Treasury's own tables.
 
 Two checks are marked "noted" rather than "ok". They are gaps in Treasury's printed tables, not in this data: in Table 1 of both Budgets, 2021 revenue minus spending does not equal the 2021 balance (a K226m difference). That year is not used in any figure.
 
@@ -100,9 +100,39 @@ For the explorer tables the checks confirm, among other things, that all 178 age
 
 The discussion paper adds 99 checks: Table 1's revenue and spending lines add to its totals in every year of both plans; projected debt changes equal minus the balance; the plan-revision components add to the change in the balance; the capital-definition shares add to 100%; Table 34's borrowing and repayments agree with vote 299; and others. Three of these are "noted": the 2027 Budget's Table 1 spending lines leave out the K785.0m tax-debt swap in 2027 and differ from the total by K81m (2024) and K8m (2025).
 
+Edition 2027.3 adds checks for the search index, the unit switcher, the explorer charts and, in phase 5, the fiscal tools: the appropriation bridge adds exactly from Volume 2A's K52,844.3m to Volume 1's K33,123.2m; the stress-tester's baseline reproduces the printed K250.0m balance and 40.0% debt-to-GDP, and its presets are recomputed; Table 23's arrears add to their totals; the tax receipt's shares add to 100% of Table 22.
+
 **Blank years.** Some printed rows leave years blank, and a text copy of a PDF cannot show which years are blank. `scripts/extract_tables.py` places those numbers so that every agency and sector adds up to Treasury's totals, and writes how each row was placed in a `placement` column. On the site such rows are marked ≈. Five-year project totals and 2027 sector totals are exact.
 
 Separately, every transcribed value was checked against a text copy of the Budget volumes to confirm that it appears there.
+
+## Budget vs reality: adding MYEFO and Final Budget Outcome figures
+
+The site is ready for the rest of the fiscal cycle. Treasury's Mid-Year Economic and Fiscal Outlook (MYEFO) and Final Budget Outcome (FBO) show how a Budget turned out. When you have those documents, type their numbers into [`data/source/actuals_history.csv`](data/source/actuals_history.csv) and rebuild. The overlays switch on by themselves; no HTML or JavaScript needs to change.
+
+The file ships empty (header only). One row per year and Table 1 line:
+
+| column | what goes in it |
+|---|---|
+| `year` | the fiscal year the numbers are for, e.g. `2027` |
+| `line` | the Table 1 line name exactly as in `data/source/fiscal_plan_full.csv`, e.g. `Total Revenue`, `Total Expenditure`, `BUDGET BALANCE (Deficit to Surplus)`, `MPT`, `Debt (peak in 2026)` (check.py fails on any other name) |
+| `budget`, `supplementary` | the original and supplementary Budget figures (kina millions), optional |
+| `myefo`, `fbo` | the MYEFO and Final Budget Outcome figures (kina millions, or per cent for per-cent lines) |
+| `unit` | `kina_m` or `percent` |
+| `doc_budget`, `doc_myefo`, `doc_fbo`, `table`, `page` | where each number was typed from |
+| `verification_status` | `needs_author_verification` until checked, then `verified_by_author` |
+| `notes` | anything a reader should know |
+
+You can also add wide columns named `myefo_2027` and `fbo_2027` (any year works: `myefo_YYYY`, `fbo_YYYY`) to a row instead of filling `myefo`/`fbo`; `build_paper_data.py` folds them into the long form and merges rows for the same year and line.
+
+Then run:
+
+```bash
+python scripts/build_paper_data.py   # writes data/figures/paper_budget_vs_reality.csv and PAPER.tools.reality
+python scripts/check.py              # checks the columns, the line names and the row count
+```
+
+What switches on: hollow (MYEFO) and filled (FBO) dots on the matching charts of the explorer's 13-year plan grid, with legend entries; MYEFO and FBO bars for the 2027 budget balance in the stress-tester (Section 5.4); and a "Budget vs reality: on" line in Appendix F. With no rows, nothing is drawn and Appendix F says it is waiting for data.
 
 ## Reproduce the figures
 

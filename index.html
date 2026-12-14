@@ -46,8 +46,8 @@
     <div><dt>Author</dt><dd>Independent researcher (byline to be confirmed)</dd></div>
     <div><dt>Version</dt><dd>2027.2 review draft, 7 December 2026 (<a href="#app-g">history</a>)</dd></div>
     <div><dt>Sources</dt><dd>PNG Treasury, 2026 and 2027 National Budgets; NSO, 2024 Census (<a href="#app-e">references</a>)</dd></div>
-    <div><dt>Verification</dt><dd><span data-count="total">470</span> automated checks: <span data-count="ok">461</span> pass, <span data-count="noted">9</span> record gaps in Treasury's own tables, <span data-count="failed">0</span> fail (<a href="#app-a">Appendix A</a>)</dd></div>
-    <div><dt>AI use</dt><dd>AI helped extract the tables; every figure is checked against Treasury's tables (<span data-count="total">470</span> checks). <a href="#app-g">Disclosure</a></dd></div>
+    <div><dt>Verification</dt><dd><span data-count="total">535</span> automated checks: <span data-count="ok">526</span> pass, <span data-count="noted">9</span> record gaps in Treasury's own tables, <span data-count="failed">0</span> fail (<a href="#app-a">Appendix A</a>)</dd></div>
+    <div><dt>AI use</dt><dd>AI helped extract the tables; every figure is checked against Treasury's tables (<span data-count="total">535</span> checks). <a href="#app-g">Disclosure</a></dd></div>
     <div><dt>Licence</dt><dd>Text, data and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code MIT</dd></div>
   </dl>
 </header>
@@ -67,6 +67,8 @@
       <li><a href="#abstract" data-mode-link="brief"><span class="q">What is this paper about?</span><span class="s">Abstract</span></a></li>
       <li><a href="#findings" data-mode-link="brief"><span class="q">What are the six findings?</span><span class="s">Key findings, with robustness</span></a></li>
       <li><a href="#fig-1" data-mode-link="brief"><span class="q">Where does every kina go?</span><span class="s">Figure 1</span></a></li>
+      <li><a href="#stress-test" data-mode-link="brief"><span class="q">What breaks the surplus?</span><span class="s">Stress-tester</span></a></li>
+      <li><a href="#tax-calculator" data-mode-link="brief"><span class="q">What happens to my tax?</span><span class="s">Tax calculator</span></a></li>
       <li><a href="#takeaways" data-mode-link="brief"><span class="q">What is the short answer?</span><span class="s">Headline takeaways</span></a></li>
     </ol>
   </div>
@@ -76,10 +78,12 @@
       <li><a href="#abstract" data-mode-link="paper"><span class="q">What does the paper find?</span><span class="s">Abstract and key findings</span></a></li>
       <li><a href="#s1" data-mode-link="paper"><span class="q">What does it ask?</span><span class="s">1 Introduction</span></a></li>
       <li><a href="#s2" data-mode-link="paper"><span class="q">What is in the Budget documents?</span><span class="s">2 Background</span></a></li>
+      <li class="sub"><a href="#fig-bridge" data-mode-link="paper"><span class="q">Why K52.8bn and K33.1bn?</span><span class="s">2.2 Appropriation bridge</span></a></li>
       <li><a href="#s3" data-mode-link="paper"><span class="q">Where do the numbers come from?</span><span class="s">3 Data and approach</span></a></li>
       <li><a href="#s4" data-mode-link="paper"><span class="q">Where does the money come from?</span><span class="s">4 Revenue</span></a></li>
       <li><a href="#s5" data-mode-link="paper"><span class="q">Why did the long-term plan change?</span><span class="s">5 The plan, a year apart</span></a></li>
       <li class="sub"><a href="#s5-3" data-mode-link="paper"><span class="q">Is the K250m surplus real?</span><span class="s">5.3 Underlying balances</span></a></li>
+      <li class="sub"><a href="#tools" data-mode-link="paper"><span class="q">What would break it?</span><span class="s">5.4 Stress-tester, arrears, tax</span></a></li>
       <li><a href="#s6" data-mode-link="paper"><span class="q">What gave way when revenue fell short?</span><span class="s">6 Budget meets outcome: 2025</span></a></li>
       <li><a href="#s7" data-mode-link="paper"><span class="q">What does the spending buy?</span><span class="s">7 Spending, per person</span></a></li>
       <li><a href="#s8" data-mode-link="paper"><span class="q">What actually builds assets?</span><span class="s">8 The capital budget</span></a></li>
@@ -129,7 +133,7 @@
 <section id="abstract" data-modes="brief paper">
   <div class="abstract">
     <h2>Abstract</h2>
-    <p>Papua New Guinea's 2027 National Budget plans revenue and grants of K33.4 billion, spending of K33.1 billion and a surplus of K250 million, the first planned surplus since 2010. This paper reads the Budget through Treasury's own tables, typed into open data and reconciled by <span data-count="total">470</span> automated checks, and asks six questions about revenue, the long-term fiscal plan, budget outcomes, what spending buys, debt and the provinces.</p>
+    <p>Papua New Guinea's 2027 National Budget plans revenue and grants of K33.4 billion, spending of K33.1 billion and a surplus of K250 million, the first planned surplus since 2010. This paper reads the Budget through Treasury's own tables, typed into open data and reconciled by <span data-count="total">535</span> automated checks, and asks six questions about revenue, the long-term fiscal plan, budget outcomes, what spending buys, debt and the provinces.</p>
     <p>Four results stand out. First, the 2027 revenue estimate is 44% above the 2025 outcome, and mining and petroleum revenue supplies 29% of it. Second, between the 2026 and 2027 Budgets Treasury's 13-year plan lost K16.9 billion of surplus in 2034: two-thirds through lower revenue, which reflects a lower assumed tax ratio rather than a smaller economy, and one-third through higher capital and interest spending. Third, beneath the headline surplus the Budget runs a non-resource primary deficit of about 4.6% of non-resource GDP, which the new plan keeps near 3% to 2034. Fourth, in 2025, the latest year with outcomes, spending adjusted to a revenue shortfall mainly by cutting capital investment and provincial function grants, while wages were paid in full.</p>
     <p>The paper also shows that two common readings depend on presentation. The fall in the asset-building share of the "capital" budget (from 49% to 40%) largely disappears on a broader definition of capital. And interest takes a smaller share of revenue in 2027 than in 2018, although it has doubled in kina. All data, code and checks are open; every figure the author derived is numbered and listed with its formula.</p>
   </div>
@@ -192,7 +196,7 @@
   </ol>
   <h3><span class="n">1.2</span>Contribution and scope</h3>
   <p>The paper makes three contributions. The first is an open, reusable dataset: the main tables of the 2026 and 2027 Budgets in CSV files, each number tied to its table and page, reconciled by automated checks that also record where Treasury's own tables disagree. The second is a set of cross-vintage comparisons that a single Budget cannot show. The third is a systematic test of presentational choices: where the answer depends on how a number is defined, the paper shows the alternatives side by side and says which conclusions survive.</p>
-  <p>The paper does not forecast, does not judge whether spending is good value, and does not assess policy choices. It uses no data from outside Treasury's Budget documents and the National Statistical Office's 2024 Census, so it makes no comparisons with other countries. It is independent: it was not commissioned and it does not draw on other budget databases. Where the documents do not explain something, the paper says so rather than guessing.</p>
+  <p>The paper does not forecast, does not judge whether spending is good value, and does not assess policy choices. It uses no data from outside Treasury's Budget documents and the National Statistical Office's 2024 Census, so it makes no comparisons with other countries; the only exceptions are a few inputs to the unit switcher and the Section 5.4 tools (tax rates, an exchange rate, illustrative presets), each listed and flagged in <code>external_context.csv</code>. It is independent: it was not commissioned and it does not draw on other budget databases. Where the documents do not explain something, the paper says so rather than guessing.</p>
   <p>Sections 2 and 3 set out the background and the method. Sections 4 to 10 present the analysis. Section 11 evaluates the presentational choices, Section 12 sets out limitations, and Section 13 concludes. Section 14 is the interactive data explorer, and the appendices document data, checks, quirks and every derived figure.</p>
 </section>
 
@@ -209,6 +213,18 @@
   <h3 id="s2-2"><span class="n">2.2</span>Two presentations of one Budget</h3>
   <p>Volume 1's fiscal tables show revenue and grants of K33,373.2 million, spending of K33,123.2 million and a surplus of K250.0 million <span class="src">(V1 T6–T8)</span>. Volume 2A's Table 1 totals K52,844.3 million. The difference is mainly vote 299, Public Debt Charges (K25,829.9 million), which includes K21,827.2 million of loan principal, most of it short-term Treasury bills that fall due and are replaced within the year <span class="src">(Vol 2D vote 299)</span>.</p>
   <p>The two presentations answer different questions. The appropriation presentation shows what Parliament authorises to be paid out. The fiscal presentation follows the logic of the IMF's <em>Government Finance Statistics Manual</em> (IMF 2014): interest is an expense, because it is the cost of borrowing, while repaying principal is a financing transaction, because it reduces a debt rather than buying goods or services. This paper uses the fiscal presentation throughout and evaluates the choice in <a href="#s11">Section 11</a>.</p>
+  <p>The bridge below walks from one presentation to the other using only printed lines. Taking out the K21,827.2 million of loan principal leaves K31,017.1 million. Volume 1 then adds two kinds of spending that Volume 2A's agency appropriations do not hold: GST and betting tax passed to provinces (K1,475.0 million) and spending by agencies from revenue they keep (K655.9 million) <span class="src">(V1 T7)</span>. That leaves a gap of K24.8 million that the documents do not explain <a class="d" href="#d-D36" title="Author's calculation D36: formula in Appendix C">D36</a>, almost all of it the difference between Volume 2A's sector totals and Volume 1's Table 22.</p>
+  <div class="fig xcard" id="fig-bridge">
+    <p class="fig-title">From the K52.8 billion appropriation to K33.1 billion of spending</p>
+    <p class="fig-assert">Four-tenths of the appropriation is loan principal being refinanced; take it out, add the provinces' GST and agencies' own revenue, and the K33.1 billion of Figure 1 is left</p>
+    <p class="fig-sub">Kina millions, 2027 Budget. Each step is a printed line; the last but one is the only balancing item.</p>
+    <figure class="chart" id="bridge-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/figures/paper_appropriation_bridge.csv">Download the data</a>.</p></figure>
+    <p class="view-note"></p>
+    <p class="notes">Notes: Vote 299, Public Debt Charges, appropriates K25,829.9 million: K4,002.8 million of interest, which stays in as spending, and K21,827.2 million of principal, which is taken out because it is financing (IMF 2014). The two principal steps are hatched to show they are removed. The steps add exactly to Volume 1's printed total (checked). Cross-reference: the explorer's <a href="#explorer/debt/debt-timeline">debt timeline</a> shows the borrowing that pays for the rollover.</p>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 2A, Table 1; Volume 2D, vote 299 (p. 711); Volume 1, Table 7 (p. 40). Author's balancing item <a class="d" href="#d-D36" title="Author's calculation D36: formula in Appendix C">D36</a>.</p>
+    <details><summary>Show the numbers</summary><div id="bridge-table"></div></details>
+    <p class="fig-links"><a href="#fig-bridge">Link to this figure</a><a href="data/figures/paper_appropriation_bridge.csv">Bridge (CSV)</a></p>
+  </div>
   <h3 id="s2-3"><span class="n">2.3</span>Recent fiscal history</h3>
   <p>The 2027 Budget's Table 1 tells the story of the past decade in a few lines. The deficit widened from 2.6% of GDP in 2018 to 8.9% in 2020, the year of COVID-19, and has narrowed every year since: 6.8% in 2021, 5.3%, 4.3%, 3.3% and 2.1% in 2025. The 2026 Budget planned 1.1%, and 2027 plans a surplus of 0.1% of GDP <span class="src">(V1 T1)</span>. PwC and KPMG note that this is the first planned surplus since 2010, and Deloitte compares the timing with the PNG LNG construction years.</p>
   <p>Debt rose from K29.1 billion (36.7% of GDP) in 2018 to K68.5 billion (50.2%) at the end of 2025, and is planned at K69.8 billion (40.0%) at the end of 2027 <span class="src">(V1 T1, T33)</span>. Revenue fell to 14.7% of GDP in 2020 and is planned at 19.1% in 2027 <span class="src">(V1 T1)</span>. National elections are due in 2027, so almost all of the 13-year plan will be carried out, or revised, by governments not yet formed.</p>
@@ -241,15 +257,15 @@
 <section id="s3" data-modes="paper">
   <h2><span class="n">3</span>Data and approach</h2>
   <div class="inbrief"><p>In brief</p><ul>
-    <li>24 source tables from the 2026 and 2027 Budgets and the 2024 Census, each row tied to its table and page; <span data-count="total">470</span> checks reconcile them with Treasury's printed totals.</li>
+    <li>24 source tables from the 2026 and 2027 Budgets and the 2024 Census, each row tied to its table and page; <span data-count="total">535</span> checks reconcile them with Treasury's printed totals.</li>
     <li>The analysis is descriptive and accounting-based: shares, exact decompositions, comparisons between vintages, and sensitivity tests. Every figure the author calculated is numbered and listed.</li>
   </ul></div>
   <h3 id="s3-1"><span class="n">3.1</span>Data</h3>
   <p>The dataset holds 24 source tables typed or extracted from the 2026 and 2027 Budget volumes and the 2024 Census. Every row records the document, table and page it came from. Coverage includes every revenue line <span class="src">(V1 T6, T10–T16)</span>, every one of 178 agencies with figures from 2025 to 2030 <span class="src">(Vol 2A T1)</span>, every one of 514 project lines in the Public Investment Program <span class="src">(Vol 3A, 3B)</span>, all 68 lines of the 13-year plan in both Budgets <span class="src">(V1 T1; 2026 V1 T1)</span>, the debt tables <span class="src">(V1 T33–T36)</span>, 30 tax-expenditure items <span class="src">(V1 T29)</span> and grants to 22 provinces <span class="src">(V1 Appendix 1)</span>. Population figures are the final counts of the 2024 Census (NSO 2025). Values are stored in kina millions. <a href="#app-a">Appendix A</a> describes the lineage from PDF to chart.</p>
   <h3 id="s3-2"><span class="n">3.2</span>Verification</h3>
-  <p>A script runs <span data-count="total">470</span> checks every time the data are rebuilt. They confirm that parts add up to the totals Treasury prints, that the same number agrees across tables, that each year of the 13-year plan satisfies revenue minus spending equals the balance, that the components of Table 1 add up to its totals, and that the paper's own decompositions are exact. A check that fails stops the build. A check that shows a gap in Treasury's own tables is recorded as "noted" with an explanation; there are <span data-count="noted">9</span>. Where tables disagree, the text says which one is used. All checks are listed and searchable in <a href="#app-a">Appendix A</a>.</p>
+  <p>A script runs <span data-count="total">535</span> checks every time the data are rebuilt. They confirm that parts add up to the totals Treasury prints, that the same number agrees across tables, that each year of the 13-year plan satisfies revenue minus spending equals the balance, that the components of Table 1 add up to its totals, and that the paper's own decompositions are exact. A check that fails stops the build. A check that shows a gap in Treasury's own tables is recorded as "noted" with an explanation; there are <span data-count="noted">9</span>. Where tables disagree, the text says which one is used. All checks are listed and searchable in <a href="#app-a">Appendix A</a>.</p>
   <h3 id="s3-3"><span class="n">3.3</span>Derived figures</h3>
-  <p>A figure Treasury prints is quoted with its table. A figure the author calculated from Treasury's numbers (a share, a ratio, a difference between vintages, a sensitivity) is a <em>derived figure</em>. Each has an identifier (D1 to D30), a formula and its inputs in <a href="#app-c">Appendix C</a> and in <a href="data/derived_figures.csv">derived_figures.csv</a>. New derived figures are marked as awaiting the author's independent spot-check until that check is done.</p>
+  <p>A figure Treasury prints is quoted with its table. A figure the author calculated from Treasury's numbers (a share, a ratio, a difference between vintages, a sensitivity) is a <em>derived figure</em>. Each has an identifier (D1 to D41), a formula and its inputs in <a href="#app-c">Appendix C</a> and in <a href="data/derived_figures.csv">derived_figures.csv</a>. New derived figures are marked as awaiting the author's independent spot-check until that check is done.</p>
   <h3 id="s3-4"><span class="n">3.4</span>Methods</h3>
   <p>The analysis uses five simple tools, chosen because every step can be checked by hand.</p>
   <ul>
@@ -357,6 +373,61 @@
     <p class="source">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 1, Table 1. Author's calculation <a class="d" href="#d-D11" title="Author's calculation D11: formula in Appendix C">D11</a> <a class="d" href="#d-D12" title="Author's calculation D12: formula in Appendix C">D12</a>.</p>
     <details><summary>Show the numbers</summary><div id="fig5-table"></div></details>
     <p class="fig-links"><a href="#fig-5">Link to this figure</a><a href="data/figures/paper_balances.csv">Data (CSV)</a></p>
+  </div>
+</section>
+
+<!-- ============================================================ TOOLS (edition 2027.3, phase 5) -->
+<section id="tools" data-modes="brief paper">
+  <h2><span class="n">5.4</span>What if? Three tools for testing the Budget</h2>
+  <div class="inbrief"><p>In brief</p><ul>
+    <li>The K250 million surplus is less than 1% of revenue. Repeating 2025's misses on mining and petroleum tax and on arrears and wages, with slower growth and an election overrun, turns it into a deficit of about K1.0 billion <a class="d" href="#d-D38" title="Author's calculation D38: formula in Appendix C">D38</a>.</li>
+    <li>The Budget sets aside K1,375 million for past liabilities, most of it the K785 million tax-debt swap, in which no cash moves <a class="d" href="#d-D39" title="Author's calculation D39: formula in Appendix C">D39</a>. It does not print how much is still owed.</li>
+    <li>Every tool shows its formula. The few inputs that are not in a Budget table (tax rates, an election allocation, illustrative presets) are flagged ⚑ and listed in <a href="data/source/external_context.csv">external_context.csv</a> until the author has checked them.</li>
+  </ul></div>
+
+  <h3 id="stress-test">What breaks the K250 million surplus?</h3>
+  <p>The stress-tester starts from the Budget as printed and changes five things a reader might doubt: growth in the non-resource economy, mining and petroleum tax, the cost of the 2027 election, whether the tax-debt swap goes ahead, and unbudgeted arrears or wages. Each moves the balance by first-round arithmetic only; the formula, with today's numbers, is under the chart. Growth works through the buoyancy of tax other than mining and petroleum that Treasury's own plan implies, 1.02 <a class="d" href="#d-D37" title="Author's calculation D37: formula in Appendix C">D37</a>.</p>
+  <div class="fig xcard" id="fig-stress">
+    <p class="fig-title">What breaks the K250 million surplus? A first-round stress test of the 2027 balance</p>
+    <p class="fig-assert">A shortfall the size of 2025's in mining and petroleum tax alone, about K500 million, would turn the surplus into a deficit</p>
+    <p class="fig-sub">Kina millions, 2027. Bars: Treasury's balance, the effect of each driver, and the balance under your scenario.</p>
+    <div class="xctl ft-stress" id="stress-ui"></div>
+    <figure class="chart" id="stress-chart"><p class="noscript-note">This tool needs JavaScript. <a href="data/figures/paper_stress_presets.csv">Download the four presets</a>.</p></figure>
+    <p class="view-note"></p>
+    <p class="notes">Notes: Illustrations, not forecasts. Only first-round effects: no feedback from spending to growth, no change in interest costs or the kina, and no response by the government, which in 2025 cut capital spending when revenue fell short (Section 6). Debt changes by minus the change in the balance, as in Treasury's Table 1 projections. Presets marked ⚑ use an input that is not in a Budget table and awaits the author's check.</p>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 1, 6, 7 and 11; 2026 Budget, Volume 1, Table 1 (2025 estimates); data/source/external_context.csv (election allocation, two illustrative presets). Author's calculations <a class="d" href="#d-D37" title="Author's calculation D37: formula in Appendix C">D37</a> <a class="d" href="#d-D38" title="Author's calculation D38: formula in Appendix C">D38</a>.</p>
+    <details><summary>Show the numbers</summary><div id="stress-table"></div></details>
+    <p class="fig-links"><a href="#stress-test">Link to this tool</a><a href="data/figures/paper_stress_presets.csv">Presets (CSV)</a></p>
+  </div>
+
+  <h3 id="arrears-chart-h">Unpaid bills: what is set aside, and what is owed</h3>
+  <p>Arrears are bills the government owes but has not paid. The Budget prints what it plans to pay towards them, not how much is owed. In 2027 it sets aside K160 million of cash payments <span class="src">(V1 T1)</span>, the K785 million tax-debt swap <span class="src">(V1 T7)</span> and three project lines named as arrears or outstanding payments, K430 million <span class="src">(Vol 3A/3B)</span>. Table 23 shows how far payments have strayed from the plan: K300 million was appropriated each year from 2022, but revisions took it to K600 million in 2025 and K656 million in 2026 <span class="src">(V1 T23)</span>.</p>
+  <div class="fig xcard" id="fig-arrears">
+    <p class="fig-title">Arrears: what the 2027 Budget sets aside, against what was paid</p>
+    <p class="fig-assert">K1.4 billion is set aside for past liabilities in 2027, but more than half of it is a bookkeeping swap in which no cash moves</p>
+    <p class="fig-sub">Kina millions. View 1: the 2027 provision, any acknowledged stock owed, and recent payments. View 2: Table 23, 2020 to 2026.</p>
+    <div class="xctl" id="fig-arrears-ctl"></div>
+    <figure class="chart" id="arrears-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/figures/paper_arrears.csv">Download the data</a>.</p></figure>
+    <p class="view-note"></p>
+    <p class="notes">Notes: The stock of unpaid liabilities (rents, utilities, court orders, contractors) is not printed in the Budget tables in this dataset. It is drawn only from rows named <code>arrears_stock_&lt;category&gt;</code> in <a href="data/source/external_context.csv">external_context.csv</a>, flagged ⚑ until the author has checked them; there are none yet. The three project lines are the Connect PNG Roads Program (arrears), CADIP 1 Tranche 3 (arrears) and Bougainville's Restoration Development Grant (outstanding). 2026 payments are to date, as printed.</p>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 1, 7 and 23 (p. 75); Volumes 3A and 3B. Author's sum <a class="d" href="#d-D39" title="Author's calculation D39: formula in Appendix C">D39</a>.</p>
+    <details><summary>Show the numbers</summary><div id="arrears-table"></div></details>
+    <p class="fig-links"><a href="#fig-arrears">Link to this figure</a><a href="data/figures/paper_arrears.csv">Arrears (CSV)</a><a href="data/source/arrears.csv">Table 23 (CSV)</a></p>
+  </div>
+
+  <h3 id="tax-calculator">Your personal tax and your 2027 tax receipt</h3>
+  <p>Enter a salary to see the personal income tax due under the 2026 and 2027 schedules, an illustrative estimate of the GST a household would not pay during the temporary exemption, and a receipt that splits your tax across what the Budget spends it on, in the proportions of Table 22. Nothing you type leaves your browser.</p>
+  <div class="fig xcard" id="fig-tax">
+    <p class="fig-title">Your 2027 tax receipt: where each kina of your tax goes</p>
+    <p class="fig-assert">Education takes the largest named share of your tax, about K15 in every K100; a third goes to administration and other central functions</p>
+    <p class="fig-sub">Your kina, split by the shares of 2027 spending by sector (Volume 1, Table 22).</p>
+    <div class="xctl ft-taxui" id="tax-ui"></div>
+    <figure class="chart" id="tax-chart"><p class="noscript-note">This calculator needs JavaScript. <a href="data/figures/paper_tax_receipt_shares.csv">Download the shares</a>.</p></figure>
+    <p class="view-note"></p>
+    <p class="notes">Notes: Tax rates, thresholds, the GST rate and the length of the exemption are not in the Budget tables in this dataset; they are in <a href="data/source/external_context.csv">external_context.csv</a>, flagged ⚑ until the author has checked them. The 2027 income tax schedule is a placeholder until the revised bracket is entered. Tax is pooled, so the receipt shows where the average kina goes, not money earmarked for you. Interest is shown separately; repaying loan principal is not spending (Section 2.2).</p>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Table 22 (p. 62), Appendix 1 Table 1.A and Table 1 (teacher example); data/source/external_context.csv. Author's calculations <a class="d" href="#d-D40" title="Author's calculation D40: formula in Appendix C">D40</a> <a class="d" href="#d-D41" title="Author's calculation D41: formula in Appendix C">D41</a>.</p>
+    <details><summary>Show the numbers</summary><div id="tax-table"></div></details>
+    <p class="fig-links"><a href="#tax-calculator">Link to this tool</a><a href="data/figures/paper_tax_receipt_shares.csv">Receipt shares (CSV)</a></p>
   </div>
 </section>
 
@@ -809,6 +880,7 @@
 <section class="block" id="debt-stock">
   <h2>What the government owes</h2>
   <p>Debt planned for the end of 2027, by type, flowing into what is owed at home and abroad. Just over half is in foreign currency, and 28% must be repaid or rolled over within a year (Treasury's own risk measures, Table 36).</p>
+  <p class="small">Why the appropriation is K52.8 billion but spending K33.1 billion: the K21.8 billion of loan principal repaid in 2027 is financing, not spending. See the <a href="#paper/fig-bridge">appropriation bridge</a> in Section 2.2, and the <a href="#stress-test">stress-tester</a> for what higher deficits would do to debt.</p>
   <figure class="chart" id="debt-stock-flow"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/debt_stock.csv">Download the data</a>.</p></figure>
   <h3>The mix over time</h3>
   <p>Short-term Treasury bills grow while longer Treasury bonds shrink. The US$500 million sovereign bond is due in August 2028.</p>
@@ -889,7 +961,7 @@
   </ol>
   <p>To reproduce everything: install Python 3.11 and the packages in <code>requirements.txt</code>, then run the scripts in the order given in the repository's README. The site needs no build step.</p>
   <h3>A.2 Checks</h3>
-  <p>The build runs <span data-count="total">470</span> checks: <span data-count="ok">461</span> pass within tolerance (K1 million for most sums; K5 million for Table 1, which rounds to whole millions), <span data-count="noted">9</span> record a gap in Treasury's own tables, and <span data-count="failed">0</span> fail. The noted gaps are:</p>
+  <p>The build runs <span data-count="total">535</span> checks: <span data-count="ok">526</span> pass within tolerance (K1 million for most sums; K5 million for Table 1, which rounds to whole millions), <span data-count="noted">9</span> record a gap in Treasury's own tables, and <span data-count="failed">0</span> fail. The noted gaps are:</p>
   <p class="lazy-note" data-lazy="checks" role="status"><span class="l-idle">The full list of checks (about 75 KB) loads when you open Audit &amp; Data.</span><span class="l-loading">Loading every check (about 75 KB)…</span><span class="l-error">The checks did not load. <a href="data/checks.csv">Download all checks (CSV)</a>.</span></p>
   <div id="checks-noted" class="table-wrap"><p class="noscript-note">This list needs JavaScript. <a href="data/checks.csv">Download all checks</a>.</p></div>
   <details><summary>All checks, searchable</summary><div id="checks-table"><p class="noscript-note"><a href="data/checks.csv">Download all checks (CSV)</a>.</p></div></details>
@@ -1002,10 +1074,12 @@
   <ul class="downloads">
     <li><strong>Verification:</strong> <a href="data/checks.csv">checks.csv</a> (every reconciliation check and its result) · <a href="data/derived_figures.csv">derived_figures.csv</a> (every derived figure, with formula) · <a href="data/sources.csv">sources.csv</a> (the documents used)</li>
     <li><strong>This paper's analysis:</strong> <a href="data/figures/paper_revenue_vintages.csv">paper_revenue_vintages</a>, <a href="data/figures/paper_plan_revision.csv">paper_plan_revision</a>, <a href="data/figures/paper_balances.csv">paper_balances</a>, <a href="data/figures/paper_outturn_2025.csv">paper_outturn_2025</a>, <a href="data/figures/paper_per_person_alternatives.csv">paper_per_person_alternatives</a>, <a href="data/figures/paper_capital_definitions.csv">paper_capital_definitions</a>, <a href="data/figures/paper_interest_burden.csv">paper_interest_burden</a>, <a href="data/figures/paper_interest_sensitivity.csv">paper_interest_sensitivity</a>, <a href="data/figures/paper_debt_ratios.csv">paper_debt_ratios</a>, <a href="data/figures/paper_gross_financing.csv">paper_gross_financing</a>, <a href="data/figures/paper_provinces.csv">paper_provinces</a>, <a href="data/figures/paper_tax_expenditure_benchmarks.csv">paper_tax_expenditure_benchmarks</a></li>
+    <li><strong>Fiscal tools (Section 5.4, Section 2.2):</strong> <a href="data/figures/paper_appropriation_bridge.csv">paper_appropriation_bridge</a>, <a href="data/figures/paper_stress_presets.csv">paper_stress_presets</a>, <a href="data/figures/paper_arrears.csv">paper_arrears</a>, <a href="data/figures/paper_tax_receipt_shares.csv">paper_tax_receipt_shares</a>, <a href="data/figures/paper_budget_vs_reality.csv">paper_budget_vs_reality</a> · drop-in template <a href="data/source/actuals_history.csv">actuals_history.csv</a> (MYEFO and Final Budget Outcome figures; empty until entered)</li>
+    <li id="reality-status" class="small">Budget vs reality: no MYEFO or Final Budget Outcome rows yet.</li>
     <li>Full tables, extracted from the Budget volumes with table and page: <a href="data/source/agency_2025_2030.csv">agency_2025_2030.csv</a> (178 agencies), <a href="data/source/pip_projects_2027_2031.csv">pip_projects_2027_2031.csv</a> (514 projects), <a href="data/source/economic_classification_2025_2030.csv">economic_classification_2025_2030.csv</a>, <a href="data/source/fiscal_plan_full.csv">fiscal_plan_full.csv</a> (every line of the 13-year plan, both Budgets), <a href="data/source/revenue_history.csv">revenue_history.csv</a>, <a href="data/source/tax_expenditures.csv">tax_expenditures.csv</a>, <a href="data/source/tax_expenditure_items.csv">tax_expenditure_items.csv</a>, <a href="data/source/dividends.csv">dividends.csv</a>, <a href="data/source/arrears.csv">arrears.csv</a>, <a href="data/source/debt_stock.csv">debt_stock.csv</a>, <a href="data/source/debt_financing.csv">debt_financing.csv</a>, <a href="data/source/debt_risk.csv">debt_risk.csv</a>, <a href="data/source/provincial_grants_2027.csv">provincial_grants_2027.csv</a>, <a href="data/source/population_provinces.csv">population_provinces.csv</a></li>
     <li>Post figure tables, typed from the Budget with table and page: <a href="data/source/agency_2027.csv">agency_2027.csv</a>, <a href="data/source/debt_service_2027.csv">debt_service_2027.csv</a>, <a href="data/source/expenditure_2027.csv">expenditure_2027.csv</a>, <a href="data/source/fiscal_plan_13yr.csv">fiscal_plan_13yr.csv</a>, <a href="data/source/partners_2027.csv">partners_2027.csv</a>, <a href="data/source/pip_economic.csv">pip_economic.csv</a>, <a href="data/source/population.csv">population.csv</a>, <a href="data/source/revenue_2027.csv">revenue_2027.csv</a>, <a href="data/source/revenue_detail_2027.csv">revenue_detail_2027.csv</a>, <a href="data/source/sector_2027.csv">sector_2027.csv</a></li>
     <li>SankeyMATIC files, ready to paste into <a href="https://sankeymatic.com/build/">sankeymatic.com</a>: <a href="data/sankeymatic/detail_revenue.txt">detail_revenue</a>, <a href="data/sankeymatic/detail_spending_administration.txt">detail_spending_administration</a>, <a href="data/sankeymatic/detail_spending_by_sector.txt">detail_spending_by_sector</a>, <a href="data/sankeymatic/detail_spending_economic.txt">detail_spending_economic</a>, <a href="data/sankeymatic/detail_spending_infrastructure.txt">detail_spending_infrastructure</a>, <a href="data/sankeymatic/detail_spending_interest_on_debt.txt">detail_spending_interest_on_debt</a>, <a href="data/sankeymatic/detail_spending_law_and_order.txt">detail_spending_law_and_order</a>, <a href="data/sankeymatic/detail_spending_provinces.txt">detail_spending_provinces</a>, <a href="data/sankeymatic/detail_spending_social_services.txt">detail_spending_social_services</a>, <a href="data/sankeymatic/post1_fig1_whole_budget.txt">post1_fig1_whole_budget</a></li>
-    <li><strong>Unit switcher denominators:</strong> <a href="data/source/external_context.csv">external_context.csv</a> (GDP and growth copied from Volume 1 Table 1, census counts and the US$ rate, each with a <code>verification_status</code>; rows marked <code>needs_author_verification</code> are not from the Budget and await checking) · <a href="data/figures/unit_denominators.csv">unit_denominators.csv</a> (the deflator and population by year that the site uses)</li>
+    <li><strong>Unit switcher denominators:</strong> <a href="data/source/external_context.csv">external_context.csv</a> (GDP and growth copied from Volume 1 Table 1, census counts, the US$ rate and the fiscal tools' tax rates, election allocation and illustrative presets, each with a <code>verification_status</code>; rows marked <code>needs_author_verification</code> are not from the Budget and await checking) · <a href="data/figures/unit_denominators.csv">unit_denominators.csv</a> (the deflator and population by year that the site uses)</li>
     <li><a href="site/data.json">data.json</a>, <a href="site/explore.json">explore.json</a> and <a href="site/paper.json">paper.json</a>: everything the interactive charts draw</li>
   </ul>
 </section>
@@ -1017,7 +1091,7 @@
   <p>To cite a figure, use its number and link, for example <a href="#fig-4">#fig-4</a>; to cite a derived figure, use its identifier, for example D12.</p>
   <h3>Version history</h3>
   <ul>
-    <li><strong>2027.2 (7 December 2026, review draft).</strong> Rebuilt as a discussion paper: research questions, background, method, ten new analytical figures, evaluation of presentational choices, limitations, appendices with every check and derived figure. 99 new checks (<span data-count="total">470</span> in all). Revised two statements of the earlier edition (Sections 5.2 and 8.3).</li>
+    <li><strong>2027.2 (7 December 2026, review draft).</strong> Rebuilt as a discussion paper: research questions, background, method, ten new analytical figures, evaluation of presentational choices, limitations, appendices with every check and derived figure. 99 new checks (<span data-count="total">535</span> in all). Revised two statements of the earlier edition (Sections 5.2 and 8.3).</li>
     <li><strong>2027.1 (6 December 2026).</strong> Scrollytelling edition with four story charts and the data explorer; 287 checks.</li>
   </ul>
   <h3>Disclosure</h3>
@@ -1046,6 +1120,7 @@
 <script src="site/explore.js"></script>
 <script src="site/explorer-viz.js"></script>
 <script src="site/paper.js"></script>
+<script src="site/fiscal-tools.js"></script>
 <script src="site/story.js"></script>
 <script src="site/entity-drawer.js"></script>
 <script src="site/search.js"></script>

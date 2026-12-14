@@ -984,14 +984,20 @@
         return { x: +y, y: c, raw: v };
       }).filter(function (p) { return p.y != null; }).sort(function (a, b2) { return a.x - b2.x; });
     }
+    // Budget vs reality (edition 2027.3, phase 5): MYEFO / Final Budget Outcome rows from data/source/actuals_history.csv
+    // (PAPER.tools.reality), matched to a Table 1 line by name. None until the author adds rows; then they draw here.
+    var REAL = ((P.tools || {}).reality || []).filter(function (r) { return byName[r.line] && (r.myefo != null || r.fbo != null); });
     function draw() {
       fig.innerHTML = "";
       var W = fig.clientWidth || 860, cols = W >= 840 ? 4 : W >= 540 ? 3 : 2;
-      var pw = W / cols, ph = W < 540 ? 132 : 140, legH = 9 + legendRows([{ label: "2026 Budget's plan" }, { label: "2027 Budget's plan" }, { label: "Revision" }], W - 4) * 17;
+      var legItems = [{ label: "2026 Budget's plan", color: C.grey, kind: "dash" }, { label: "2027 Budget's plan", color: C.blue, kind: "line" },
+        { label: "Revision", color: C.blue, kind: "box", opacity: 0.18 }];
+      if (REAL.some(function (r) { return r.myefo != null; })) legItems.push({ label: "MYEFO", color: C.ink, kind: "hollow" });
+      if (REAL.some(function (r) { return r.fbo != null; })) legItems.push({ label: "Final Budget Outcome", color: C.ink, kind: "dot" });
+      var pw = W / cols, ph = W < 540 ? 132 : 140, legH = 9 + legendRows(legItems, W - 4) * 17;
       var rows = Math.ceil(items.length / cols), H = legH + rows * ph;
       var svg = svgEl(fig, W, H, "Sixteen lines of the 13-year plan, 2026 and 2027 Budgets, 2018 to 2034");
-      svgLegend(svg.append("g"), [{ label: "2026 Budget's plan", color: C.grey, kind: "dash" }, { label: "2027 Budget's plan", color: C.blue, kind: "line" },
-        { label: "Revision", color: C.blue, kind: "box", opacity: 0.18 }], 2, 9, W - 4);
+      svgLegend(svg.append("g"), legItems, 2, 9, W - 4);
       var x0 = 2018, x1 = 2034;
       var cells = svg.append("g").attr("transform", "translate(0," + legH + ")").selectAll("g").data(items).join("g").attr("class", "pm-cell")
         .attr("transform", function (d, i) { return "translate(" + (i % cols) * pw + "," + Math.floor(i / cols) * ph + ")"; })
@@ -1004,7 +1010,12 @@
         var tl = (K.wrap ? K.wrap(m.short, Math.floor((pw - 16) / 6.6)) : [m.short]).slice(0, 2);
         var padL = 40, padR = 10, top = 34 + (tl.length - 1) * 12, bot = 30;
         var x = d3.scaleLinear().domain([x0, x1]).range([padL, pw - padR]);
+        var real = REAL.filter(function (r) { return r.line === m.line && +r.year >= x0 && +r.year <= x1; }).map(function (r) {
+          var cvt = function (v) { return v == null ? null : isK ? cv(+v, { year: +r.year, vintage: 2027 }) : +v; };
+          return { x: +r.year, myefo: cvt(r.myefo), fbo: cvt(r.fbo) };
+        });
         var all = s26.concat(s27).map(function (p) { return p.y; });
+        real.forEach(function (r) { if (r.myefo != null) all.push(r.myefo); if (r.fbo != null) all.push(r.fbo); });
         var y = d3.scaleLinear().domain([Math.min(0, d3.min(all)), d3.max(all)]).nice(3).range([ph - bot, top]);
         g.append("rect").attr("class", "pm-bg").attr("x", 3).attr("y", 3).attr("width", pw - 6).attr("height", ph - 6).attr("rx", 3);
         var tt = g.append("text").attr("class", "pm-title").attr("x", 9).attr("y", 16);
@@ -1024,6 +1035,10 @@
         var ln = d3.line().x(function (p) { return x(p.x); }).y(function (p) { return y(p.y); });
         g.append("path").attr("d", ln(s26)).attr("fill", "none").attr("stroke", C.grey).attr("stroke-width", 1.6).attr("stroke-dasharray", "4 3");
         g.append("path").attr("d", ln(s27)).attr("fill", "none").attr("stroke", C.blue).attr("stroke-width", 2.1);
+        real.forEach(function (r) {
+          if (r.myefo != null) g.append("circle").attr("class", "pm-real").attr("cx", x(r.x)).attr("cy", y(r.myefo)).attr("r", 3.2).attr("fill", "#fff").attr("stroke", C.ink).attr("stroke-width", 1.4);
+          if (r.fbo != null) g.append("circle").attr("class", "pm-real").attr("cx", x(r.x)).attr("cy", y(r.fbo)).attr("r", 3.2).attr("fill", C.ink);
+        });
         g.append("text").attr("class", "axis pm-ax").attr("x", padL).attr("y", ph - bot + 12).text(x0);
         g.append("text").attr("class", "axis pm-ax").attr("x", pw - padR).attr("y", ph - bot + 12).attr("text-anchor", "end").text(x1);
         // 2034 revision (nominal, D35).
