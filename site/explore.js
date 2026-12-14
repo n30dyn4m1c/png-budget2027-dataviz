@@ -137,12 +137,23 @@
       var last = s.values[s.values.length - 1];
       return { s: s, y: y(last.y), v: last };
     }).sort(function (a, b) { return a.y - b.y; });
-    for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 26) ends[i].y = ends[i - 1].y + 26;
+    // End labels wrap to the right margin so they never run past the chart (narrow screens).
+    var endChars = Math.max(6, Math.floor((m.r - 10) / 6.3));
+    ends.forEach(function (e) {
+      var words = String(e.s.short || e.s.name).split(/\s+/), lines = [], ln = "";
+      words.forEach(function (w) { if ((ln + " " + w).trim().length > endChars && ln) { lines.push(ln); ln = w; } else ln = (ln + " " + w).trim(); });
+      if (ln) lines.push(ln);
+      e.lines = lines;
+    });
+    for (var i = 1; i < ends.length; i++) {
+      var need = 13 + ends[i - 1].lines.length * 13;
+      if (ends[i].y - ends[i - 1].y < need) ends[i].y = ends[i - 1].y + need;
+    }
     ends.forEach(function (e) {
       var t = svg.append("text").attr("class", "endlab").attr("x", W - m.r + 6).attr("y", e.y).attr("dy", "-0.1em")
         .attr("fill", e.s.color);
       t.append("tspan").attr("class", "val").text(yfmt(e.v.y));
-      t.append("tspan").attr("x", W - m.r + 6).attr("dy", "1.15em").attr("class", "lab").text(e.s.short || e.s.name);
+      e.lines.forEach(function (l) { t.append("tspan").attr("x", W - m.r + 6).attr("dy", "1.15em").attr("class", "lab").text(l); });
     });
     // Hover: one guide line and a tooltip with every series at that year.
     var xs = Array.from(new Set(all.map(function (d) { return d.x; }))).sort(d3.ascending);
@@ -509,7 +520,7 @@
       function (f) { return f === "Spending by type" ? "Click a type to see what is in it. Loan repayments (K21.8bn) are left out." : ""; });
   }
 
-  // Capital projects: funding into sectors, then sector → agency → project.
+  // Capital projects: funding into sectors (the "Funding flow" sub-view of the Projects tab).
   function projects() {
     flowBox("projects-funding", function (box) {
       var links = [];
@@ -522,31 +533,7 @@
       links.forEach(function (l) { l.color = col[l.source]; });
       flow(box, links, { nodeColor: function (n) { return col[n] || C.ink; }, aria: "Who pays for the 2027 projects, by sector" });
     });
-    var links = [], used = {}, agencyOf = {};
-    var byAgency = d3.rollup(E.pip, function (v) { return d3.sum(v, function (p) { return p.v[0]; }); }, function (p) { return p.sector; }, function (p) { return p.agency; });
-    byAgency.forEach(function (agencies, sector) {
-      links.push({ parent: "Projects 2027", child: sector, value_kina_m: d3.sum(Array.from(agencies.values())) });
-      agencies.forEach(function (v, a) {
-        if (v <= 0) return;
-        var id = unique(a, used, sector);
-        agencyOf[a + "|" + sector] = id;
-        links.push({ parent: sector, child: id, label: a, value_kina_m: v });
-      });
-    });
-    var entity = {};
-    E.pip.forEach(function (p, i) {
-      if (!(p.v[0] > 0)) return;
-      var parent = agencyOf[p.agency + "|" + p.sector];
-      var child = unique(p.project + " ·" + p.pip + p.vote, used, p.agency);
-      entity[child] = { type: "project", key: { x: i } };
-      entity[parent] = { type: "agency", key: p.vote };
-      links.push({ parent: parent, child: child, label: p.project + (p.exact ? "" : " ≈"), value_kina_m: p.v[0] });
-    });
-    var col = { "Infrastructure": C.aqua, "Provinces": C.yellow };
-    explorer("projects-chart", { root: "Projects 2027", rootLabel: "Projects, 2027", links: links },
-      function (n, path) { return col[path[1]] || C.violet; },
-      function (f) { return f === "Projects 2027" ? "Click a sector, then an agency, to see each project; click a project for its profile. ≈ marks a project whose split between years is inferred." : ""; },
-      function (n) { return entity[n] || null; });
+    // The sector > agency > project drill-down that followed here is now the zoomable treemap in site/explorer-viz.js.
   }
 
   // Provinces: what each province receives, and from where.
@@ -653,7 +640,7 @@
 
   // Let the discussion-paper figures (site/paper.js) reuse this chart kit.
   if (window.KINA) {
-    window.KINA.kit = { hbars: hbars, lineChart: lineChart, columns: columns, legend: legend, toggle: toggle, kshort: kshort, km: km, esc: esc,
+    window.KINA.kit = { hbars: hbars, lineChart: lineChart, columns: columns, legend: legend, toggle: toggle, select: select, kshort: kshort, km: km, esc: esc,
       onResize: function (f) { redraws.push(f); } };
   }
 

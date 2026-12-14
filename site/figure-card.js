@@ -57,7 +57,15 @@
     "fig-11": { check: /^Interest|^Vote 299|projected debt change/, cav: ["rollover", "vintage"], units: "it is already a share of revenue and of spending." },
     "fig-12": { check: /^Debt|^Table 34/, cav: ["rollover"], units: "it is already a ratio (debt to GDP, to non-resource GDP, and Treasury-bill shares)." },
     "fig-13": { check: /^Provinces|^Province populations|20-province|province service grants per person/, cav: ["census", "budgeted", "teachers"], units: "perPerson" },
-    "fig-14": { check: /^Tax expenditure/, cav: ["tevintage"], units: "amount" }
+    "fig-14": { check: /^Tax expenditure/, cav: ["tevintage"], units: "amount" },
+    // Explorer cards (edition 2027.3, phase 4; site/explorer-viz.js). Same contract, class "fig xcard", ids "xf-…".
+    "xf-agency-change": { check: /^Agencies:|^D34/, cav: ["budgeted", "teachers"], units: "amount" },
+    "xf-projects-treemap": { check: /^Capital projects/, cav: ["budgeted", "inkind"], units: "amount" },
+    "xf-province-tiles": { check: /^Provinces|^Province populations|^Explorer tile map|20-province|^D33/, cav: ["census", "budgeted"], units: "perPerson" },
+    "xf-province-scatter": { check: /^Provinces|^Province populations|^D33/, cav: ["census", "budgeted"], units: "amount" },
+    "xf-debt-timeline": { check: /^Debt timeline|^Debt financing|^Table 34/, cav: ["rollover"], units: "amount" },
+    "xf-interest-revenue": { check: /^Interest|projected debt change/, cav: ["vintage", "rollover"], units: "it is already a share of revenue or of spending (D18)." },
+    "xf-plan-multiples": { check: /^Plan small multiples|^Table 1 identity|^Plan revision/, cav: ["vintage", "swap"], units: "amount" }
   };
   var CITE_URL = "https://n30dyn4m1c.github.io/png-budget2027-dataviz/";
 
@@ -245,6 +253,7 @@
     var body = el("div", "fc-body");
     var ctl = el("div", "fc-controls");
     if (views) ctl.appendChild(views);
+    kids(fig, ".xctl").forEach(function (x) { ctl.appendChild(x); }); // explorer cards' own controls
     var ann = el("div", "fc-ann", '<span class="fc-ann-k" id="' + id + '-ann-k">Annotations:</span>' +
       '<span class="seg" role="group" aria-labelledby="' + id + '-ann-k"><button type="button" data-ann="on" aria-pressed="true">On</button><button type="button" data-ann="off" aria-pressed="false">Off</button></span>');
     ann.addEventListener("click", function (e) {
@@ -332,7 +341,8 @@
       '<p class="fc-exp-row"><span>Data</span>' + (csv.length ? csv.map(function (a) {
         var h = a.getAttribute("href"); return '<a class="btn" href="' + h + '" download>' + (/\.txt$/.test(h) ? "SankeyMATIC (.txt)" : esc(plain(a).replace(/\s*\(CSV\)/, "")) + " (CSV)") + "</a>";
       }).join("") : '<span class="fc-small">No separate file</span>') + "</p>";
-    var cite = "[Author name] (2026). " + (no ? no + " " : "") + name + ". In: Following the kina: an open, checked reading of Papua New Guinea's 2027 National Budget, version 2027.2. " + CITE_URL + "#paper/" + id + ". Data: PNG Treasury, 2026 and 2027 National Budgets (CC BY 4.0).";
+    var tp = fig.closest(".tabpanel"), citeHash = tp ? "#explorer/" + tp.id.replace(/^explore-/, "") + "/" + id : "#paper/" + id;
+    var cite = "[Author name] (2026). " + (no ? no + " " : "") + name + ". In: Following the kina: an open, checked reading of Papua New Guinea's 2027 National Budget, version 2027.2. " + CITE_URL + citeHash + ". Data: PNG Treasury, 2026 and 2027 National Budgets (CC BY 4.0).";
     exp.insertAdjacentHTML("beforeend", '<p class="fc-exp-k">Citation</p><p class="fc-cite">' + esc(cite) + '</p><p class="fc-exp-row"><button type="button" data-act="cite">Copy citation</button><button type="button" data-act="link">Copy link</button></p>');
     exp.addEventListener("click", function (e) {
       var b = e.target.closest("button");
@@ -428,7 +438,7 @@
   };
 
   function boot() {
-    document.querySelectorAll(".fig[id^='fig-']").forEach(function (f) {
+    document.querySelectorAll(".fig[id^='fig-'], .fig.xcard").forEach(function (f) {
       try { build(f); } catch (e) { if (window.console) console.error(e); }
     });
     // Figures that stay in native units say so when another unit is chosen.

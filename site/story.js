@@ -415,6 +415,8 @@
     var title = head ? head.textContent.replace(/\s+/g, " ").trim() : "";
     var view = section && section.querySelector('.views button[aria-pressed="true"]');
     if (view && view !== section.querySelector(".views button")) title += " (" + view.textContent.trim() + ")";
+    var sfx = section && section.getAttribute("data-export-suffix"); // explorer cards: the chosen view, scope and filters
+    if (sfx) title += " (" + sfx + ")";
     var src = section && section.querySelector(".source") ? section.querySelector(".source").textContent.split(/ Download| Data:| Summary data| Grants data| Debt stock data/)[0].replace(/\s+/g, " ").trim() : "";
     var crumbs = fig.querySelector(".crumbs button[aria-current='true']");
     if (crumbs && crumbs.textContent && crumbs.textContent.trim() !== "All") title += (title ? ": " : "") + crumbs.textContent.trim();
