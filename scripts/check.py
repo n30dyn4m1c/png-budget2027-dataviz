@@ -138,6 +138,7 @@ def main():
     paper_checks(check)
     search_checks(check)
     units_checks(check)
+    phase4_checks(check)
 
     out = pd.DataFrame(checks)
     out.to_csv(ROOT / "data" / "checks.csv", index=False)
@@ -458,6 +459,62 @@ def search_checks(check):
     ranks = sorted(r[F["province"]["rank_service"]] for r in pv.values() if r[F["province"]["comparable"]])
     check("Search index: 20 provinces ranked, NCD and Bougainville not ranked", len(ranks),
           len([r for r in pv.values() if r[F["province"]["rank_service"]] is not None]), "derived", tol=0)
+
+
+def phase4_checks(check):
+    """Explorer charts of edition 2027.3, phase 4 (site/explore.js): the layouts and derived figures they use."""
+    import json
+    E = json.loads((ROOT / "site" / "explore.json").read_text())
+    names = sorted(p["province"] for p in E["provinces"])
+    tiles = E["province_tiles"]
+    check("Explorer tile map: one tile for each of the 22 provinces (names matched)",
+          len(set(t["province"] for t in tiles) & set(names)), len(names), "site/explore.json province_tiles", tol=0)
+    check("Explorer tile map: no tile outside the province list and no repeated tile", len(tiles), len(names),
+          "site/explore.json province_tiles", tol=0)
+    check("Explorer tile map: no two provinces share a grid cell", len({(t["col"], t["row"]) for t in tiles}), len(tiles),
+          "site/explore.json province_tiles", tol=0)
+    check("Explorer tile map: four regions (Highlands 7, Momase 4, Southern 6, Islands 5)",
+          sum(abs(sum(t["region"] == r for t in tiles) - n) for r, n in
+              [("Highlands", 7), ("Momase", 4), ("Southern", 6), ("Islands", 5)]), 0, "layout", tol=0)
+
+    ds = pd.read_csv(SOURCE / "debt_stock.csv").set_index("instrument")
+    df = pd.read_csv(SOURCE / "debt_financing.csv")
+    m = E["debt_milestones"][0]
+    rep = df[(df["instrument"] == "Sovereign bond") & (df["flow"] == "repayment")].iloc[0]
+    check("Debt timeline milestone: sovereign bond repayment in its year = Table 34", m["kina_m"], -rep[f"y{m['year']}"],
+          "2027 Vol 1 Table 34", tol=0)
+    check("Debt timeline milestone: repayment = sovereign bond stock at end-2027 (Table 33)", m["kina_m"],
+          ds.loc["Sovereign bond", "y2027_budget"], "2027 Vol 1 Tables 33, 34", tol=0)
+    check("Debt timeline milestone: sovereign bond stock is zero from the repayment year (Table 33)",
+          ds.loc["Sovereign bond", f"y{m['year']}"], 0.0, "2027 Vol 1 Table 33", tol=0)
+    ec = pd.read_csv(SOURCE / "external_context.csv")
+    u = ec[ec.series_id == "sovereign_bond_face_value_usd"].iloc[0]
+    check("Debt timeline milestone: US$ face value and its status are those of external_context.csv",
+          int(m["usd_m"] == u.value and m["usd_status"] == u.verification_status), 1, "data/source/external_context.csv", tol=0)
+    for col in ["y2025_actual", "y2026_supplementary", "y2027", "y2028", "y2029", "y2030", "y2031", "y2032"]:
+        b = df.loc[df["flow"] == "borrowing", col].sum()
+        r = df.loc[df["flow"] == "repayment", col].sum()
+        check(f"Debt timeline: borrowing + repayments = net new borrowing ({col[1:5]})", b + r,
+              df.loc[df["group"] == "Total", col].iloc[0], "2027 Vol 1 Table 34")
+
+    # D34, recomputed from the source CSV and the published deflator (not from build_paper_data.py's code path).
+    reg = pd.read_csv(ROOT / "data" / "derived_figures.csv").set_index("id")
+    ag = pd.read_csv(SOURCE / "agency_2025_2030.csv", dtype={"vote": str})
+    ag = ag[ag["agency"] != "SECTOR TOTAL"]
+    U = json.loads((ROOT / "site" / "units-data.js").read_text().split("=", 1)[1].rstrip(";\n"))
+    d26 = U["defl"][U["years"].index(2026)]
+    n = int(((ag.y2027_budget > ag.y2026_appropriation) & (ag.y2027_budget < ag.y2026_appropriation / d26)).sum())
+    check("D34: agencies up in kina but down in 2027 prices, recomputed with site/units-data.js deflator", n,
+          reg.loc["D34", "value"], "derived (D34)", tol=0)
+    pv = pd.read_csv(FIGDATA / "paper_provinces.csv")
+    q = pv[pv["comparable"]]
+    check("D33: 20-province average vote per person = sum of votes / sum of population",
+          q.y2027_budget.sum() * 1e6 / q.population_2024.sum(), reg.loc["D33", "value"], "derived (D33)", tol=0.05)
+    pm = E["plan_multiples"]
+    lines = {l["name"] for l in E["plan"]["lines"]}
+    check("Plan small multiples: 16 lines, each a Table 1 line in both Budgets", sum(
+        m["line"] in lines and {"2026", "2027"} <= set(next(l for l in E["plan"]["lines"] if l["name"] == m["line"])["data"])
+        for m in pm), 16, "2026 and 2027 Vol 1 Table 1", tol=0)
 
 
 def units_checks(check):

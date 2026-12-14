@@ -779,3 +779,69 @@ th[aria-sort="descending"] .th-sort::after { content: " ▼"; font-size: .7em; }
   .fc-tray-body[hidden], .fc-panel[hidden] { display: block !important; }
   .gl-term { text-decoration: none; }
 }
+
+/* ------------------------------------------------------------------ Explorer charts (edition 2027.3, phase 4; site/explorer-viz.js) */
+/* Sub-view tabs inside an explorer tab. Hidden sub-views keep their width (like hidden tabs) so charts draw at the right size. */
+.subtabs { display: flex; flex-wrap: wrap; gap: .3rem; max-width: 62rem; margin: 0 auto; padding: 1.1rem 1.25rem 0; }
+.subtabs[hidden] { display: none; }
+.subtabs button { font: inherit; font-size: .86rem; padding: .35rem .8rem; border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink-2); cursor: pointer; }
+.subtabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+.subtabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.subtabs-live .subpane:not(.on) { height: 0; overflow: hidden; visibility: hidden; padding: 0; border: 0; }
+.subtabs + .block { border-top: 0; padding-top: 1.2rem; }
+.block.wide { max-width: 76rem; }
+.block.wide > .fig { max-width: none; }
+.fig-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 2rem; }
+.fig-pair > .fig { max-width: none; min-width: 0; }
+@media (min-width: 980px) { .fig-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.xcard .fc-controls { flex-wrap: wrap; gap: .5rem 1rem; align-items: flex-end; }
+.xctl { display: contents; }
+.xseg, .xsel { display: inline-flex; flex-direction: column; gap: .15rem; font-size: .8rem; color: var(--ink-2); }
+.xseg .seg button { font-size: .82rem; padding: .28rem .6rem; }
+.xseg-k { font-size: .8rem; color: var(--ink-2); }
+.xsel .ctl { font-size: .8rem; }
+.tm-filters { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: flex-end; width: 100%; }
+.tm-filters .ctl.search input { min-width: min(15rem, 70vw); }
+.tm-fund .chips button { font-size: .78rem; padding: .22rem .55rem; }
+.xv-leg { font-size: 11.5px; fill: var(--ink); }
+.xv-empty { font-size: 14px; fill: var(--ink-2); }
+.xv-row { cursor: pointer; outline: none; }
+.xv-row .xv-hit { fill: transparent; }
+.xv-row:hover .xv-hit, .xv-row:focus-visible .xv-hit { fill: rgba(31,111,201,.07); }
+.xv-row:focus-visible .xv-lab { text-decoration: underline; }
+.xv-hl { fill: #fff1d1; }
+.xv-lab { font-size: 12px; fill: var(--ink); }
+.xv-row:hover .xv-lab { fill: var(--accent); }
+.xv-val { font-size: 11.5px; font-weight: 700; }
+.xv-ref { stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 5 4; }
+.xv-region text { font-size: 10px; font-weight: 700; letter-spacing: .06em; fill: var(--ink-2); }
+.tm-group text, .tm-tile text { pointer-events: none; }
+.tm-head, .tm-tile, .pt-tile, .sc-dot, .pm-cell { cursor: pointer; outline: none; }
+.tm-hlab { font-size: 11.5px; font-weight: 700; fill: var(--ink); }
+.tm-head:hover rect, .tm-head:focus-visible rect { fill: #d4d4d4; }
+.tm-tile rect:first-child { stroke: #fff; stroke-width: .5; }
+.tm-tile:hover rect:first-child, .tm-tile:focus-visible rect:first-child { stroke: var(--ink); stroke-width: 1.5; }
+.tm-lab { font-size: 11px; fill: var(--ink); }
+.tm-val { font-weight: 700; }
+.pt-abbr { font-size: 12px; font-weight: 800; letter-spacing: .02em; pointer-events: none; }
+.pt-val { font-size: 11px; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; }
+.pt-tile:hover rect, .pt-tile:focus-visible rect { stroke: var(--ink) !important; stroke-width: 2; stroke-dasharray: none !important; }
+.pt-key text { font-size: 10.5px; fill: var(--ink-2); }
+.sc-dot:hover circle, .sc-dot:focus-visible circle { stroke: var(--ink); stroke-width: 2; }
+.pm-bg { fill: #fff; stroke: var(--rule); }
+.pm-cell:hover .pm-bg, .pm-cell:focus-visible .pm-bg { stroke: var(--accent); stroke-width: 1.5; fill: #f7faff; }
+.pm-title { font-size: 11.5px; font-weight: 700; fill: var(--ink); }
+.pm-ax { font-size: 10px; }
+.pm-plan { stroke: #c9c9c9; stroke-dasharray: 2 3; }
+.pm-rev { fill: #257de0; fill-opacity: .16; }
+.pm-rev-t { font-size: 10.5px; font-weight: 700; }
+.xtable .dt-wrap { max-height: 30rem; }
+.xtable tbody tr.clickable { cursor: pointer; }
+.xtable tbody tr.clickable:hover, .xtable tbody tr.clickable:focus-visible { background: var(--surface-2); outline: none; }
+.xtable tbody tr.clickable:hover th, .xtable tbody tr.clickable:focus-visible th { color: var(--accent); text-decoration: underline; }
+.xtable thead th { position: sticky; top: 0; background: #fff; z-index: 1; }
+@media (max-width: 760px) {
+  .subtabs { padding: .9rem .9rem 0; }
+  .xtable .dt table { font-size: .8rem; }
+}
+.xv-new { font-size: 9.5px; fill: var(--ink-2); }

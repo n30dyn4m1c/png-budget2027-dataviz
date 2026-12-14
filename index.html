@@ -46,8 +46,8 @@
     <div><dt>Author</dt><dd>Independent researcher (byline to be confirmed)</dd></div>
     <div><dt>Version</dt><dd>2027.2 review draft, 7 December 2026 (<a href="#app-g">history</a>)</dd></div>
     <div><dt>Sources</dt><dd>PNG Treasury, 2026 and 2027 National Budgets; NSO, 2024 Census (<a href="#app-e">references</a>)</dd></div>
-    <div><dt>Verification</dt><dd><span data-count="total">418</span> automated checks: <span data-count="ok">410</span> pass, <span data-count="noted">8</span> record gaps in Treasury's own tables, <span data-count="failed">0</span> fail (<a href="#app-a">Appendix A</a>)</dd></div>
-    <div><dt>AI use</dt><dd>AI helped extract the tables; every figure is checked against Treasury's tables (<span data-count="total">418</span> checks). <a href="#app-g">Disclosure</a></dd></div>
+    <div><dt>Verification</dt><dd><span data-count="total">470</span> automated checks: <span data-count="ok">461</span> pass, <span data-count="noted">9</span> record gaps in Treasury's own tables, <span data-count="failed">0</span> fail (<a href="#app-a">Appendix A</a>)</dd></div>
+    <div><dt>AI use</dt><dd>AI helped extract the tables; every figure is checked against Treasury's tables (<span data-count="total">470</span> checks). <a href="#app-g">Disclosure</a></dd></div>
     <div><dt>Licence</dt><dd>Text, data and figures <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; code MIT</dd></div>
   </dl>
 </header>
@@ -129,7 +129,7 @@
 <section id="abstract" data-modes="brief paper">
   <div class="abstract">
     <h2>Abstract</h2>
-    <p>Papua New Guinea's 2027 National Budget plans revenue and grants of K33.4 billion, spending of K33.1 billion and a surplus of K250 million, the first planned surplus since 2010. This paper reads the Budget through Treasury's own tables, typed into open data and reconciled by <span data-count="total">418</span> automated checks, and asks six questions about revenue, the long-term fiscal plan, budget outcomes, what spending buys, debt and the provinces.</p>
+    <p>Papua New Guinea's 2027 National Budget plans revenue and grants of K33.4 billion, spending of K33.1 billion and a surplus of K250 million, the first planned surplus since 2010. This paper reads the Budget through Treasury's own tables, typed into open data and reconciled by <span data-count="total">470</span> automated checks, and asks six questions about revenue, the long-term fiscal plan, budget outcomes, what spending buys, debt and the provinces.</p>
     <p>Four results stand out. First, the 2027 revenue estimate is 44% above the 2025 outcome, and mining and petroleum revenue supplies 29% of it. Second, between the 2026 and 2027 Budgets Treasury's 13-year plan lost K16.9 billion of surplus in 2034: two-thirds through lower revenue, which reflects a lower assumed tax ratio rather than a smaller economy, and one-third through higher capital and interest spending. Third, beneath the headline surplus the Budget runs a non-resource primary deficit of about 4.6% of non-resource GDP, which the new plan keeps near 3% to 2034. Fourth, in 2025, the latest year with outcomes, spending adjusted to a revenue shortfall mainly by cutting capital investment and provincial function grants, while wages were paid in full.</p>
     <p>The paper also shows that two common readings depend on presentation. The fall in the asset-building share of the "capital" budget (from 49% to 40%) largely disappears on a broader definition of capital. And interest takes a smaller share of revenue in 2027 than in 2018, although it has doubled in kina. All data, code and checks are open; every figure the author derived is numbered and listed with its formula.</p>
   </div>
@@ -241,13 +241,13 @@
 <section id="s3" data-modes="paper">
   <h2><span class="n">3</span>Data and approach</h2>
   <div class="inbrief"><p>In brief</p><ul>
-    <li>24 source tables from the 2026 and 2027 Budgets and the 2024 Census, each row tied to its table and page; <span data-count="total">418</span> checks reconcile them with Treasury's printed totals.</li>
+    <li>24 source tables from the 2026 and 2027 Budgets and the 2024 Census, each row tied to its table and page; <span data-count="total">470</span> checks reconcile them with Treasury's printed totals.</li>
     <li>The analysis is descriptive and accounting-based: shares, exact decompositions, comparisons between vintages, and sensitivity tests. Every figure the author calculated is numbered and listed.</li>
   </ul></div>
   <h3 id="s3-1"><span class="n">3.1</span>Data</h3>
   <p>The dataset holds 24 source tables typed or extracted from the 2026 and 2027 Budget volumes and the 2024 Census. Every row records the document, table and page it came from. Coverage includes every revenue line <span class="src">(V1 T6, T10–T16)</span>, every one of 178 agencies with figures from 2025 to 2030 <span class="src">(Vol 2A T1)</span>, every one of 514 project lines in the Public Investment Program <span class="src">(Vol 3A, 3B)</span>, all 68 lines of the 13-year plan in both Budgets <span class="src">(V1 T1; 2026 V1 T1)</span>, the debt tables <span class="src">(V1 T33–T36)</span>, 30 tax-expenditure items <span class="src">(V1 T29)</span> and grants to 22 provinces <span class="src">(V1 Appendix 1)</span>. Population figures are the final counts of the 2024 Census (NSO 2025). Values are stored in kina millions. <a href="#app-a">Appendix A</a> describes the lineage from PDF to chart.</p>
   <h3 id="s3-2"><span class="n">3.2</span>Verification</h3>
-  <p>A script runs <span data-count="total">418</span> checks every time the data are rebuilt. They confirm that parts add up to the totals Treasury prints, that the same number agrees across tables, that each year of the 13-year plan satisfies revenue minus spending equals the balance, that the components of Table 1 add up to its totals, and that the paper's own decompositions are exact. A check that fails stops the build. A check that shows a gap in Treasury's own tables is recorded as "noted" with an explanation; there are <span data-count="noted">8</span>. Where tables disagree, the text says which one is used. All checks are listed and searchable in <a href="#app-a">Appendix A</a>.</p>
+  <p>A script runs <span data-count="total">470</span> checks every time the data are rebuilt. They confirm that parts add up to the totals Treasury prints, that the same number agrees across tables, that each year of the 13-year plan satisfies revenue minus spending equals the balance, that the components of Table 1 add up to its totals, and that the paper's own decompositions are exact. A check that fails stops the build. A check that shows a gap in Treasury's own tables is recorded as "noted" with an explanation; there are <span data-count="noted">9</span>. Where tables disagree, the text says which one is used. All checks are listed and searchable in <a href="#app-a">Appendix A</a>.</p>
   <h3 id="s3-3"><span class="n">3.3</span>Derived figures</h3>
   <p>A figure Treasury prints is quoted with its table. A figure the author calculated from Treasury's numbers (a share, a ratio, a difference between vintages, a sensitivity) is a <em>derived figure</em>. Each has an identifier (D1 to D30), a formula and its inputs in <a href="#app-c">Appendix C</a> and in <a href="data/derived_figures.csv">derived_figures.csv</a>. New derived figures are marked as awaiting the author's independent spot-check until that check is done.</p>
   <h3 id="s3-4"><span class="n">3.4</span>Methods</h3>
@@ -693,7 +693,27 @@
 </section>
 </div>
 <div class="tabpanel" id="explore-spending" role="tabpanel" aria-label="Spending">
-<section class="block" id="spending">
+<div class="subtabs" role="tablist" aria-label="Spending views" hidden><button type="button" role="tab" data-pane="spending-change">Winners and losers</button><button type="button" role="tab" data-pane="spending">Sector flow</button></div>
+<section class="block subpane on" id="spending-change" role="tabpanel" aria-label="Winners and losers">
+  <h2>Winners and losers, agency by agency</h2>
+  <p>Each agency's 2026 appropriation against its 2027 Budget. Choose the largest gains, the largest cuts, or every agency in one sector, and measure the change in kina or in per cent. Switch the units (top bar) to <em>Real 2027 kina</em> to see which small rises are cuts once prices are counted. Click any row for the agency's profile.</p>
+  <div class="fig xcard" id="xf-agency-change">
+    <p class="fig-title">Agency allocations: 2026 appropriation and 2027 Budget</p>
+    <p class="fig-assert">Most agencies get more kina in 2027, but a rise smaller than price growth is a cut in real terms</p>
+    <p class="fig-sub">178 agencies and provincial governments, Volume 2A Table 1. Hollow dot: 2026 appropriation; solid dot: 2027 Budget.</p>
+    <div class="xctl" id="xf-agency-change-ctl"></div>
+    <figure class="chart" id="agency-change-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/agency_2025_2030.csv">Download the data</a>.</p></figure>
+    <p class="view-note" id="agency-change-note"></p>
+    <p class="notes">Notes: Each agency's figure includes its share of project spending. Per-cent rankings leave out agencies with less than K1 million in 2026, whose percentages swing on small amounts. "Real" uses Treasury's GDP deflator (derived figure <a href="#audit/d-D31">D31</a>); agencies that rise in kina but fall in 2027 prices are counted in <a href="#audit/d-D34">D34</a>. Teacher salaries moved between sectors this year, so sector totals are not compared.</p>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 2A, Table 1 (2026 appropriation and 2027 Budget by agency); Volume 1, Table 1 (GDP growth rates for the deflator).</p>
+    <details><summary>Show the numbers</summary><div id="agency-change-table"></div></details>
+    <p class="fig-links"><a href="#xf-agency-change">Link to this chart</a><a href="data/source/agency_2025_2030.csv">Every agency, 2025 to 2030 (CSV)</a></p>
+  </div>
+  <h3 id="agency-table-h">Every agency</h3>
+  <p>All 178 agencies and provincial governments. Type to search, pick a sector, click a column heading to sort, and click a row (or press Enter on it) for the profile. Amounts follow the units menu; the last column is always in 2027 prices.</p>
+  <div id="agency-table" class="xtable"><p class="noscript-note">This table needs JavaScript. <a href="data/source/agency_2025_2030.csv">Download every agency (CSV)</a>.</p></div>
+</section>
+<section class="block subpane" id="spending" role="tabpanel" aria-label="Sector flow">
   <h2>Where the spending goes</h2>
   <p>Spending by sector, then by agency. Click a sector to see every agency in it. Interest on debt is shown as its own branch, and loan repayments of K21.8 billion are left out, so debt does not swamp the picture.</p>
   <figure class="chart explorer" id="spending-chart" data-tree="spending">
@@ -720,22 +740,63 @@
 </section>
 </div>
 <div class="tabpanel" id="explore-projects" role="tabpanel" aria-label="Projects">
-<section class="block" id="projects">
+<div class="subtabs" role="tablist" aria-label="Project views" hidden><button type="button" role="tab" data-pane="projects-all">Every project (treemap)</button><button type="button" role="tab" data-pane="projects">Funding flow</button></div>
+<section class="block subpane on" id="projects-all" role="tabpanel" aria-label="Every project">
+  <h2>Every capital project</h2>
+  <p>All 514 project lines of the 2027 Public Investment Program, as boxes sized by their budget: sectors, then agencies, then projects. Click a sector or agency heading to zoom in, and a project for its profile. Filter by sector, funding source or province, or search names, objectives and locations. Hover or tap a box to read what the project is for.</p>
+  <div class="fig xcard" id="xf-projects-treemap">
+    <p class="fig-title">Capital projects by sector, agency and project, 2027</p>
+    <p class="fig-assert">A small number of large programs take a big share of the capital budget, alongside hundreds of small project lines</p>
+    <p class="fig-sub">Box area: kina in 2027 (or over 2027 to 2031). Colour: how the project is funded, as printed.</p>
+    <div class="xctl" id="xf-projects-treemap-ctl"></div>
+    <figure class="chart" id="projects-treemap"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/pip_projects_2027_2031.csv">Download the data</a>.</p></figure>
+    <p class="view-note" id="projects-treemap-note"></p>
+    <p class="notes">Notes: Volumes 3A and 3B name each project's funding sources but not the amount from each, so a project's colour shows the sources it names (any loan first, then any donor grant), not a split. The province filter matches a province or its main town named in the project's title, agency or location text; it is a text match, not an official allocation. ≈ marks projects where the printed table leaves some years blank; the split between years was inferred so that each agency and sector adds up to Treasury's totals. Five-year totals are exact.</p>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volumes 3A and 3B (project schedules and profiles).</p>
+    <details><summary>Show the numbers</summary><div id="projects-treemap-table"></div></details>
+    <p class="fig-links"><a href="#xf-projects-treemap">Link to this chart</a><a href="data/source/pip_projects_2027_2031.csv">All 514 projects, 2027 to 2031 (CSV)</a></p>
+  </div>
+</section>
+<section class="block subpane" id="projects" role="tabpanel" aria-label="Funding flow">
   <h2>Who pays for the projects</h2>
   <p>Government money, donor grants and loans, flowing to each sector's 2027 projects.</p>
   <figure class="chart" id="projects-funding"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/sector_2027.csv">Download the data</a>.</p></figure>
   <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Table 22. <a href="data/source/sector_2027.csv">Download the data</a></p>
 </section>
-<section class="block" id="projects-all">
-  <h2>Every capital project</h2>
-  <p>Click a sector, then an agency, to see each of its projects in 2027. Hover or tap a project to read what it is for and where it is, as printed.</p>
-  <figure class="chart" id="projects-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/pip_projects_2027_2031.csv">Download the data</a>.</p></figure>
-  <p class="source">Source: PNG Treasury, 2027 National Budget, Volumes 3A and 3B. ≈ marks projects where the printed table leaves some years blank; the split between years was inferred so that each agency and sector adds up to Treasury's totals. Five-year totals are exact. <a href="data/source/pip_projects_2027_2031.csv">All 514 projects, 2027 to 2031, with funding, objective and location (CSV)</a></p>
-</section>
 </div>
 <div class="tabpanel" id="explore-provinces" role="tabpanel" aria-label="Provinces">
+<section class="block wide" id="provinces-map">
+  <h2>Province by province, per person</h2>
+  <p>On the left, each province as a tile, placed roughly where it sits on the map and shaded by kina per person. On the right, the same provinces by population and total funding: a province above the line gets more per person than the 20-province average, one below it less. NCD and Bougainville are funded differently and are marked. Click any tile or dot for the province's profile.</p>
+  <div class="fig-pair">
+  <div class="fig xcard" id="xf-province-tiles">
+    <p class="fig-title">Kina per person by province, 2027</p>
+    <p class="fig-assert">The smallest province gets the most per person; the most populous provinces get among the least</p>
+    <p class="fig-sub">Tile map of the 22 provinces. Darker: more kina per person (2024 Census).</p>
+    <div class="xctl" id="xf-province-tiles-ctl"></div>
+    <figure class="chart" id="province-tiles-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/figures/paper_provinces.csv">Download the data</a>.</p></figure>
+    <p class="view-note" id="province-tiles-note"></p>
+    <p class="notes">Notes: "Provincial budget" is each provincial government's vote in Volume 2A, including its projects. "Service-delivery grants" are the goods and services grants of Appendix 1 Table 1.B. "All Appendix 1 resources" adds GST, royalties and own revenue (Table 2). NCD and Bougainville are outside the function-grant system, so their grants and resources are not comparable and are hatched. Averages: <a href="#audit/d-D30">D30</a>, <a href="#audit/d-D33">D33</a>.</p>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Appendix 1, Tables 1.B and 2; Volume 2A, Table 1; National Statistical Office, 2024 Census, Table 1.</p>
+    <details><summary>Show the numbers</summary><div id="province-tiles-table"></div></details>
+    <p class="fig-links"><a href="#xf-province-tiles">Link to this chart</a><a href="data/figures/paper_provinces.csv">Provinces per person (CSV)</a></p>
+  </div>
+  <div class="fig xcard" id="xf-province-scatter">
+    <p class="fig-title">Population and total funding by province, 2027</p>
+    <p class="fig-assert">Funding rises with population, but far less than one for one</p>
+    <p class="fig-sub">Each dot a province. Line: the 20-province average per person.</p>
+    <div class="xctl" id="xf-province-scatter-ctl"></div>
+    <figure class="chart" id="province-scatter-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/figures/paper_provinces.csv">Download the data</a>.</p></figure>
+    <p class="view-note" id="province-scatter-note"></p>
+    <p class="notes">Notes: Treasury's Appendix 1 totals leave out NCD's K3.849 million town services grant (Table 1.B) and Bougainville's K156.0 million personnel grants (Table 1.B); this dataset counts each once (checks noted in Appendix A). Bougainville's goods and services grants are paid as one block through its own vote, so it shows no Appendix 1 resources. The reference line is the 20-province average per person (<a href="#audit/d-D33">D33</a>).</p>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Appendix 1, Tables 1.A, 1.B and 2; Volume 2A, Table 1; National Statistical Office, 2024 Census, Table 1.</p>
+    <details><summary>Show the numbers</summary><div id="province-scatter-table"></div></details>
+    <p class="fig-links"><a href="#xf-province-scatter">Link to this chart</a><a href="data/figures/paper_provinces.csv">Provinces (CSV)</a></p>
+  </div>
+  </div>
+</section>
 <section class="block" id="provinces">
-  <h2>Province by province</h2>
+  <h2>What each province receives</h2>
   <p>Everything the national government passes to each province in 2027. Click a province to see what it is made of: teacher and public servant salaries, function grants, grants to local-level governments, and the GST and royalties passed on.</p>
   <figure class="chart" id="provinces-flow"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/provincial_grants_2027.csv">Download the data</a>.</p></figure>
   <h3>Per person</h3>
@@ -754,6 +815,34 @@
   <figure class="chart" id="debt-stock-chart"></figure>
   <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 33 and 36. 2025 includes a K3.1 billion exchange-rate revaluation of external loans. "Extraordinary" loans are mainly budget support loans from development partners. <a href="data/source/debt_stock.csv">Debt stock data</a> · <a href="data/source/debt_risk.csv">Risk measures</a></p>
 </section>
+<section class="block" id="debt-timeline">
+  <h2>When the debt falls due</h2>
+  <p>Each year's new borrowing (above the line) and repayments (below it), by instrument, from the 2025 outcome to Treasury's projections for 2032. Domestic instruments are in blues and aqua, external ones in greens, violet, orange and red. The black line is net new borrowing. The second view shows only the repayments: the maturity profile.</p>
+  <div class="fig xcard" id="xf-debt-timeline">
+    <p class="fig-title">Government borrowing and loan repayments by instrument, 2025 to 2032</p>
+    <p class="fig-assert">Most of each year's borrowing and repayment is Treasury bills rolled over; the sovereign bond falls due in one lump in 2028</p>
+    <p class="fig-sub">Table 34 financing flows, kina. Domestic: Treasury bills, Treasury bonds (inscribed stock), domestic loans. External: concessional, extraordinary (budget support) and commercial loans, and the sovereign bond.</p>
+    <div class="xctl" id="xf-debt-timeline-ctl"></div>
+    <figure class="chart" id="debt-timeline-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/debt_financing.csv">Download the data</a>.</p></figure>
+    <p class="view-note" id="debt-timeline-note"></p>
+    <p class="notes">Notes: Repaying loan principal is financing, not spending. 2025 is the outcome, 2026 the supplementary Budget, 2027 the Budget, 2028 to 2032 projections. The sovereign bond's kina amount and year are from Tables 33 and 34; its US dollar face value is not printed in any Budget table and awaits the author's check (marked ⚑; <a href="data/source/external_context.csv">external_context.csv</a>).</p>
+    <p class="source">Source: PNG Treasury, 2027 National Budget, Volume 1, Tables 33 and 34.</p>
+    <details><summary>Show the numbers</summary><div id="debt-timeline-table"></div></details>
+    <p class="fig-links"><a href="#xf-debt-timeline">Link to this chart</a><a href="data/source/debt_financing.csv">Financing flows (CSV)</a></p>
+  </div>
+  <div class="fig xcard" id="xf-interest-revenue">
+    <p class="fig-title">Interest as a share of revenue and of spending, 2018 to 2034</p>
+    <p class="fig-assert">Interest took a larger share of revenue in 2020 than it does in 2027, and this year's plan keeps it higher for longer than last year's</p>
+    <p class="fig-sub">Interest on debt divided by total revenue and grants (or total spending), Table 1 of each Budget.</p>
+    <div class="xctl" id="xf-interest-revenue-ctl"></div>
+    <figure class="chart" id="interest-revenue-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/figures/paper_interest_burden.csv">Download the data</a>.</p></figure>
+    <p class="view-note" id="interest-revenue-note"></p>
+    <p class="notes">Notes: Every kina of interest is a kina not available for services: this is the "crowding out" of other spending. Years to 2025 are outcomes; later years are each Budget's plan. Derived figure <a href="#audit/d-D18">D18</a>; Figure 11 in the paper shows the same measure.</p>
+    <p class="source">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 1, Table 1.</p>
+    <details><summary>Show the numbers</summary><div id="interest-revenue-table"></div></details>
+    <p class="fig-links"><a href="#xf-interest-revenue">Link to this chart</a><a href="data/figures/paper_interest_burden.csv">Interest burden (CSV)</a></p>
+  </div>
+</section>
 <section class="block" id="debt-flows">
   <h2>How the 2027 loan repayments are paid for</h2>
   <p>New borrowing of each kind, plus the planned surplus, flowing into the year's loan repayments and out to the loans being repaid. Most of it is Treasury bills being rolled over.</p>
@@ -762,6 +851,22 @@
 </section>
 </div>
 <div class="tabpanel" id="explore-plan" role="tabpanel" aria-label="13-year plan">
+<section class="block wide" id="plan-grid">
+  <h2>Sixteen lines of the plan, side by side</h2>
+  <p>Each small chart is one line of Treasury's 13-year plan (Volume 1, Table 1): last year's plan dashed, this year's solid, and the gap between them shaded. Where the shading sits below this year's line the plan was raised; above it, cut. Click a chart to open that line in the full inspector below, which covers all 68 lines.</p>
+  <div class="fig xcard" id="xf-plan-multiples">
+    <p class="fig-title">The 13-year plan in the 2026 and 2027 Budgets: sixteen lines</p>
+    <p class="fig-assert">A year later, the plan expects less revenue, more spending and much more debt in 2034</p>
+    <p class="fig-sub">2018 to 2034. Dashed grey: 2026 Budget's plan. Solid blue: 2027 Budget's plan. Shaded: the revision.</p>
+    <div class="xctl" id="xf-plan-multiples-ctl"></div>
+    <figure class="chart" id="plan-multiples-chart"><p class="noscript-note">This chart needs JavaScript. <a href="data/source/fiscal_plan_full.csv">Download the data</a>.</p></figure>
+    <p class="view-note" id="plan-multiples-note"></p>
+    <p class="notes">Notes: Years to 2025 are outcomes; 2026 is the latest estimate in each table; later years are plans. Each chart has its own scale. The 2034 revisions printed under each chart are in nominal kina (or percentage points for ratios) and are recorded in derived figure <a href="#audit/d-D35">D35</a>. Per-cent and count lines stay in their own units whatever the units menu says.</p>
+    <p class="source">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 1, Table 1.</p>
+    <details><summary>Show the numbers</summary><div id="plan-multiples-table"></div></details>
+    <p class="fig-links"><a href="#xf-plan-multiples">Link to this chart</a><a href="data/source/fiscal_plan_full.csv">Table 1, both Budgets (CSV)</a></p>
+  </div>
+</section>
 <section class="block" id="plan-lines">
   <h2>Explore any line of the plan</h2>
   <p>Pick a line from Table 1 to compare this year's plan (blue) with last year's (grey, dashed). Years from 2027 are plans; earlier years are outcomes or the latest estimates.</p>
@@ -784,7 +889,7 @@
   </ol>
   <p>To reproduce everything: install Python 3.11 and the packages in <code>requirements.txt</code>, then run the scripts in the order given in the repository's README. The site needs no build step.</p>
   <h3>A.2 Checks</h3>
-  <p>The build runs <span data-count="total">418</span> checks: <span data-count="ok">410</span> pass within tolerance (K1 million for most sums; K5 million for Table 1, which rounds to whole millions), <span data-count="noted">8</span> record a gap in Treasury's own tables, and <span data-count="failed">0</span> fail. The noted gaps are:</p>
+  <p>The build runs <span data-count="total">470</span> checks: <span data-count="ok">461</span> pass within tolerance (K1 million for most sums; K5 million for Table 1, which rounds to whole millions), <span data-count="noted">9</span> record a gap in Treasury's own tables, and <span data-count="failed">0</span> fail. The noted gaps are:</p>
   <p class="lazy-note" data-lazy="checks" role="status"><span class="l-idle">The full list of checks (about 75 KB) loads when you open Audit &amp; Data.</span><span class="l-loading">Loading every check (about 75 KB)…</span><span class="l-error">The checks did not load. <a href="data/checks.csv">Download all checks (CSV)</a>.</span></p>
   <div id="checks-noted" class="table-wrap"><p class="noscript-note">This list needs JavaScript. <a href="data/checks.csv">Download all checks</a>.</p></div>
   <details><summary>All checks, searchable</summary><div id="checks-table"><p class="noscript-note"><a href="data/checks.csv">Download all checks (CSV)</a>.</p></div></details>
@@ -912,7 +1017,7 @@
   <p>To cite a figure, use its number and link, for example <a href="#fig-4">#fig-4</a>; to cite a derived figure, use its identifier, for example D12.</p>
   <h3>Version history</h3>
   <ul>
-    <li><strong>2027.2 (7 December 2026, review draft).</strong> Rebuilt as a discussion paper: research questions, background, method, ten new analytical figures, evaluation of presentational choices, limitations, appendices with every check and derived figure. 99 new checks (<span data-count="total">418</span> in all). Revised two statements of the earlier edition (Sections 5.2 and 8.3).</li>
+    <li><strong>2027.2 (7 December 2026, review draft).</strong> Rebuilt as a discussion paper: research questions, background, method, ten new analytical figures, evaluation of presentational choices, limitations, appendices with every check and derived figure. 99 new checks (<span data-count="total">470</span> in all). Revised two statements of the earlier edition (Sections 5.2 and 8.3).</li>
     <li><strong>2027.1 (6 December 2026).</strong> Scrollytelling edition with four story charts and the data explorer; 287 checks.</li>
   </ul>
   <h3>Disclosure</h3>
@@ -939,6 +1044,7 @@
 <script src="site/figure-card.js"></script>
 <script src="site/site.js"></script>
 <script src="site/explore.js"></script>
+<script src="site/explorer-viz.js"></script>
 <script src="site/paper.js"></script>
 <script src="site/story.js"></script>
 <script src="site/entity-drawer.js"></script>

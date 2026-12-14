@@ -449,6 +449,44 @@ reg("D32", "units", "Per-person sensitivity: projected 2027 population at the 20
     f"2027 spending per person on this base K{SPEND * 1e6 / us['pop_2027_projected']:,.0f}",
     "NSO 2024 Census final figures; NSO 2011 Census (data/source/external_context.csv, awaiting author verification)")
 
+# ------------------------------------------------------------------ 10. explorer charts (edition 2027.3, phase 4)
+# D33: reference line of the explorer's province scatter (20-province averages per person).
+res20 = q["total_resources"].sum() * 1e6 / q["population_2024"].sum()
+reg("D33", "14", "Explorer province scatter: reference lines, 20-province average per person (provincial vote; Appendix 1 total resources)",
+    avg_v20, "kina", "Sum over 20 provinces (not NCD, Bougainville) of the amount / sum of their 2024 census population",
+    f"vote (Vol 2A Table 1) K{avg_v20:.1f}; Appendix 1 total resources K{res20:.1f}; "
+    f"population of the 20 provinces {q['population_2024'].sum():,.0f}",
+    "2027 Vol 2A Table 1; 2027 Vol 1 Appendix 1 Table 2; 2024 census Table 1")
+# D34: agencies whose 2027 allocation rises in kina but falls in 2027 prices (explorer "winners and losers").
+ag_src = pd.read_csv(SOURCE / "agency_2025_2030.csv", dtype={"vote": str})
+ag_src = ag_src[ag_src["agency"] != "SECTOR TOTAL"]
+d26 = float(udi.loc[2026, "deflator"])
+up = ag_src[ag_src["y2027_budget"] > ag_src["y2026_appropriation"]]
+hidden = up[up["y2027_budget"] < ag_src.loc[up.index, "y2026_appropriation"] / d26]
+reg("D34", "14", "Explorer winners and losers: agencies whose allocation rises from 2026 to 2027 in kina but falls in 2027 prices",
+    len(hidden), "count",
+    "Count of agencies with 2026 appropriation < 2027 Budget < 2026 appropriation / deflator(2026); deflator from D31 (2027 = 1)",
+    f"deflator 2026 = {d26:.4f}, so a nominal rise below {100 * (1 / d26 - 1):.2f}% is a real cut; "
+    f"{len(up)} of {len(ag_src)} agencies rise in kina, {len(hidden)} of them fall in real terms: "
+    + "; ".join(f"{r.agency} ({100 * (r.y2027_budget / r.y2026_appropriation - 1):+.1f}%)" for r in hidden.itertuples()),
+    "2027 Vol 2A Table 1; 2027 Vol 1 Table 1 (GDP growth rates, via D31)")
+# D35: the 2034 revision of each small-multiple line (2027 plan against 2026 plan).
+rev35 = []
+for m in explore["plan_multiples"]:
+    a, b = t1(2026, m["line"], 2034), t1(2027, m["line"], 2034)
+    if np.isnan(a) or np.isnan(b):
+        continue
+    unit = next(l["unit"] for l in explore["plan"]["lines"] if l["name"] == m["line"])
+    rev35.append((m["short"], unit, a, b))
+reg("D35", "14", "Explorer 13-year plan small multiples: 2034 in the 2027 plan against the 2026 plan, 16 lines (headline: total revenue, per cent)",
+    next(100 * (b / a - 1) for s_, u, a, b in rev35 if s_ == "Total revenue and grants"), "percent",
+    "Kina lines: 2027 plan / 2026 plan - 1 for 2034 (the difference in kina when either value is zero or negative); "
+    "per cent lines: difference in percentage points",
+    "; ".join(f"{s_} {a:,.1f} -> {b:,.1f} (" + (f"{b - a:+.1f}pp" if u == "percent" else f"{100 * (b / a - 1):+.1f}%"
+                                                  if a > 0 and b > 0 else f"{b - a:+,.1f} kina m") + ")"
+              for s_, u, a, b in rev35),
+    "2026 and 2027 Vol 1 Table 1")
+
 # ------------------------------------------------------------------ figures already in the posts (checked earlier)
 reg("P01", "7", "2027 spending per person (all spending / 2024 census)", round(SPEND * 1e6 / POP), "kina",
     "33,123.2m / 10,185,363", "", "2027 Vol 1 Table 7; 2024 census", status=STATUS_OLD)

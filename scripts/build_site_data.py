@@ -137,6 +137,9 @@ def main():
         provinces=provinces(),
         sector_funding=records(pd.read_csv(SOURCE / "sector_2027.csv").dropna(subset=["capital"])
                                [["sector", "gopng_capital", "grants", "loans", "capital"]]),
+        province_tiles=PROVINCE_TILES,
+        plan_multiples=[dict(line=l, short=t) for l, t in PLAN_MULTIPLES],
+        debt_milestones=debt_milestones(ds, df),
     )
     text = json.dumps(data, separators=(",", ":"), ensure_ascii=False)
     (SITE / "explore.json").write_text(text, encoding="utf-8")
@@ -155,6 +158,53 @@ def main():
     (SITE / "units-data.js").write_text("window.UNITS=" + text + ";\n", encoding="utf-8")
     print(f"site/units-data.js written: {len(units['years'])} years, US$ rate {units['fx']['status']}, "
           f"2011 census {units['pop']['status_2011']}")
+
+
+# ---------------------------------------------------------------------------- explorer layouts (edition 2027.3, phase 4)
+# The provincial tile map (site/explore.js, provinceTiles): one square per province on a grid, placed roughly
+# where it sits on the map (col = west to east, row = north to south), grouped by region. A layout, not data:
+# check.py verifies it names each of the 22 provinces once and puts no two in the same cell.
+PROVINCE_TILES = [dict(province=p, abbr=a, region=r, col=c, row=w) for p, a, r, c, w in [
+    ("Manus", "MAN", "Islands", 2, 0), ("New Ireland", "NIP", "Islands", 6, 0),
+    ("Sandaun", "SAN", "Momase", 0, 1), ("East Sepik", "ESP", "Momase", 1, 1), ("Madang", "MAD", "Momase", 2, 1),
+    ("West New Britain", "WNB", "Islands", 5, 1), ("East New Britain", "ENB", "Islands", 6, 1),
+    ("Bougainville", "ARB", "Islands", 7, 1),
+    ("Hela", "HEL", "Highlands", 0, 2), ("Enga", "ENG", "Highlands", 1, 2), ("Western Highlands", "WHP", "Highlands", 2, 2),
+    ("Jiwaka", "JIW", "Highlands", 3, 2), ("Morobe", "MOR", "Momase", 4, 2),
+    ("Western", "WES", "Southern", 0, 3), ("Southern Highlands", "SHP", "Highlands", 1, 3), ("Simbu", "SIM", "Highlands", 2, 3),
+    ("Eastern Highlands", "EHP", "Highlands", 3, 3), ("Oro", "ORO", "Southern", 4, 3),
+    ("Gulf", "GUL", "Southern", 1, 4), ("Central", "CEN", "Southern", 2, 4), ("NCD", "NCD", "Southern", 3, 4),
+    ("Milne Bay", "MBP", "Southern", 5, 4),
+]]
+
+
+# The 13-year plan's small multiples (site/explore.js, planMultiples): the 16 Table 1 lines that carry most of the
+# revenue, spending, balance and debt story. Register D35 (build_paper_data.py) records their 2034 revisions.
+PLAN_MULTIPLES = [
+    ("Total Revenue", "Total revenue and grants"), ("Tax Revenue Minus MPT", "Tax other than mining and petroleum"),
+    ("MPT", "Mining and petroleum tax"), ("Resource Dividends", "Resource dividends"), ("Grants", "Donor grants"),
+    ("Tax-to-GDP", "Tax to GDP"), ("Total Expenditure", "Total spending"),
+    ("Compensation of Employees", "Wages and salaries"), ("Goods and Services", "Goods and services"),
+    ("Interest Payment (Debt Service)", "Interest on debt"), ("Capital Investment Component", "Capital investment"),
+    ("Provincial Transfers", "Transfers to provinces"), ("BUDGET BALANCE (Deficit to Surplus)", "Budget balance"),
+    ("Debt (peak in 2026)", "Debt"), ("Debt (peak in 2026): % of GDP (passed peak in 2023)", "Debt to GDP"),
+    ("GDP (K'million)", "Nominal GDP"),
+]
+
+
+def debt_milestones(ds, df):
+    """Repayment milestones for the debt timeline: the sovereign bond (Eurobond). The year and the kina amount are
+    Table 33/34 values; the US$ face value is in data/source/external_context.csv (awaiting author verification)."""
+    ec = pd.read_csv(common.EXTERNAL_CONTEXT)
+    usd = ec[ec.series_id == "sovereign_bond_face_value_usd"].iloc[0]
+    rep = df[(df["instrument"] == "Sovereign bond") & (df["flow"] == "repayment")].iloc[0]
+    year = next(int(c[1:5]) for c in ["y2025_actual", "y2026_supplementary", "y2027", "y2028", "y2029", "y2030",
+                                       "y2031", "y2032"] if rep[c] < 0)
+    stock = ds.set_index("instrument").loc["Sovereign bond"]
+    return [dict(id="sovereign_bond", instrument="Sovereign bond", year=year,
+                 kina_m=round(-float(rep[f"y{year}"]), 1), stock_before=round(float(stock["y2027_budget"]), 1),
+                 table="Tables 33 and 34", page=int(rep["page"]),
+                 usd_m=float(usd.value), usd_status=usd.verification_status, usd_year=int(usd.year))]
 
 
 # ---------------------------------------------------------------------------- unit switcher denominators

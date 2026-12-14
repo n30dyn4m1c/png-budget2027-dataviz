@@ -16,6 +16,10 @@
      #explorer/<tab>                       tab: revenue | spending | projects | provinces | debt | plan
      #explorer/<tab>/<node>/<node>...      drill-down path of label slugs, e.g. #explorer/projects/health
      #explorer/<tab>/<block-id>            a chart block inside a tab, e.g. #explorer/revenue/dividends
+                                           also a sub-view pane (phase 4): #explorer/spending/spending (sector flow),
+                                           #explorer/projects/projects (funding flow); a drill-down path into a hidden
+                                           pane reveals it (K.reveal), e.g. #explorer/spending/social-services
+                                           and #explorer/projects/<sector-slug> zooms the projects treemap
      #explorer/plan/<line-slug>            a line of the 13-year plan, e.g. #explorer/plan/total-revenue
      ...?unit=<unit>[&pop=projected]       global unit (site/units.js): real | gdp | per_capita | usd; appended to any
                                            form above, after ?view=; nominal (the default) is omitted
@@ -25,7 +29,9 @@
    Legacy anchors (#s5, #fig-4, #whole, #plan, #person, #capital, #explore-plan, #d-D12, #app-a, #data ...)
    still work: the router finds the element, picks the mode it shows in, and rewrites the hash.
 
-   Hooks it sets for the other scripts: KINA.onView(figId, view), KINA.onTab(panelId), KINA.onDrill(explorer).
+   Hooks it sets for the other scripts: KINA.onView(figId, view), KINA.onTab(panelId), KINA.onDrill(explorer),
+   KINA.onSubview(paneId) (site/explorer-viz.js sub-view tabs; replaces history). It calls KINA.reveal(id) when
+   explorer-viz.js has set it, so a target inside a hidden sub-view pane is shown first.
    It uses KINA.views[figId], KINA.showTab(panelId), KINA.explorers and KINA.need(bundle). */
 (function () {
   "use strict";
@@ -184,10 +190,14 @@
       markRail();
       var after = function () {
         var panel = panelOf(key), ex = panel && primaryExplorer(panel);
-        if (key === "plan" && st.nodes && st.nodes.length && K.planLine) K.planLine(st.nodes[0]);
+        // Sub-views (site/explorer-viz.js): a target or drill-down inside a hidden sub-view shows that sub-view first.
+        if (K.reveal) K.reveal(st.target ? document.getElementById(st.target) : ex && st.nodes && st.nodes.length && key !== "plan" ? ex.el : null);
+        var planLine = key === "plan" && st.nodes && st.nodes.length && K.planLine;
+        if (planLine) K.planLine(st.nodes[0]);
         else if (ex && st.nodes && st.nodes.length) ex.focusPath(st.nodes, slugify);
         if (!opt.scroll) return;
-        if (st.target) scrollToEl(document.getElementById(st.target));
+        if (planLine) scrollToEl(document.getElementById("plan-lines"));
+        else if (st.target) scrollToEl(document.getElementById(st.target));
         else if (ex && st.nodes && st.nodes.length) scrollToEl(ex.el.closest(".block") || ex.el);
         else window.scrollTo(0, 0); // the explorer starts at the top of the page in this mode
       };
@@ -234,6 +244,12 @@
     if (mode !== "explorer") return;
     replace({ mode: "explorer", tab: tabKey(panelId), nodes: [], params: {} });
     markRail();
+  };
+  // A sub-view tab inside an explorer tab (site/explorer-viz.js): #explorer/<tab>/<sub-view block id>.
+  K.onSubview = function (id) {
+    var el = document.getElementById(id), panel = el && el.closest(".tabpanel");
+    if (mode !== "explorer" || !panel) return;
+    replace({ mode: "explorer", tab: tabKey(panel.id), target: id, nodes: [], params: {} });
   };
   K.onDrill = function (ex) {
     if (mode !== "explorer" || !ex.el) return;
