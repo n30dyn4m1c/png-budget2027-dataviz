@@ -14,8 +14,11 @@ Treasury PDFs (not committed)
   -> build_site_data.py -> site/explore.json + site/explore-data.js (window.EXPLORE)
   -> build_paper_data.py -> data/figures/paper_*.csv (12), data/derived_figures.csv,
                             site/paper.json + site/paper-data.js (window.PAPER)
-  -> check.py (again)   -> site/checks-data.js (window.CHECKS: total, ok, noted, failed, rows)
-  -> index.html + site/*.js (D3) -> GitHub Pages (main, root)
+  -> build_datapackage.py -> datapackage.json (Frictionless Tabular Data Package: every CSV in data/source + data/figures,
+                            fields + inferred types, row counts, bytes, sha256, licence, sources; validates itself)
+  -> check.py (again)   -> site/checks-data.js (window.CHECKS: total, ok, noted, failed, rows), site/checks-summary.js
+  -> index.html + site/*.js (D3) + site/site.css + site/print.css -> GitHub Pages (main, root)
+CITATION.cff (hand-written, CFF 1.2.0) carries the same version as the page edition and datapackage.json (check.py).
 ```
 
 ## Data model
@@ -69,3 +72,10 @@ Paper tables (`data/figures/paper_*`): revenue_vintages, plan_revision, balances
 - GitHub Pages (branch `main`, `/`). Enabled.
 - Planned: Zenodo GitHub integration (DOI per release), CITATION.cff.
 - SankeyMATIC: `.txt` files paste into https://sankeymatic.com/build/.
+
+## Release layer (edition 2027.3, phase 6)
+- **Tok Pisin Brief.** `#tpi-brief` (`lang="tpi"`, `data-modes="brief"`) sits at the top of `<main>` with the pill `#lang-switch` (`.brief-only`). `site/tok-pisin.js` (loaded just before router.js) owns `KINA.lang` = `{current, set(lang, {silent}), params, fromParams, onChange}` and `body[data-lang]`; `router.js` appends `lang=tpi` to Brief hashes only (`query()`), applies it on navigation and boot, and exposes `KINA.router.sync()` to rewrite the hash after a language change. Screen CSS hides `#tpi-brief` unless Tok Pisin, and `#abstract` in Brief when Tok Pisin (height 0, as with modes); without JS both show. Glossary popovers skip `[lang=tpi]`. Every number in the section is `<span data-chk="key">`; `check.py` `phase6_checks()` recomputes 27 keys from `data/source/`, requires every key used, and fails on any digit outside a span (allowed labels: years, volume numbers, "13", "Piksa 1"). Author review markers: `<!-- REVIEW_TOK_PISIN: … -->` … `<!-- /REVIEW_TOK_PISIN -->` (4 blocks, pairs checked).
+- **Print.** `site/print.css` (`media="print"`) holds every print rule (moved out of site.css). The mode and language hiding rules in site.css are wrapped in `@media screen`, so print shows the Brief, the whole paper and appendices whatever the mode (explorer screen-only). `@page` A4 with margin boxes: edition (top left), print date (top right, injected by `paper.js` on `beforeprint`), canonical URL (bottom left), page X of Y (bottom right). `.print-stamp` (first page) repeats edition, date and URL. Figure cards, findings and callouts `break-inside: avoid`; trays and `<details>` open; controls, sliders, tooltips, search, drawer, pill hidden; sortable-header and glossary buttons print as plain text.
+- **Citation and package.** `CITATION.cff` (validated against the CFF 1.2.0 JSON schema); `datapackage.json` from `scripts/build_datapackage.py` (deterministic: no timestamps). check.py verifies the file list, headers, licences/sources and versions; the script itself verifies row counts (so adding MYEFO rows does not fail check.py before the package is rebuilt).
+- **Static figures.** `scripts/common.py` sets `svg.hashsalt` and `metadata={"Date": None}` so SVGs are byte-stable, and `SOURCE_CREDIT` reads the check count from `data/checks.csv`.
+

@@ -50,3 +50,14 @@ Grouped by topic, newest first. Dates are 2026.
 - **4 Dec: repo `n30dyn4m1c/png-budget2027-dataviz`** (replaced proposed `png-budget-sankey`). No PDFs committed. Code MIT, data CC BY 4.0. Tag a release per post.
 - **4 Dec: Python static figures.** Plan said plotly; build used matplotlib.
 - **4 Dec: blank-year rows in Vol 2A T1 and Vol 3A/3B placed to match printed totals,** flagged with a `placement` column and ≈ on site.
+
+## Edition 2027.3 release (phase 6, 14 Dec 2026)
+- Tok Pisin Brief replaces only the abstract and key findings; Figure 1, the tools and the takeaways stay in English (one page, as asked). Rejected: translating every figure headline (too much text to keep checked and reviewed).
+- Every Tok Pisin number is a tagged span recomputed by check.py, and any other number fails the build. Rejected: copying numbers by hand from the English text (no guarantee they stay in step).
+- Kept "sapelas"/"defisit" and "Public Investment Program" as loan words with glosses rather than inventing terms; flagged for the author's review.
+- `lang=tpi` lives only on Brief hashes and English is omitted (same convention as `unit`). The language is kept in memory when leaving and returning to Brief.
+- Print shows the whole paper whatever the reading mode; mode hiding became screen-only. This fixed a pre-existing bug where printing from Brief/Explorer/Audit lost the paper (the screen rule out-ranked the print override).
+- datapackage.json row counts are verified by build_datapackage.py, not check.py, so the MYEFO/FBO drop-in workflow (build_paper_data → check) does not fail on a stale package.
+- CITATION.cff credits the GitHub handle until the byline is decided; licence lists both CC-BY-4.0 (data, text, figures) and MIT (code).
+- SVG figures made deterministic (no date, salted ids) so rebuilds do not churn the repository.
+

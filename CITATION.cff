@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this dataset, code or paper, please cite it as below. Data, text and figures: CC BY 4.0; code: MIT."
+type: dataset
+title: "Following the kina: an open, checked reading of Papua New Guinea's 2027 National Budget"
+abstract: >-
+  An independent, open and checked dataset of Papua New Guinea's 2027 National Budget, with the 2026
+  Budget as comparison baseline, built only from PNG Treasury documents and the 2024 Census, and an
+  interactive discussion paper that uses it. Every number is tied to its Treasury document, table and
+  page and reconciled against Treasury's printed totals by automated checks (scripts/check.py).
+  AI helped extract the tables; every figure is checked against Treasury's tables.
+authors:
+  - alias: n30dyn4m1c
+    website: "https://github.com/n30dyn4m1c"
+version: "2027.3"
+date-released: "2026-12-14"
+repository-code: "https://github.com/n30dyn4m1c/png-budget2027-dataviz"
+url: "https://n30dyn4m1c.github.io/png-budget2027-dataviz/"
+license:
+  - CC-BY-4.0
+  - MIT
+license-url: "https://creativecommons.org/licenses/by/4.0/"
+keywords:
+  - Papua New Guinea
+  - national budget
+  - public finance
+  - fiscal policy
+  - open data
+  - budget transparency
+  - Pacific
+references:
+  - type: report
+    title: "2027 National Budget, Volumes 1, 2A, 2D, 3A and 3B"
+    authors:
+      - name: "Papua New Guinea Department of Treasury"
+    year: 2026
+    url: "https://www.treasury.gov.pg/"
+  - type: report
+    title: "2026 National Budget, Volumes 1 and 3A"
+    authors:
+      - name: "Papua New Guinea Department of Treasury"
+    year: 2025
+    url: "https://www.treasury.gov.pg/budget/annual-budgets/2026-annual-budget/"
+  - type: data
+    title: "2024 National Population and Housing Census, final figures"
+    authors:
+      - name: "Papua New Guinea National Statistical Office"
+    year: 2025

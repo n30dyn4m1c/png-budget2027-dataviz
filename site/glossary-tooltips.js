@@ -76,7 +76,7 @@
   var seen = new WeakMap();
   function scan(root) {
     (root || document).querySelectorAll(SCOPE).forEach(function (blk) {
-      if (blk.closest("#app-d")) return;
+      if (blk.closest("#app-d") || blk.closest("[lang=tpi]")) return; // English definitions: not in the Tok Pisin Brief
       var sc = scopeOf(blk), used = seen.get(sc);
       if (!used) { used = {}; seen.set(sc, used); }
       var walker = document.createTreeWalker(blk, NodeFilter.SHOW_TEXT, {

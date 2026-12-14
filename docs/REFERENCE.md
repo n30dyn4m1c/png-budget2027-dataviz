@@ -8,7 +8,7 @@
 - Education K4,688.7m, health K3,434.9m (T22). Population 10,185,363 (2024 census final). Per person ~K3,252: education K460, health K337, interest K393, administration K473.
 - PIP capital formation: 2026 49% (K5,307.8m of K10,866.0m); 2027 40% (K4,322.3m of K10,715.9m) (Vol 3A T4). Broad definition (+ capital transfers + existing assets): 53.2% / 52.9% [D17], so the fall is mostly classification. Always state the definition.
 - Donor grants K1,993.0m, 99% in kind (K24.1m cash) (T16). Tax swap K785.0m counted in revenue and spending. Debt K69.82bn (~40% GDP). Tax expenditures ~K6.4bn (2025), about half GST zero-rating mostly on exports.
-- Dataset counts (7 Dec): 46 CSVs (incl. 12 paper_*), 386 checks (378 ok, 8 noted), 32 registered derived figures, 178 agencies, 514 project lines, 68 plan lines, 30 tax breaks.
+- Dataset counts (14 Dec, edition 2027.3): 51 CSVs (26 source, 25 figure; all in datapackage.json), 573 checks (564 ok, 9 noted), 44 registered derived figures (D01-D41, P01-P03), 178 agencies, 514 project lines, 68 plan lines, 30 tax breaks.
 
 ## Data quirks (handle these)
 - Vol 1 in K millions; Vol 2/3 in K thousands.
@@ -31,8 +31,8 @@ Max 1,100 words, no subheadings, hyperlinks not footnotes, "%", Australian spell
 Interested citizen, not economist. "The Budget documents show…", "Treasury's own tables put this at…"; no verdicts ("fails", "proves"). Say what isn't known; credit PwC, KPMG, Deloitte. Explain terms on first use (capital formation = building roads, schools and other assets; 13-year plan = Treasury's long-term budget plan; Sankey = flow diagram). Rounded numbers, one per sentence, short sentences. Table refs and reconciliations go in captions/repo.
 
 ## Disclosure wording
-- Current (7 Dec): "AI helped extract the tables; every figure is checked against Treasury's tables (386 checks)."
-- Chart footer: "Data: PNG Treasury Budget tables · github.com/n30dyn4m1c/png-budget2027-dataviz · AI-assisted extraction, 386 checks · CC BY 4.0" (count read live from site/checks-data.js)
+- Current (14 Dec): "AI helped extract the tables; every figure is checked against Treasury's tables (573 checks)." The site reads the count from site/checks-summary.js; static figures read it from data/checks.csv (scripts/common.py SOURCE_CREDIT).
+- Chart footer: "Data: PNG Treasury Budget tables · github.com/n30dyn4m1c/png-budget2027-dataviz · AI-assisted extraction, 573 checks · CC BY 4.0" (count read live from site/checks-data.js)
 - End-of-post (4 Dec draft): "The author used Claude, an AI model made by Anthropic, to help extract and analyse figures from the 2026 and 2027 PNG Budget documents and to prepare the charts. Every figure was reconciled against the published Treasury tables linked in this post, and the analysis and conclusions are the author's own."
 - Mention AI use in the submission email too.
 

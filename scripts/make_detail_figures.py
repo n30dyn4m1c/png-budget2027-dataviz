@@ -43,7 +43,7 @@ def save(fig, name):
     OUT.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT / f"{name}.png", dpi=common.DPI)
     fig.savefig(OUT / f"{name}@2x.png", dpi=common.DPI * 2)
-    fig.savefig(OUT / f"{name}.svg")
+    fig.savefig(OUT / f"{name}.svg", metadata={"Date": None})
     plt.close(fig)
 
 
