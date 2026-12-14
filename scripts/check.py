@@ -140,6 +140,7 @@ def main():
     units_checks(check)
     phase4_checks(check)
     phase5_checks(check)
+    phase6_checks(check)
 
     out = pd.DataFrame(checks)
     out.to_csv(ROOT / "data" / "checks.csv", index=False)
@@ -753,6 +754,101 @@ def phase5_checks(check):
     check("Reality: every actuals_history.csv line is a Table 1 line", int(ah.line.isin(lines).sum()), len(ah), "data/source/actuals_history.csv", tol=0)
     check("Reality: rows passed to the site = distinct (year, line) pairs in actuals_history.csv", len(P["reality"]),
           len(ah.dropna(subset=["line", "year"])[["year", "line"]].drop_duplicates()), "site/paper.json", tol=0)
+
+
+
+def phase6_checks(check):
+    """Release (edition 2027.3, phase 6): every number in the Tok Pisin Brief recomputed from data/source/; no unchecked
+    number in it; CITATION.cff and datapackage.json well formed and in step with the data and the edition."""
+    import json
+    import re
+    import html as _html
+
+    import yaml
+
+    fp = pd.read_csv(SOURCE / "fiscal_plan_full.csv")
+    t1 = lambda b, line, y: float(fp[(fp.budget == b) & (fp.line == line) & (fp.year == y)].value.iloc[0])
+    rev = pd.read_csv(SOURCE / "revenue_2027.csv").set_index("item")["value_kina_m"]
+    exp = pd.read_csv(SOURCE / "expenditure_2027.csv").set_index("item")["value_kina_m"]
+    debt = pd.read_csv(SOURCE / "debt_service_2027.csv").drop_duplicates("item").set_index("item")["value_kina_m"]
+    pip = pd.read_csv(SOURCE / "pip_economic.csv")
+    pip = pip[pip.budget == 2027].set_index("item")["value_kina_m"]
+    stock = pd.read_csv(SOURCE / "debt_stock.csv")
+    sec = pd.read_csv(SOURCE / "sector_2027.csv").set_index("sector")
+    pop = float(pd.read_csv(SOURCE / "population.csv").set_index("item").loc["total_population_2024_census", "value"])
+
+    R, E = rev.sum(), exp.sum()
+    resource = rev["Mining and petroleum taxes"] + t1(2027, "Resource Dividends", 2027)
+    nrpb = t1(2027, "BUDGET BALANCE (Deficit to Surplus)", 2027) + t1(2027, "Interest Payment (Debt Service)", 2027) \
+        - t1(2027, "MPT", 2027) - t1(2027, "Resource Dividends", 2027)
+    out25 = lambda line: t1(2027, line, 2025) / t1(2026, line, 2025)
+    d34 = lambda line: t1(2027, line, 2034) - t1(2026, line, 2034)
+    gross = float(stock[(stock.group == "Total") & (stock.instrument == "Gross debt")].y2027_budget.iloc[0])
+    bn = lambda v: f"K{abs(v) / 1000:.1f} bilion"
+    pc = lambda v, d=0: f"{v:.{d}f} pesen"
+    expect = {
+        "rev_bn": bn(R), "exp_bn": bn(E), "surplus_m": f"K{R - E:,.0f} milion",
+        "principal_bn": bn(debt["Domestic debt: repayment of principal"] + debt["Foreign debt: repayment of principal"]),
+        "rev_growth_pct": pc(100 * (R / t1(2027, "Total Revenue", 2025) - 1)), "rev2025_bn": bn(t1(2027, "Total Revenue", 2025)),
+        "res_bn": bn(resource), "res_pct": pc(100 * resource / R),
+        "bal2034_old_bn": bn(t1(2026, "BUDGET BALANCE (Deficit to Surplus)", 2034)),
+        "bal2034_new_bn": bn(t1(2027, "BUDGET BALANCE (Deficit to Surplus)", 2034)),
+        "rev_part_bn": bn(d34("Total Revenue")), "nonres_tax_bn": bn(d34("Tax Revenue Minus MPT")), "exp_part_bn": bn(d34("Total Expenditure")),
+        "nrpd_bn": bn(nrpb), "nrpd_pct": pc(-100 * nrpb / t1(2027, "Non-Resource GDP", 2027), 1),
+        "rev_miss_2025_pct": pc(100 * (1 - out25("Total Revenue")), 1), "exp_miss_2025_pct": pc(100 * (1 - out25("Total Expenditure")), 1),
+        "cap_cut_share_pct": pc(100 * (t1(2027, "Capital Investment Component", 2025) - t1(2026, "Capital Investment Component", 2025))
+                                / (t1(2027, "Total Expenditure", 2025) - t1(2026, "Total Expenditure", 2025))),
+        "pip_bn": bn(pip.sum()),
+        "pip_recurrent_pct": pc(100 * (pip["Personal emoluments"] + pip["Goods and other services"] + pip["Current transfers"]) / pip.sum()),
+        "int_rev_pct": pc(100 * t1(2027, "Interest Payment (Debt Service)", 2027) / t1(2027, "Total Revenue", 2027), 1),
+        "debt_nrgdp_pct": pc(100 * gross / t1(2027, "Non-Resource GDP", 2027)),
+        "mpt_bn": bn(rev["Mining and petroleum taxes"]), "interest_bn": bn(exp["Interest payment (debt service)"]),
+        "interest_exp_pct": pc(100 * exp["Interest payment (debt service)"] / E, 1),
+        "pp_total": f"K{E * 1e6 / pop:,.0f}", "pp_interest": f"K{sec.loc['Interest payments', 'gs'] * 1e6 / pop:,.0f}",
+    }
+    doc = (ROOT / "index.html").read_text(encoding="utf-8")
+    m = re.search(r'<section id="tpi-brief".*?</section>', doc, re.S)
+    check("Tok Pisin Brief: section #tpi-brief present in index.html", int(bool(m)), 1, "index.html", tol=0)
+    block = m.group(0) if m else ""
+    spans = re.findall(r'<span data-chk="([a-z0-9_]+)">([^<]*)</span>', block)
+    used = sorted({k for k, _ in spans})
+    check("Tok Pisin Brief: every checked key is known to check.py", sum(k in expect for k in used), len(used), "index.html", tol=0)
+    check("Tok Pisin Brief: every number check.py knows is used", len(used), len(expect), "index.html", tol=0)
+    for k, txt in dict.fromkeys(spans):  # each key and its text once (a number may appear twice)
+        if k in expect:
+            check(f"Tok Pisin Brief: {k} reads {expect[k]} (index.html shows {_html.unescape(txt).strip()})",
+                  int(_html.unescape(txt).strip() == expect[k]), 1, "data/source (recomputed)", tol=0)
+    # No number outside a checked span: strip checked spans, the live check count, comments and tags.
+    rest = re.sub(r'<span data-chk="[a-z0-9_]+">[^<]*</span>', " ", block)
+    rest = re.sub(r'<span data-count="[a-z]+">[^<]*</span>', " ", rest)
+    rest = re.sub(r"<!--.*?-->", " ", rest, flags=re.S)
+    rest = re.sub(r"<[^>]+>", " ", rest)
+    labels = {"1", "2", "3", "13", "2018", "2020", "2024", "2025", "2026", "2027", "2034"}  # years, Volume 2A/2D/3A, Figure 1, the 13-year plan
+    stray = [n for n in re.findall(r"\d[\d,.]*", rest) if n.rstrip(".,") not in labels]
+    check(f"Tok Pisin Brief: no number outside a checked span (found: {', '.join(stray) or 'none'})", len(stray), 0, "index.html", tol=0)
+    check("Tok Pisin Brief: REVIEW_TOK_PISIN markers open and close in pairs",
+          block.count("<!-- REVIEW_TOK_PISIN:"), block.count("<!-- /REVIEW_TOK_PISIN -->"), "index.html", tol=0)
+
+    # CITATION.cff: valid YAML, required CFF 1.2.0 keys, the same edition as the page.
+    cff = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
+    req = ["cff-version", "message", "title", "authors", "version", "repository-code", "url", "license"]
+    check("CITATION.cff: valid YAML with the required CFF 1.2.0 keys", sum(k in cff for k in req), len(req), "CITATION.cff", tol=0)
+    edition = re.search(r"Edition (\d{4}\.\d+)", doc)
+    check(f"CITATION.cff: version {cff.get('version')} = the page's edition", int(str(cff.get("version")) == (edition.group(1) if edition else "")),
+          1, "CITATION.cff, index.html", tol=0)
+
+    # datapackage.json: valid JSON, one resource per CSV, fields = headers, same edition. (Row counts: build_datapackage.py.)
+    dp = json.loads((ROOT / "datapackage.json").read_text(encoding="utf-8"))
+    files = sorted(p.relative_to(ROOT).as_posix() for p in list(SOURCE.glob("*.csv")) + list(FIGDATA.glob("*.csv")))
+    listed = sorted(r["path"] for r in dp["resources"])
+    check("datapackage.json: one resource for every CSV in data/source and data/figures", int(listed == files), 1, "datapackage.json", tol=0)
+    bad = [r["path"] for r in dp["resources"]
+           if (ROOT / r["path"]).exists() and [f["name"] for f in r["schema"]["fields"]] != list(pd.read_csv(ROOT / r["path"], nrows=0).columns)]
+    check(f"datapackage.json: every resource's fields = its CSV header (differ: {', '.join(bad) or 'none'})", len(bad), 0, "datapackage.json", tol=0)
+    check("datapackage.json: every resource has a licence and sources", sum(bool(r.get("licenses")) and bool(r.get("sources")) for r in dp["resources"]),
+          len(dp["resources"]), "datapackage.json", tol=0)
+    check(f"datapackage.json: version {dp.get('version')} = CITATION.cff version", int(str(dp.get("version")) == str(cff.get("version"))), 1,
+          "datapackage.json, CITATION.cff", tol=0)
 
 
 if __name__ == "__main__":

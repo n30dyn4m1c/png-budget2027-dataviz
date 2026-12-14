@@ -21,6 +21,7 @@
                                            pane reveals it (K.reveal), e.g. #explorer/spending/social-services
                                            and #explorer/projects/<sector-slug> zooms the projects treemap
      #explorer/plan/<line-slug>            a line of the 13-year plan, e.g. #explorer/plan/total-revenue
+     #brief?lang=tpi                       Tok Pisin Brief (site/tok-pisin.js); English is the default and is omitted
      ...?unit=<unit>[&pop=projected]       global unit (site/units.js): real | gdp | per_capita | usd; appended to any
                                            form above, after ?view=; nominal (the default) is omitted
      #entity/<type>/<id>                   entity profile drawer (site/entity-drawer.js) over the current mode
@@ -131,6 +132,9 @@
   function query(st) {
     var q = [];
     if (!st.entity && st.params && st.params.view) q.push("view=" + encodeURIComponent(st.params.view));
+    // Language of the Brief (site/tok-pisin.js): only on Brief hashes.
+    var lg = !st.entity && st.mode === "brief" && K.lang ? K.lang.params() : {};
+    Object.keys(lg).forEach(function (k) { q.push(k + "=" + encodeURIComponent(lg[k])); });
     var u = K.units ? K.units.params() : {};
     Object.keys(u).forEach(function (k) { q.push(k + "=" + encodeURIComponent(u[k])); });
     return q.length ? "?" + q.join("&") : "";
@@ -287,6 +291,7 @@
     if (location.hash === lastHash) return;
     var st = parse(location.hash);
     if (K.units && st.params && st.params.unit) K.units.fromParams(st.params);
+    if (K.lang && !st.entity && st.mode === "brief") K.lang.fromParams(st.params);
     // Back from a profile to the page it was opened on: just close the drawer, keep the scroll position.
     if (isEntity(lastHash) && !st.entity && (location.hash || "") === (preEntity || "")) {
       lastHash = location.hash;
@@ -444,6 +449,7 @@
   syncToggle();
   body.classList.add("has-router");
   var start = parse(location.hash);
+  if (K.lang && !start.entity && start.mode === "brief") K.lang.fromParams(start.params);
   if (location.hash) {
     if ("scrollRestoration" in history && (start.target || (start.nodes && start.nodes.length))) history.scrollRestoration = "manual";
     var canon = format(start);
@@ -461,6 +467,12 @@
     try { history.pushState(null, "", back); } catch (e) { /* ignore */ }
     if (K.hideEntityDrawer) K.hideEntityDrawer();
   }
-  K.router = { parse: parse, format: format, go: function (h) { go(parse(h), true); }, mode: function () { return mode; },
+  // Rewrite the current hash after a setting that lives in its query changes (the Brief's language).
+  function sync() {
+    var st = parse(location.hash);
+    if (st.entity) return;
+    replace(st);
+  }
+  K.router = { parse: parse, format: format, go: function (h) { go(parse(h), true); }, mode: function () { return mode; }, sync: sync,
     closeEntity: closeEntity, linkFor: linkFor, copy: copyText };
 })();

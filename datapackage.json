@@ -1,0 +1,3893 @@
+{
+  "profile": "tabular-data-package",
+  "name": "png-budget-2027",
+  "id": "https://github.com/n30dyn4m1c/png-budget2027-dataviz",
+  "title": "PNG National Budget 2027: an open, checked dataset (with the 2026 Budget as baseline)",
+  "description": "Every number is typed or extracted from PNG Treasury's published Budget documents with its document, table and page, and reconciled against Treasury's printed totals by scripts/check.py (results in data/checks.csv). Derived figures are listed with formula and inputs in data/derived_figures.csv. AI helped extract the tables; every figure is checked against Treasury's tables. Rows in data/source/external_context.csv marked needs_author_verification are not from the Budget documents and await the author's check.",
+  "version": "2027.3",
+  "homepage": "https://n30dyn4m1c.github.io/png-budget2027-dataviz/",
+  "keywords": [
+    "Papua New Guinea",
+    "PNG",
+    "national budget",
+    "public finance",
+    "fiscal policy",
+    "open data",
+    "budget transparency",
+    "Pacific"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0",
+      "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "n30dyn4m1c",
+      "path": "https://github.com/n30dyn4m1c",
+      "role": "author"
+    }
+  ],
+  "sources": [
+    {
+      "title": "PNG Treasury, 2027 National Budget, Volume 1: Economic and Development Policies",
+      "path": "https://www.treasury.gov.pg/"
+    },
+    {
+      "title": "PNG Treasury, 2027 National Budget, Volume 3A: Public Investment Program for National Government Departments",
+      "path": "https://www.treasury.gov.pg/"
+    },
+    {
+      "title": "PNG Treasury, 2026 National Budget, Volume 1: Economic and Development Policies",
+      "path": "https://www.treasury.gov.pg/budget/annual-budgets/2026-annual-budget/"
+    },
+    {
+      "title": "PNG Treasury, 2026 National Budget, Volume 3A: Public Investment Program for National Government Departments",
+      "path": "https://www.treasury.gov.pg/budget/annual-budgets/2026-annual-budget/"
+    },
+    {
+      "title": "PNG Treasury, PNG National Statistical Office, 2024 National Population Census: Final Figures",
+      "path": "https://png.unfpa.org/sites/default/files/pub-pdf/2025-11/2024-National-Population-Census-Final-Figures%20%281%29.pdf"
+    },
+    {
+      "title": "PNG National Statistical Office, 2024 National Population and Housing Census (final figures)"
+    }
+  ],
+  "resources": [
+    {
+      "name": "source-actuals_history",
+      "path": "data/source/actuals_history.csv",
+      "title": "actuals_history.csv",
+      "description": "Drop-in template for MYEFO and Final Budget Outcome figures (README: Budget vs reality). Header only until rows are entered.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 112,
+      "hash": "sha256:8e8821c1d486b3db09b635825742ce878c57aa7d345b3b085419bb3698afd479",
+      "stats": {
+        "rows": 0,
+        "fields": 14
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "any"
+          },
+          {
+            "name": "line",
+            "type": "any"
+          },
+          {
+            "name": "budget",
+            "type": "any"
+          },
+          {
+            "name": "supplementary",
+            "type": "any"
+          },
+          {
+            "name": "myefo",
+            "type": "any"
+          },
+          {
+            "name": "fbo",
+            "type": "any"
+          },
+          {
+            "name": "unit",
+            "type": "any"
+          },
+          {
+            "name": "doc_budget",
+            "type": "any"
+          },
+          {
+            "name": "doc_myefo",
+            "type": "any"
+          },
+          {
+            "name": "doc_fbo",
+            "type": "any"
+          },
+          {
+            "name": "table",
+            "type": "any"
+          },
+          {
+            "name": "page",
+            "type": "any"
+          },
+          {
+            "name": "verification_status",
+            "type": "any"
+          },
+          {
+            "name": "notes",
+            "type": "any"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-agency_2025_2030",
+      "path": "data/source/agency_2025_2030.csv",
+      "title": "agency_2025_2030.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 17114,
+      "hash": "sha256:f5d13fffb4c906513c8c3e2d1055cd7e40a5b5c74da15616ce5cfe4596bc859b",
+      "stats": {
+        "rows": 184,
+        "fields": 10
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "sector",
+            "type": "string"
+          },
+          {
+            "name": "vote",
+            "type": "integer"
+          },
+          {
+            "name": "agency",
+            "type": "string"
+          },
+          {
+            "name": "y2025_actual",
+            "type": "number"
+          },
+          {
+            "name": "y2026_appropriation",
+            "type": "number"
+          },
+          {
+            "name": "y2027_budget",
+            "type": "number"
+          },
+          {
+            "name": "y2028_projection",
+            "type": "number"
+          },
+          {
+            "name": "y2029_projection",
+            "type": "number"
+          },
+          {
+            "name": "y2030_projection",
+            "type": "number"
+          },
+          {
+            "name": "placement",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-agency_2027",
+      "path": "data/source/agency_2027.csv",
+      "title": "agency_2027.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 15391,
+      "hash": "sha256:4c5d62f7e5d2f425654697d58f3a18eca65d0ca23145bda26679dd41dec3b3ef",
+      "stats": {
+        "rows": 184,
+        "fields": 7
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 2A, Table 1",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "sector",
+            "type": "string"
+          },
+          {
+            "name": "vote",
+            "type": "integer"
+          },
+          {
+            "name": "agency",
+            "type": "string"
+          },
+          {
+            "name": "value_kina_m",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-arrears",
+      "path": "data/source/arrears.csv",
+      "title": "arrears.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 506,
+      "hash": "sha256:8ab8b7623283e1a68cf2b166f3c5bf4decb0caf2f83ea2fcd16a584464243e35",
+      "stats": {
+        "rows": 8,
+        "fields": 8
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 23",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "string"
+          },
+          {
+            "name": "original_appropriation",
+            "type": "number"
+          },
+          {
+            "name": "revised_appropriation",
+            "type": "number"
+          },
+          {
+            "name": "warrant",
+            "type": "number"
+          },
+          {
+            "name": "expenditure",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-debt_financing",
+      "path": "data/source/debt_financing.csv",
+      "title": "debt_financing.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1835,
+      "hash": "sha256:718b58a201c1f20628449818854a51427cfd74eba11bccfba87d94c2c590a7e7",
+      "stats": {
+        "rows": 15,
+        "fields": 14
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 34",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "group",
+            "type": "string"
+          },
+          {
+            "name": "instrument",
+            "type": "string"
+          },
+          {
+            "name": "flow",
+            "type": "string"
+          },
+          {
+            "name": "y2025_actual",
+            "type": "number"
+          },
+          {
+            "name": "y2026_supplementary",
+            "type": "number"
+          },
+          {
+            "name": "y2027",
+            "type": "number"
+          },
+          {
+            "name": "y2028",
+            "type": "number"
+          },
+          {
+            "name": "y2029",
+            "type": "number"
+          },
+          {
+            "name": "y2030",
+            "type": "number"
+          },
+          {
+            "name": "y2031",
+            "type": "number"
+          },
+          {
+            "name": "y2032",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-debt_risk",
+      "path": "data/source/debt_risk.csv",
+      "title": "debt_risk.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 887,
+      "hash": "sha256:58f9196e11b438893da137ed69302124103fddab145de4409f2d99e7b7ba1387",
+      "stats": {
+        "rows": 11,
+        "fields": 7
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 36",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "indicator",
+            "type": "string"
+          },
+          {
+            "name": "unit",
+            "type": "string"
+          },
+          {
+            "name": "y2026_supplementary",
+            "type": "number"
+          },
+          {
+            "name": "y2027_budget",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-debt_service_2027",
+      "path": "data/source/debt_service_2027.csv",
+      "title": "debt_service_2027.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 517,
+      "hash": "sha256:f5500a321b1af66f9b10bf62aaf615ea0526c5ebbeb29352cddd3a9fd55e0016",
+      "stats": {
+        "rows": 4,
+        "fields": 6
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 2D, Vote 299 economic items",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "item",
+            "type": "string"
+          },
+          {
+            "name": "value_kina_m",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-debt_stock",
+      "path": "data/source/debt_stock.csv",
+      "title": "debt_stock.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1398,
+      "hash": "sha256:cbbc00200701e8f20405db2aa886cc3efcd4e6d3cf3ebe0b32700f56a75f180f",
+      "stats": {
+        "rows": 12,
+        "fields": 14
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 33",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "group",
+            "type": "string"
+          },
+          {
+            "name": "instrument",
+            "type": "string"
+          },
+          {
+            "name": "level",
+            "type": "integer"
+          },
+          {
+            "name": "y2025_actual",
+            "type": "number"
+          },
+          {
+            "name": "y2026_supplementary",
+            "type": "number"
+          },
+          {
+            "name": "y2027_budget",
+            "type": "number"
+          },
+          {
+            "name": "y2028",
+            "type": "number"
+          },
+          {
+            "name": "y2029",
+            "type": "number"
+          },
+          {
+            "name": "y2030",
+            "type": "number"
+          },
+          {
+            "name": "y2031",
+            "type": "number"
+          },
+          {
+            "name": "y2032",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-dividends",
+      "path": "data/source/dividends.csv",
+      "title": "dividends.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 471,
+      "hash": "sha256:2993d5e84da4d48c6252c18b6057d30785ca7ce022ebe44c257b19273d2efc92",
+      "stats": {
+        "rows": 4,
+        "fields": 10
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 40",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "entity",
+            "type": "string"
+          },
+          {
+            "name": "y2024_actual",
+            "type": "number"
+          },
+          {
+            "name": "y2025_actual",
+            "type": "number"
+          },
+          {
+            "name": "y2026_budget",
+            "type": "number"
+          },
+          {
+            "name": "y2026_supplementary",
+            "type": "number"
+          },
+          {
+            "name": "y2026_to_october",
+            "type": "number"
+          },
+          {
+            "name": "y2027_budget",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-economic_classification_2025_2030",
+      "path": "data/source/economic_classification_2025_2030.csv",
+      "title": "economic_classification_2025_2030.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 5038,
+      "hash": "sha256:71c394e4a8c1b11db50f731be4821476caa2c277b37b809a1157b613a8bc411b",
+      "stats": {
+        "rows": 49,
+        "fields": 10
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "group",
+            "type": "string"
+          },
+          {
+            "name": "code",
+            "type": "integer"
+          },
+          {
+            "name": "item",
+            "type": "string"
+          },
+          {
+            "name": "y2025_actual",
+            "type": "number"
+          },
+          {
+            "name": "y2026_appropriation",
+            "type": "number"
+          },
+          {
+            "name": "y2027_budget",
+            "type": "number"
+          },
+          {
+            "name": "y2028_projection",
+            "type": "number"
+          },
+          {
+            "name": "y2029_projection",
+            "type": "number"
+          },
+          {
+            "name": "y2030_projection",
+            "type": "number"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-expenditure_2027",
+      "path": "data/source/expenditure_2027.csv",
+      "title": "expenditure_2027.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1055,
+      "hash": "sha256:c31c7f9e47dcffbde603dbb58b7752d9e4d78b8e9b5976e67962a62ed2718af7",
+      "stats": {
+        "rows": 10,
+        "fields": 7
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 7",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "item",
+            "type": "string"
+          },
+          {
+            "name": "group",
+            "type": "string"
+          },
+          {
+            "name": "value_kina_m",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-external_context",
+      "path": "data/source/external_context.csv",
+      "title": "external_context.csv",
+      "description": "The only home for figures that are not in the Budget tables used elsewhere (GDP copied from Table 1, census counts, the US$ rate, tax schedules and illustrative presets). Each row has a verification_status: verified_in_repo, needs_author_verification or verified_by_author.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 37877,
+      "hash": "sha256:81a98dacfb33f231bbefd48f1f75d024704e860db98f9eb7f9b57c31af8b6674",
+      "stats": {
+        "rows": 100,
+        "fields": 8
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Face value of PNG's US$ sovereign bond (Eurobond), as quoted in this site's text and docs/plan-2027.md; not printed in any table in data/source/"
+        },
+        {
+          "title": "ILLUSTRATIVE ASSUMPTION for the stress-tester preset 'Conservative multilateral growth'; not a published forecast"
+        },
+        {
+          "title": "ILLUSTRATIVE ASSUMPTION for the stress-tester preset 'Election cost overrun': share of the 2027 election allocation spent above budget"
+        },
+        {
+          "title": "ILLUSTRATIVE ASSUMPTION: default weekly spend on goods covered by the GST exemption; not a survey figure"
+        },
+        {
+          "title": "ILLUSTRATIVE ASSUMPTION: round annual salary for a graduate entry position; not an official pay scale"
+        },
+        {
+          "title": "ILLUSTRATIVE ASSUMPTION: round annual salary for a senior manager; not an official pay scale"
+        },
+        {
+          "title": "PLACEHOLDER: Bank of Papua New Guinea mid-rate (to be confirmed)"
+        },
+        {
+          "title": "PLACEHOLDER: copy of the 2026 schedule, NOT the 2027 Budget's revised bracket"
+        },
+        {
+          "title": "PNG Goods and Services Tax Act 1993, standard rate; typed from the AI's knowledge, NOT from data/source/"
+        },
+        {
+          "title": "PNG Internal Revenue Commission, resident individual (salary and wages) income tax rates in force from 1 January 2023 (Income Tax Act 1959 as amended); typed from the AI's knowledge, NOT from any document in data/source/"
+        },
+        {
+          "title": "PNG National Statistical Office, 2011 National Population and Housing Census, final figures"
+        },
+        {
+          "title": "PNG National Statistical Office, 2024 National Population Census Final Figures (released November 2025)"
+        },
+        {
+          "title": "PNG Treasury, 2026 National Budget, Volume 1, Table 1, p. 3",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 National Budget, Volume 1, Table 1, p. 3",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 National Budget, Volume 2A, vote 207 (Cross-cutting), election provision; figure quoted in docs/plan-2027.md, page not recorded",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "Phase 5 brief: a temporary GST exemption on fuel and basic goods in the 2027 Budget; NOT checked against the 2027 Vol 1 tax measures",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "series_id",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "value",
+            "type": "number"
+          },
+          {
+            "name": "unit",
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "name": "source_date",
+            "type": "string"
+          },
+          {
+            "name": "verification_status",
+            "type": "string"
+          },
+          {
+            "name": "notes",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-fiscal_plan_13yr",
+      "path": "data/source/fiscal_plan_13yr.csv",
+      "title": "fiscal_plan_13yr.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 12846,
+      "hash": "sha256:5c83c28a46f2f3ec9a5ab69ee42ddefd3a14c7fd6086dba7a1bb78a2f90c3a21",
+      "stats": {
+        "rows": 272,
+        "fields": 7
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2026 Vol 1, Table 1",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 1",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "budget",
+            "type": "integer"
+          },
+          {
+            "name": "item",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "value_kina_m",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-fiscal_plan_full",
+      "path": "data/source/fiscal_plan_full.csv",
+      "title": "fiscal_plan_full.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 168859,
+      "hash": "sha256:c766f9d906a9e9a1944331fce26615bb9a21856b0d67e06a3eb36036bdfb97b0",
+      "stats": {
+        "rows": 2117,
+        "fields": 8
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2026 Vol 1, Table 1",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 1",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "budget",
+            "type": "integer"
+          },
+          {
+            "name": "line",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "value",
+            "type": "number"
+          },
+          {
+            "name": "unit",
+            "type": "string"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-partners_2027",
+      "path": "data/source/partners_2027.csv",
+      "title": "partners_2027.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1015,
+      "hash": "sha256:935d50a9a841ded4b56ff54c2c50073a005f133225169e405be62a4bc3506dd1",
+      "stats": {
+        "rows": 16,
+        "fields": 8
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 21",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "partner",
+            "type": "string"
+          },
+          {
+            "name": "grants",
+            "type": "number"
+          },
+          {
+            "name": "loans",
+            "type": "number"
+          },
+          {
+            "name": "counterpart",
+            "type": "number"
+          },
+          {
+            "name": "total_printed",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-pip_economic",
+      "path": "data/source/pip_economic.csv",
+      "title": "pip_economic.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 695,
+      "hash": "sha256:a43ba056cba18da21236e902a49a9f773991f60766bc7356295429591836f3f0",
+      "stats": {
+        "rows": 12,
+        "fields": 6
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2026 Vol 3A, Table 4",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 3A, Table 4",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "budget",
+            "type": "integer"
+          },
+          {
+            "name": "item",
+            "type": "string"
+          },
+          {
+            "name": "value_kina_m",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-pip_projects_2027_2031",
+      "path": "data/source/pip_projects_2027_2031.csv",
+      "title": "pip_projects_2027_2031.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 253254,
+      "hash": "sha256:be1229c22d563001b8bf47855723a696005695f4a139fdaf460696d62ed48fe8",
+      "stats": {
+        "rows": 514,
+        "fields": 16
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "sector",
+            "type": "string"
+          },
+          {
+            "name": "vote",
+            "type": "integer"
+          },
+          {
+            "name": "agency",
+            "type": "string"
+          },
+          {
+            "name": "pip",
+            "type": "string"
+          },
+          {
+            "name": "project",
+            "type": "string"
+          },
+          {
+            "name": "type",
+            "type": "string"
+          },
+          {
+            "name": "five_year_total",
+            "type": "number"
+          },
+          {
+            "name": "y2027",
+            "type": "number"
+          },
+          {
+            "name": "y2028",
+            "type": "number"
+          },
+          {
+            "name": "y2029",
+            "type": "number"
+          },
+          {
+            "name": "y2030",
+            "type": "number"
+          },
+          {
+            "name": "y2031",
+            "type": "number"
+          },
+          {
+            "name": "funding_named",
+            "type": "string"
+          },
+          {
+            "name": "objective",
+            "type": "string"
+          },
+          {
+            "name": "location",
+            "type": "string"
+          },
+          {
+            "name": "placement",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-population",
+      "path": "data/source/population.csv",
+      "title": "population.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 415,
+      "hash": "sha256:40b992c9b4a5db3255e5bde823b1e3cae2e03e0d2a05a3be40613946ccd2b50d",
+      "stats": {
+        "rows": 1,
+        "fields": 6
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG National Statistical Office, 2024 National Population Census final figures (released November 2025)"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "item",
+            "type": "string"
+          },
+          {
+            "name": "value",
+            "type": "integer"
+          },
+          {
+            "name": "unit",
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "name": "url",
+            "type": "string"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-population_provinces",
+      "path": "data/source/population_provinces.csv",
+      "title": "population_provinces.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 2711,
+      "hash": "sha256:5688e9c362c1d889496a8514ad2fe5b9b8fbac7d0f9f9bbe51c7dbeef5401ade",
+      "stats": {
+        "rows": 22,
+        "fields": 5
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG National Statistical Office, 2024 National Population Census Final Figures, Table 1"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "province",
+            "type": "string"
+          },
+          {
+            "name": "population_2024",
+            "type": "integer"
+          },
+          {
+            "name": "name_in_census",
+            "type": "string"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-provincial_grants_2027",
+      "path": "data/source/provincial_grants_2027.csv",
+      "title": "provincial_grants_2027.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 4997,
+      "hash": "sha256:45de9e65cd095608afccf2080180e2f0bfff08ebd00bfc50681d18df5c643da6",
+      "stats": {
+        "rows": 22,
+        "fields": 28
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG National Statistical Office, 2024 National Population and Housing Census (final figures)"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "province",
+            "type": "string"
+          },
+          {
+            "name": "ps_salaries",
+            "type": "number"
+          },
+          {
+            "name": "teacher_salaries",
+            "type": "number"
+          },
+          {
+            "name": "ps_leave_fares",
+            "type": "number"
+          },
+          {
+            "name": "teacher_leave_fares",
+            "type": "number"
+          },
+          {
+            "name": "village_court_allowances",
+            "type": "number"
+          },
+          {
+            "name": "land_mediation_allowances",
+            "type": "number"
+          },
+          {
+            "name": "subtotal_personnel",
+            "type": "number"
+          },
+          {
+            "name": "health_function_grant",
+            "type": "number"
+          },
+          {
+            "name": "education_function_grant",
+            "type": "number"
+          },
+          {
+            "name": "transport_maintenance_grant",
+            "type": "number"
+          },
+          {
+            "name": "primary_production_grant",
+            "type": "number"
+          },
+          {
+            "name": "village_courts_grant",
+            "type": "number"
+          },
+          {
+            "name": "land_mediation_grant",
+            "type": "number"
+          },
+          {
+            "name": "other_service_delivery_grant",
+            "type": "number"
+          },
+          {
+            "name": "administration_grant",
+            "type": "number"
+          },
+          {
+            "name": "total_provincial_government_grants",
+            "type": "number"
+          },
+          {
+            "name": "urban_llg_grants",
+            "type": "number"
+          },
+          {
+            "name": "rural_llg_grants",
+            "type": "number"
+          },
+          {
+            "name": "total_llg_grants",
+            "type": "number"
+          },
+          {
+            "name": "subtotal_goods_services",
+            "type": "number"
+          },
+          {
+            "name": "total_recurrent_grants",
+            "type": "number"
+          },
+          {
+            "name": "grants_and_transfers",
+            "type": "number"
+          },
+          {
+            "name": "gst_transfer",
+            "type": "number"
+          },
+          {
+            "name": "bookmakers_tax",
+            "type": "number"
+          },
+          {
+            "name": "mining_petroleum_royalties_dividends",
+            "type": "number"
+          },
+          {
+            "name": "own_source_revenue",
+            "type": "number"
+          },
+          {
+            "name": "total_resources",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-revenue_2027",
+      "path": "data/source/revenue_2027.csv",
+      "title": "revenue_2027.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1924,
+      "hash": "sha256:c3dba96bf93905b5853d4cd68aca833ac32c74d2069cb124b4474bea5a0c7700",
+      "stats": {
+        "rows": 23,
+        "fields": 7
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 11",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 13",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 14",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 15",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 16",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 6",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "item",
+            "type": "string"
+          },
+          {
+            "name": "group",
+            "type": "string"
+          },
+          {
+            "name": "value_kina_m",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-revenue_detail_2027",
+      "path": "data/source/revenue_detail_2027.csv",
+      "title": "revenue_detail_2027.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1897,
+      "hash": "sha256:9af1d76e4c3e3944c6662077014ee348b2182f4a35762edaa69788c9683e8cbd",
+      "stats": {
+        "rows": 23,
+        "fields": 7
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 11",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 12",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 13",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 14",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 15",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 16",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "level1",
+            "type": "string"
+          },
+          {
+            "name": "level2",
+            "type": "string"
+          },
+          {
+            "name": "level3",
+            "type": "string"
+          },
+          {
+            "name": "value_kina_m",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-revenue_history",
+      "path": "data/source/revenue_history.csv",
+      "title": "revenue_history.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 4359,
+      "hash": "sha256:caa371770fe7440f09f44787e42f87c59495fc9ccba9d72863e3e459d585cdfd",
+      "stats": {
+        "rows": 44,
+        "fields": 10
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 10",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 11",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 12",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 13",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 14",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 15",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 16",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "group",
+            "type": "string"
+          },
+          {
+            "name": "item",
+            "type": "string"
+          },
+          {
+            "name": "level",
+            "type": "integer"
+          },
+          {
+            "name": "y2025_outcome",
+            "type": "number"
+          },
+          {
+            "name": "y2026_budget",
+            "type": "number"
+          },
+          {
+            "name": "y2026_supplementary",
+            "type": "number"
+          },
+          {
+            "name": "y2027_budget",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-sector_2027",
+      "path": "data/source/sector_2027.csv",
+      "title": "sector_2027.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 988,
+      "hash": "sha256:a755595388a3b6ad76e9657621e808ba5d9535e5d1ccd36d0f26a43f8bc91de7",
+      "stats": {
+        "rows": 11,
+        "fields": 12
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 22",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "sector",
+            "type": "string"
+          },
+          {
+            "name": "coe",
+            "type": "number"
+          },
+          {
+            "name": "gs",
+            "type": "number"
+          },
+          {
+            "name": "operational",
+            "type": "number"
+          },
+          {
+            "name": "gopng_capital",
+            "type": "number"
+          },
+          {
+            "name": "grants",
+            "type": "number"
+          },
+          {
+            "name": "loans",
+            "type": "number"
+          },
+          {
+            "name": "capital",
+            "type": "number"
+          },
+          {
+            "name": "total_kina_m",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-tax_expenditure_items",
+      "path": "data/source/tax_expenditure_items.csv",
+      "title": "tax_expenditure_items.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 2696,
+      "hash": "sha256:0ef39dcac2a6cc0c0f3274d779134061bb68bc95720d4246734b66e234c824ac",
+      "stats": {
+        "rows": 30,
+        "fields": 8
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 29",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "tax",
+            "type": "string"
+          },
+          {
+            "name": "item",
+            "type": "string"
+          },
+          {
+            "name": "y2023",
+            "type": "number"
+          },
+          {
+            "name": "y2024",
+            "type": "number"
+          },
+          {
+            "name": "y2025",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "source-tax_expenditures",
+      "path": "data/source/tax_expenditures.csv",
+      "title": "tax_expenditures.csv",
+      "description": "Values typed or extracted from PNG Treasury Budget documents (2026 and 2027 National Budgets) or the 2024 Census, with the document, table and page they come from. Kina millions unless a unit column says otherwise.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1265,
+      "hash": "sha256:470dd0cb8c4f8e6187068e5a9e82dbbec8784874b6d373b3bd309b4c630a22f0",
+      "stats": {
+        "rows": 17,
+        "fields": 9
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 26",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 27",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 28",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "breakdown",
+            "type": "string"
+          },
+          {
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "name": "y2022",
+            "type": "number"
+          },
+          {
+            "name": "y2023",
+            "type": "number"
+          },
+          {
+            "name": "y2024",
+            "type": "number"
+          },
+          {
+            "name": "y2025",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-detail_partners",
+      "path": "data/figures/detail_partners.csv",
+      "title": "detail_partners.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_detail.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1022,
+      "hash": "sha256:3073bf6a6fd65c47ebfe833dd75a72daa07a3d90a13db3c6ee604cbcd301f5f9",
+      "stats": {
+        "rows": 16,
+        "fields": 8
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 21",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "partner",
+            "type": "string"
+          },
+          {
+            "name": "grants",
+            "type": "number"
+          },
+          {
+            "name": "loans",
+            "type": "number"
+          },
+          {
+            "name": "counterpart",
+            "type": "number"
+          },
+          {
+            "name": "total",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "integer"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-detail_revenue_tree",
+      "path": "data/figures/detail_revenue_tree.csv",
+      "title": "detail_revenue_tree.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_detail.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 2312,
+      "hash": "sha256:f2eb7e4ca888d1268723fe3486e6aa046e4ae9815dc905d85c2bafb67c31342e",
+      "stats": {
+        "rows": 32,
+        "fields": 6
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 11",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 12",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 13",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 14",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 15",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 16",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "parent",
+            "type": "string"
+          },
+          {
+            "name": "child",
+            "type": "string"
+          },
+          {
+            "name": "value_kina_m",
+            "type": "number"
+          },
+          {
+            "name": "note",
+            "type": "any"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-detail_spending_tree",
+      "path": "data/figures/detail_spending_tree.csv",
+      "title": "detail_spending_tree.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_detail.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 13306,
+      "hash": "sha256:6c9bd48369f889614a6d58e00eb48aabce804bf1a2f2cab3568e4501c1e2c4ea",
+      "stats": {
+        "rows": 186,
+        "fields": 4
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 2A Table 1",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 2D vote 299",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "parent",
+            "type": "string"
+          },
+          {
+            "name": "child",
+            "type": "string"
+          },
+          {
+            "name": "value_kina_m",
+            "type": "number"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-fig1_budget_flows",
+      "path": "data/figures/fig1_budget_flows.csv",
+      "title": "fig1_budget_flows.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_data.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1517,
+      "hash": "sha256:c1fe2de4d4ea3903605a0472353ecff63532e39080eb17eb51dd3b25983b1abe",
+      "stats": {
+        "rows": 18,
+        "fields": 6
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 11",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 13",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 15",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 16",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 7",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 7 / Table 8",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Tables 11-14",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "name": "target",
+            "type": "string"
+          },
+          {
+            "name": "value_kina_m",
+            "type": "number"
+          },
+          {
+            "name": "role",
+            "type": "string"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-fig2_fiscal_plans",
+      "path": "data/figures/fig2_fiscal_plans.csv",
+      "title": "fig2_fiscal_plans.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_data.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 2040,
+      "hash": "sha256:f80e5784cd517ee3879ebde49724baf3c7b491b936b40c9e4b95433daf9c21f8",
+      "stats": {
+        "rows": 34,
+        "fields": 8
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "budget",
+            "type": "integer"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "status",
+            "type": "string"
+          },
+          {
+            "name": "mpt",
+            "type": "number"
+          },
+          {
+            "name": "tax_excl_mpt",
+            "type": "number"
+          },
+          {
+            "name": "debt",
+            "type": "number"
+          },
+          {
+            "name": "total_revenue",
+            "type": "number"
+          },
+          {
+            "name": "total_expenditure",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-fig3_per_person",
+      "path": "data/figures/fig3_per_person.csv",
+      "title": "fig3_per_person.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_data.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 877,
+      "hash": "sha256:fc59e1c31c894d0505e18edc3f0c3dd13322fc661e792494eaeb7ee444c26d3b",
+      "stats": {
+        "rows": 13,
+        "fields": 5
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1 Table 22",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1 Table 7 (excluded from Table 22)",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "name": "kina_m",
+            "type": "number"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "population_2024_census",
+            "type": "integer"
+          },
+          {
+            "name": "kina_per_person",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-fig4_capital_budget",
+      "path": "data/figures/fig4_capital_budget.csv",
+      "title": "fig4_capital_budget.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_data.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 603,
+      "hash": "sha256:c388415937c87f9d0d1b9da8a3711fa3324fb494a76a149353515750917bfe7b",
+      "stats": {
+        "rows": 8,
+        "fields": 5
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2026 Vol 3A Table 4",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 3A Table 4",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "budget",
+            "type": "integer"
+          },
+          {
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "name": "value_kina_m",
+            "type": "number"
+          },
+          {
+            "name": "share",
+            "type": "number"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_appropriation_bridge",
+      "path": "data/figures/paper_appropriation_bridge.csv",
+      "title": "paper_appropriation_bridge.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1343,
+      "hash": "sha256:e4658c58bdafe5218bc23ae2f9f4aa3494f9c4445f2352a0d9f700f3d8d3ea76",
+      "stats": {
+        "rows": 8,
+        "fields": 7
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 7",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 2A, Table 1",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 2D, Vote 299 economic items",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "derived (D36), balancing item"
+        },
+        {
+          "title": "derived, Vol 2A T1 less Vol 2D vote 299 principal",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "step",
+            "type": "string"
+          },
+          {
+            "name": "kind",
+            "type": "string"
+          },
+          {
+            "name": "value",
+            "type": "number"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "number"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_arrears",
+      "path": "data/figures/paper_arrears.csv",
+      "title": "paper_arrears.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1453,
+      "hash": "sha256:2104494161f62893ca00c143b5b8efeb64182d70debd13e9b898b0aa63e6df01",
+      "stats": {
+        "rows": 12,
+        "fields": 13
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 1",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 23",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 1, Table 7",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG Treasury, 2027 Vol 3A/3B, PIP project list",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "item",
+            "type": "string"
+          },
+          {
+            "name": "value",
+            "type": "number"
+          },
+          {
+            "name": "kind",
+            "type": "string"
+          },
+          {
+            "name": "doc",
+            "type": "string"
+          },
+          {
+            "name": "table",
+            "type": "string"
+          },
+          {
+            "name": "page",
+            "type": "number"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          },
+          {
+            "name": "group",
+            "type": "string"
+          },
+          {
+            "name": "original_appropriation",
+            "type": "number"
+          },
+          {
+            "name": "revised_appropriation",
+            "type": "number"
+          },
+          {
+            "name": "warrant",
+            "type": "number"
+          },
+          {
+            "name": "expenditure",
+            "type": "number"
+          },
+          {
+            "name": "unspent",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_balances",
+      "path": "data/figures/paper_balances.csv",
+      "title": "paper_balances.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 2527,
+      "hash": "sha256:8a55de5cbf0c5f1e4f54ac548dfe55ded0b62628c8fe900a0bcc01016e52a6f9",
+      "stats": {
+        "rows": 34,
+        "fields": 11
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "budget",
+            "type": "integer"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "balance",
+            "type": "number"
+          },
+          {
+            "name": "interest",
+            "type": "number"
+          },
+          {
+            "name": "primary_balance",
+            "type": "number"
+          },
+          {
+            "name": "resource_revenue",
+            "type": "number"
+          },
+          {
+            "name": "non_resource_primary_balance",
+            "type": "number"
+          },
+          {
+            "name": "balance_pct_gdp",
+            "type": "number"
+          },
+          {
+            "name": "primary_pct_gdp",
+            "type": "number"
+          },
+          {
+            "name": "nrpb_pct_nrgdp",
+            "type": "number"
+          },
+          {
+            "name": "rdiv_missing",
+            "type": "boolean"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_budget_vs_reality",
+      "path": "data/figures/paper_budget_vs_reality.csv",
+      "title": "paper_budget_vs_reality.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 112,
+      "hash": "sha256:8e8821c1d486b3db09b635825742ce878c57aa7d345b3b085419bb3698afd479",
+      "stats": {
+        "rows": 0,
+        "fields": 14
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "any"
+          },
+          {
+            "name": "line",
+            "type": "any"
+          },
+          {
+            "name": "budget",
+            "type": "any"
+          },
+          {
+            "name": "supplementary",
+            "type": "any"
+          },
+          {
+            "name": "myefo",
+            "type": "any"
+          },
+          {
+            "name": "fbo",
+            "type": "any"
+          },
+          {
+            "name": "unit",
+            "type": "any"
+          },
+          {
+            "name": "doc_budget",
+            "type": "any"
+          },
+          {
+            "name": "doc_myefo",
+            "type": "any"
+          },
+          {
+            "name": "doc_fbo",
+            "type": "any"
+          },
+          {
+            "name": "table",
+            "type": "any"
+          },
+          {
+            "name": "page",
+            "type": "any"
+          },
+          {
+            "name": "verification_status",
+            "type": "any"
+          },
+          {
+            "name": "notes",
+            "type": "any"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_capital_definitions",
+      "path": "data/figures/paper_capital_definitions.csv",
+      "title": "paper_capital_definitions.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 305,
+      "hash": "sha256:9f11785dde0e5996c0148d40975050cd459146cd34914b4900ae063530dd24e3",
+      "stats": {
+        "rows": 2,
+        "fields": 11
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "budget",
+            "type": "integer"
+          },
+          {
+            "name": "total",
+            "type": "number"
+          },
+          {
+            "name": "capital_formation",
+            "type": "number"
+          },
+          {
+            "name": "capital_transfers",
+            "type": "number"
+          },
+          {
+            "name": "acquisition_existing_assets",
+            "type": "number"
+          },
+          {
+            "name": "goods_services",
+            "type": "number"
+          },
+          {
+            "name": "current_transfers",
+            "type": "number"
+          },
+          {
+            "name": "personnel",
+            "type": "number"
+          },
+          {
+            "name": "narrow_share_pct",
+            "type": "number"
+          },
+          {
+            "name": "broad_share_pct",
+            "type": "number"
+          },
+          {
+            "name": "recurrent_type_share_pct",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_debt_ratios",
+      "path": "data/figures/paper_debt_ratios.csv",
+      "title": "paper_debt_ratios.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 496,
+      "hash": "sha256:bd7f6d6309bff1dcfe9541619121ee5678742d8aa1d1c103f443e3a1b9304186",
+      "stats": {
+        "rows": 8,
+        "fields": 8
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "gross_debt_t33",
+            "type": "number"
+          },
+          {
+            "name": "gdp_t33",
+            "type": "number"
+          },
+          {
+            "name": "debt_pct_gdp",
+            "type": "number"
+          },
+          {
+            "name": "tbill_share_pct",
+            "type": "number"
+          },
+          {
+            "name": "external_share_pct",
+            "type": "number"
+          },
+          {
+            "name": "debt_pct_nonresource_gdp",
+            "type": "number"
+          },
+          {
+            "name": "debt_to_revenue_pct",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_gross_financing",
+      "path": "data/figures/paper_gross_financing.csv",
+      "title": "paper_gross_financing.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 269,
+      "hash": "sha256:ba79aa917623cb4bfc30e31599bd91a8272aa8ea4378524d5563f0a02e66b59b",
+      "stats": {
+        "rows": 8,
+        "fields": 4
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "gross_borrowing",
+            "type": "number"
+          },
+          {
+            "name": "repayments",
+            "type": "number"
+          },
+          {
+            "name": "tbill_share_of_borrowing_pct",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_interest_burden",
+      "path": "data/figures/paper_interest_burden.csv",
+      "title": "paper_interest_burden.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1750,
+      "hash": "sha256:8361ce8c23217aa1456a556d72ff1d9179d9817d8386b137cbc132c6aa2d800f",
+      "stats": {
+        "rows": 34,
+        "fields": 8
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "budget",
+            "type": "integer"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "interest",
+            "type": "number"
+          },
+          {
+            "name": "revenue",
+            "type": "number"
+          },
+          {
+            "name": "expenditure",
+            "type": "number"
+          },
+          {
+            "name": "interest_pct_revenue",
+            "type": "number"
+          },
+          {
+            "name": "interest_pct_expenditure",
+            "type": "number"
+          },
+          {
+            "name": "average_interest_cost_pct",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_interest_sensitivity",
+      "path": "data/figures/paper_interest_sensitivity.csv",
+      "title": "paper_interest_sensitivity.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 357,
+      "hash": "sha256:418cb4569e3248e4ef0160dccc08cba1116550c7de4fbfb81cbac138fcb1378a",
+      "stats": {
+        "rows": 7,
+        "fields": 6
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "debt_previous_year",
+            "type": "number"
+          },
+          {
+            "name": "interest_plan",
+            "type": "number"
+          },
+          {
+            "name": "implied_rate_pct",
+            "type": "number"
+          },
+          {
+            "name": "interest_at_2027_rate",
+            "type": "number"
+          },
+          {
+            "name": "difference",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_outturn_2025",
+      "path": "data/figures/paper_outturn_2025.csv",
+      "title": "paper_outturn_2025.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1327,
+      "hash": "sha256:11c14248a97033be95c1af943d1821fed6d1601b60c736ac79b360d36e3a6033",
+      "stats": {
+        "rows": 16,
+        "fields": 7
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "group",
+            "type": "string"
+          },
+          {
+            "name": "line",
+            "type": "string"
+          },
+          {
+            "name": "table1_line",
+            "type": "string"
+          },
+          {
+            "name": "estimate_2026_budget",
+            "type": "number"
+          },
+          {
+            "name": "outcome_2027_budget",
+            "type": "number"
+          },
+          {
+            "name": "gap",
+            "type": "number"
+          },
+          {
+            "name": "outcome_pct_of_estimate",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_per_person_alternatives",
+      "path": "data/figures/paper_per_person_alternatives.csv",
+      "title": "paper_per_person_alternatives.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 590,
+      "hash": "sha256:adb9356aca0096bcde66f1388e7b768f1f51a7f36ae2772e86cf4c82cf14dc69",
+      "stats": {
+        "rows": 5,
+        "fields": 6
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Vol 1 Table 7",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "Vol 1 Table 7; 2024 census"
+        },
+        {
+          "title": "assumption"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "measure",
+            "type": "string"
+          },
+          {
+            "name": "spending_kina_m",
+            "type": "number"
+          },
+          {
+            "name": "population",
+            "type": "integer"
+          },
+          {
+            "name": "kina_per_person",
+            "type": "integer"
+          },
+          {
+            "name": "source",
+            "type": "string"
+          },
+          {
+            "name": "kind",
+            "type": "string"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_plan_revision",
+      "path": "data/figures/paper_plan_revision.csv",
+      "title": "paper_plan_revision.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1009,
+      "hash": "sha256:eea92ec22fb85a2f7653eb155164bd7b4b1f6c0c1e93a417d02efd23adf3b7d6",
+      "stats": {
+        "rows": 11,
+        "fields": 8
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "group",
+            "type": "string"
+          },
+          {
+            "name": "component",
+            "type": "string"
+          },
+          {
+            "name": "plan_2026_y2034",
+            "type": "number"
+          },
+          {
+            "name": "plan_2027_y2034",
+            "type": "number"
+          },
+          {
+            "name": "change_y2034",
+            "type": "number"
+          },
+          {
+            "name": "change_cum_2027_2034",
+            "type": "number"
+          },
+          {
+            "name": "effect_on_balance_y2034",
+            "type": "number"
+          },
+          {
+            "name": "effect_on_balance_cum",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_provinces",
+      "path": "data/figures/paper_provinces.csv",
+      "title": "paper_provinces.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1888,
+      "hash": "sha256:9a327c84add761146c10135c084e355a08955be783811f53bff423303a31c0f2",
+      "stats": {
+        "rows": 22,
+        "fields": 11
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        },
+        {
+          "title": "PNG National Statistical Office, 2024 National Population and Housing Census (final figures)"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "province",
+            "type": "string"
+          },
+          {
+            "name": "population_2024",
+            "type": "integer"
+          },
+          {
+            "name": "subtotal_goods_services",
+            "type": "number"
+          },
+          {
+            "name": "own_revenue",
+            "type": "number"
+          },
+          {
+            "name": "y2027_budget",
+            "type": "number"
+          },
+          {
+            "name": "total_resources",
+            "type": "number"
+          },
+          {
+            "name": "service_grants_pp",
+            "type": "number"
+          },
+          {
+            "name": "own_revenue_pp",
+            "type": "number"
+          },
+          {
+            "name": "vote_pp",
+            "type": "number"
+          },
+          {
+            "name": "total_resources_pp",
+            "type": "number"
+          },
+          {
+            "name": "comparable",
+            "type": "boolean"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_revenue_vintages",
+      "path": "data/figures/paper_revenue_vintages.csv",
+      "title": "paper_revenue_vintages.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 355,
+      "hash": "sha256:da7755e13b5de47daefce3ad21f2ac1274303186c3286aa0fbb3c06d08c2cb83",
+      "stats": {
+        "rows": 4,
+        "fields": 8
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "vintage",
+            "type": "string"
+          },
+          {
+            "name": "mining_petroleum_tax",
+            "type": "number"
+          },
+          {
+            "name": "other_tax",
+            "type": "number"
+          },
+          {
+            "name": "resource_dividends",
+            "type": "number"
+          },
+          {
+            "name": "other_non_tax",
+            "type": "number"
+          },
+          {
+            "name": "grants",
+            "type": "number"
+          },
+          {
+            "name": "total",
+            "type": "number"
+          },
+          {
+            "name": "resource_share_pct",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_stress_presets",
+      "path": "data/figures/paper_stress_presets.csv",
+      "title": "paper_stress_presets.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 567,
+      "hash": "sha256:74d01ecb5e72befe72f67794c5abb0cfaa0e60e165d46cbbfe8d18f24fbec3c0",
+      "stats": {
+        "rows": 4,
+        "fields": 12
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "preset",
+            "type": "string"
+          },
+          {
+            "name": "growth_shock_pp",
+            "type": "number"
+          },
+          {
+            "name": "mpt_variance",
+            "type": "number"
+          },
+          {
+            "name": "election_overrun_kina_m",
+            "type": "number"
+          },
+          {
+            "name": "swap_realised",
+            "type": "number"
+          },
+          {
+            "name": "arrears_personnel_overrun_kina_m",
+            "type": "number"
+          },
+          {
+            "name": "result_revenue",
+            "type": "number"
+          },
+          {
+            "name": "result_spending",
+            "type": "number"
+          },
+          {
+            "name": "result_balance",
+            "type": "number"
+          },
+          {
+            "name": "result_gdp",
+            "type": "number"
+          },
+          {
+            "name": "result_debt",
+            "type": "number"
+          },
+          {
+            "name": "result_debt_pct",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_tax_expenditure_benchmarks",
+      "path": "data/figures/paper_tax_expenditure_benchmarks.csv",
+      "title": "paper_tax_expenditure_benchmarks.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 168,
+      "hash": "sha256:b91c41b8fcd8b6903f7640ed03a8a8861ee77bc571dff160c3d3b3659d06d808",
+      "stats": {
+        "rows": 3,
+        "fields": 3
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "measure",
+            "type": "string"
+          },
+          {
+            "name": "kina_m",
+            "type": "number"
+          },
+          {
+            "name": "pct_of_2025_tax",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-paper_tax_receipt_shares",
+      "path": "data/figures/paper_tax_receipt_shares.csv",
+      "title": "paper_tax_receipt_shares.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 361,
+      "hash": "sha256:451ff60b7ec9b1af39adb12c13f1ccf3d4e304e32fda61446300ffc00db331f2",
+      "stats": {
+        "rows": 7,
+        "fields": 4
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "name": "table22_sectors",
+            "type": "string"
+          },
+          {
+            "name": "kina_m",
+            "type": "number"
+          },
+          {
+            "name": "share_pct",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "figures-unit_denominators",
+      "path": "data/figures/unit_denominators.csv",
+      "title": "unit_denominators.csv",
+      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
+      "profile": "tabular-data-resource",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "bytes": 1206,
+      "hash": "sha256:d285676fdf620fadf15b8b42e3dde5b04a742ceb26609f0368d5e91a87617113",
+      "stats": {
+        "rows": 17,
+        "fields": 8
+      },
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "title": "Creative Commons Attribution 4.0",
+          "path": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "sources": [
+        {
+          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
+          "path": "https://www.treasury.gov.pg/"
+        }
+      ],
+      "schema": {
+        "fields": [
+          {
+            "name": "year",
+            "type": "integer"
+          },
+          {
+            "name": "gdp_b2027",
+            "type": "number"
+          },
+          {
+            "name": "gdp_b2026",
+            "type": "number"
+          },
+          {
+            "name": "nominal_growth",
+            "type": "number"
+          },
+          {
+            "name": "real_growth",
+            "type": "number"
+          },
+          {
+            "name": "deflator",
+            "type": "number"
+          },
+          {
+            "name": "pop_census",
+            "type": "number"
+          },
+          {
+            "name": "pop_projected",
+            "type": "number"
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ]
+}

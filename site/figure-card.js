@@ -347,7 +347,7 @@
         var h = a.getAttribute("href"); return '<a class="btn" href="' + h + '" download>' + (/\.txt$/.test(h) ? "SankeyMATIC (.txt)" : esc(plain(a).replace(/\s*\(CSV\)/, "")) + " (CSV)") + "</a>";
       }).join("") : '<span class="fc-small">No separate file</span>') + "</p>";
     var tp = fig.closest(".tabpanel"), citeHash = tp ? "#explorer/" + tp.id.replace(/^explore-/, "") + "/" + id : "#paper/" + id;
-    var cite = "[Author name] (2026). " + (no ? no + " " : "") + name + ". In: Following the kina: an open, checked reading of Papua New Guinea's 2027 National Budget, version 2027.2. " + CITE_URL + citeHash + ". Data: PNG Treasury, 2026 and 2027 National Budgets (CC BY 4.0).";
+    var cite = "[Author name] (2026). " + (no ? no + " " : "") + name + ". In: Following the kina: an open, checked reading of Papua New Guinea's 2027 National Budget, edition 2027.3. " + CITE_URL + citeHash + ". Data: PNG Treasury, 2026 and 2027 National Budgets (CC BY 4.0).";
     exp.insertAdjacentHTML("beforeend", '<p class="fc-exp-k">Citation</p><p class="fc-cite">' + esc(cite) + '</p><p class="fc-exp-row"><button type="button" data-act="cite">Copy citation</button><button type="button" data-act="link">Copy link</button></p>');
     exp.addEventListener("click", function (e) {
       var b = e.target.closest("button");

@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 ## What this is
-An independent, open, checked dataset of PNG's National Budget, built only from PNG Treasury documents, plus an interactive discussion paper (the site, edition 2027.2, written to DevPolicy Discussion Paper standard) and a DevPolicy Blog post series that use it. Currently covers the 2027 Budget with the 2026 Budget as comparison baseline; backfill to ~2020 is planned. Audience: policy researchers, officials, donors, journalists, informed civil society.
+An independent, open, checked dataset of PNG's National Budget, built only from PNG Treasury documents, plus an interactive discussion paper (the site, edition 2027.3, written to DevPolicy Discussion Paper standard) and a DevPolicy Blog post series that use it. Currently covers the 2027 Budget with the 2026 Budget as comparison baseline; backfill to ~2020 is planned. Audience: policy researchers, officials, donors, journalists, informed civil society.
 
 Live site: https://n30dyn4m1c.github.io/png-budget2027-dataviz/ (GitHub Pages, `main`, root).
 
@@ -20,19 +20,22 @@ python scripts/build_detail.py        # drill-down CSVs, data/sankeymatic/*.txt,
 python scripts/make_detail_figures.py # figures/detailed/
 python scripts/build_site_data.py     # site/explore.json, site/explore-data.js
 python scripts/build_paper_data.py    # paper analysis: data/figures/paper_*.csv, data/derived_figures.csv, site/paper.json|paper-data.js
-python scripts/check.py               # run again: also writes site/checks-data.js (counts shown on the site)
+python scripts/build_datapackage.py   # datapackage.json (Frictionless) for every CSV; validates itself
+python scripts/check.py               # run again: also writes site/checks-data.js and checks-summary.js (counts shown on the site)
 python -m http.server                 # preview at http://localhost:8000
 ```
-- `check.py` is the test suite (535 checks: ok / noted / FAIL). Run it after any data change.
+- `check.py` is the test suite (573 checks: 564 ok, 9 noted, 0 FAIL). Run it after any data change.
 - `scripts/extract_tables.py` needs `pdftotext` copies of Budget volumes in `raw/` (gitignored). Its CSVs are committed.
 - Deploy = merge to `main`; Pages serves root. No CI.
 
 ## Structure
-- `index.html` interactive discussion paper: abstract, key findings (robustness-tagged), Sections 1-13 with Figures 1-14 (view buttons, "Show the numbers" tables), Section 14 explorer tabs (revenue, spending, projects, provinces, debt, plan), Appendices A-G (checks, quirks, derived-figure register, glossary, references, downloads, citation). Old anchors #whole #plan #person #capital kept.
+- `index.html` interactive discussion paper: Tok Pisin Brief (`#tpi-brief`, `?lang=tpi`), abstract, key findings (robustness-tagged), Sections 1-13 with Figures 1-14 (view buttons, "Show the numbers" tables), Section 14 explorer tabs (revenue, spending, projects, provinces, debt, plan), Appendices A-G (checks, quirks, derived-figure register, glossary, references, downloads, citation). Old anchors #whole #plan #person #capital kept.
 - `site/story.js` Figures 1/3/7/9 views, tabs, Save image (PNG 2x / SVG). `site/paper.js` new paper figures, tables, appendices, TOC. `site/explore.js` chart kit (`KINA.kit`) + explorer chapters. `site/site.js` flow diagrams. `site/site.css`.
 - `data/derived_figures.csv` register of every number the author derived (D01-D41, P01-P03): formula, inputs, sources, spot-check status. Cite as [[Dxx]] in paper text.
 - `data/source/` values typed from Budget volumes (doc, table, page columns). `data/source/external_context.csv` is the only home for macro denominators (GDP, census, US$ rate), each row with a `verification_status`. `data/figures/` what each figure draws. `data/sankeymatic/` SankeyMATIC text. `data/checks.csv`, `data/sources.csv`.
-- `scripts/common.py` paths, palette, chart style, source credit.
+- `scripts/common.py` paths, palette, chart style, source credit (live check count).
+- `CITATION.cff` (CFF 1.2.0) and `datapackage.json` (built by `scripts/build_datapackage.py`) at the root.
+- `site/print.css` all print rules; `site/tok-pisin.js` language of the Brief.
 - `figures/` post figures; `figures/detailed/` static drill-downs.
 
 ## Conventions
@@ -50,7 +53,7 @@ python -m http.server                 # preview at http://localhost:8000
 - Don't repeat PwC/KPMG/Deloitte coverage (surplus K250m, debt-to-GDP 40%, Papua LNG, rollover, sector shares, interest-vs-health as headline).
 - Independent: never use, cross-check against, build on or position against ANU/DevPolicy's PNG budget database.
 - Writing voice: plain language, humble "the Budget documents show…", explain every term, credit Big4. See docs/REFERENCE.md.
-- Disclose AI use everywhere: "AI helped extract the tables; every figure is checked against Treasury's tables (535 checks)." The site reads the count from site/checks-summary.js.
+- Disclose AI use everywhere: "AI helped extract the tables; every figure is checked against Treasury's tables (573 checks)." The site reads the count from site/checks-summary.js; static figures from data/checks.csv.
 - Never invent figures. New derived figures must be flagged for my spot-check (I check with Grok too): add them to the register in `scripts/build_paper_data.py` with status "new: awaiting author spot-check".
 - Posts follow DevPolicy's style guide, not my 2020 Medium posts.
 
@@ -62,8 +65,8 @@ python -m http.server                 # preview at http://localhost:8000
 - docs/REFERENCE.md: key figures, data quirks, DevPolicy rules, voice, disclosures.
 - Archive (read only when needed): docs/plan-2027.md (full plan, ideas V0-V8, quirks), docs/communication-package.md (draft post, social copy, site recs), docs/strategy-roadmap.md.
 
-## Upgrade 2027.3 Phase Handoff
-Branch `upgrade/2027.3-reference`. Edition strings still say 2027.2; bump them in the final phase.
+## Edition 2027.3 (complete, 14 Dec 2026)
+All six phases are done and merged phase by phase through session branches (`claude/*`) into `main`; there is no `upgrade/2027.3-reference` branch. Edition strings, CITATION.cff and datapackage.json say 2027.3 (check.py keeps them in step). The phase notes below are the reference for each component's contract.
 
 **Phase 1 (done): depth switcher, nav rail, hash deep-linking, lazy loading, WCAG colour audit.**
 - New: `site/core.js` (loaded first: `window.KINA`, `KINA.PAL`, lazy loader), `site/router.js` (loaded last: modes, rail, scrollspy, hash routing, Copy link), `site/checks-summary.js` (written by `check.py`: counts only).
@@ -124,3 +127,13 @@ Branch `upgrade/2027.3-reference`. Edition strings still say 2027.2; bump them i
 - check.py `phase5_checks()` (65 checks): bridge sums exactly and matches vote 299 / Vol 2A T2 / Vol 1 T7 / T22; stress baseline identities, D37, presets and debt/GDP recomputed, swap neutrality; Table 23 totals, D39; receipt = Table 22, shares 100%, D40, PIT schedules well formed and examples recomputed, D41; actuals_history columns and line names. 535 checks (526 ok, 9 noted, 0 fail).
 - `needs_author_verification` rows in `external_context.csv` (31; all listed in CHECKLIST A1b): `population_census_2011`, `fx_usd_per_kina` (PLACEHOLDER), `sovereign_bond_face_value_usd`, `election_allocation_2027`, `stress_preset_growth_shock_pp`, `stress_preset_election_overrun_share`, `pit_threshold_2026_b1`–`b5`, `pit_rate_2026_b1`–`b5`, `pit_threshold_2027_b1`–`b5` (PLACEHOLDER), `pit_rate_2027_b1`–`b5` (PLACEHOLDER), `gst_rate`, `gst_exemption_months_2027`, `illustrative_weekly_household_spend`, `salary_preset_graduate`, `salary_preset_senior_manager`. The UI flags each with "⚑ unverified".
 - Verified (headless Chromium, 1280 and 375 px): bridge balances and exports PNG 2x / SVG with title; presets give 250.0 / 47.7 / 41.9 / −977.7 and Reset +K250.0m; tax at K0, K15k, K20k, K1,500/fortnight, K150k, K5m with receipt summing exactly; all units; no NaN/undefined/Infinity, no console errors, no horizontal overflow on Brief, Paper, Debt, Audit at 375 px.
+
+
+**Phase 6 (done): release.** Developed on `claude/keen-brahmagupta-oc1guj`.
+- Tok Pisin Brief: pill `#lang-switch` (English | Tok Pisin Brief, `.brief-only`) and `<section id="tpi-brief" data-modes="brief" lang="tpi">` at the top of `<main>`: what the Budget is, the six findings, Figure 1 takeaways (interest per person, the capital budget). `site/tok-pisin.js` (before router.js): `KINA.lang` = `{current, set(l, {silent}), params, fromParams, onChange}`, `body[data-lang]`, `body.has-lang`. Router: `lang=tpi` only on Brief hashes (`#brief?lang=tpi`, combinable with `unit`), `KINA.router.sync()`. Tok Pisin hides `#abstract` in Brief (screen only); Figure 1, tools and takeaways stay English. Glossary popovers skip `[lang=tpi]`. Numbers: each in `<span data-chk="key">`; `check.py` `phase6_checks()` recomputes all 27 keys from data/source and fails on any other digit (labels allowed: years, 1/2/3, 13). To add a number, add its key to `expect` there. Author review blocks: `<!-- REVIEW_TOK_PISIN: author fluency/idiom check -->` … `<!-- /REVIEW_TOK_PISIN -->` (4, paired; CHECKLIST A1c).
+- Print: `site/print.css` (`media="print"`, all print rules moved out of site.css). Mode and language hiding in site.css are `@media screen`, so print = header, (Tok Pisin page if chosen), Brief, Sections 1-13, appendices, whatever the mode (fixes a pre-existing bug: printing from Brief dropped the paper). `@page` A4: edition top-left, "Printed <date>" top-right (style injected by `paper.js` `stamp()` on beforeprint; not on page 1), URL bottom-left, "Page X of Y" bottom-right; `.print-stamp` on page 1. Hidden: top bar, rail, search, drawer, units panel, pill, view buttons, segmented controls, sliders/presets/inputs of the tools, tray tabs, Export panel, tooltips. Sortable `th` buttons and `.gl-term` buttons print as text (never hide `button` wholesale).
+- `CITATION.cff` (validated against the CFF 1.2.0 schema; author = handle until the byline is set). `scripts/build_datapackage.py` → `datapackage.json`: 51 tabular resources (name `source-*`/`figures-*`, path, description, bytes, sha256, `stats.rows`, inferred field types, CC-BY-4.0, sources from each file's doc/table columns); deterministic; self-validates (row counts, headers, names); passes `frictionless validate`. check.py checks file list, headers, licences/sources, version = CITATION.cff = page edition.
+- Static figures: `common.py` `svg.hashsalt` + `metadata={"Date": None}` (SVGs byte-stable); `SOURCE_CREDIT` reads the count from data/checks.csv (was hard-coded 386). PNGs unchanged (palette already WCAG since phase 1).
+- Edition bumped: header "Edition 2027.3, 14 December 2026", `citation_version` meta, Appendix G citation + 2027.3 history entry, figure-card citations, no-JS count fallbacks 573/564. README: "What is new in edition 2027.3", full pipeline with build_datapackage.py, 573 checks, GitHub About block. PyYAML added to requirements (check.py reads CITATION.cff).
+- Verified: full pipeline from build_data to the second check.py → 573 checks (564 ok, 9 noted, 0 fail); headless Chromium at 1280 and 375 px, 140 assertions, 0 console errors: Brief en/tpi toggle + hash + reload + Paper round trip, all modes, 6 explorer tabs, 5 units, entity deep links, Ctrl+K → Enter → drawer, stress presets 250.0/47.7/41.9/−977.7, tax calculator, PNG/SVG export, print media (chrome hidden, whole paper prints), A4 PDFs (70-72 pages) with margin stamps. No overflow at 375 px except the known Plan tab (paper Figures 10/12/13/14 labels).
+

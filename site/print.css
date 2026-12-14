@@ -1,0 +1,78 @@
+/* Following the kina: print stylesheet (edition 2027.3, phase 6). Loaded with media="print" after site.css.
+   Prints the Brief front matter and the whole paper with its appendices on A4, whatever the reading mode; the explorer
+   is screen-only. Every tray, table and <details> opens (site/figure-card.js, site/paper.js on beforeprint).
+   Header and footer: edition, print date (set by site/paper.js) and canonical URL; page numbers. */
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm;
+  @top-left { content: "Following the kina · PNG 2027 National Budget · Edition 2027.3"; font: 8pt Inter, "DejaVu Sans", Arial, sans-serif; color: #555; }
+  @top-right { content: "Version of 14 December 2026"; font: 8pt Inter, "DejaVu Sans", Arial, sans-serif; color: #555; }
+  @bottom-left { content: "https://n30dyn4m1c.github.io/png-budget2027-dataviz/"; font: 8pt Inter, "DejaVu Sans", Arial, sans-serif; color: #555; }
+  @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Inter, "DejaVu Sans", Arial, sans-serif; color: #555; }
+}
+@page :first { @top-left { content: none; } @top-right { content: none; } }
+
+/* ------------------------------------------------------------------ chrome and interaction: off */
+.topbar, .rail, .rail-scrim, .rail-toggle, .copylink, .lazy-note, .skip, .brief-only, .scroll-cue, .no-print, .explore,
+.search-modal, .tb-search, .entity-drawer, .ed-scrim, .tb-units, .units-panel,
+#tooltip, .gl-pop, [role="tooltip"],
+.views, .save, .tabs, .subtabs, .dt-controls, .lang-switch,
+.fc-copy, .fc-ann, .fc-tray-toggle, .fc-tabs, .fc-controls .seg, .fc-p-export, .fc-export, .xctl,
+.ft-presets, .ft-sliders, .ft-actions, .ft-reset, .ft-tax-inputs, .ft-house, .fig-links,
+.seg, .xseg, .xsel, input[type="range"], .th-sort::after { display: none !important; }
+/* Some buttons carry text: sortable table headers and inline glossary terms. Print them as plain text. */
+.th-sort { font: inherit; color: #000; }
+
+/* ------------------------------------------------------------------ page and type */
+html, body { background: #fff !important; }
+body { font-size: 10.5pt; line-height: 1.45; color: #000; }
+:root { --ink: #000; --ink-2: #333; --rule: #bbb; --surface-2: #fff; --accent: #000; }
+.paper-wrap { display: block; padding: 0; max-width: none; }
+.paper-head { padding: 0 0 .5rem; max-width: none; }
+.paper-head h1 { font-size: 22pt; }
+.paper { padding: 0; }
+p, li, dd, td, th, figcaption, .small, .source, .notes, .fig-sub, .view-note { color: #000 !important; }
+a { color: #000; text-decoration: underline; text-decoration-thickness: .5pt; }
+.paper a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #333; word-break: break-all; }
+.gl-term { text-decoration: none; border: 0; color: inherit; background: none; padding: 0; font: inherit; }
+.abstract, .tpi, .inbrief, .callout { background: #fff !important; border: 1pt solid #888; }
+.robust { border: .5pt solid #555; background: #fff !important; color: #000 !important; }
+.var-up, .var-down { color: #000 !important; }
+
+/* First-page stamp: edition, print date, canonical URL. */
+.print-stamp { display: flex !important; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; font-size: 8.5pt; color: #333;
+  border-bottom: 1pt solid #000; padding: 0 0 .3rem; margin: 0 0 .6rem; }
+
+/* ------------------------------------------------------------------ what prints: the whole paper whatever the mode */
+/* The mode and language hiding rules in site.css are screen-only, so every section prints. */
+body[data-mode] .paper > [data-modes] { padding-top: 1rem; }
+/* The Tok Pisin Brief prints only when it is the language chosen (then before the English abstract). */
+body:not([data-lang="tpi"]) #tpi-brief { display: none !important; }
+body[data-lang="tpi"] #tpi-brief { break-after: page; }
+.subtabs-live .subpane:not(.on) { height: auto !important; visibility: visible !important; overflow: visible !important; }
+
+/* ------------------------------------------------------------------ sections, figures, tables */
+.paper > section { break-inside: auto; padding-top: 1rem; }
+h1, h2, h3, h4, .fig-title, .fig-assert, .table-title { break-after: avoid; page-break-after: avoid; }
+p, li { orphans: 3; widows: 3; }
+.fig, .fig-card, .xcard, .findings > li, .tpi-findings > li, .inbrief, .callout { break-inside: avoid; page-break-inside: avoid; }
+.fig-card .fc-head { padding-right: 0; }
+.fig-card .fig-assert { font-size: 12.5pt; }
+.chart, .chart svg, figure svg { max-width: 100% !important; height: auto; break-inside: avoid; }
+svg text { fill-opacity: 1; }
+.view-note:empty { display: none; }
+.fc-tray-body, .fc-panel, .fc-tray-body[hidden], .fc-panel[hidden] { display: block !important; }
+.fc-tray { border: 0; }
+.fc-panel { break-inside: auto; }
+.tbl-scroll, .table-wrap { max-height: none !important; overflow: visible !important; }
+table { border-collapse: collapse; font-size: 8.5pt; width: 100%; }
+thead { display: table-header-group; }
+tr, td, th { break-inside: avoid; page-break-inside: avoid; }
+th, td { color: #000 !important; border-bottom: .5pt solid #999; }
+details > summary { list-style: none; font-weight: 600; }
+details > summary::-webkit-details-marker { display: none; }
+
+/* Fiscal tools: print the readout (the Budget as printed unless the reader changed it), not the controls. */
+.ft-big { background: #fff !important; border: 1pt solid #000 !important; }
+.ft-big-v { color: #000 !important; }

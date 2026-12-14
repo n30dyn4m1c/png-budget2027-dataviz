@@ -60,7 +60,19 @@ PALETTE = {
     "surface": "#ffffff",
 }
 
-SOURCE_CREDIT = "AI helped extract the tables; every figure is checked against Treasury's tables (386 checks). Data and code: github.com/n30dyn4m1c/png-budget2027-dataviz"
+def _check_count():
+    """Number of checks in data/checks.csv (written by check.py, which runs before the figure scripts)."""
+    import csv
+    try:
+        with open(ROOT / "data" / "checks.csv", newline="", encoding="utf-8") as fh:
+            return sum(1 for _ in csv.DictReader(fh))
+    except OSError:
+        return None
+
+
+_N = _check_count()
+SOURCE_CREDIT = ("AI helped extract the tables; every figure is checked against Treasury's tables"
+                 + (f" ({_N:,} checks)" if _N else "") + ". Data and code: github.com/n30dyn4m1c/png-budget2027-dataviz")
 
 # Width 1,000 px at 100 dpi (DevPolicy feature width); PNG also exported at 2x.
 FIG_WIDTH_IN = 10.0
@@ -93,6 +105,7 @@ def setup_style():
             "figure.facecolor": PALETTE["surface"],
             "axes.facecolor": PALETTE["surface"],
             "savefig.facecolor": PALETTE["surface"],
+            "svg.hashsalt": "png-budget2027",  # stable SVG ids, so a rebuild with unchanged data changes no file
             "svg.fonttype": "none",
         }
     )
@@ -127,7 +140,7 @@ def save(fig, name):
     FIGURES.mkdir(exist_ok=True)
     fig.savefig(FIGURES / f"{name}.png", dpi=DPI)
     fig.savefig(FIGURES / f"{name}@2x.png", dpi=DPI * 2)
-    fig.savefig(FIGURES / f"{name}.svg")
+    fig.savefig(FIGURES / f"{name}.svg", metadata={"Date": None})
 
 
 def kina_m(x):

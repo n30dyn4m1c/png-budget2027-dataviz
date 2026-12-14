@@ -98,6 +98,12 @@ Rows marked `needs_author_verification` are not from the Budget PDFs. The site w
 - [ ] **`gst_rate` = 10%** and **`gst_exemption_months_2027` = 6.** The tax calculator's illustrative GST exemption estimate. Confirm the 2027 GST measure (what goods, from when, for how long) and the share of household spending it covers; the calculator now assumes all of the typed weekly spend would be exempt.
 - [ ] **`illustrative_weekly_household_spend` = K100** and the salary presets **`salary_preset_graduate` = K30,000**, **`salary_preset_senior_manager` = K150,000.** Illustrative defaults only. Replace with sourced figures (e.g. HIES spending, public service pay scales) or keep them labelled as illustrative.
 
+### A1c. Review the Tok Pisin Brief (edition 2027.3)
+The Brief has a Tok Pisin version (pill at the top of Brief, or open `#brief?lang=tpi`). Claude wrote it; it needs a fluent speaker.
+- [ ] **Read the four `REVIEW_TOK_PISIN` blocks in `index.html`** (search for `REVIEW_TOK_PISIN`): the intro, "Bajet bilong 2027 em wanem samting?", the six findings, and "Piksa 1 i soim wanem?" with the closing note. Fix idiom and register (it should sound natural and respectful to a PNG reader, not translated). Words to look at: *sapelas* / *defisit* (loan words kept with an English gloss), *kapitel projek*, *Public Investment Program* (left in English), *ekonomi we i no main na petrolium* (for non-resource GDP).
+- [ ] **Keep each number inside its `<span data-chk="…">`.** `check.py` recomputes every one from the data and fails if a number changes, or if you add a number outside a span. To add a new number, ask Claude to add its key to `phase6_checks()` in `scripts/check.py`.
+- [ ] Optional: ask a second Tok Pisin speaker (ideally one who follows the Budget on radio or in the papers) to read it aloud.
+
 ### A2. Fill the placeholders on the site
 - [ ] **Byline.** The header says "Independent researcher (byline to be confirmed)". Appendix G's citation starts "[Author name]". Both are in `index.html`. Also add a `<meta name="citation_author" content="…">` tag next to `citation_title` in the page head (there is none yet).
 - [ ] **Big 4 links.** Appendix E says the links "will be added when their permanent addresses are confirmed". Find the PwC, KPMG and Deloitte 2027 commentary URLs.
@@ -125,7 +131,7 @@ Claude tested it in an automated browser only.
 - [ ] Read it end to end on a laptop. Does the argument make sense to you? Is any wording too strong?
 - [ ] Open it on your phone, scroll through, and tap some of the figure buttons.
 - [ ] Press **Save image** on two or three figures (PNG and SVG). Check that the title, source and footer appear.
-- [ ] Use **Print or save as PDF** (bottom of the contents list on the left) and look at the result.
+- [ ] Use **Print or save as PDF** (bottom of the contents list on the left) and look at the result. Edition 2027.3 has its own print stylesheet: A4, the edition, date and site address in the margins, page numbers, no buttons or sliders. Try it once in Brief with Tok Pisin on (the Tok Pisin page prints first).
 - [ ] Click a few D-links (for example D12). They should jump to Appendix C.
 - [ ] Optional: try a screen reader (VoiceOver or NVDA) on one figure.
 
@@ -150,8 +156,9 @@ Claude tested it in an automated browser only.
 ## C. Making it citable (needs your accounts)
 - [ ] Decide whether to rename the repository (for example `png-budget-data`) **before** anything is published. A rename changes the site URL.
 - [ ] Connect Zenodo to GitHub (sign in at zenodo.org with GitHub and switch the repository on).
-- [ ] Create a GitHub release `v2027.2`. Zenodo will issue a DOI. Put it in Appendix G and the README.
-- [ ] Optional: add a CITATION.cff file (Claude can draft it once the byline and DOI are known).
+- [ ] Create a GitHub release `v2027.3` (after merging). Zenodo will issue a DOI. Put it in Appendix G, the README and `CITATION.cff` (`doi:` line).
+- [x] `CITATION.cff` added (edition 2027.3). It credits the handle `n30dyn4m1c`; when the byline is decided, add `given-names` and `family-names` under `authors` (and an ORCID if you have one).
+- [ ] Paste the GitHub "About" text from the README section **GitHub "About" sidebar** (description, website, topics).
 
 ---
 
@@ -179,6 +186,7 @@ python scripts/build_detail.py
 python scripts/make_detail_figures.py
 python scripts/build_site_data.py
 python scripts/build_paper_data.py
+python scripts/build_datapackage.py
 python scripts/check.py          # should end "0 failed"
 ```
 Or ask Claude: "I've checked D01 to D10, mark them checked and rebuild."

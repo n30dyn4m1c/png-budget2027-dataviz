@@ -24,7 +24,19 @@
     });
   }
   function printing() {
+    // Print stamp (site/print.css): today's date on the first page and in every page's header.
+    function stamp() {
+      var d = new Date(), txt;
+      try { txt = d.toLocaleDateString("en-AU", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { txt = d.toISOString().slice(0, 10); }
+      var el = document.getElementById("print-date");
+      if (el) el.textContent = txt;
+      var st = document.getElementById("print-page-date");
+      if (!st) { st = document.createElement("style"); st.id = "print-page-date"; st.media = "print"; document.head.appendChild(st); }
+      st.textContent = '@page { @top-right { content: "Printed ' + txt.replace(/"/g, "") + '"; } } @page :first { @top-right { content: none; } }';
+    }
+    stamp();
     window.addEventListener("beforeprint", function () {
+      stamp();
       document.querySelectorAll("details").forEach(function (d) { d.setAttribute("data-was", d.open ? "1" : "0"); d.open = true; });
     });
     window.addEventListener("afterprint", function () {

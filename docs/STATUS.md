@@ -3,7 +3,7 @@
 ## Built and working
 - Repo on `main` (PR 1 merged 4 Dec; PR 2 merged 6 Dec). GitHub Pages is live.
 - 2027 data (+2026 comparison) in 24 source CSVs, 7 figure CSVs, 10 SankeyMATIC files.
-- `check.py`: 535 checks, 0 fail, 9 noted (gaps in Treasury's own tables, see REFERENCE).
+- `check.py`: 573 checks, 0 fail, 9 noted (gaps in Treasury's own tables, see REFERENCE).
 - **7 Dec (branch `claude/png-budget-academic-dataviz-vmeays`, PR open): site rebuilt as an interactive discussion paper (edition 2027.2, review draft).** Research questions, background, method, Sections 4-10 analysis with 14 figures (views + "Show the numbers" tables), presentational choices evaluated, limitations, conclusions, explorer, Appendices A-G. New `scripts/build_paper_data.py` (12 paper_*.csv, `data/derived_figures.csv` register D01-D29), `site/paper.js`, 99 new checks. Guess opener removed. Brief: `docs/discussion-paper.md`.
 - Four post figures (matplotlib, 1000px/2x/SVG) and static drill-downs in `figures/detailed/`.
 - Interactive site: discussion paper (above), six explorer tabs, Save image on every chart.
@@ -17,6 +17,8 @@
 
 - **14 Dec (edition 2027.3, phase 5 of 6):** fiscal tools in `site/fiscal-tools.js`: appropriation waterfall (Section 2.2, `#paper/fig-bridge`) from Vol 2A's K52.8bn to Vol 1's K33.1bn spending, with a K24.8m unexplained gap shown openly (D36); "What breaks the K250m surplus?" stress-tester (`#stress-test`, Brief and Paper; 4 presets, 5 sliders, Reset, exact formula box, debt-to-GDP); arrears chart (Table 23 history vs the K1,375m 2027 provision, D39); personal tax calculator (`#tax-calculator`) with PIT old vs new, illustrative GST exemption and a "Your 2027 tax receipt" from Table 22 (D40, D41). MYEFO/FBO hooks: `data/source/actuals_history.csv` (header only) switches on overlays in the stress-tester and plan grid when filled (README "Budget vs reality"). 28 new `external_context.csv` rows await the author's check (election allocation, illustrative presets, PIT schedules, 2027 PIT placeholder, GST, salary presets). D36–D41 await spot-check. 535 checks (526 ok, 9 noted, 0 fail).
 
+- **14 Dec (edition 2027.3, phase 6 of 6, release): upgrade 2027.3 complete.** Tok Pisin Brief (`#brief?lang=tpi`, pill at the top of Brief, `site/tok-pisin.js`; every number tagged and recomputed by `check.py`; four `REVIEW_TOK_PISIN` blocks for the author's fluency check); print stylesheet `site/print.css` (A4, edition/date/URL/page numbers in the margins; fixed a pre-existing bug where printing from Brief, Explorer or Audit dropped the rest of the paper); `CITATION.cff` (validated against the CFF 1.2.0 schema); `scripts/build_datapackage.py` → `datapackage.json` (51 resources, validated with the `frictionless` tool); static figures regenerated (SVGs now deterministic; source credit reads the live check count); edition strings bumped to 2027.3; README documents the edition, the full pipeline and the GitHub About text. 573 checks (564 ok, 9 noted, 0 fail).
+
 ## In progress
 - Nothing is being built. The user plans to upload 2020-2026 Budgets (may lack supplementary budgets).
 
@@ -27,7 +29,7 @@ Your manual tasks are collected in `docs/CHECKLIST-FOR-HUMAN.md`.
 0. Post figure 2 (`figures/post2_fig2_capital_budget`) title "Less than half of the capital budget builds assets" and headline finding (2) in DECISIONS need the D17 caveat (broad share ~53% both years) before any post.
 1. Fix site accuracy points (below) and reposition hero around open data; add findings box with CSV links (comms package recs 1-3, 6-7).
 2. Update AI wording everywhere (byline, method, README, Save-image footer in `site/story.js`).
-3. Make it citable: CITATION.cff, "How to cite" line, first release tag (e.g. v2027.1), Zenodo DOI (user must connect Zenodo).
+3. Make it citable: CITATION.cff and "How to cite" are done (2027.3); still to do: release tag (e.g. v2027.3) and Zenodo DOI (user must connect Zenodo).
 4. CHANGELOG.md, "Data correction" issue template, footer with version and "Report an error".
 5. Decide repo name before posts go out (rename changes the Pages URL).
 6. Open Graph/Twitter card tags; update README and repo description (README still says "two-part DevPolicy Blog series").

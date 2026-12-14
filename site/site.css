@@ -390,21 +390,6 @@ a.d:hover { color: var(--accent); border-color: var(--accent); }
 }
 
 /* Print: the paper as a document. All details are opened by site/paper.js before printing. */
-@media print {
-  .topbar, .rail, .rail-scrim, .copylink, .lazy-note, .skip, .brief-only, .views, .save, .tabs, .scroll-cue, .dt-controls, #tooltip, .no-print, .explore { display: none !important; }
-  .paper-wrap { display: block; padding: 0; max-width: none; }
-  /* Print the whole paper and appendices whatever the reading mode (the explorer is screen-only). */
-  body[data-mode] [data-modes], body[data-mode] [data-modes] > * { height: auto !important; overflow: visible !important; visibility: visible !important; }
-  body[data-mode] [data-modes] { padding-top: 1rem !important; }
-  body { font-size: 10.5pt; }
-  .paper > section { break-inside: auto; padding-top: 1rem; }
-  .fig { break-inside: avoid; }
-  a { color: inherit; }
-  .paper a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .8em; color: #555; word-break: break-all; }
-  .tbl-scroll { max-height: none; overflow: visible; }
-  .view-note:empty { display: none; }
-}
-
 
 /* ================================================================ Edition 2027.3: top bar, reading modes, contents rail */
 .skip { position: absolute; left: -999px; top: .5rem; z-index: 60; background: var(--ink); color: #fff; padding: .5rem .8rem; border-radius: 3px; }
@@ -428,7 +413,9 @@ a.d:hover { color: var(--accent); border-color: var(--accent); }
 .tb-slot:empty { display: none; }
 body:not(.has-router) .rail-toggle { display: none; }
 
-/* Reading modes. Hidden parts keep their width (height 0, not display:none) so charts in them draw at the right size. */
+/* Reading modes. Hidden parts keep their width (height 0, not display:none) so charts in them draw at the right size.
+   Screen only: print shows the whole paper whatever the mode (site/print.css). */
+@media screen {
 body[data-mode="brief"] [data-modes]:not([data-modes~="brief"]):not([data-modes~="brief-part"]),
 body[data-mode="paper"] [data-modes]:not([data-modes~="paper"]),
 body[data-mode="explorer"] [data-modes]:not([data-modes~="explorer"]),
@@ -436,6 +423,7 @@ body[data-mode="audit"] [data-modes]:not([data-modes~="audit"]),
 body[data-mode="brief"] [data-modes~="brief-part"] > :not([data-brief]),
 body:not([data-mode="brief"]) .brief-only {
   height: 0 !important; min-height: 0 !important; overflow: hidden !important; visibility: hidden; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+}
 body[data-mode="explorer"] .paper .explore, body[data-mode="audit"] .paper > #app-a { border-top: 0; margin-top: 0; padding-top: .5rem; }
 body[data-mode="explorer"] .explore-head { padding-top: 1.5rem; }
 h2.brief-only { font-size: clamp(1.45rem, 3vw, 1.8rem); margin: 0 0 1rem; }
@@ -645,8 +633,6 @@ body.entity-open, body.search-open { overflow: hidden; }
 .crumbs .crumb-profile { margin-left: .6rem; text-decoration: none; color: var(--accent); border: 1px solid #c9c9c9; border-radius: 3px; padding: .05rem .45rem; }
 .hbars li.clickable { cursor: pointer; }
 .hbars li.clickable:hover .hb-label, .hbars li.clickable:focus-visible .hb-label { color: var(--accent); text-decoration: underline; }
-@media print { .search-modal, .entity-drawer, .ed-scrim, .tb-search { display: none !important; } }
-
 
 /* ================================================================ Edition 2027.3, phase 3: units, figure cards, glossary */
 
@@ -773,13 +759,6 @@ th[aria-sort="descending"] .th-sort::after { content: " ▼"; font-size: .7em; }
 .gl-pop .gl-name { font-weight: 700; margin-bottom: .2rem; }
 .gl-pop .gl-more { margin-top: .4rem; font-size: .8rem; }
 
-@media print {
-  .tb-units, .units-panel, .fc-copy, .fc-ann, .fc-tray-toggle, .fc-tabs, .fc-export .fc-exp-row, .gl-pop { display: none !important; }
-  .fc-tray-body, .fc-panel { display: block !important; }
-  .fc-tray-body[hidden], .fc-panel[hidden] { display: block !important; }
-  .gl-term { text-decoration: none; }
-}
-
 /* ------------------------------------------------------------------ Explorer charts (edition 2027.3, phase 4; site/explorer-viz.js) */
 /* Sub-view tabs inside an explorer tab. Hidden sub-views keep their width (like hidden tabs) so charts draw at the right size. */
 .subtabs { display: flex; flex-wrap: wrap; gap: .3rem; max-width: 62rem; margin: 0 auto; padding: 1.1rem 1.25rem 0; }
@@ -899,3 +878,31 @@ th[aria-sort="descending"] .th-sort::after { content: " ▼"; font-size: .7em; }
   .ft-sliders { grid-template-columns: 1fr; }
   .ft-seg-wrap button { font-size: .78rem; padding: .28rem .45rem; }
 }
+
+/* ------------------------------------------------------------------ Language of the Brief (edition 2027.3, phase 6; site/tok-pisin.js) */
+.lang-switch { display: inline-flex; margin: 1.4rem 0 .2rem; border: 1px solid #c9c9c9; border-radius: 999px; overflow: hidden; font-size: .86rem; }
+.lang-switch a { padding: .34rem .95rem; color: var(--ink); text-decoration: none; line-height: 1.3; white-space: nowrap; }
+.lang-switch a + a { border-left: 1px solid #c9c9c9; }
+.lang-switch a:hover { background: var(--surface-2); }
+.lang-switch a[aria-pressed="true"] { background: var(--ink); color: #fff; font-weight: 600; }
+.lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* English Brief hides the Tok Pisin text; Tok Pisin hides the English abstract and findings (Brief only). Same height-0 pattern as the modes. */
+@media screen {
+body.has-lang:not([data-lang="tpi"]) #tpi-brief,
+body[data-mode="brief"][data-lang="tpi"] #abstract {
+  height: 0 !important; min-height: 0 !important; overflow: hidden !important; visibility: hidden; margin: 0 !important; padding: 0 !important; border: 0 !important; }
+}
+.tpi { background: var(--surface-2); border-left: 4px solid var(--accent); padding: 1.1rem 1.4rem 1rem; border-radius: 0 4px 4px 0; max-width: 48rem; margin: .6rem 0 1.6rem; }
+.tpi-kicker { text-transform: uppercase; letter-spacing: .06em; font-size: .76rem; font-weight: 700; color: var(--ink-2); margin: 0 0 .25rem; }
+.tpi h2 { font-size: clamp(1.3rem, 3vw, 1.6rem); margin: 0 0 .6rem; }
+.tpi h3 { margin: 1.4rem 0 .5rem; }
+.tpi-lead { font-size: 1.05rem; }
+.tpi-big { padding-left: 1.1rem; }
+.tpi-big li, .tpi-takeaways li { margin: .35rem 0; }
+.tpi-findings { padding-left: 1.4rem; }
+.tpi-findings li { margin: .5rem 0; }
+.tpi-findings li::marker { font-weight: 800; color: var(--accent); }
+.tpi-takeaways { padding-left: 1.1rem; }
+.tpi-note { font-size: .82rem; color: var(--ink-2); margin: 1rem 0 0; border-top: 1px solid var(--rule); padding-top: .6rem; }
+@media (max-width: 560px) { .tpi { padding: .9rem .9rem .8rem; } .lang-switch { font-size: .82rem; } }
+.print-stamp { display: none; } /* shown by site/print.css */
