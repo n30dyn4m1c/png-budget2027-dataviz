@@ -40,6 +40,11 @@ Grouped by topic, newest first. Dates are 2026.
 - **4 Dec: exhaustive explorer on site** (six chapters) while posts stay selective. Design own charts; don't copy 2020 graphs.
 - **4 Dec: d3-sankey (what SankeyMATIC uses), vendored, no build step,** plus SankeyMATIC text exports. Rejected: heavy frameworks, CDN dependency.
 - **4 Dec: index.html at repo root is the main page.**
+- **14 Dec: real terms use Treasury's implicit GDP deflator, chained from the growth rates printed in the 2027 Budget's Table 1** (D31). No CPI series is in the repo; GDP levels were rejected because the 2026 level column reprints the 2026 Budget (fake 13% price jump in 2027).
+- **14 Dec: per-person default = 2024 Census count;** projected 2027 population (2011–2024 growth, D32) is an opt-in sensitivity, not the default, so headline per-person figures match the paper.
+- **14 Dec: outside numbers live only in `data/source/external_context.csv`** with a `verification_status`; never mixed into Treasury-reconciled CSVs. The US$ rate is a flagged placeholder until verified.
+- **14 Dec: figures whose numbers are already ratios, ranks or per-cent shares (5, 6, 8, 10, 11, 12) and Figure 4's eight-year sums stay in their own units** with a quiet badge, rather than being converted into something misleading.
+- **14 Dec: callouts are drawn inside the SVG** so Save image includes them (and omits them when Annotations is Off). Narrow screens use numbered markers plus a key.
 
 ## Tooling and repo
 - **4 Dec: repo `n30dyn4m1c/png-budget2027-dataviz`** (replaced proposed `png-budget-sankey`). No PDFs committed. Code MIT, data CC BY 4.0. Tag a release per post.

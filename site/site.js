@@ -14,8 +14,12 @@
   var tip = document.getElementById("tooltip");
   var fmtNum = d3.format(",.1f");
 
-  function kinaM(v) { return "K" + fmtNum(v) + "m"; }
-  function kinaShort(v) { return v >= 1000 ? "K" + d3.format(",.1f")(v / 1000) + "bn" : "K" + d3.format(",.0f")(v) + "m"; }
+  function kinaM(v) { var u = KU(); return u ? u.fmt(v, { year: 2027 }) + " (" + kinaM0(v) + ")" : kinaM0(v); }
+  function kinaShort0(v) { return v >= 1000 ? "K" + d3.format(",.1f")(v / 1000) + "bn" : "K" + d3.format(",.0f")(v) + "m"; }
+  // Figure 1 is one year (2027): the unit switcher (site/units.js) only relabels it.
+  function KU() { return window.KINA && window.KINA.units && window.KINA.units.current() !== "nominal" ? window.KINA.units : null; }
+  function kinaShort(v) { var u = KU(); return u ? u.fmt(v, { year: 2027 }) : kinaShort0(v); }
+  function kinaM0(v) { return "K" + fmtNum(v) + "m"; }
   function pct(a, b) { var r = a / b; return r > 0 && r < 0.005 ? "<1%" : d3.format(".0%")(r); }
 
   function showTip(evt, html) {
@@ -151,6 +155,16 @@
     node.on("mousemove", function (evt, d) { showTip(evt, "<b>" + d.name + "</b>" + kinaM(d.value)); })
       .on("mouseleave", hideTip);
     whole.svg = svg;
+    if (window.KINA.figUnit) window.KINA.figUnit("fig-1", { year: 2027 });
+    var byName = {};
+    graph.nodes.forEach(function (d) { byName[d.name] = d; });
+    var mpt = byName["Mining and petroleum tax"], int = byName["Interest on debt"], sur = byName["Surplus (used to pay down debt)"];
+    var cyOf = function (d) { return (d.y0 + d.y1) / 2; };
+    if (window.KINA.annotate) window.KINA.annotate(svg, [
+      mpt && { x: mpt.x1 + 2, y: cyOf(mpt), dx: 46, dy: -18, wrap: 24, text: "The largest single source: about one kina in four" },
+      int && { x: int.x0 - 2, y: cyOf(int), dx: -46, dy: -14, wrap: 24, text: "Interest: 12.1% of spending" },
+      sur && { x: sur.x0 - 2, y: cyOf(sur), dx: -46, dy: 4, wrap: 26, text: "The surplus: less than 1% of revenue" }
+    ].filter(Boolean));
     setWholeStep(whole.step);
   }
 
@@ -374,6 +388,7 @@
 
   /* ---------------------------------------------------------------- boot */
   function redraw() { drawWhole(); explorers.forEach(function (e) { e.draw(); }); }
+  if (KN.units) KN.units.onChange(drawWhole);
   drawWhole();
   initScrolly();
   initExplorers();

@@ -21,6 +21,14 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var DUR = reduce ? 0 : 650;
   function W(el) { return Math.max(300, el.clientWidth || 700); }
+  // Units (site/units.js): every amount goes through cv() and is labelled with uf(); nominal kina when units.js is absent.
+  var KU = window.KINA && window.KINA.units;
+  function unitNow() { return KU ? KU.current() : "nominal"; }
+  function cv(v, ctx) { return KU ? KU.convert(v, ctx) : v; }
+  function uf(v, ctx) { return KU && unitNow() !== "nominal" ? KU.fmt(v, ctx) : (ctx && ctx.perPerson ? "K" + f0(v) : bn(v)); }
+  function ufOut(c, ctx) { return KU && unitNow() !== "nominal" ? KU.fmt.out(c, ctx) : (ctx && ctx.perPerson ? "K" + f0(c) : bn(c)); }
+  function ann(svg, items) { if (window.KINA && window.KINA.annotate) window.KINA.annotate(svg, items); }
+  function figUnit(id, ctx) { if (window.KINA && window.KINA.figUnit) window.KINA.figUnit(id, ctx); }
 
   /* ------------------------------------------------------------------ 1. The 13-year plan, a year apart */
   var plan = (function () {
@@ -29,16 +37,20 @@
     var rows = B.plans;
     function series(budget, key) {
       return rows.filter(function (r) { return r.budget === budget && r[key] != null; })
-        .map(function (r) { return { x: r.year, y: r[key] }; }).sort(function (a, b) { return a.x - b.x; });
+        .map(function (r) { return { x: r.year, raw: r[key], y: cv(r[key], { year: r.year, vintage: budget }) }; })
+        .filter(function (p) { return p.y != null; }).sort(function (a, b) { return a.x - b.x; });
     }
-    var S = {
+    var S;
+    function build() { S = {
       mpt27: { label: "Mining and petroleum tax", sub: "this year's plan", color: C.resource, data: series(2027, "mpt") },
       oth27: { label: "All other tax", sub: "this year's plan", color: C.blue, data: series(2027, "tax_excl_mpt") },
       mpt26: { label: "Mining and petroleum tax", sub: "last year's plan", color: C.resource, dash: true, data: series(2026, "mpt") },
       oth26: { label: "All other tax", sub: "last year's plan", color: C.blue, dash: true, data: series(2026, "tax_excl_mpt") },
       debt27: { label: "Debt", sub: "this year's plan", color: C.red, data: series(2027, "debt") },
       debt26: { label: "Debt", sub: "last year's plan", color: C.red, dash: true, data: series(2026, "debt") }
-    };
+    }; }
+    build();
+    function pfmt(p, b) { return uf(p.raw, { year: p.x, vintage: b }); }
     var STATES = {
       tax: { show: ["oth27", "mpt27"], y: [0, 45000] },
       mpt: { show: ["oth27", "mpt27", "mpt26"], focus: ["mpt27", "mpt26"], y: [0, 45000], mark: 2027 },
@@ -48,6 +60,8 @@
     };
     var state = "tax", svg, g = {};
     function draw() {
+      build();
+      figUnit("fig-3", {});
       el.innerHTML = "";
       var w = W(el), narrow = w < 560, h = narrow ? Math.min(window.innerHeight * 0.44, 330) : Math.min(window.innerHeight * 0.7, 470);
       var m = { t: 34, r: narrow ? 86 : 150, b: 26, l: 46 };
@@ -70,7 +84,7 @@
           var html = "<b>" + yr + "</b>";
           STATES[state].show.forEach(function (k) {
             var p = S[k].data.find(function (d) { return d.x === yr; });
-            if (p) html += '<span class="tiprow"><i style="background:' + S[k].color + '"></i>' + S[k].label + ", " + S[k].sub + ": " + bn(p.y) + "</span>";
+            if (p) html += '<span class="tiprow"><i style="background:' + S[k].color + '"></i>' + S[k].label + ", " + S[k].sub + ": " + pfmt(p, S[k].dash ? 2026 : 2027) + "</span>";
           });
           tip(evt, html);
         }).on("pointerleave", untip);
@@ -80,8 +94,14 @@
       state = s;
       if (!svg) return;
       var st = STATES[s], d = instant ? 0 : DUR;
-      g.y.domain(st.y);
-      g.yaxis.transition().duration(d).call(d3.axisLeft(g.y).ticks(5).tickSize(-(g.w - g.m.l - g.m.r)).tickFormat(function (v) { return v === 0 ? "K0" : bn(v).replace(".0bn", "bn"); }))
+      if (unitNow() === "nominal") g.y.domain(st.y);
+      else {
+        var vals = [];
+        st.show.forEach(function (k) { S[k].data.forEach(function (p) { vals.push(p.y); }); });
+        g.y.domain([Math.min(0, d3.min(vals)), d3.max(vals) * 1.06]).nice();
+      }
+      var tf = unitNow() === "nominal" ? function (v) { return v === 0 ? "K0" : bn(v).replace(".0bn", "bn"); } : KU.tick({});
+      g.yaxis.transition().duration(d).call(d3.axisLeft(g.y).ticks(5).tickSize(-(g.w - g.m.l - g.m.r)).tickFormat(tf))
         .on("end", function () { g.yaxis.select(".domain").remove(); });
       g.yaxis.select(".domain").remove();
       var line = d3.line().x(function (p) { return g.x(p.x); }).y(function (p) { return g.y(p.y); });
@@ -96,7 +116,7 @@
         .attr("stroke-width", function (k) { return st.focus && st.focus.indexOf(k) >= 0 ? 3.2 : 2.4; })
         .style("opacity", function (k) { return !st.focus || st.focus.indexOf(k) >= 0 ? 1 : 0.25; });
       // End labels, pushed apart so they do not overlap.
-      var ends = keys.map(function (k) { var last = S[k].data[S[k].data.length - 1]; return { k: k, y: g.y(last.y), v: last.y }; })
+      var ends = keys.map(function (k) { var last = S[k].data[S[k].data.length - 1]; return { k: k, y: g.y(last.y), v: last.y, p: last }; })
         .sort(function (a, b) { return a.y - b.y; });
       for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 30) ends[i].y = ends[i - 1].y + 30;
       var lab = g.labels.selectAll("g").data(ends, function (e) { return e.k; });
@@ -107,7 +127,7 @@
       le.merge(lab).attr("transform", function (e) { return "translate(" + (g.x(2034) + 8) + "," + e.y + ")"; })
         .each(function (e) {
           var t = d3.select(this);
-          t.select(".val").attr("fill", S[e.k].color).text(bn(e.v));
+          t.select(".val").attr("fill", S[e.k].color).text(pfmt(e.p, S[e.k].dash ? 2026 : 2027));
           t.select(".lab").text(g.narrow ? S[e.k].sub.replace("'s plan", "") : S[e.k].label.replace("Mining and petroleum tax", "Mining & petroleum") + ", " + S[e.k].sub.replace(" plan", ""));
         })
         .transition().duration(d).style("opacity", function (e) { return !st.focus || st.focus.indexOf(e.k) >= 0 ? 1 : 0.35; });
@@ -122,10 +142,24 @@
           .transition().delay(d).duration(200).style("opacity", 1);
         if (st.mark === 2027) {
           g.marks.selectAll("text.ann").data(pts).join("text").attr("class", "ann").attr("x", g.x(st.mark) - 8).attr("text-anchor", "end")
-            .attr("y", function (q) { return g.y(q.p.y) + (S[q.k].dash ? 16 : -8); }).text(function (q) { return bn(q.p.y); })
+            .attr("y", function (q) { return g.y(q.p.y) + (S[q.k].dash ? 16 : -8); }).text(function (q) { return pfmt(q.p, S[q.k].dash ? 2026 : 2027); })
             .style("opacity", 0).transition().delay(d).duration(200).style("opacity", 1);
         }
       }
+      annotatePlan(s);
+    }
+    function at(k, yr) { return S[k].data.find(function (p) { return p.x === yr; }); }
+    function annotatePlan(s) {
+      var items = [];
+      var m27 = at("mpt27", 2027), m26 = at("mpt26", 2027), o27 = at("oth27", 2034), o26 = at("oth26", 2034), d27 = at("debt27", 2034), d26 = at("debt26", 2034);
+      var pt = function (p, o) { return Object.assign({ x: g.x(p.x), y: g.y(p.y) }, o); };
+      if (s === "tax" && m27) items.push(pt(m27, { dx: 36, dy: -40, text: "Mining and petroleum tax steps up in 2027, then levels off" }));
+      if (s === "tax" && o27) items.push(pt(at("oth27", 2030), { dx: -40, dy: -46, text: "All other tax keeps rising to 2034" }));
+      if (s === "mpt" && m27 && m26) items.push(pt(m26, { dx: 40, dy: 34, text: "Revised up by " + uf(m27.raw - m26.raw, { year: 2027 }) + " in a single Budget" }));
+      if (s === "other" && o27 && o26) items.push(pt(o27, { dx: -60, dy: 40, text: "Revised down by " + uf(o26.raw - o27.raw, { year: 2034 }) + " for 2034" }));
+      if (s === "debt" && d26) items.push(pt(d26, { dx: -70, dy: -30, text: "Last year's plan: debt fully repaid by 2034" }));
+      if (s === "debt" && d27) items.push(pt(at("debt27", 2030), { dx: -40, dy: -40, text: "This year's plan: debt still owed in 2034" }));
+      ann(svg, items);
     }
     return { draw: draw, set: set };
   })();
@@ -134,31 +168,39 @@
   var person = (function () {
     var el = document.getElementById("person-story");
     if (!el) return null;
-    var rows = B.perPerson.map(function (r) {
+    var rows0 = B.perPerson.map(function (r) {
       return { label: r.category.replace("Cross-cutting (central pool)", "Cross-cutting pool").replace("GST and betting tax passed to provinces", "GST to provinces")
         .replace("Community and culture", "Community, culture")
-        .replace("Agencies spending fees they keep", "Agency fees"), v: r.kina_m * 1e6 / POP };
-    }).sort(function (a, b) { return b.v - a.v; });
-    var total = d3.sum(rows, function (r) { return r.v; });
+        .replace("Agencies spending fees they keep", "Agency fees"), raw: r.kina_m * 1e6 / POP };
+    }).sort(function (a, b) { return b.raw - a.raw; });
+    var PP = { perPerson: true, year: 2027 }, rows, total;
+    function convertRows() {
+      rows = rows0.map(function (r) { return Object.assign({}, r, { v: cv(r.raw, PP) }); });
+      total = d3.sum(rows, function (r) { return r.v; });
+    }
+    convertRows();
     var HL = { "edu-health": ["Education", "Health"], interest: ["Interest on debt", "Health"] };
     var COL = { "Education": C.blue, "Health": C.yellow, "Interest on debt": C.red };
     var state = "total", svg, g = {};
     function draw() {
+      convertRows();
+      figUnit("fig-7", PP);
       el.innerHTML = "";
       var w = W(el), narrow = w < 560, rh = narrow ? 21 : 27, h = rows.length * rh + 20;
+      g.w = w; g.h = h; g.rh = rh;
       var lw = narrow ? 128 : 170;
       g.lw = lw;
       svg = d3.select(el).append("svg").attr("viewBox", [0, 0, w, h]).attr("role", "img")
         .attr("aria-label", "2027 Budget per person by area, kina per person");
       g.x = d3.scaleLinear().domain([0, d3.max(rows, function (r) { return r.v; })]).range([0, w - lw - 60]);
       g.total = svg.append("g").attr("class", "bigtotal");
-      g.total.append("text").attr("class", "big").attr("x", w / 2).attr("y", h / 2 - 6).attr("text-anchor", "middle").text("K" + f0(total));
+      g.total.append("text").attr("class", "big").attr("x", w / 2).attr("y", h / 2 - 6).attr("text-anchor", "middle").text(ufOut(total, PP));
       g.total.append("text").attr("class", "lab").attr("x", w / 2).attr("y", h / 2 + 22).attr("text-anchor", "middle").text("for every person in Papua New Guinea");
       g.rows = svg.append("g").selectAll("g").data(rows).join("g").attr("transform", function (d, i) { return "translate(0," + (i * rh + 6) + ")"; })
-        .on("pointermove", function (evt, d) { tip(evt, "<b>" + d.label + "</b>K" + f0(d.v) + " a person"); }).on("pointerleave", untip);
+        .on("pointermove", function (evt, d) { tip(evt, "<b>" + d.label + "</b>" + ufOut(d.v, PP) + " a person"); }).on("pointerleave", untip);
       g.rows.append("text").attr("class", "lab").attr("x", lw - 8).attr("y", rh * 0.5).attr("dy", "0.32em").attr("text-anchor", "end").text(function (d) { return d.label; });
       g.rows.append("rect").attr("x", lw).attr("y", 3).attr("height", rh - 8).attr("rx", 2);
-      g.rows.append("text").attr("class", "val").attr("y", rh * 0.5).attr("dy", "0.32em").text(function (d) { return "K" + f0(d.v); });
+      g.rows.append("text").attr("class", "val").attr("y", rh * 0.5).attr("dy", "0.32em").text(function (d) { return ufOut(d.v, PP); });
       set(state, true);
     }
     function set(s, instant) {
@@ -173,6 +215,18 @@
       g.rows.select(".val").transition().duration(d).attr("x", function (r) { return g.lw + (s === "total" ? 0 : g.x(r.v)) + 6; })
         .style("opacity", function (r) { return !hl || hl.indexOf(r.label) >= 0 ? 1 : 0.45; });
       g.rows.select(".lab").style("font-weight", function (r) { return hl && hl.indexOf(r.label) >= 0 ? 700 : null; });
+      var items = [], idx = function (lab) { for (var i = 0; i < rows.length; i++) if (rows[i].label === lab) return i; return -1; };
+      var anchor = function (lab, text, k) {
+        var i = idx(lab);
+        if (i < 0) return;
+        var x = g.lw + g.x(rows[i].v) + 4, y = i * g.rh + 6 + g.rh * 0.5;
+        var tx = Math.max(g.w * 0.56, x + 70), ty = g.h - 26 - k * 38;
+        items.push({ x: x + 40, y: y, dx: tx - x - 40, dy: ty - y, text: text });
+      };
+      if (s === "split") { anchor("Administration", "Administration and education are the largest areas", 1); anchor("Cross-cutting pool", "Held centrally, not yet assigned to a sector", 0); }
+      if (s === "edu-health") anchor("Health", "Some health spending sits in other sectors and in the cross-cutting pool", 0);
+      if (s === "interest") anchor("Interest on debt", "Interest buys no current services; without it, spending is " + uf(2859, PP) + " a person (Figure 8)", 0);
+      ann(svg, items);
     }
     return { draw: draw, set: set };
   })();
@@ -188,19 +242,27 @@
       { key: "Wages and existing assets", short: "Other", color: C.grey }
     ];
     var years = [2026, 2027];
-    var data = years.map(function (y) {
-      var x0 = 0, rows = B.capital.filter(function (r) { return r.budget === y; });
-      var tot = d3.sum(rows, function (r) { return r.value_kina_m; });
-      return { year: y, total: tot, parts: cats.map(function (c) {
-        var r = rows.find(function (q) { return q.category === c.key; }) || { value_kina_m: 0, share: 0 };
-        var p = { cat: c, v: r.value_kina_m, share: r.value_kina_m / tot, x0: x0 };
-        x0 += r.value_kina_m; return p;
-      }) };
-    });
+    var data;
+    function build() {
+      data = years.map(function (y) {
+        var x0 = 0, rows = B.capital.filter(function (r) { return r.budget === y; }), ctx = { year: y, vintage: y };
+        var tot = d3.sum(rows, function (r) { return r.value_kina_m; });
+        return { year: y, raw: tot, total: cv(tot, ctx), parts: cats.map(function (c) {
+          var r = rows.find(function (q) { return q.category === c.key; }) || { value_kina_m: 0, share: 0 };
+          var v = cv(r.value_kina_m, ctx);
+          var p = { cat: c, raw: r.value_kina_m, v: v, share: r.value_kina_m / tot, x0: x0, year: y };
+          x0 += v; return p;
+        }) };
+      });
+    }
+    build();
     var state = "total", svg, g = {};
     function draw() {
+      build();
+      figUnit("fig-9", {});
       el.innerHTML = "";
       var w = W(el), narrow = w < 560, bh = narrow ? 54 : 74, h = 2 * bh + 130;
+      g.bh = bh; g.w = w;
       var lw = narrow ? 52 : 120;
       svg = d3.select(el).append("svg").attr("viewBox", [0, 0, w, h]).attr("role", "img")
         .attr("aria-label", "What the Public Investment Program pays for, 2026 and 2027 Budgets");
@@ -208,9 +270,9 @@
       g.bars = svg.selectAll("g.yr").data(data).join("g").attr("class", "yr").attr("transform", function (d, i) { return "translate(0," + (30 + i * (bh + 50)) + ")"; });
       g.bars.append("text").attr("class", "lab yrlab").attr("x", lw - 10).attr("y", bh / 2).attr("dy", "0.32em").attr("text-anchor", "end")
         .text(function (d) { return narrow ? d.year : d.year + " Budget"; });
-      g.bars.append("text").attr("class", "lab").attr("x", lw).attr("y", -8).text(function (d) { return bn(d.total) + " in all"; });
+      g.bars.append("text").attr("class", "lab").attr("x", lw).attr("y", -8).text(function (d) { return uf(d.raw, { year: d.year, vintage: d.year }) + " in all"; });
       g.seg = g.bars.selectAll("g.seg").data(function (d) { return d.parts; }).join("g").attr("class", "seg")
-        .on("pointermove", function (evt, p) { tip(evt, "<b>" + p.cat.key + "</b>" + bn(p.v) + " · " + d3.format(".0%")(p.share)); }).on("pointerleave", untip);
+        .on("pointermove", function (evt, p) { tip(evt, "<b>" + p.cat.key + "</b>" + uf(p.raw, { year: p.year, vintage: p.year }) + " · " + d3.format(".0%")(p.share)); }).on("pointerleave", untip);
       g.seg.append("rect").attr("x", function (p) { return g.x(p.x0); }).attr("width", function (p) { return Math.max(0, g.x(p.x0 + p.v) - g.x(p.x0) - 1.5); })
         .attr("height", bh);
       g.seg.append("text").attr("class", "inbar").attr("x", function (p) { return g.x(p.x0) + 8; }).attr("y", bh / 2).attr("dy", "0.32em")
@@ -240,6 +302,12 @@
         return s === "total" ? 0 : s === "all" || (p.cat.focus === s && (s !== "running" || p.cat.short === "Goods and services")) ? 1 : 0;
       });
       g.key.transition().duration(d).style("opacity", s === "total" ? 0 : 1);
+      var items = [], seg = function (yi, ci) { var p = data[yi].parts[ci]; return { x: g.x(p.x0 + p.v / 2), y: 30 + yi * (g.bh + 50) + g.bh }; };
+      if (s === "assets") items.push(Object.assign(seg(1, 0), { dx: 30, dy: 30, text: "Capital formation: 49% of the PIP in 2026, 40% in 2027" }));
+      if (s === "all") items.push(Object.assign(seg(0, 0), { dx: 60, dy: 22, text: "Building assets: 49% of the PIP in 2026, 40% in 2027" }));
+      if (s === "all") items.push(Object.assign(seg(1, 2), { dx: -40, dy: 32, text: "Capital transfers rose by about as much as capital formation fell (Figure 10)" }));
+      if (s === "running") items.push(Object.assign(seg(1, 1), { dx: 30, dy: 30, text: "Can include design, supervision and maintenance that projects need" }));
+      ann(svg, items);
     }
     return { draw: draw, set: set };
   })();
@@ -318,7 +386,7 @@
 
   /* ------------------------------------------------------------------ save any chart as an image */
   var PROPS = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-opacity", "stroke-dasharray", "stroke-linejoin", "stroke-linecap",
-    "opacity", "font-size", "font-weight", "font-family", "paint-order", "text-anchor", "dominant-baseline", "visibility", "display"];
+    "opacity", "font-size", "font-weight", "font-style", "font-family", "paint-order", "text-anchor", "dominant-baseline", "visibility", "display"];
   function inline(src, dst) {
     var cs = getComputedStyle(src), s = "";
     PROPS.forEach(function (p) { var v = cs.getPropertyValue(p); if (v) s += p + ":" + v + ";"; });
@@ -329,6 +397,12 @@
     var live = fig.querySelector("svg");
     if (!live) return null;
     var v0 = live.viewBox.baseVal, bb = live.getBBox();
+    var card = fig.closest(".fig-card");
+    if (card && card.classList.contains("ann-off") && live.getAttribute("data-h0")) { // annotations off: drop the key's extra height
+      v0 = { x: v0.x, y: v0.y, width: v0.width, height: +live.getAttribute("data-h0") };
+      var keyG = live.querySelector(".ann-layer");
+      if (keyG) { var disp = keyG.style.display; keyG.style.display = "none"; bb = live.getBBox(); keyG.style.display = disp; }
+    }
     // Some labels hang outside the viewBox on the page; widen the image to include them.
     var x0 = Math.min(v0.x, bb.x), y0 = Math.min(v0.y, bb.y);
     var vb = { x: x0, y: y0, width: Math.max(v0.x + v0.width, bb.x + bb.width) - x0, height: Math.max(v0.y + v0.height, bb.y + bb.height) - y0 };
@@ -362,6 +436,8 @@
     while (clone.firstChild) out.appendChild(clone.firstChild);
     var CS = window.CHECKS || window.CHECKS_SUMMARY;
     var nChecks = CS ? CS.total : "";
+    var unitEl = card && card.querySelector(".fc-unit:not([hidden])");
+    if (unitEl) src = unitEl.textContent.replace(/\s+/g, " ").trim() + ". " + src;
     var lines = [src, "Data: PNG Treasury Budget tables · github.com/n30dyn4m1c/png-budget2027-dataviz · AI-assisted extraction, " + nChecks + " checks · CC BY 4.0"];
     lines.forEach(function (l, i) {
       if (!l) return;
@@ -396,6 +472,7 @@
     download(u, slug(fig) + ".svg");
     setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
   }
+  K.saveFigure = function (fig, f) { (f === "png" ? savePng : saveSvg)(fig); };
   function initSave() {
     document.querySelectorAll("figure.chart").forEach(function (fig) {
       if (fig.classList.contains("nosave")) return;
@@ -418,6 +495,7 @@
   initViews();
   initTabs();
   initSave();
+  if (KU) KU.onChange(function () { [plan, person, capital].forEach(function (c) { if (c) c.draw(); }); });
   var lastW = window.innerWidth, timer;
   window.addEventListener("resize", function () {
     if (window.innerWidth === lastW) return;

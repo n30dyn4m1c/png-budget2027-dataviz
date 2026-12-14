@@ -17,6 +17,8 @@
      #explorer/<tab>/<node>/<node>...      drill-down path of label slugs, e.g. #explorer/projects/health
      #explorer/<tab>/<block-id>            a chart block inside a tab, e.g. #explorer/revenue/dividends
      #explorer/plan/<line-slug>            a line of the 13-year plan, e.g. #explorer/plan/total-revenue
+     ...?unit=<unit>[&pop=projected]       global unit (site/units.js): real | gdp | per_capita | usd; appended to any
+                                           form above, after ?view=; nominal (the default) is omitted
      #entity/<type>/<id>                   entity profile drawer (site/entity-drawer.js) over the current mode
                                            (Explorer on a fresh load): agency/245, project/201-05611,
                                            province/east-sepik, taxbreak/gst-zero-rating-on-certain-supplies
@@ -120,16 +122,22 @@
     st.target = el.id;
     return st;
   }
+  function query(st) {
+    var q = [];
+    if (!st.entity && st.params && st.params.view) q.push("view=" + encodeURIComponent(st.params.view));
+    var u = K.units ? K.units.params() : {};
+    Object.keys(u).forEach(function (k) { q.push(k + "=" + encodeURIComponent(u[k])); });
+    return q.length ? "?" + q.join("&") : "";
+  }
   function format(st) {
-    if (st.entity) return "#entity/" + st.entity.type + "/" + encodeURIComponent(st.entity.id);
+    if (st.entity) return "#entity/" + st.entity.type + "/" + encodeURIComponent(st.entity.id) + query(st);
     var h = "#" + st.mode;
     if (st.mode === "explorer") {
       if (st.tab) h += "/" + st.tab;
       if (st.target) h += "/" + encodeURIComponent(st.target);
       else if (st.nodes && st.nodes.length) h += "/" + st.nodes.map(encodeURIComponent).join("/");
     } else if (st.target) h += "/" + encodeURIComponent(st.target);
-    if (st.params && st.params.view) h += "?view=" + encodeURIComponent(st.params.view);
-    return h;
+    return h + query(st);
   }
   function absolute(hash) { return location.href.split("#")[0] + hash; }
 
@@ -262,6 +270,7 @@
   function onNav() {
     if (location.hash === lastHash) return;
     var st = parse(location.hash);
+    if (K.units && st.params && st.params.unit) K.units.fromParams(st.params);
     // Back from a profile to the page it was opened on: just close the drawer, keep the scroll position.
     if (isEntity(lastHash) && !st.entity && (location.hash || "") === (preEntity || "")) {
       lastHash = location.hash;
@@ -437,5 +446,5 @@
     if (K.hideEntityDrawer) K.hideEntityDrawer();
   }
   K.router = { parse: parse, format: format, go: function (h) { go(parse(h), true); }, mode: function () { return mode; },
-    closeEntity: closeEntity };
+    closeEntity: closeEntity, linkFor: linkFor, copy: copyText };
 })();

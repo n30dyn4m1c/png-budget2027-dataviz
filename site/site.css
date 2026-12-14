@@ -646,3 +646,136 @@ body.entity-open, body.search-open { overflow: hidden; }
 .hbars li.clickable { cursor: pointer; }
 .hbars li.clickable:hover .hb-label, .hbars li.clickable:focus-visible .hb-label { color: var(--accent); text-decoration: underline; }
 @media print { .search-modal, .entity-drawer, .ed-scrim, .tb-search { display: none !important; } }
+
+
+/* ================================================================ Edition 2027.3, phase 3: units, figure cards, glossary */
+
+/* Unit switcher (site/units.js) in the top bar. */
+#slot-units { position: relative; }
+.tb-units { display: inline-flex; align-items: center; gap: .35rem; height: 2.1rem; padding: 0 .55rem; font: inherit; font-size: .84rem;
+  color: var(--ink-2); background: var(--surface); border: 1px solid #c9c9c9; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+.tb-units:hover { border-color: var(--ink-2); color: var(--ink); }
+.tb-units:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tb-units .un-cur { color: var(--ink); font-weight: 600; }
+.tb-units.on { border-color: var(--ink); }
+.units-panel { position: absolute; right: 0; top: calc(100% + .4rem); z-index: 40; width: 19.5rem; padding: .7rem .85rem .6rem;
+  background: var(--surface); border: 1px solid #c9c9c9; border-radius: 4px; box-shadow: 0 6px 22px rgba(0,0,0,.12); font-size: .85rem; }
+.units-panel[hidden] { display: none; }
+.units-panel fieldset { border: 0; margin: 0 0 .5rem; padding: 0; }
+.units-panel legend { font-weight: 700; font-size: .8rem; margin-bottom: .25rem; padding: 0; }
+.units-panel label { display: flex; gap: .45rem; align-items: baseline; padding: .14rem 0; cursor: pointer; }
+.units-panel .un-pop { border-top: 1px solid var(--rule); padding-top: .45rem; }
+.un-small { font-size: .76rem; color: var(--ink-2); margin: .3rem 0 0; line-height: 1.4; }
+.un-note { font-size: .78rem; margin: .4rem 0 0; padding-top: .4rem; border-top: 1px solid var(--rule); }
+.un-warn { font-size: .78rem; margin: .4rem 0 0; padding: .35rem .5rem; background: #fff6e5; border-left: 3px solid var(--provinces); }
+@media (max-width: 768px) {
+  .tb-units { padding: 0 .4rem; font-size: .76rem; gap: .2rem; }
+  .tb-units .un-k { display: none; }
+  .units-panel { position: fixed; right: .5rem; left: auto; top: calc(var(--topbar-h) + .2rem); width: min(20rem, calc(100vw - 1rem)); }
+}
+@media (max-width: 380px) { .tb-units svg { display: none; } }
+
+/* "Shown in its own units" badge: quiet, never blocks the chart. */
+.unit-badge { font-size: .78rem; color: var(--ink-2); background: var(--surface-2); border-left: 3px solid var(--neutral);
+  padding: .3rem .55rem; margin: .4rem 0 .2rem; max-width: none !important; }
+.unit-badge[hidden] { display: none; }
+.badge.b-prov { color: #8f5d00; border-style: dashed; text-transform: none; letter-spacing: 0; }
+
+/* Three-tier figure card (site/figure-card.js). */
+.fig-card .fc-head { position: relative; padding-right: 6.6rem; }
+.fig-card .fig-assert { font-family: Georgia, "Times New Roman", serif; font-size: 1.24rem; font-weight: 700; line-height: 1.3; letter-spacing: -.005em;
+  margin: 0 0 .35rem; max-width: 46rem; }
+.fig-card .fig-title { font-size: .86rem; font-weight: 600; color: var(--ink-2); margin: 0 0 .1rem; }
+.fig-card .fig-title .fig-no { color: var(--ink); }
+.fig-card .fig-sub { font-size: .84rem; }
+.fc-unit { font-size: .8rem; margin: .15rem 0 0 !important; color: var(--ink); }
+.fc-unit[hidden] { display: none; }
+.fc-unit-k { font-weight: 700; text-transform: uppercase; letter-spacing: .05em; font-size: .68rem; color: var(--ink-2); margin-right: .25rem; }
+.fc-copy { position: absolute; right: 0; top: 0; display: inline-flex; align-items: center; gap: .3rem; font: inherit; font-size: .76rem; color: var(--ink-2);
+  background: none; border: 1px solid var(--rule); border-radius: 3px; padding: .2rem .45rem; cursor: pointer; }
+.fc-copy:hover { color: var(--accent); border-color: #c9c9c9; }
+.fc-copy:focus-visible, .fc-tray-toggle:focus-visible, .fc-tabs button:focus-visible, .fc-ann button:focus-visible, .th-sort:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fc-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; margin: .55rem 0 .1rem; }
+.fc-controls .views { margin: 0; }
+.fc-ann { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; color: var(--ink-2); margin-left: auto; }
+.seg { display: inline-flex; border: 1px solid #c9c9c9; border-radius: 3px; overflow: hidden; }
+.seg button { font: inherit; font-size: .76rem; padding: .16rem .5rem; border: 0; background: #fff; color: var(--ink); cursor: pointer; }
+.seg button + button { border-left: 1px solid #c9c9c9; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.fig-card .save { display: none; }  /* the card's Export tab replaces the per-chart bar */
+
+/* On-chart annotations: grey ink with a white halo; hidden (and left out of exports) when Off. */
+.ann-layer .ann-text { font-size: 11.5px; fill: #3d3d3d; font-style: italic; paint-order: stroke; stroke: #fff; stroke-width: 3.5px; stroke-linejoin: round; }
+.ann-layer .ann-lead { stroke: #5c5c5c; stroke-width: .9; }
+.ann-layer .ann-dot { fill: #fff; stroke: #3d3d3d; stroke-width: 1.4; }
+.ann-layer .ann-mark { fill: #fff; stroke: #3d3d3d; stroke-width: 1.3; }
+.ann-layer .ann-num { font-size: 10.5px; font-weight: 700; fill: #191919; }
+.ann-layer .ann-num-k { font-weight: 700; font-style: normal; }
+.ann-off .ann-layer { display: none; }
+
+/* Tier 3: the audit tray. */
+.fc-tray { margin-top: .6rem; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.fc-tray-toggle { display: flex; width: 100%; align-items: center; gap: .6rem; font: inherit; font-size: .82rem; padding: .45rem 0; background: none; border: 0;
+  color: var(--ink-2); cursor: pointer; text-align: left; }
+.fc-tray-toggle:hover { color: var(--ink); }
+.fc-tray-k { font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .05em; font-size: .7rem; }
+.fc-tray-toggle svg { margin-left: auto; transition: transform .15s; }
+.fc-tray.open .fc-tray-toggle svg { transform: rotate(180deg); }
+.fc-tray-body { padding: 0 0 .7rem; }
+.fc-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--rule); margin-bottom: .6rem; overflow-x: auto; }
+.fc-tabs button { font: inherit; font-size: .82rem; padding: .35rem .7rem; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--ink-2);
+  cursor: pointer; white-space: nowrap; margin-bottom: -1px; }
+.fc-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+.fc-panel { font-size: .86rem; max-width: none; }
+.fc-panel[hidden] { display: none; }
+.fc-panel:focus-visible { outline: 1px dotted var(--ink-2); outline-offset: 3px; }
+.fc-panel p { max-width: none; }
+.fc-panel .tbl { font-size: .8rem; }
+.fc-tables { overflow-x: auto; }
+.fc-h { font-size: .82rem; margin: .8rem 0 .3rem; }
+.fc-small { font-size: .78rem; color: var(--ink-2); margin: .4rem 0 0; }
+.fc-cav { margin: .4rem 0; padding-left: 1.1rem; color: var(--ink-2); font-size: .84rem; }
+.fc-cav li { margin: .15rem 0; }
+.chk-badge { display: inline-block; font-size: .72rem; font-weight: 700; padding: .12rem .45rem; border-radius: 3px; border: 1px solid currentColor; }
+.chk-badge.ok { color: var(--var-up); }
+.chk-badge.fail { color: var(--interest-text); }
+.fc-chk-list { list-style: none; padding: 0; margin: .3rem 0; font-size: .8rem; }
+.fc-chk-list li { padding: .12rem 0; border-bottom: 1px dotted var(--rule); }
+.fc-chk-list li > span:first-child { display: inline-block; min-width: 3.2rem; font-weight: 700; font-size: .72rem; text-transform: uppercase; }
+.fc-chk-list .st-ok { color: var(--var-up); } .fc-chk-list .st-noted { color: var(--provinces-text); } .fc-chk-list .st-FAIL { color: var(--interest-text); }
+.fc-chk-list .muted, .fc-tray-list { color: var(--ink-2); }
+.fc-exp-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: .35rem 0; }
+.fc-exp-row > span { min-width: 3.4rem; font-size: .78rem; color: var(--ink-2); }
+.fc-exp-row button, .fc-exp-row a.btn { font: inherit; font-size: .8rem; padding: .2rem .6rem; border: 1px solid #c9c9c9; border-radius: 3px; background: #fff;
+  color: var(--ink); cursor: pointer; text-decoration: none; }
+.fc-exp-row button:hover, .fc-exp-row a.btn:hover { border-color: var(--ink); }
+.fc-exp-k { font-size: .78rem; font-weight: 700; margin: .7rem 0 .15rem; }
+.fc-cite { font-size: .8rem; background: var(--surface-2); padding: .45rem .6rem; border-left: 3px solid var(--rule); margin: 0; word-break: break-word; }
+.th-sort { font: inherit; font-weight: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+th[aria-sort="ascending"] .th-sort::after { content: " ▲"; font-size: .7em; }
+th[aria-sort="descending"] .th-sort::after { content: " ▼"; font-size: .7em; }
+@media (max-width: 760px) {
+  .fig-card .fc-head { padding-right: 0; }
+  .fc-copy { position: static; margin-top: .35rem; }
+  .fig-card .fig-assert { font-size: 1.08rem; }
+  .fc-ann { margin-left: 0; }
+}
+
+/* Inline glossary terms (site/glossary-tooltips.js). */
+.gl-term { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: help; text-align: inherit;
+  text-decoration: underline dotted var(--ink-2); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.gl-term:hover, .gl-term[aria-expanded="true"] { text-decoration-color: var(--accent); color: var(--accent); }
+.gl-term:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 2px; }
+.gl-pop { position: fixed; z-index: 70; max-width: 340px; padding: .55rem .7rem; background: var(--surface); color: var(--ink); font-size: .84rem; line-height: 1.45;
+  border: 1px solid #c9c9c9; border-radius: 4px; box-shadow: 0 6px 20px rgba(0,0,0,.14); }
+.gl-pop[hidden] { display: none; }
+.gl-pop p { margin: 0; }
+.gl-pop .gl-name { font-weight: 700; margin-bottom: .2rem; }
+.gl-pop .gl-more { margin-top: .4rem; font-size: .8rem; }
+
+@media print {
+  .tb-units, .units-panel, .fc-copy, .fc-ann, .fc-tray-toggle, .fc-tabs, .fc-export .fc-exp-row, .gl-pop { display: none !important; }
+  .fc-tray-body, .fc-panel { display: block !important; }
+  .fc-tray-body[hidden], .fc-panel[hidden] { display: block !important; }
+  .gl-term { text-decoration: none; }
+}

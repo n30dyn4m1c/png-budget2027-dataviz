@@ -27,6 +27,12 @@ KNOWN = {
 }
 
 KNOWN.update({
+    "Units: 2027 Table 1 nominal GDP growth 2027, printed vs implied by its GDP levels (percentage points x 10)":
+        "Table 1's 2026 GDP column reprints the 2026 Budget (K145,601m), so 2027 GDP over 2026 GDP gives 19.9% while Table 1 prints "
+        "7.7% nominal growth for 2027. The site's GDP deflator (D31) therefore uses the printed growth rates, not GDP levels.",
+})
+
+KNOWN.update({
     "Provinces: personnel grants (Appendix 1 Table 1.A total)":
         "Table 1.A prints NCD's K3.849m town services grant under personnel as well; note 2 of Table 1.B says it is a goods and services grant, so it is counted there only.",
     "Provinces: goods and services grants (Table 1.B total)":
@@ -131,6 +137,7 @@ def main():
     explorer_checks(check)
     paper_checks(check)
     search_checks(check)
+    units_checks(check)
 
     out = pd.DataFrame(checks)
     out.to_csv(ROOT / "data" / "checks.csv", index=False)
@@ -451,6 +458,104 @@ def search_checks(check):
     ranks = sorted(r[F["province"]["rank_service"]] for r in pv.values() if r[F["province"]["comparable"]])
     check("Search index: 20 provinces ranked, NCD and Bougainville not ranked", len(ranks),
           len([r for r in pv.values() if r[F["province"]["rank_service"]] is not None]), "derived", tol=0)
+
+
+def units_checks(check):
+    """Unit switcher (site/units.js): data/source/external_context.csv and the denominators built from it."""
+    import json
+    import re
+
+    import common
+
+    cols = "series_id,year,value,unit,source,source_date,verification_status,notes".split(",")
+    ec = pd.read_csv(SOURCE / "external_context.csv")
+    check("Units: external_context.csv has the 8 required columns, in order",
+          sum(a == b for a, b in zip(list(ec.columns), cols)), len(cols), "data/source/external_context.csv", tol=0)
+    check("Units: external_context.csv has no blank series_id, year, value, unit, source or status",
+          int(ec[["series_id", "year", "value", "unit", "source", "verification_status"]].isna().sum().sum()), 0,
+          "data/source/external_context.csv", tol=0)
+    allowed = {"verified_in_repo", "needs_author_verification", "verified_by_author"}
+    check("Units: every verification_status is verified_in_repo, verified_by_author or needs_author_verification",
+          int((~ec.verification_status.isin(allowed)).sum()), 0, "data/source/external_context.csv", tol=0)
+    check("Units: no duplicate (series_id, year) rows", int(ec.duplicated(["series_id", "year"]).sum()), 0,
+          "data/source/external_context.csv", tol=0)
+
+    # Rows marked verified_in_repo must equal the data/source/ value they copy, cell for cell.
+    fp = pd.read_csv(SOURCE / "fiscal_plan_full.csv")
+    COPIES = {"gdp_nominal_b2027": (2027, "GDP (K'million)"), "gdp_nominal_b2026": (2026, "GDP (K'million)"),
+              "gdp_nominal_growth_b2027": (2027, "GDP Nominal Growth (%)"), "gdp_real_growth_b2027": (2027, "GDP Real Growth")}
+    for sid, (b, line) in COPIES.items():
+        src = fp[(fp.budget == b) & (fp.line == line)].set_index("year").value
+        e = ec[ec.series_id == sid].set_index("year").value
+        check(f"Units: {sid} = fiscal_plan_full.csv ({b} Table 1 '{line}'), years matched", len(e.index.intersection(src.index)),
+              len(src), "data/source/fiscal_plan_full.csv", tol=0)
+        check(f"Units: {sid} = fiscal_plan_full.csv, sum of absolute differences", float((e - src.reindex(e.index)).abs().sum()), 0.0,
+              f"{b} Vol 1 Table 1", tol=0)
+        check(f"Units: {sid} rows are all verified_in_repo", int((ec[ec.series_id == sid].verification_status == "verified_in_repo").sum()),
+              len(e), "data/source/external_context.csv", tol=0)
+    pop = pd.read_csv(SOURCE / "population.csv").set_index("item").value
+    c24 = ec[ec.series_id == "population_census_2024"].iloc[0]
+    check("Units: population_census_2024 = data/source/population.csv", float(c24.value), float(pop["total_population_2024_census"]),
+          "NSO 2024 census final figures", tol=0)
+    in_repo = set(COPIES) | {"population_census_2024"}
+    check("Units: rows not copied from data/source/ are never marked verified_in_repo",
+          int(((~ec.series_id.isin(in_repo)) & (ec.verification_status == "verified_in_repo")).sum()), 0,
+          "data/source/external_context.csv", tol=0)
+
+    # Table 1's growth rates agree with its GDP levels (tenths of a percentage point), except the reprinted 2026 column.
+    g = fp[(fp.budget == 2027) & (fp.line == "GDP (K'million)")].set_index("year").value
+    ng = fp[(fp.budget == 2027) & (fp.line == "GDP Nominal Growth (%)")].set_index("year").value
+    worst = max(abs(100 * (g[y] / g[y - 1] - 1) - ng[y]) for y in range(2019, 2035) if y not in (2026, 2027))
+    check("Units: 2027 Table 1 nominal GDP growth = growth of its GDP levels, 2019-2034 except 2026-27 (largest gap, pp x 10)",
+          10 * worst, 0.0, "2027 Vol 1 Table 1 (rounding to 0.1pp)", tol=0.6)
+    check("Units: 2027 Table 1 nominal GDP growth 2027, printed vs implied by its GDP levels (percentage points x 10)",
+          10 * (100 * (g[2027] / g[2026] - 1)), 10 * ng[2027], "2027 Vol 1 Table 1", tol=0.6)
+    tp = fp[(fp.budget == 2027) & (fp.line == "Total Expenditure: % of GDP")].set_index("year").value
+    te = fp[(fp.budget == 2027) & (fp.line == "Total Expenditure")].set_index("year").value
+    check("Units: % of GDP denominator reproduces Table 1's printed spending-to-GDP ratio, 2018-2034 (largest gap, pp x 10)",
+          10 * max(abs(100 * te[y] / g[y] - tp[y]) for y in tp.index), 0.0, "2027 Vol 1 Table 1", tol=0.6)
+
+    # The derived denominators, recomputed independently of common.unit_denominators().
+    ud = pd.read_csv(FIGDATA / "unit_denominators.csv").set_index("year")
+    rg = fp[(fp.budget == 2027) & (fp.line == "GDP Real Growth")].set_index("year").value
+    d = {2027: 1.0}
+    for y in range(2028, 2035):
+        d[y] = d[y - 1] * (1 + ng[y] / 100) / (1 + rg[y] / 100)
+    for y in range(2027, 2018, -1):
+        d[y - 1] = d[y] / ((1 + ng[y] / 100) / (1 + rg[y] / 100))
+    check("Units: GDP deflator (D31) recomputed from Table 1 growth rates (largest gap x 10,000)",
+          10000 * max(abs(ud.loc[y, "deflator"] - d[y]) for y in d), 0.0, "data/figures/unit_denominators.csv", tol=0.05)
+    check("Units: deflator is 1 in the base year 2027 (Real 2027 kina = nominal kina in 2027) (x 1,000)",
+          1000 * ud.loc[2027, "deflator"], 1000.0, "data/figures/unit_denominators.csv", tol=0)
+    check("Units: denominators cover every year 2018-2034 with GDP, deflator and population",
+          int(ud.loc[2018:2034, ["gdp_b2027", "deflator", "pop_census", "pop_projected"]].notna().all(axis=1).sum()), 17,
+          "data/figures/unit_denominators.csv", tol=0)
+    check("Units: real 2027 kina of 2034 spending = nominal / deflator (Table 1, K m)",
+          te[2034] / ud.loc[2034, "deflator"], te[2034] / d[2034], "derived (D31)", tol=0.5)
+    c11 = ec[ec.series_id == "population_census_2011"].iloc[0]
+    gpop = (float(c24.value) / float(c11.value)) ** (1 / (2024 - 2011)) - 1
+    check("Units: projected population equals the census count in 2024", ud.loc[2024, "pop_projected"], float(c24.value),
+          "derived (D32)", tol=0.5)
+    check("Units: projected 2027 population (D32) = census x (1 + intercensal growth)^3",
+          ud.loc[2027, "pop_projected"], float(c24.value) * (1 + gpop) ** 3, "derived (D32)", tol=0.5)
+    reg = pd.read_csv(ROOT / "data" / "derived_figures.csv").set_index("id")
+    check("Units: register D32 = projected 2027 population", reg.loc["D32", "value"], ud.loc[2027, "pop_projected"], "data/derived_figures.csv", tol=0.5)
+    check("Units: register D31 = 2018 deflator x 100 (x 10)", 10 * reg.loc["D31", "value"], 1000 * ud.loc[2018, "deflator"],
+          "data/derived_figures.csv", tol=0.6)
+    spend27 = fp[(fp.budget == 2027) & (fp.line == "Total Expenditure")].set_index("year").value[2027]
+    check("Units: per person, census base: 2027 spending / census = P01 (kina)", round(spend27 * 1e6 / ud.loc[2027, "pop_census"]),
+          reg.loc["P01", "value"], "data/derived_figures.csv P01", tol=0)
+    # The site's copy (site/units-data.js) is the same table.
+    js = (ROOT / "site" / "units-data.js").read_text(encoding="utf-8")
+    U = json.loads(re.sub(r"^window\.UNITS=|;\s*$", "", js))
+    check("Units: site/units-data.js deflators = unit_denominators.csv (sum of differences x 10,000)",
+          10000 * sum(abs(a - ud.loc[y, "deflator"]) for y, a in zip(U["years"], U["defl"])), 0.0, "site/units-data.js", tol=0.05)
+    check("Units: site/units-data.js GDP = Table 1 (sum of differences)", sum(abs(a - g[y]) for y, a in zip(U["years"], U["gdp27"])), 0.0,
+          "site/units-data.js", tol=0.05)
+    ext = ec[ec.verification_status == "needs_author_verification"]
+    check("Units: site/units-data.js carries the verification status of the US$ rate",
+          int(U["fx"]["status"] == ec[ec.series_id == "fx_usd_per_kina"].iloc[0].verification_status), 1, "site/units-data.js", tol=0)
+    print(f"external_context.csv: {len(ext)} row(s) need author verification: " + ", ".join(ext.series_id))
 
 
 if __name__ == "__main__":

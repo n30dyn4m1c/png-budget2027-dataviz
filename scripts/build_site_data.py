@@ -150,6 +150,37 @@ def main():
     print(f"site/search-index.json written ({len(text) // 1024} KB): "
           + ", ".join(f"{k} {v}" for k, v in idx["counts"].items()))
 
+    units = units_data()
+    text = json.dumps(units, separators=(",", ":"), ensure_ascii=False)
+    (SITE / "units-data.js").write_text("window.UNITS=" + text + ";\n", encoding="utf-8")
+    print(f"site/units-data.js written: {len(units['years'])} years, US$ rate {units['fx']['status']}, "
+          f"2011 census {units['pop']['status_2011']}")
+
+
+# ---------------------------------------------------------------------------- unit switcher denominators
+#
+# site/units-data.js (window.UNITS), read by site/units.js; data/figures/unit_denominators.csv (same table).
+# Every input is in data/source/external_context.csv; rows not taken from data/source/ carry
+# verification_status "needs_author_verification" and the site says so wherever they are used.
+#   years[i], gdp27[i], gdp26[i], defl[i] (2027 = 1, D31), pop_proj[i] (D32); pop.census; fx.rate.
+def units_data():
+    t, s = common.unit_denominators()
+    t.round(6).to_csv(common.FIGDATA / "unit_denominators.csv", index=False)
+    nz = lambda v: None if pd.isna(v) else round(float(v), 6)
+    return dict(
+        schema=1, base_year=s["base_year"],
+        years=[int(y) for y in t.year], gdp27=[nz(v) for v in t.gdp_b2027], gdp26=[nz(v) for v in t.gdp_b2026],
+        defl=[nz(v) for v in t.deflator], pop_proj=[round(float(v)) for v in t.pop_projected],
+        pop=dict(census=round(s["pop_census"]), status=s["pop_census_status"], growth=round(s["pop_growth"], 6),
+                 census_2011=round(s["pop_2011"]), status_2011=s["pop_2011_status"], span=s["pop_growth_span"],
+                 projected_2027=round(s["pop_2027_projected"])),
+        fx=dict(rate=s["fx_usd_per_kina"], year=s["fx_year"], status=s["fx_status"], source=s["fx_source"]),
+        src=dict(file="data/source/external_context.csv", derived="data/figures/unit_denominators.csv",
+                 gdp="PNG Treasury, 2027 (and 2026) National Budget, Volume 1, Table 1",
+                 deflator="Implicit GDP deflator from Table 1 nominal GDP and real growth (D31)",
+                 pop="NSO 2024 Census final figures"),
+    )
+
 # ---------------------------------------------------------------------------- omni-search index
 #
 # site/search-index.json (and search-index.js = window.SEARCH). One object:

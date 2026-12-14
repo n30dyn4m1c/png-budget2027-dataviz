@@ -135,3 +135,69 @@ def kina_m(x):
     if abs(x) >= 1000:
         return f"K{x / 1000:,.1f}bn"
     return f"K{x:,.0f}m"
+
+
+# ------------------------------------------------------------------ unit denominators (edition 2027.3, phase 3)
+EXTERNAL_CONTEXT = SOURCE / "external_context.csv"
+UNIT_BASE_YEAR = 2027  # "Real 2027 kina": prices of the Budget year
+POP_PROJECTION_YEARS_FROM = 2024  # census night
+
+
+def unit_denominators():
+    """Denominators for the site's unit switcher, from data/source/external_context.csv.
+
+    Returns (table, scalars). table has one row per year 2018-2034:
+      gdp_b2027, gdp_b2026      nominal GDP in each Budget's Table 1 (kina millions)
+      real_growth               real GDP growth, 2027 Budget Table 1 (per cent)
+      deflator                  implicit GDP deflator, 2027 = 1 (derived figure D31): chained from
+                                Table 1's printed growth rates, deflator(y) / deflator(y-1) =
+                                (1 + nominal growth) / (1 + real growth). Rates, not GDP levels, because
+                                Table 1's 2026 GDP column reprints the 2026 Budget (a level-based
+                                deflator would show a false 13% price jump in 2027).
+      pop_census                2024 census count, the same in every year (the default)
+      pop_projected             census x (1 + g) ^ (year - 2024), g = 2011-2024 intercensal growth
+                                (derived figure D32; the 2011 count awaits author verification)
+    scalars: fx_usd_per_kina, pop_growth, pop_2027_projected, statuses of the external rows.
+    """
+    import pandas as pd
+
+    ec = pd.read_csv(EXTERNAL_CONTEXT)
+
+    def series(sid):
+        s = ec[ec.series_id == sid]
+        return dict(zip(s.year.astype(int), s.value.astype(float)))
+
+    def one(sid):
+        s = ec[ec.series_id == sid]
+        if len(s) != 1:
+            raise ValueError(f"external_context.csv: expected one row for {sid}")
+        return s.iloc[0]
+
+    g27, g26, rg = series("gdp_nominal_b2027"), series("gdp_nominal_b2026"), series("gdp_real_growth_b2027")
+    ng = series("gdp_nominal_growth_b2027")
+    years = sorted(g27)
+    step = {y: (1 + ng[y] / 100) / (1 + rg[y] / 100) for y in years if y in ng and y in rg}
+    defl = {UNIT_BASE_YEAR: 1.0}
+    for y in range(UNIT_BASE_YEAR + 1, max(years) + 1):
+        defl[y] = defl[y - 1] * step[y]
+    for y in range(UNIT_BASE_YEAR, min(years), -1):
+        defl[y - 1] = defl[y] / step[y]
+    c24, c11 = one("population_census_2024"), one("population_census_2011")
+    span = int(c24.year) - int(c11.year)
+    growth = (float(c24.value) / float(c11.value)) ** (1 / span) - 1
+    fx = one("fx_usd_per_kina")
+    rows = []
+    for y in years:
+        rows.append(dict(year=y, gdp_b2027=g27[y], gdp_b2026=g26.get(y), nominal_growth=ng.get(y), real_growth=rg.get(y),
+                         deflator=defl[y], pop_census=float(c24.value),
+                         pop_projected=float(c24.value) * (1 + growth) ** (y - POP_PROJECTION_YEARS_FROM)))
+    table = pd.DataFrame(rows)
+    scalars = dict(
+        base_year=UNIT_BASE_YEAR,
+        fx_usd_per_kina=float(fx.value), fx_year=int(fx.year), fx_status=fx.verification_status, fx_source=fx.source,
+        pop_census=float(c24.value), pop_census_status=c24.verification_status,
+        pop_2011=float(c11.value), pop_2011_status=c11.verification_status,
+        pop_growth=growth, pop_growth_span=span,
+        pop_2027_projected=float(c24.value) * (1 + growth) ** (UNIT_BASE_YEAR - POP_PROJECTION_YEARS_FROM),
+    )
+    return table, scalars
