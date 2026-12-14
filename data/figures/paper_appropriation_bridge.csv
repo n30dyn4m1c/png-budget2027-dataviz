@@ -1,0 +1,9 @@
+step,kind,value,doc,table,page,note
+"Gross appropriation (Volume 2A, Table 1)",total,52844.3,2027 Vol 2A,Table 1,,"All 178 agencies' 2027 appropriations, including vote 299 Public Debt Charges"
+Domestic loan principal repaid (mostly Treasury bills rolled over),step,-18441.5,2027 Vol 2D,Vote 299 economic items,711.0,"Financing, not spending: the bills are replaced by new ones within the year"
+Foreign loan principal repaid,step,-3385.7,2027 Vol 2D,Vote 299 economic items,711.0,"Financing, not spending"
+Appropriation excluding loan principal,subtotal,31017.1,derived,Vol 2A T1 less Vol 2D vote 299 principal,,"Interest (K4,002.8m) stays in: it is spending"
+GST and betting tax passed to provinces,step,1475.0,2027 Vol 1,Table 7,40.0,"Statutory transfers, in Volume 1's spending but not in Volume 2A's agency appropriations"
+Agencies spending revenue they keep (NTRA),step,655.9,2027 Vol 1,Table 7,40.0,"Spent under the NTRA Act from retained revenue, outside the appropriation"
+Unexplained gap between Volume 2A and Volume 1 (incl. rounding),step,-24.8,derived (D36),balancing item,,Vol 2A Table 1 excluding principal is K25.0m above Vol 1 Table 22's sector total; the documents do not explain it
+"Net total expenditure (Volume 1, Table 7)",total,33123.2,2027 Vol 1,Table 7,40.0,The spending total used in Figure 1 and throughout the paper

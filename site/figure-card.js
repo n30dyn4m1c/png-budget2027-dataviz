@@ -65,7 +65,12 @@
     "xf-province-scatter": { check: /^Provinces|^Province populations|^D33/, cav: ["census", "budgeted"], units: "amount" },
     "xf-debt-timeline": { check: /^Debt timeline|^Debt financing|^Table 34/, cav: ["rollover"], units: "amount" },
     "xf-interest-revenue": { check: /^Interest|projected debt change/, cav: ["vintage", "rollover"], units: "it is already a share of revenue or of spending (D18)." },
-    "xf-plan-multiples": { check: /^Plan small multiples|^Table 1 identity|^Plan revision/, cav: ["vintage", "swap"], units: "amount" }
+    "xf-plan-multiples": { check: /^Plan small multiples|^Table 1 identity|^Plan revision/, cav: ["vintage", "swap"], units: "amount" },
+    // Fiscal tools (edition 2027.3, phase 5; site/fiscal-tools.js).
+    "fig-bridge": { check: /^Bridge:|^Vote 299|^Total expenditure/, cav: ["rollover"], units: "amount" },
+    "fig-stress": { check: /^Stress:|revenue - spending = balance/, cav: ["swap", "budgeted"], units: "it recalculates the balance in kina millions and debt as a share of GDP." },
+    "fig-arrears": { check: /^Arrears:/, cav: ["budgeted"], units: "amount" },
+    "fig-tax": { check: /^Tax tool:|^Table 22/, cav: ["rollover"], units: "it is in the reader's own kina." }
   };
   var CITE_URL = "https://n30dyn4m1c.github.io/png-budget2027-dataviz/";
 

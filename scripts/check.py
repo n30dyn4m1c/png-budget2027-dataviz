@@ -139,6 +139,7 @@ def main():
     search_checks(check)
     units_checks(check)
     phase4_checks(check)
+    phase5_checks(check)
 
     out = pd.DataFrame(checks)
     out.to_csv(ROOT / "data" / "checks.csv", index=False)
@@ -613,6 +614,145 @@ def units_checks(check):
     check("Units: site/units-data.js carries the verification status of the US$ rate",
           int(U["fx"]["status"] == ec[ec.series_id == "fx_usd_per_kina"].iloc[0].verification_status), 1, "site/units-data.js", tol=0)
     print(f"external_context.csv: {len(ext)} row(s) need author verification: " + ", ".join(ext.series_id))
+
+
+def phase5_checks(check):
+    """Fiscal tools (edition 2027.3, phase 5): appropriation bridge, stress-tester, arrears chart, tax calculator,
+    MYEFO/FBO drop-in schema. Recomputed from data/source/, not from build_paper_data.py's code path."""
+    import json
+    P = json.loads((ROOT / "site" / "paper.json").read_text())["tools"]
+    reg = pd.read_csv(ROOT / "data" / "derived_figures.csv").set_index("id")
+    ag = pd.read_csv(SOURCE / "agency_2027.csv", dtype={"vote": str})
+    debt = pd.read_csv(SOURCE / "debt_service_2027.csv").set_index("item")["value_kina_m"]
+    exp = pd.read_csv(SOURCE / "expenditure_2027.csv").set_index("item")["value_kina_m"]
+    ec = pd.read_csv(SOURCE / "economic_classification_2025_2030.csv")
+    sec = pd.read_csv(SOURCE / "sector_2027.csv").set_index("sector")
+    fp = pd.read_csv(SOURCE / "fiscal_plan_full.csv")
+    t1 = lambda line, y=2027: float(fp[(fp.budget == 2027) & (fp.line == line) & (fp.year == y)].value.iloc[0])
+
+    # 1. Bridge: Vol 2A gross appropriation -> Vol 1 net total expenditure.
+    B = P["bridge"]
+    steps = [b for b in B if b["kind"] == "step"]
+    check("Bridge: starts at the Vol 2A Table 1 printed total", B[0]["value"], 52844.3, "2027 Vol 2A Table 1", tol=0)
+    check("Bridge: Vol 2A sector totals sum to the starting value", ag.loc[ag.agency == "SECTOR TOTAL", "value_kina_m"].sum(), B[0]["value"],
+          "2027 Vol 2A Table 1 (rounding)")
+    check("Bridge: start + every step = Vol 1 Table 7 total expenditure (exact)", B[0]["value"] + sum(b["value"] for b in steps), 33123.2,
+          "2027 Vol 1 Table 7", tol=0.05)
+    check("Bridge: ends at the Vol 1 Table 7 total", B[-1]["value"], exp.sum(), "2027 Vol 1 Table 7", tol=0.05)
+    check("Bridge: principal steps = vote 299 domestic + foreign principal", -(steps[0]["value"] + steps[1]["value"]),
+          debt["Domestic debt: repayment of principal"] + debt["Foreign debt: repayment of principal"], "2027 Vol 2D vote 299", tol=0)
+    check("Bridge: principal steps = Vol 2A Table 2 amortisation 2027", -(steps[0]["value"] + steps[1]["value"]),
+          ec.loc[ec.item == "Amortisation", "y2027_budget"].iloc[0], "2027 Vol 2A Table 2", tol=0.05)
+    check("Bridge: vote 299 = principal + interest (interest stays in spending)", -(steps[0]["value"] + steps[1]["value"])
+          + debt["Interest payments and borrowing related charges"], debt["Vote 299 Public Debt Charges total"], "2027 Vol 2D vote 299")
+    check("Bridge: subtotal = gross - principal", B[3]["value"], B[0]["value"] + steps[0]["value"] + steps[1]["value"], "derived", tol=0.05)
+    check("Bridge: GST and betting tax step = Vol 1 Table 7", steps[2]["value"], exp["GST and bookmakers transfers"], "2027 Vol 1 Table 7", tol=0)
+    check("Bridge: NTRA retained spending step = Vol 1 Table 7", steps[3]["value"], exp["NTR agency expenditure from retained revenue"],
+          "2027 Vol 1 Table 7", tol=0)
+    check("Bridge: balancing item (D36) = (Vol 2A excl. principal - Vol 1 Table 22 total), within rounding", -steps[4]["value"],
+          B[3]["value"] - sec["total_kina_m"].sum(), "2027 Vol 2A T1; Vol 1 T22", tol=0.5)
+    check("Bridge: register D36 = balancing item", reg.loc["D36", "value"], steps[4]["value"], "data/derived_figures.csv", tol=0.05)
+    check("Bridge: balancing item is under 0.1% of the net total (x 10)", 10 * 100 * abs(steps[4]["value"]) / 33123.2, 0.0, "derived", tol=1.0)
+
+    # 2. Stress-tester: baseline equals the printed Budget; the formula reproduces Table 1 and the presets.
+    S = P["stress"]
+    b = S["base"]
+    check("Stress: baseline revenue - spending = printed balance", b["revenue"] - b["spending"], b["balance"], "2027 Vol 1 Tables 6, 7, 1", tol=0.05)
+    check("Stress: baseline balance = Table 1 2027 balance", b["balance"], t1("BUDGET BALANCE (Deficit to Surplus)"), "2027 Vol 1 Table 1", tol=0)
+    check("Stress: baseline balance = K250.0m (Reset value)", S["presets"][0]["result"]["balance"], 250.0, "2027 Vol 1 Table 1", tol=0)
+    check("Stress: baseline debt / GDP = Table 1 printed per cent (x 10)", 10 * b["debt"] / b["gdp"] * 100, 10 * b["debt_pct_printed"],
+          "2027 Vol 1 Table 1", tol=0.5)
+    check("Stress: mining and petroleum tax = Vol 1 Table 11", b["mpt"], 8153.1, "2027 Vol 1 Table 11", tol=0)
+    check("Stress: tax other than MPT = Table 1 (= Table 6 tax - Table 11 MPT, rounding)", b["tax_ex_mpt"], 27984.0 - 8153.1, "2027 Vol 1 Tables 1, 6, 11")
+    check("Stress: swap = Vol 1 Table 7", b["swap"], exp["Liabilities to tax debt swap"], "2027 Vol 1 Table 7", tol=0)
+    g_ox = t1("Tax Revenue Minus MPT") / t1("Tax Revenue Minus MPT", 2025) - 1
+    g_nr = t1("Non-Resource GDP") / t1("Non-Resource GDP", 2025) - 1
+    check("Stress: D37 buoyancy = growth of tax other than MPT / growth of non-resource GDP, 2025-2027 (x 100)",
+          100 * round(g_ox / g_nr, 2), 100 * reg.loc["D37", "value"], "2027 Vol 1 Table 1", tol=0)
+    o = pd.read_csv(FIGDATA / "paper_outturn_2025.csv").set_index("table1_line")
+    check("Stress: 2025 MPT miss = 2025 outcome / 2026 Budget estimate - 1 (x 1000)", 1000 * b["mpt_miss_2025"],
+          1000 * (o.loc["MPT", "outcome_2027_budget"] / o.loc["MPT", "estimate_2026_budget"] - 1), "2026, 2027 Vol 1 Table 1", tol=0.05)
+    check("Stress: 2025 arrears + wages overrun = Table 1 outcome - estimate", b["overrun_2025"],
+          o.loc["Arrears", "gap"] + o.loc["Compensation of Employees", "gap"], "2026, 2027 Vol 1 Table 1", tol=0.05)
+    ext = pd.read_csv(SOURCE / "external_context.csv")
+    for k, sid in (("election", "election_allocation_2027"), ("growth_preset", "stress_preset_growth_shock_pp"),
+                   ("election_share", "stress_preset_election_overrun_share")):
+        r = ext[ext.series_id == sid].iloc[0]
+        check(f"Stress: {sid} value and status are those of external_context.csv", int(b[k]["value"] == r.value and b[k]["status"] == r.verification_status),
+              1, "data/source/external_context.csv", tol=0)
+
+    def formula(g, mv, el, sw, ar):
+        bal = b["balance"] + b["tax_ex_mpt"] * b["buoyancy"] * g / 100 + b["mpt"] * mv - (el + ar)
+        gdp = b["gdp"] + b["nrgdp"] * g / 100
+        return bal, 100 * (b["debt"] - (bal - b["balance"])) / gdp
+    for pr in S["presets"]:
+        bal, dp = formula(pr["g"], pr["mv"], pr["el"], pr["sw"], pr["ar"])
+        check(f"Stress: preset '{pr['label']}' balance recomputed", bal, pr["result"]["balance"], "derived", tol=0.05)
+        check(f"Stress: preset '{pr['label']}' debt / GDP recomputed (x 100)", 100 * dp, 100 * pr["result"]["debt_pct"], "derived", tol=1)
+    check("Stress: register D38 = Combined stress balance", reg.loc["D38", "value"], S["presets"][-1]["result"]["balance"], "data/derived_figures.csv", tol=0.05)
+    bal0, _ = formula(0, 0, 0, 0.0, 0)
+    check("Stress: the tax-debt swap is balance-neutral (0% realised = baseline balance)", bal0, b["balance"], "2027 Vol 1 Table 7", tol=0)
+
+    # 3. Arrears: Table 23 adds up; the 2027 provision is made of printed lines.
+    A = P["arrears"]
+    a23 = pd.read_csv(SOURCE / "arrears.csv")
+    tot = a23[a23.year == "Total"].iloc[0]
+    body = a23[a23.year != "Total"]
+    for col in ("original_appropriation", "revised_appropriation", "warrant", "expenditure"):
+        check(f"Arrears: Table 23 {col.replace('_', ' ')} 2020-2026 sum to the printed total", body[col].sum(), tot[col], "2027 Vol 1 Table 23")
+    check("Arrears: Table 23 2025 payments = Table 1 2025 arrears outcome", float(body[body.year == "2025"].expenditure.iloc[0]),
+          t1("Arrears", 2025), "2027 Vol 1 Tables 1, 23")
+    pv = {r["kind"]: 0 for r in A["provision"]}
+    for r in A["provision"]:
+        pv[r["kind"]] += r["value"]
+    check("Arrears: 2027 cash provision = Table 1 arrears line", pv["cash"], t1("Arrears"), "2027 Vol 1 Table 1", tol=0)
+    check("Arrears: 2027 swap = Vol 1 Table 7", pv["swap"], exp["Liabilities to tax debt swap"], "2027 Vol 1 Table 7", tol=0)
+    pip = pd.read_csv(SOURCE / "pip_projects_2027_2031.csv", dtype={"pip": str})
+    check("Arrears: PIP lines named arrears or outstanding, 2027 = Vol 3A/3B lines", pv["pip"],
+          pip[pip.project.str.contains("arrears|outstanding", case=False)].y2027.sum(), "2027 Vol 3A/3B", tol=0)
+    check("Arrears: provision total = sum of its lines = D39", A["provision_total"], reg.loc["D39", "value"], "data/derived_figures.csv", tol=0.05)
+    check("Arrears: acknowledged stock rows come only from external_context.csv arrears_stock_*",
+          len(A["stock"]), int(ext.series_id.str.startswith("arrears_stock_").sum()), "data/source/external_context.csv", tol=0)
+
+    # 4. Tax calculator: receipt shares add to 100% of Table 22; schedules complete and well formed.
+    X = P["tax"]
+    check("Tax tool: receipt categories sum to the Table 22 total", sum(r["kina_m"] for r in X["receipt"]), sec["total_kina_m"].sum(),
+          "2027 Vol 1 Table 22", tol=0.05)
+    check("Tax tool: receipt categories use each Table 22 sector once", sorted(s_ for r in X["receipt"] for s_ in r["sectors"]) == sorted(sec.index),
+          True, "2027 Vol 1 Table 22", tol=0)
+    check("Tax tool: receipt shares sum to 100% (x 1000)", 1000 * sum(r["share"] for r in X["receipt"]), 1000.0, "derived", tol=0.001)
+    check("Tax tool: register D40 = debt interest share", reg.loc["D40", "value"], round(100 * X["receipt"][0]["share"], 1), "data/derived_figures.csv", tol=0.05)
+    for yr, sch in X["schedules"].items():
+        ok = len(sch) >= 2 and sch[0]["from_kina"] == 0 and all(sch[i]["from_kina"] < sch[i + 1]["from_kina"] for i in range(len(sch) - 1)) \
+            and all(0 <= b_["rate_pct"] <= 100 for b_ in sch)
+        check(f"Tax tool: {yr} income tax schedule starts at K0, thresholds rise, rates within 0-100%", int(ok), 1, "data/source/external_context.csv", tol=0)
+    check("Tax tool: 2026 and 2027 schedules flagged needs_author_verification while unverified",
+          int(all(b_["status"] == "needs_author_verification" for s_ in X["schedules"].values() for b_ in s_)
+              == all(ext[ext.series_id.str.startswith("pit_")].verification_status == "needs_author_verification")), 1,
+          "data/source/external_context.csv", tol=0)
+
+    def pit(y, sch):
+        t = 0.0
+        for i, b_ in enumerate(sch):
+            hi = sch[i + 1]["from_kina"] if i + 1 < len(sch) else float("inf")
+            t += b_["rate_pct"] / 100 * max(0.0, min(y, hi) - b_["from_kina"])
+        return t
+    for e in X["examples"]:
+        check(f"Tax tool: income tax at K{e['annual']:,.0f} (2026 schedule) recomputed", pit(e["annual"], X["schedules"]["2026"]), e["pit_2026"], "derived", tol=0.01)
+    check("Tax tool: no income tax at K0 or below the tax-free threshold", pit(0, X["schedules"]["2026"]) + pit(X["schedules"]["2026"][1]["from_kina"], X["schedules"]["2026"]),
+          0.0, "derived", tol=0)
+    pg = pd.read_csv(SOURCE / "provincial_grants_2027.csv")
+    check("Tax tool: teacher preset (D41) = Appendix 1 teacher salaries / Table 1 teachers, to K100",
+          round(pg.teacher_salaries.sum() * 1e6 / t1("Number of teachers"), -2), reg.loc["D41", "value"], "2027 Vol 1 Appendix 1, Table 1", tol=0)
+
+    # 5. MYEFO / FBO drop-in schema.
+    ah = pd.read_csv(SOURCE / "actuals_history.csv")
+    need = ["year", "line", "budget", "myefo", "fbo", "doc_budget", "doc_myefo", "doc_fbo", "table", "page", "verification_status"]
+    check("Reality: actuals_history.csv has the documented columns", sum(c in ah.columns for c in need), len(need), "data/source/actuals_history.csv", tol=0)
+    lines = set(fp[fp.budget == 2027].line)
+    check("Reality: every actuals_history.csv line is a Table 1 line", int(ah.line.isin(lines).sum()), len(ah), "data/source/actuals_history.csv", tol=0)
+    check("Reality: rows passed to the site = distinct (year, line) pairs in actuals_history.csv", len(P["reality"]),
+          len(ah.dropna(subset=["line", "year"])[["year", "line"]].drop_duplicates()), "site/paper.json", tol=0)
 
 
 if __name__ == "__main__":
