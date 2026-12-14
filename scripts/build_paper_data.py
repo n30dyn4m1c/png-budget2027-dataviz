@@ -18,7 +18,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from common import FIGDATA, ROOT, SOURCE
+from common import FIGDATA, ROOT, SOURCE, unit_denominators
 
 SITE = ROOT / "site"
 POP = 10_185_363  # 2024 census final count (data/source/population.csv)
@@ -429,6 +429,25 @@ reg("D26", "10", "Tax expenditures in 2025 as a share of 2025 tax revenue: repor
     teb.iloc[0].pct_of_2025_tax, "percent", "Revenue forgone / tax revenue outcome 2025",
     f"6,366.2 / 19,901.3 = {teb.iloc[0].pct_of_2025_tax}%; without zero-rating (3,099.7) {teb.iloc[1].pct_of_2025_tax}%; "
     f"GST tax expenditures {gst_te:,.1f} vs net GST collected {gst25:,.1f}", "2027 Vol 1 Tables 10, 13, 26, 29")
+
+# ------------------------------------------------------------------ 9. unit switcher denominators (edition 2027.3, phase 3)
+# Inputs: data/source/external_context.csv. common.unit_denominators() is shared with build_site_data.py.
+ud, us = unit_denominators()
+udi = ud.set_index("year")
+reg("D31", "units", "Implicit GDP deflator used for 'Real 2027 kina': price level of 2018 / 2025 / 2034 (2027 = 100)",
+    100 * udi.loc[2018, "deflator"], "index",
+    "Chained from Table 1's printed growth rates: deflator(y) / deflator(y-1) = (1 + nominal GDP growth) / (1 + real GDP growth); "
+    "2027 = 100. Real 2027 kina = nominal kina / deflator(year)",
+    f"2018 {100 * udi.loc[2018, 'deflator']:.1f}; 2025 {100 * udi.loc[2025, 'deflator']:.1f}; 2026 {100 * udi.loc[2026, 'deflator']:.1f}; "
+    f"2034 {100 * udi.loc[2034, 'deflator']:.1f}. Growth rates, not GDP levels: Table 1's 2026 GDP column reprints the 2026 Budget",
+    "2027 Vol 1 Table 1 (GDP Nominal Growth, GDP Real Growth)")
+reg("D32", "units", "Per-person sensitivity: projected 2027 population at the 2011-2024 intercensal growth rate",
+    us["pop_2027_projected"], "people",
+    "2024 census x (1 + g)^3, g = (2024 census / 2011 census)^(1/13) - 1",
+    f"g = {100 * us['pop_growth']:.2f}% a year; 10,185,363 x (1 + g)^3 = {us['pop_2027_projected']:,.0f}; "
+    f"2011 census {us['pop_2011']:,.0f} ({us['pop_2011_status']}); "
+    f"2027 spending per person on this base K{SPEND * 1e6 / us['pop_2027_projected']:,.0f}",
+    "NSO 2024 Census final figures; NSO 2011 Census (data/source/external_context.csv, awaiting author verification)")
 
 # ------------------------------------------------------------------ figures already in the posts (checked earlier)
 reg("P01", "7", "2027 spending per person (all spending / 2024 census)", round(SPEND * 1e6 / POP), "kina",

@@ -1,4 +1,4 @@
-# Status (as of 7 Dec 2026)
+# Status (as of 14 Dec 2026)
 
 ## Built and working
 - Repo on `main` (PR 1 merged 4 Dec; PR 2 merged 6 Dec). GitHub Pages is live.
@@ -10,6 +10,8 @@
 - Comms package (findings box, ~860-word DevPolicy post, social kit, 18 site recs): `docs/communication-package.md` (Claude Doc copy: https://claude.ai/artifact/XA2U7jtmEvjvTUfRYcgsj3)
 
 - **13 Dec (edition 2027.3, phase 2 of 6):** Ctrl/Cmd+K omni-search over every agency, project line, province, tax break, plan line, figure and glossary term (`site/search.js`, lazy index `site/search-index.js|json`), and deep-linkable entity profiles (`site/entity-drawer.js`, `#entity/<type>/<id>`) with multi-year bars, shares, province ranks, Appendix 1 omission flags and a Source footer (volume, table, page, CSV line, Copy link, copy/download the CSV row). `check.py`: 418 checks (32 new search-index checks), 0 fail. New derived figure D30.
+
+- **14 Dec (edition 2027.3, phase 3 of 6):** global unit switcher (Nominal K | Real 2027 K | % of GDP | Per person | US$; `?unit=` in every hash; `site/units.js`), three-tier figure cards on all 14 figures (finding-led headline, unit line, Copy link; on-chart callouts with an Annotations On/Off toggle; audit tray with Table / Sources & checks / Notes / Export tabs; `site/figure-card.js`), and inline glossary popovers (`site/glossary-tooltips.js`, 7 new glossary terms). Macro denominators isolated in `data/source/external_context.csv`; 2 rows need author verification (US$ rate placeholder, 2011 census). New derived figures D31 (deflator) and D32 (projected 2027 population). `check.py`: 451 checks (33 new unit checks), 442 ok, 9 noted, 0 fail.
 
 ## In progress
 - Nothing is being built. The user plans to upload 2020-2026 Budgets (may lack supplementary budgets).
@@ -32,6 +34,8 @@ Your manual tasks are collected in `docs/CHECKLIST-FOR-HUMAN.md`.
 11. ~3 months after launch: check downloads, citations, issues.
 
 ## Known bugs and problems
+- US$ unit uses a placeholder rate (0.24 US$ per kina) until the author verifies `fx_usd_per_kina`; the site shows a "provisional rate" warning meanwhile.
+- 375 px: `#explorer/plan` has about 200 px of horizontal overflow from Figures 10 and 11's hidden SVG labels (already there before phase 3); Figure 10's group headings and Figure 13's x-axis title are cut off at 375 px.
 (Fixed 7 Dec: "first since 2010" wording, guess-result claim, GST zero-rating note, AI wording in byline/export footer/SOURCE_CREDIT, per-person caveats now in Figure 8 notes.)
 - Vol 2A T2 and Vol 1 T1 interest projections disagree by K0.4-0.9bn a year 2028-2030 [D29]; paper uses Vol 1 T1.
 - Per-person source line should say: budgeted not spent; some health spending outside sector total; no 2026 comparison (reclassification).

@@ -89,7 +89,7 @@
   }
 
   /* ------------------------------------------------------------------ the drawer element */
-  var root, panel, bodyEl, titleEl, kindEl, subEl, scrim, lastFocus = null, current = null;
+  var root, panel, bodyEl, titleEl, kindEl, subEl, scrim, lastFocus = null, current = null, quiet = false;
   function build() {
     if (root) return;
     scrim = document.createElement("div");
@@ -158,6 +158,11 @@
     if (K.router && K.router.closeEntity) K.router.closeEntity(); else hide();
   };
   K.hideEntityDrawer = hide; // router: close without touching the hash
+  if (K.units) K.units.onChange(function () {
+    if (!current || !K.isEntityOpen()) return;
+    var c = current.split("/"), y = bodyEl.scrollTop; current = null; quiet = true;
+    K.renderEntity(c[0], c.slice(1).join("/")).then(function () { quiet = false; bodyEl.scrollTop = y; });
+  });
 
   K.renderEntity = function (type, id) {
     show();
@@ -177,8 +182,7 @@
       }
       titleEl.textContent = o.name;
       RENDER[type](o, ix);
-      titleEl.focus({ preventScroll: true });
-      bodyEl.scrollTop = 0;
+      if (!quiet) { titleEl.focus({ preventScroll: true }); bodyEl.scrollTop = 0; }
     }, function () {
       titleEl.textContent = "Could not load the data";
       bodyEl.innerHTML = '<p class="ed-muted">The search index (site/search-index.js) did not load. Reload the page to try again.</p>';
@@ -186,8 +190,13 @@
   };
 
   /* ------------------------------------------------------------------ pieces */
-  function headline(value, label, chg) {
-    return '<div class="ed-headline"><p class="ed-big">' + km(value) + '</p><p class="ed-big-label">' + label + "</p>" +
+  // Units (site/units.js): the headline and the multi-year bars follow the chosen unit; facts stay in kina as printed.
+  function KU() { return K.units && K.units.current() !== "nominal" ? K.units : null; }
+  function headline(value, label, chg, year) {
+    var u = KU();
+    var big = u ? u.fmt(value, { year: year }) : km(value);
+    if (u) label += ' <span class="ed-muted">(' + km(value) + " as printed; " + esc(u.label({})) + ")</span>";
+    return '<div class="ed-headline"><p class="ed-big">' + big + '</p><p class="ed-big-label">' + label + "</p>" +
       (chg ? '<p class="ed-change">' + chg + "</p>" : "") + "</div>";
   }
   function facts(rows) {
@@ -197,25 +206,39 @@
 
   // Multi-year bars. bars: [{label, value, sub, on}]
   function spark(el, bars, color, aria) {
+    var u = KU();
+    if (u) {
+      bars = bars.map(function (b) { return Object.assign({}, b, { raw: b.value, value: u.convert(b.value, { year: +b.label }) }); });
+      aria = aria.replace(/, kina millions$/, "") + ", " + u.label({});
+      var n = document.createElement("p");
+      n.className = "ed-note ed-unit";
+      n.textContent = "Units: " + u.label({}) + (u.current() === "usd" && u.provisional() ? ". The exchange rate is provisional." : ".");
+      el.parentNode.insertBefore(n, el.nextSibling);
+    }
+    var fv = function (b) { return u ? u.fmt.out(b.value, {}) + " (" + km(b.raw) + ")" : km(b.value); };
     var W = Math.max(240, el.clientWidth || 380), H = 118, m = { t: 18, r: 4, b: 30, l: 4 };
     var vals = bars.map(function (b) { return b.value || 0; });
     var lo = Math.min(0, d3.min(vals)), hi = Math.max(0, d3.max(vals)) || 1;
     var x = d3.scaleBand().domain(bars.map(function (b) { return b.label; })).range([m.l, W - m.r]).padding(0.22);
     var y = d3.scaleLinear().domain([lo, hi]).range([H - m.b, m.t]);
     var svg = d3.select(el).append("svg").attr("viewBox", [0, 0, W, H]).attr("width", "100%").attr("role", "img")
-      .attr("aria-label", aria + ": " + bars.map(function (b) { return b.label + " " + km(b.value); }).join(", "));
+      .attr("aria-label", aria + ": " + bars.map(function (b) { return b.label + " " + fv(b); }).join(", "));
     svg.append("line").attr("x1", m.l).attr("x2", W - m.r).attr("y1", y(0)).attr("y2", y(0)).attr("class", "ed-axis");
     var g = svg.selectAll("g.b").data(bars).join("g").attr("class", "b");
     g.append("rect").attr("x", function (b) { return x(b.label); }).attr("width", x.bandwidth())
       .attr("y", function (b) { return y(Math.max(0, b.value || 0)); })
       .attr("height", function (b) { return Math.max(b.value ? 1 : 0, Math.abs(y(b.value || 0) - y(0))); })
       .attr("fill", color).attr("fill-opacity", function (b) { return b.on ? 1 : 0.42; })
-      .append("title").text(function (b) { return b.label + (b.sub ? " (" + b.sub + ")" : "") + ": " + km(b.value); });
+      .append("title").text(function (b) { return b.label + (b.sub ? " (" + b.sub + ")" : "") + ": " + fv(b); });
     var small = x.bandwidth() < 46;
     g.append("text").attr("class", function (b) { return "ed-bv" + (b.on ? " on" : ""); })
       .attr("x", function (b) { return x(b.label) + x.bandwidth() / 2; })
       .attr("y", function (b) { return y(Math.max(0, b.value || 0)) - 4; }).attr("text-anchor", "middle")
-      .text(function (b) { return b.value == null ? "–" : small ? d3.format(",.0f")(b.value) : f1(b.value); });
+      .text(function (b) {
+        if (b.value == null) return "–";
+        if (u) { var k = u.current(); return k === "gdp" ? d3.format(Math.abs(b.value) < 0.1 ? ".3f" : ".2f")(b.value) : small || k === "per_capita" ? d3.format(",.0f")(b.value) : f1(b.value); }
+        return small ? d3.format(",.0f")(b.value) : f1(b.value);
+      });
     g.append("text").attr("class", "ed-bx").attr("x", function (b) { return x(b.label) + x.bandwidth() / 2; })
       .attr("y", H - m.b + 13).attr("text-anchor", "middle").text(function (b) { return b.label; });
     g.append("text").attr("class", "ed-bs").attr("x", function (b) { return x(b.label) + x.bandwidth() / 2; })
@@ -259,7 +282,7 @@
     var T = ix.raw.totals, prov = ix.provinceOfVote[a.id];
     subEl.innerHTML = "Vote " + esc(a.id) + " · " + esc(a.sector) + " sector" + (a.aka ? " · name as printed by Treasury (shown elsewhere as “" + esc(a.aka) + "”)" : "");
     var projs = (ix.projectsOf[a.id] || []).slice().sort(function (p, q) { return (q.v[0] || 0) - (p.v[0] || 0); });
-    var html = headline(a.v[2], "2027 Budget (Volume 2A appropriation, includes any loan repayments)", change(a.chg, a.chg_pct, "the 2026 appropriation")) +
+    var html = headline(a.v[2], "2027 Budget (Volume 2A appropriation, includes any loan repayments)", change(a.chg, a.chg_pct, "the 2026 appropriation"), 2027) +
       facts([["Share of " + esc(a.sector), pc(a.share_sector) + ' <span class="ed-muted">of ' + km(T.sectors[a.sector][1]) + "</span>"],
         ["Share of all agencies", pc(a.share_total) + ' <span class="ed-muted">of ' + km(T.budget_2027) + "</span>"],
         ["2025 actual", km(a.v[0])], ["2026 appropriation", km(a.v[1])],
@@ -296,7 +319,7 @@
     var funds = p.funding ? p.funding.split(/;\s*/) : [];
     var fundMap = { Government: "GoPNG (government funds)", Grant: "Donor grant", Loan: "Concessional loan" };
     var html = headline(p.v[0], "2027 (Volume 3A/3B project schedule)",
-      '<span class="ed-muted">No 2026 figure: Volumes 3A and 3B print 2027–2031 only.</span>') +
+      '<span class="ed-muted">No 2026 figure: Volumes 3A and 3B print 2027–2031 only.</span>', 2027) +
       facts([["Agency", a ? link("agency", a) + ' <span class="ed-muted">vote ' + esc(p.vote) + "</span>" : esc(p.vote)],
         ["Share of agency's projects", p.share_agency_pip == null ? "–" : pc(p.share_agency_pip) + (a ? ' <span class="ed-muted">of ' + km(a.pip2027) + "</span>" : "")],
         ["Five-year total", km(p.total)],
@@ -340,7 +363,7 @@
       var d = v - avg;
       return '<span class="' + (d >= 0 ? "var-up" : "var-down") + '">' + "K" + f0(Math.abs(d)) + "</span> " + (d >= 0 ? "above" : "below");
     };
-    var html = headline(p.v[2], "2027 provincial government vote (Volume 2A)", change(p.chg, p.chg_pct, "the 2026 appropriation")) +
+    var html = headline(p.v[2], "2027 provincial government vote (Volume 2A)", change(p.chg, p.chg_pct, "the 2026 appropriation"), 2027) +
       (p.flags.length ? '<div class="ed-flags" role="note">' + p.flags.map(function (f) { return "<p>" + esc(f) + "</p>"; }).join("") + "</div>" : "") +
       section("Per person, 2027", facts([
         ["Service-delivery grants", "K" + f0(p.service_pp) + (p.comparable ? " · " + vs(p.service_pp, A.service_pp_20) + " the 20-province average (K" + f0(A.service_pp_20) + ")" : "") +
@@ -365,7 +388,7 @@
 
   RENDER.taxbreak = function (t, ix) {
     subEl.innerHTML = esc(t.tax) + " · revenue given up";
-    var html = headline(t.v[2], "2025 revenue forgone (latest year in Table 29)", change(t.chg, t.chg_pct, "2024")) +
+    var html = headline(t.v[2], "2025 revenue forgone (latest year in Table 29)", change(t.chg, t.chg_pct, "2024"), 2025) +
       facts([["Share of " + esc(t.tax) + " tax breaks", pc(t.share_head) + ' <span class="ed-muted">of ' + km(t.head_total) + "</span>"],
         ["Share of all tax breaks", pc(t.share_total) + ' <span class="ed-muted">of ' + km(ix.raw.totals.tax_2025) + "</span>"],
         ["2023", km(t.v[0])], ["2024", km(t.v[1])]]) +

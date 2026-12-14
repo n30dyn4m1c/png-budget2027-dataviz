@@ -161,6 +161,12 @@
         showTip(evt, html);
       })
       .on("pointerleave", function () { guide.style("opacity", 0); hideTip(); });
+    svg.scales = { x: x, y: y };
+    // opt.ann: [{x: year, y: value, text, dx, dy}] in data units (site/figure-card.js draws them)
+    if (opt.ann && window.KINA && window.KINA.annotate) {
+      window.KINA.annotate(svg, opt.ann.filter(function (a) { return a && a.y != null; })
+        .map(function (a) { return { x: x(a.x), y: y(a.y), dx: a.dx, dy: a.dy, text: a.text, wrap: a.wrap }; }));
+    }
     return svg;
   }
 
@@ -206,9 +212,9 @@
           var html = "<b>" + esc(String(d.cat.label).replace("|", " ")) + "</b>";
           keys.slice().reverse().forEach(function (k) {
             var v = d.cat.values[k.key];
-            if (v) html += '<span class="tiprow' + (k === d.key ? " on" : "") + '"><i style="background:' + k.color + '"></i>' + esc(k.label) + ": " + km(v) + "</span>";
+            if (v) html += '<span class="tiprow' + (k === d.key ? " on" : "") + '"><i style="background:' + k.color + '"></i>' + esc(k.label) + ": " + (opt.fmt || km)(v) + "</span>";
           });
-          if (opt.totalLabel) html += '<span class="tiprow">' + opt.totalLabel + ": " + km(d3.sum(keys, function (k) { return d.cat.values[k.key] || 0; })) + "</span>";
+          if (opt.totalLabel) html += '<span class="tiprow">' + opt.totalLabel + ": " + (opt.fmt || km)(d3.sum(keys, function (k) { return d.cat.values[k.key] || 0; })) + "</span>";
           showTip(evt, html);
         })
         .on("pointerleave", hideTip);
@@ -218,7 +224,16 @@
         .attr("x", function (s) { return x(s[0].cat.label) + x.bandwidth() / 2; })
         .attr("y", function (s) { return y(d3.max(s, function (d) { return Math.max(d.y0, d.y1); })) - 5; })
         .attr("text-anchor", "middle")
-        .text(function (s) { return narrow && cats.length > 6 ? "" : kshort(d3.sum(s, function (d) { return d.v; })); });
+        .text(function (s) { return narrow && cats.length > 6 ? "" : (opt.totFmt || kshort)(d3.sum(s, function (d) { return d.v; })); });
+    }
+    svg.scales = { x: x, y: y };
+    // opt.ann: [{cat: index, key, text, dx, dy}]: a callout from the right edge of that segment
+    if (opt.ann && window.KINA && window.KINA.annotate) {
+      window.KINA.annotate(svg, opt.ann.map(function (a) {
+        var seg = stacks[a.cat] && stacks[a.cat].filter(function (d) { return d.key.key === a.key; })[0];
+        if (!seg) return null;
+        return { x: x(seg.cat.label) + x.bandwidth(), y: y((seg.y0 + seg.y1) / 2), dx: a.dx, dy: a.dy, text: a.text, wrap: a.wrap };
+      }));
     }
     return svg;
   }

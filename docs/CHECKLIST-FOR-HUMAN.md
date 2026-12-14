@@ -1,6 +1,6 @@
 # Checklist for Human
 
-This file lists things only you can do: decisions, accounts, people, and checking numbers against the Budget PDFs yourself. Claude cannot open the PDFs, sign in to your accounts or speak for you. Tick items off as you go (`- [x]`). Last updated: 7 December 2026.
+This file lists things only you can do: decisions, accounts, people, and checking numbers against the Budget PDFs yourself. Claude cannot open the PDFs, sign in to your accounts or speak for you. Tick items off as you go (`- [x]`). Last updated: 14 December 2026.
 
 Items are in order of priority. Section A must be done before the discussion paper (PR #5) is merged or shared.
 
@@ -71,6 +71,14 @@ The same list, with formulas, is in Appendix C of the site and in `data/derived_
 - [ ] **D29 Two interest projections disagree.** Vol 2A Table 2 is higher than Vol 1 Table 1 by +377 (2028), +752 (2029) and +864 (2030). *Read both tables.*
 - [ ] **D30 Provincial per-person averages (entity profiles, edition 2027.3).** Service-delivery grants per person, 20 provinces: total ÷ population = **K108.0** (all 22: K96.4). Provincial vote per person, 20 provinces: **K552.8** (all 22: K567.7). The province profiles compare each province with these. *Vol 1 Appendix 1 Table 1.B; Vol 2A Table 1; census.*
 - [ ] **Entity profiles: spot-check three by hand.** Open the site, press Ctrl+K (Cmd+K on a Mac) and open: one agency (e.g. Department of Health, vote 240), one province (e.g. Manus) and one tax break (e.g. GST zero-rating). Compare the 2027 figure, the change from 2026, the shares and the 2025–2030 bars with the PDF table named in the Source footer. Shares and changes are calculated from the source rows; the PDF does not print them.
+
+- [ ] **D31 Real-terms deflator (unit switcher, edition 2027.3 phase 3).** Index, 2027 = 100: 2018 **66.3**, 2025 93.6, 2026 98.2, 2034 112.9. Built by chaining (1 + nominal GDP growth) ÷ (1 + real GDP growth) for each year, using the growth rates printed in the 2027 Budget's Table 1, not its GDP levels (the 2026 level column reprints the 2026 Budget, which would fake a 13% price jump in 2027). *2027 Vol 1 Table 1, the two GDP growth lines.* Check two or three years' growth rates against the PDF.
+- [ ] **D32 Projected 2027 population (per-person sensitivity).** 2011 census 7,275,324 and 2024 census 10,185,363 give growth of **2.62% a year**; projected forward three years, **11,007,723** people in 2027. The default per-person base stays the 2024 census. *Depends on the 2011 count below (A1b).*
+
+### A1b. Check the outside numbers behind the unit switcher (`data/source/external_context.csv`)
+Rows marked `needs_author_verification` are not from the Budget PDFs. The site warns readers while any remains unverified. When you have checked a row, change its `verification_status` to `verified_by_author`, fix `value`, `source` and `source_date` if needed, then rebuild (Section F).
+- [ ] **`fx_usd_per_kina` = 0.24 (PLACEHOLDER).** Used only by the "US$" unit. Not taken from any document. Find the rate Treasury assumes (Vol 1 often prints an exchange-rate assumption with the economic outlook) or the Bank of PNG mid-rate on a stated date, and enter it with its source.
+- [ ] **`population_census_2011` = 7,275,324.** Typed from memory of the NSO 2011 census result, not from a document in the repo. Confirm against the NSO 2011 census report. Only the projected-population option (D32) uses it.
 
 ### A2. Fill the placeholders on the site
 - [ ] **Byline.** The header says "Independent researcher (byline to be confirmed)". Appendix G's citation starts "[Author name]". Both are in `index.html`. Also add a `<meta name="citation_author" content="…">` tag next to `citation_title` in the page head (there is none yet).
