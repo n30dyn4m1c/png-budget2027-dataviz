@@ -212,7 +212,7 @@
       aria = aria.replace(/, kina millions$/, "") + ", " + u.label({});
       var n = document.createElement("p");
       n.className = "ed-note ed-unit";
-      n.textContent = "Units: " + u.label({}) + (u.current() === "usd" && u.provisional() ? ". The exchange rate is provisional." : ".");
+      n.textContent = "Units: " + u.label({}) + ".";
       el.parentNode.insertBefore(n, el.nextSibling);
     }
     var fv = function (b) { return u ? u.fmt.out(b.value, {}) + " (" + km(b.raw) + ")" : km(b.value); };

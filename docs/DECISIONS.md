@@ -2,6 +2,17 @@
 
 Grouped by topic, newest first. Dates are 2026.
 
+## Subtraction pass (25 Dec 2026)
+The build had outrun publication: six phases done, no post submitted, no release, 92 open checklist boxes. These entries override older ones below.
+- **One post, submitted first.** Dropped: the second post, carousel, video, chart-card set.
+- **Deleted: tax calculator, stress-tester, US$ unit, projected-population option, US$ bond face value.** They held all 31 inputs that are not in the Budget documents, including a placeholder 2027 tax schedule. D32, D37, D38, D40 and D41 are retired; ids are not reused. The site now carries no unverified outside number.
+- **Deleted: SankeyMATIC exports** (the site's own charts and CSVs replace them) and three old planning docs, `FILES_TO_COPY.md` and the phase logs in CLAUDE.md. All are in git history before 25 December 2026.
+- **Repository keeps its name and URL.** Rejected: renaming, which would break links.
+- **Post finding 2 reworded:** about half of the "capital" budget is running costs in both years; the fall from 49% to 40% is mostly a change of label [D17]. The post no longer says the plan leans more on resources in the long run [D10].
+- **Hibernating, with a trigger:** Tok Pisin Brief (`docs/parked/tok-pisin/`; a fluent speaker's review), earlier Budgets (post submitted; then one year, Vol 1 only), MYEFO/FBO rows (Treasury publishes one), new site features (a reader or editor asks).
+- **Watchlist:** bring the stress-tester back (from git) if an editor or reader asks how fragile the surplus is.
+- **To restore the Tok Pisin Brief:** paste `brief.html` at the top of `<main>`, move `tok-pisin.js` to `site/` and load it just before `router.js`, append `tok-pisin.css` to `site.css`, and point `phase6_checks()` back at `index.html`. The router, print and glossary hooks are still there.
+
 ## Positioning and strategy
 - **7 Dec: site becomes an interactive discussion paper (DevPolicy Discussion Paper standard), edition 2027.2.** Three reading depths (abstract + robustness-tagged findings; Sections 1-13; explorer + appendices). Six research questions (revenue, plan, outcomes, spending, debt, distribution). Why: an academic reference needs explicit questions, method, limitations and traceable derived figures. Rejected: keeping scroll-driven steps (replaced by figure "views" buttons, which are printable, citable by #fig-n and accessible); adding Sankeys (none added; new figures are bars/lines/scatter). Scrollytelling edition (2027.1) is recorded in the version history.
 - **7 Dec: every derived number is registered** in `data/derived_figures.csv` (id, formula, inputs, sources, status) and linked from the text as Dn. New ones carry "awaiting author spot-check" until the user checks them.

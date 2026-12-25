@@ -441,14 +441,6 @@ reg("D31", "units", "Implicit GDP deflator used for 'Real 2027 kina': price leve
     f"2018 {100 * udi.loc[2018, 'deflator']:.1f}; 2025 {100 * udi.loc[2025, 'deflator']:.1f}; 2026 {100 * udi.loc[2026, 'deflator']:.1f}; "
     f"2034 {100 * udi.loc[2034, 'deflator']:.1f}. Growth rates, not GDP levels: Table 1's 2026 GDP column reprints the 2026 Budget",
     "2027 Vol 1 Table 1 (GDP Nominal Growth, GDP Real Growth)")
-reg("D32", "units", "Per-person sensitivity: projected 2027 population at the 2011-2024 intercensal growth rate",
-    us["pop_2027_projected"], "people",
-    "2024 census x (1 + g)^3, g = (2024 census / 2011 census)^(1/13) - 1",
-    f"g = {100 * us['pop_growth']:.2f}% a year; 10,185,363 x (1 + g)^3 = {us['pop_2027_projected']:,.0f}; "
-    f"2011 census {us['pop_2011']:,.0f} ({us['pop_2011_status']}); "
-    f"2027 spending per person on this base K{SPEND * 1e6 / us['pop_2027_projected']:,.0f}",
-    "NSO 2024 Census final figures; NSO 2011 Census (data/source/external_context.csv, awaiting author verification)")
-
 # ------------------------------------------------------------------ 10. explorer charts (edition 2027.3, phase 4)
 # D33: reference line of the explorer's province scatter (20-province averages per person).
 res20 = q["total_resources"].sum() * 1e6 / q["population_2024"].sum()
@@ -493,19 +485,8 @@ def recs(df):
 
 
 # ------------------------------------------------------------------ 11. fiscal tools (edition 2027.3, phase 5)
-# Everything below is drawn from data/source/; the few inputs that are not (statutory tax rates, illustrative
-# presets, the election allocation) come from data/source/external_context.csv and carry its verification_status.
+# The arrears chart also reads any arrears_stock_* rows the author adds to data/source/external_context.csv.
 ec = pd.read_csv(SOURCE / "external_context.csv")
-
-
-def ext(sid, year=None):
-    r = ec[(ec.series_id == sid) & ((ec.year == year) if year is not None else True)]
-    if len(r) != 1:
-        raise ValueError(f"external_context.csv: expected one row for {sid} {year or ''}")
-    r = r.iloc[0]
-    return dict(id=sid, value=float(r.value), unit=r.unit, status=r.verification_status, source=r.source,
-                placeholder=str(r.source).startswith(("PLACEHOLDER", "ILLUSTRATIVE")), notes=r.notes)
-
 
 ag27 = pd.read_csv(SOURCE / "agency_2027.csv", dtype={"vote": str})
 dsv = pd.read_csv(SOURCE / "debt_service_2027.csv").set_index("item")["value_kina_m"]
@@ -544,69 +525,6 @@ reg("D36", "2", "Appropriation bridge: unexplained gap between Volume 2A's appro
     f"{GROSS_PRINTED - PR_DOM - PR_FOR:,.1f} vs Vol 1 Table 22 {T22:,.1f} (gap {GROSS_PRINTED - PR_DOM - PR_FOR - T22:,.1f})",
     "2027 Vol 1 Tables 7, 22; 2027 Vol 2A Table 1; 2027 Vol 2D vote 299")
 
-# Stress-tester baseline (Vol 1 Tables 1, 6, 7, 11) and its one estimated parameter: the buoyancy of tax other than
-# mining and petroleum with respect to non-resource GDP that Treasury's own plan implies for 2025-2027 (D37).
-g_tax_ox = t1(2027, L["taxx"], 2027) / t1(2027, L["taxx"], 2025) - 1
-g_nrgdp = t1(2027, L["nrgdp"], 2027) / t1(2027, L["nrgdp"], 2025) - 1
-buoy = g_tax_ox / g_nrgdp
-reg("D37", "stress", "Stress-tester: buoyancy of tax other than mining and petroleum with respect to non-resource GDP implied by Treasury's plan, 2025-2027",
-    round(buoy, 2), "ratio", "(Tax other than MPT 2027 / 2025 - 1) / (Non-resource GDP 2027 / 2025 - 1)",
-    f"({t1(2027, L['taxx'], 2027):,.0f} / {t1(2027, L['taxx'], 2025):,.0f} - 1) / ({t1(2027, L['nrgdp'], 2027):,.0f} / {t1(2027, L['nrgdp'], 2025):,.0f} - 1) "
-    f"= {100 * g_tax_ox:.1f}% / {100 * g_nrgdp:.1f}%. A 1 percentage point shortfall in non-resource GDP growth costs "
-    f"about K{t1(2027, L['taxx'], 2027) * buoy / 100:,.0f}m of tax (first round)",
-    "2027 Vol 1 Table 1")
-o25 = out_df.set_index("table1_line")
-mpt_miss = o25.loc["MPT", "outcome_2027_budget"] / o25.loc["MPT", "estimate_2026_budget"] - 1
-arr_over = o25.loc["Arrears", "gap"] + max(0.0, o25.loc["Compensation of Employees", "gap"])
-el = ext("election_allocation_2027")
-gs = ext("stress_preset_growth_shock_pp")
-es = ext("stress_preset_election_overrun_share")
-stress_base = dict(
-    revenue=TOT, spending=SPEND, balance=t1(2027, L["bal"], 2027), tax_ex_mpt=t1(2027, L["taxx"], 2027),
-    mpt=float(rh.loc["Mining and petroleum taxes", "y2027_budget"]), swap=exp.loc["Liabilities to tax debt swap", "value_kina_m"],
-    gdp=t1(2027, L["gdp"], 2027), nrgdp=t1(2027, L["nrgdp"], 2027), debt=t1(2027, L["debt"], 2027),
-    debt_pct_printed=t1(2027, "Debt (peak in 2026): % of GDP (passed peak in 2023)", 2027),
-    nr_real_growth=t1(2027, "GDP Non-resource Real Growth (%)", 2027), nr_nominal_growth=t1(2027, "GDP Non-resource Nominal Growth (%)", 2027),
-    buoyancy=round(buoy, 2), election=el, growth_preset=gs, election_share=es,
-    mpt_miss_2025=round(mpt_miss, 4), overrun_2025=round(arr_over, 1),
-    overrun_2025_parts=dict(arrears=o25.loc["Arrears", "gap"], wages=o25.loc["Compensation of Employees", "gap"]))
-
-
-def stress(b, g=0.0, mv=0.0, elx=0.0, sw=1.0, ar=0.0):
-    """The stress-tester's formula (site/fiscal-tools.js uses the same one). Returns balance, debt, GDP, ratio."""
-    d_rev = b["tax_ex_mpt"] * b["buoyancy"] * g / 100 + b["mpt"] * mv - (1 - sw) * b["swap"]
-    d_exp = elx + ar - (1 - sw) * b["swap"]
-    bal = b["balance"] + d_rev - d_exp
-    gdp = b["gdp"] + b["nrgdp"] * g / 100
-    debt = b["debt"] - (bal - b["balance"])
-    return dict(revenue=b["revenue"] + d_rev, spending=b["spending"] + d_exp, balance=bal, gdp=gdp, debt=debt, debt_pct=100 * debt / gdp)
-
-
-el_over = round(es["value"] / 100 * el["value"], 1)
-PRESETS = [
-    dict(id="baseline", label="Treasury baseline (+K250m)", g=0.0, mv=0.0, el=0.0, sw=1.0, ar=0.0,
-         why="The 2027 Budget as printed: Vol 1 Tables 1, 6 and 7."),
-    dict(id="growth", label="Conservative multilateral growth", g=gs["value"], mv=0.0, el=0.0, sw=1.0, ar=0.0,
-         why=f"Non-resource growth {abs(gs['value']):.1f} percentage point below Treasury's. Illustrative until the author enters a published IMF or World Bank forecast (external_context.csv)."),
-    dict(id="election", label="Election cost overrun", g=0.0, mv=0.0, el=el_over, sw=1.0, ar=0.0,
-         why=f"{es['value']:.0f}% of the K{el['value']:,.1f}m election allocation spent above budget. Both numbers await the author's check (external_context.csv)."),
-    dict(id="combined", label="Combined stress", g=gs["value"], mv=round(mpt_miss, 3), el=el_over, sw=1.0, ar=round(arr_over, 0),
-         why=f"The three above, plus 2025's misses repeated: mining and petroleum tax {100 * mpt_miss:.1f}% below estimate and arrears and wages K{arr_over:,.0f}m above (Section 6, Table 1)."),
-]
-for pr in PRESETS:
-    pr["result"] = {k: round(v, 2) for k, v in stress(stress_base, pr["g"], pr["mv"], pr["el"], pr["sw"], pr["ar"]).items()}
-pd.DataFrame([dict(preset=p_["label"], growth_shock_pp=p_["g"], mpt_variance=p_["mv"], election_overrun_kina_m=p_["el"],
-                   swap_realised=p_["sw"], arrears_personnel_overrun_kina_m=p_["ar"], **{f"result_{k}": v for k, v in p_["result"].items()})
-              for p_ in PRESETS]).to_csv(FIGDATA / "paper_stress_presets.csv", index=False)
-cmb = PRESETS[-1]["result"]
-reg("D38", "stress", "Stress-tester 'Combined stress' preset: 2027 budget balance (debt-to-GDP in inputs)", cmb["balance"], "kina_m",
-    "250.0 + TaxExMPT x buoyancy x g/100 + MPT x v - election overrun - arrears/personnel overrun (swap fully realised); "
-    "debt = 69,821 - change in balance; GDP = 174,509.1 + non-resource GDP x g/100",
-    f"g = {gs['value']} pp (illustrative), buoyancy {buoy:.2f} (D37), v = {100 * mpt_miss:.1f}% (2025 MPT outcome / estimate), "
-    f"election overrun K{el_over:,.1f}m ({es['value']:.0f}% of K{el['value']:,.1f}m, unverified), arrears + wages overrun K{arr_over:,.0f}m "
-    f"(2025 outcome - estimate); debt {cmb['debt']:,.0f}, GDP {cmb['gdp']:,.0f}, debt-to-GDP {cmb['debt_pct']:.1f}% (baseline 40.0%)",
-    "2026 and 2027 Vol 1 Table 1; data/source/external_context.csv (election allocation and two illustrative presets)")
-
 # Arrears: Table 23 history and what 2027 sets aside for past liabilities (Table 1, Table 7, Vol 3A project lines).
 arr = pd.read_csv(SOURCE / "arrears.csv")
 arr_hist = arr[arr.year != "Total"].copy()
@@ -638,56 +556,6 @@ reg("D39", "arrears", "Arrears chart: 2027 provision for past liabilities (cash 
     f"(2026: {arr_hist.set_index('year').loc[2026, 'expenditure']:,.1f} of {arr_hist.set_index('year').loc[2026, 'revised_appropriation']:,.1f}, year to date)",
     "2027 Vol 1 Tables 1, 7, 23; 2027 Vol 3A/3B")
 
-# Tax calculator: statutory schedules and illustrative inputs (external_context.csv), the tax receipt from Table 22.
-def schedule(yr):
-    out = []
-    i = 1
-    while len(ec[ec.series_id == f"pit_threshold_{yr}_b{i}"]):
-        th, rt = ext(f"pit_threshold_{yr}_b{i}", yr), ext(f"pit_rate_{yr}_b{i}", yr)
-        out.append(dict(from_kina=th["value"], rate_pct=rt["value"], status=th["status"], placeholder=th["placeholder"] or rt["placeholder"]))
-        i += 1
-    return out
-
-
-def pit(y, sch):
-    t = 0.0
-    for i, b in enumerate(sch):
-        hi = sch[i + 1]["from_kina"] if i + 1 < len(sch) else float("inf")
-        t += b["rate_pct"] / 100 * max(0.0, min(y, hi) - b["from_kina"])
-    return t
-
-
-RECEIPT = [("Debt interest", ["Interest payments"]), ("Education", ["Education"]), ("Health", ["Health"]),
-           ("Law and order", ["Law and justice"]), ("Provinces", ["Provinces"]), ("Infrastructure", ["Transport", "Utilities"]),
-           ("Other functions", ["Administration", "Cross-cutting", "Economic", "Community and culture"])]
-rc = [dict(category=c, sectors=s, kina_m=round(sec.loc[s, "total_kina_m"].sum(), 1)) for c, s in RECEIPT]
-for r in rc:
-    r["share"] = r["kina_m"] / T22
-pd.DataFrame([dict(category=r["category"], table22_sectors="; ".join(r["sectors"]), kina_m=r["kina_m"], share_pct=round(100 * r["share"], 2))
-              for r in rc]).to_csv(FIGDATA / "paper_tax_receipt_shares.csv", index=False)
-pgp = pd.read_csv(SOURCE / "provincial_grants_2027.csv")
-teach_sal = pgp["teacher_salaries"].sum()
-n_teach = t1(2027, "Number of teachers", 2027)
-teacher_avg = round(teach_sal * 1e6 / n_teach, -2)
-reg("D40", "tax", "Tax receipt: share of Table 22 spending on debt interest (each of seven categories in inputs)",
-    100 * rc[0]["share"], "percent", "Category total / Table 22 total (30,992.1); seven categories, shares sum to 100%",
-    "; ".join(f"{r['category']} {100 * r['share']:.1f}% ({' + '.join(r['sectors'])}, K{r['kina_m']:,.1f}m)" for r in rc),
-    "2027 Vol 1 Table 22")
-reg("D41", "tax", "Tax calculator preset 'Teacher': average budgeted teacher salary, 2027 (rounded to K100)", teacher_avg, "kina",
-    "Teacher salaries in Appendix 1 Table 1.A (all provinces) / number of teachers in Table 1",
-    f"{teach_sal:,.1f}m / {n_teach:,.0f} = K{teach_sal * 1e6 / n_teach:,.0f}; includes allowances paid with salaries; an average, not a pay point",
-    "2027 Vol 1 Appendix 1 Table 1.A; 2027 Vol 1 Table 1")
-s26, s27 = schedule(2026), schedule(2027)
-tax_tool = dict(
-    schedules={"2026": s26, "2027": s27}, schedule_placeholder=any(b["placeholder"] for b in s27),
-    gst_rate=ext("gst_rate"), gst_months=ext("gst_exemption_months_2027"), weekly_spend=ext("illustrative_weekly_household_spend"),
-    presets=[dict(id="zero", label="K0", annual=0.0, status="edge case"),
-             dict(id="graduate", label="Graduate", annual=ext("salary_preset_graduate")["value"], status=ext("salary_preset_graduate")["status"]),
-             dict(id="teacher", label="Teacher (average)", annual=teacher_avg, status="derived D41"),
-             dict(id="manager", label="Senior manager", annual=ext("salary_preset_senior_manager")["value"], status=ext("salary_preset_senior_manager")["status"])],
-    receipt=rc, receipt_total=T22, examples=[dict(annual=y, pit_2026=round(pit(y, s26), 2), pit_2027=round(pit(y, s27), 2))
-                                             for y in (0, 15000, 20000, 30000, teacher_avg, 150000, 500000)])
-
 # Fiscal-cycle hooks: optional MYEFO / Final Budget Outcome rows (data/source/actuals_history.csv). Empty until the
 # author adds rows; the site's overlays switch on by themselves when rows exist. Wide columns myefo_YYYY / fbo_YYYY
 # (one row per Table 1 line) are accepted too and folded into the long form.
@@ -708,8 +576,7 @@ for r in ah.to_dict(orient="records"):
         continue
     reality.append({k: (None if isinstance(v, float) and np.isnan(v) else v) for k, v in r.items()})
 pd.DataFrame(reality, columns=list(ah.columns)).to_csv(FIGDATA / "paper_budget_vs_reality.csv", index=False)
-fiscal_tools = dict(bridge=recs(bridge_df), bridge_t22=T22, stress=dict(base=stress_base, presets=PRESETS), arrears=arrears,
-                    tax=tax_tool, reality=reality)
+fiscal_tools = dict(bridge=recs(bridge_df), bridge_t22=T22, arrears=arrears, reality=reality)
 
 # ------------------------------------------------------------------ figures already in the posts (checked earlier)
 reg("P01", "7", "2027 spending per person (all spending / 2024 census)", round(SPEND * 1e6 / POP), "kina",

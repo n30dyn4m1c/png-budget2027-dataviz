@@ -68,9 +68,7 @@
     "xf-plan-multiples": { check: /^Plan small multiples|^Table 1 identity|^Plan revision/, cav: ["vintage", "swap"], units: "amount" },
     // Fiscal tools (edition 2027.3, phase 5; site/fiscal-tools.js).
     "fig-bridge": { check: /^Bridge:|^Vote 299|^Total expenditure/, cav: ["rollover"], units: "amount" },
-    "fig-stress": { check: /^Stress:|revenue - spending = balance/, cav: ["swap", "budgeted"], units: "it recalculates the balance in kina millions and debt as a share of GDP." },
-    "fig-arrears": { check: /^Arrears:/, cav: ["budgeted"], units: "amount" },
-    "fig-tax": { check: /^Tax tool:|^Table 22/, cav: ["rollover"], units: "it is in the reader's own kina." }
+    "fig-arrears": { check: /^Arrears:/, cav: ["budgeted"], units: "amount" }
   };
   var CITE_URL = "https://n30dyn4m1c.github.io/png-budget2027-dataviz/";
 
@@ -344,7 +342,7 @@
     var exp = el("div", "fc-export");
     exp.innerHTML = '<p class="fc-exp-row"><span>Image</span><button type="button" data-f="png">PNG (2×)</button><button type="button" data-f="svg">SVG</button></p>' +
       '<p class="fc-exp-row"><span>Data</span>' + (csv.length ? csv.map(function (a) {
-        var h = a.getAttribute("href"); return '<a class="btn" href="' + h + '" download>' + (/\.txt$/.test(h) ? "SankeyMATIC (.txt)" : esc(plain(a).replace(/\s*\(CSV\)/, "")) + " (CSV)") + "</a>";
+        var h = a.getAttribute("href"); return '<a class="btn" href="' + h + '" download>' + esc(plain(a).replace(/\s*\(CSV\)/, "")) + " (CSV)" + "</a>";
       }).join("") : '<span class="fc-small">No separate file</span>') + "</p>";
     var tp = fig.closest(".tabpanel"), citeHash = tp ? "#explorer/" + tp.id.replace(/^explore-/, "") + "/" + id : "#paper/" + id;
     var cite = "[Author name] (2026). " + (no ? no + " " : "") + name + ". In: Following the kina: an open, checked reading of Papua New Guinea's 2027 National Budget, edition 2027.3. " + CITE_URL + citeHash + ". Data: PNG Treasury, 2026 and 2027 National Budgets (CC BY 4.0).";
@@ -438,7 +436,7 @@
     K.units.native(c.el, null);
     var lab = K.units.label(ctx || {});
     c.unitLine.hidden = u === "nominal";
-    c.unitLine.innerHTML = '<span class="fc-unit-k">Units</span> ' + esc(lab) + (u === "usd" && K.units.provisional() ? ' <span class="badge b-prov">provisional</span>' : "");
+    c.unitLine.innerHTML = '<span class="fc-unit-k">Units</span> ' + esc(lab);
     c.unitNote.textContent = "Units: " + lab + ". The table and the CSV keep kina as printed.";
   };
 

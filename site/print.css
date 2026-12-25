@@ -7,7 +7,7 @@
   size: A4;
   margin: 18mm 16mm 20mm;
   @top-left { content: "Following the kina · PNG 2027 National Budget · Edition 2027.3"; font: 8pt Inter, "DejaVu Sans", Arial, sans-serif; color: #555; }
-  @top-right { content: "Version of 14 December 2026"; font: 8pt Inter, "DejaVu Sans", Arial, sans-serif; color: #555; }
+  @top-right { content: "Version of 25 December 2026"; font: 8pt Inter, "DejaVu Sans", Arial, sans-serif; color: #555; }
   @bottom-left { content: "https://n30dyn4m1c.github.io/png-budget2027-dataviz/"; font: 8pt Inter, "DejaVu Sans", Arial, sans-serif; color: #555; }
   @bottom-right { content: "Page " counter(page) " of " counter(pages); font: 8pt Inter, "DejaVu Sans", Arial, sans-serif; color: #555; }
 }

@@ -118,8 +118,8 @@ def resource(path):
         if folder == "data/figures" and re.search(pat, path.name):
             desc += f" Built by {script}."
     if path.name == "external_context.csv":
-        desc = ("The only home for figures that are not in the Budget tables used elsewhere (GDP copied from Table 1, census counts, the US$ rate, "
-                "tax schedules and illustrative presets). Each row has a verification_status: verified_in_repo, needs_author_verification or verified_by_author.")
+        desc = ("The only home for figures that are not in the Budget tables used elsewhere (GDP copied from Table 1, the 2024 census count). "
+                "Each row has a verification_status: verified_in_repo, needs_author_verification or verified_by_author.")
     if path.name == "actuals_history.csv":
         desc = "Drop-in template for MYEFO and Final Budget Outcome figures (README: Budget vs reality). Header only until rows are entered."
     return {

@@ -4,7 +4,6 @@ Outputs
   data/figures/detail_revenue_tree.csv     parent, child, value (Total -> type -> group -> tax)
   data/figures/detail_spending_tree.csv    parent, child, value (Total -> sector -> agency)
   data/figures/detail_partners.csv         grants, loans and counterpart funds by partner
-  data/sankeymatic/*.txt                   the same flows in SankeyMATIC's text format
   site/data.json, site/data.js             everything the web page draws
 
 Run:  python scripts/build_detail.py   (after build_data.py)
@@ -16,7 +15,6 @@ import pandas as pd
 
 from common import FIGDATA, ROOT, SOURCE
 
-SANKEYMATIC = ROOT / "data" / "sankeymatic"
 SITE = ROOT / "site"
 
 REV_ROOT = "Total revenue and grants"
@@ -118,43 +116,11 @@ def partners():
     return body, gap
 
 
-# ------------------------------------------------------------------ SankeyMATIC
-def sankeymatic(name, title, flows, note):
-    """Write flows as SankeyMATIC text: 'Source [value] Target', one per line."""
-    SANKEYMATIC.mkdir(parents=True, exist_ok=True)
-    lines = [
-        f"// {title}",
-        "// Paste into https://sankeymatic.com/build/ (values in kina millions).",
-        f"// {note}",
-        "// Data: github.com/n30dyn4m1c/png-budget2027-dataviz (CC BY 4.0)",
-        "",
-    ]
-    for s, t, v in flows:
-        lines.append(f"{s} [{v:.1f}] {t}")
-    (SANKEYMATIC / f"{name}.txt").write_text("\n".join(lines) + "\n")
-
-
 def main():
     f1 = pd.read_csv(FIGDATA / "fig1_budget_flows.csv")
     rev = revenue_tree()
     spend, principal = spending_tree()
     part, gap = partners()
-
-    sankeymatic("post1_fig1_whole_budget", "PNG 2027 Budget on one page",
-                f1[["source", "target", "value_kina_m"]].itertuples(index=False),
-                "Source: 2027 Vol 1 Tables 6, 7, 11, 13-16. Loan principal (K21.8bn) not shown.")
-    sankeymatic("detail_revenue", "Where PNG's 2027 revenue comes from",
-                rev[["child", "parent", "value_kina_m"]].itertuples(index=False),
-                "Source: 2027 Vol 1 Tables 6, 11-16. Flows run from each item into its group.")
-    sankeymatic("detail_spending_by_sector", "PNG 2027 spending by sector",
-                spend[spend["parent"] == SPEND_ROOT][["parent", "child", "value_kina_m"]].itertuples(index=False),
-                f"Source: 2027 Vol 2A Table 1; Vol 2D vote 299. Excludes K{principal:,.1f}m of loan principal repayments.")
-    for sector in spend.loc[spend["parent"] == SPEND_ROOT, "child"]:
-        sub = spend[spend["parent"] == sector]
-        slug = sector.lower().replace(" ", "_")
-        sankeymatic(f"detail_spending_{slug}", f"PNG 2027 spending: {sector}",
-                    sub[["parent", "child", "value_kina_m"]].itertuples(index=False),
-                    "Source: 2027 Vol 2A Table 1 (Vol 2D vote 299 for interest).")
 
     # One JSON for the website.
     SITE.mkdir(exist_ok=True)
@@ -174,7 +140,7 @@ def main():
     (SITE / "data.json").write_text(json.dumps(data, indent=1))
     # Same data as a script, so the page also works when opened from disk.
     (SITE / "data.js").write_text("window.BUDGET = " + json.dumps(data) + ";\n")
-    print("Wrote detail CSVs, SankeyMATIC files and site/data.json")
+    print("Wrote detail CSVs and site/data.json")
 
 
 if __name__ == "__main__":

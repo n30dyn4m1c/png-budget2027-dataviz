@@ -156,8 +156,7 @@ def main():
     units = units_data()
     text = json.dumps(units, separators=(",", ":"), ensure_ascii=False)
     (SITE / "units-data.js").write_text("window.UNITS=" + text + ";\n", encoding="utf-8")
-    print(f"site/units-data.js written: {len(units['years'])} years, US$ rate {units['fx']['status']}, "
-          f"2011 census {units['pop']['status_2011']}")
+    print(f"site/units-data.js written: {len(units['years'])} years")
 
 
 # ---------------------------------------------------------------------------- explorer layouts (edition 2027.3, phase 4)
@@ -194,17 +193,14 @@ PLAN_MULTIPLES = [
 
 def debt_milestones(ds, df):
     """Repayment milestones for the debt timeline: the sovereign bond (Eurobond). The year and the kina amount are
-    Table 33/34 values; the US$ face value is in data/source/external_context.csv (awaiting author verification)."""
-    ec = pd.read_csv(common.EXTERNAL_CONTEXT)
-    usd = ec[ec.series_id == "sovereign_bond_face_value_usd"].iloc[0]
+    Table 33/34 values."""
     rep = df[(df["instrument"] == "Sovereign bond") & (df["flow"] == "repayment")].iloc[0]
     year = next(int(c[1:5]) for c in ["y2025_actual", "y2026_supplementary", "y2027", "y2028", "y2029", "y2030",
                                        "y2031", "y2032"] if rep[c] < 0)
     stock = ds.set_index("instrument").loc["Sovereign bond"]
     return [dict(id="sovereign_bond", instrument="Sovereign bond", year=year,
                  kina_m=round(-float(rep[f"y{year}"]), 1), stock_before=round(float(stock["y2027_budget"]), 1),
-                 table="Tables 33 and 34", page=int(rep["page"]),
-                 usd_m=float(usd.value), usd_status=usd.verification_status, usd_year=int(usd.year))]
+                 table="Tables 33 and 34", page=int(rep["page"]))]
 
 
 # ---------------------------------------------------------------------------- unit switcher denominators
@@ -212,7 +208,7 @@ def debt_milestones(ds, df):
 # site/units-data.js (window.UNITS), read by site/units.js; data/figures/unit_denominators.csv (same table).
 # Every input is in data/source/external_context.csv; rows not taken from data/source/ carry
 # verification_status "needs_author_verification" and the site says so wherever they are used.
-#   years[i], gdp27[i], gdp26[i], defl[i] (2027 = 1, D31), pop_proj[i] (D32); pop.census; fx.rate.
+#   years[i], gdp27[i], gdp26[i], defl[i] (2027 = 1, D31); pop.census.
 def units_data():
     t, s = common.unit_denominators()
     t.round(6).to_csv(common.FIGDATA / "unit_denominators.csv", index=False)
@@ -220,11 +216,8 @@ def units_data():
     return dict(
         schema=1, base_year=s["base_year"],
         years=[int(y) for y in t.year], gdp27=[nz(v) for v in t.gdp_b2027], gdp26=[nz(v) for v in t.gdp_b2026],
-        defl=[nz(v) for v in t.deflator], pop_proj=[round(float(v)) for v in t.pop_projected],
-        pop=dict(census=round(s["pop_census"]), status=s["pop_census_status"], growth=round(s["pop_growth"], 6),
-                 census_2011=round(s["pop_2011"]), status_2011=s["pop_2011_status"], span=s["pop_growth_span"],
-                 projected_2027=round(s["pop_2027_projected"])),
-        fx=dict(rate=s["fx_usd_per_kina"], year=s["fx_year"], status=s["fx_status"], source=s["fx_source"]),
+        defl=[nz(v) for v in t.deflator],
+        pop=dict(census=round(s["pop_census"]), status=s["pop_census_status"]),
         src=dict(file="data/source/external_context.csv", derived="data/figures/unit_denominators.csv",
                  gdp="PNG Treasury, 2027 (and 2026) National Budget, Volume 1, Table 1",
                  deflator="Implicit GDP deflator from Table 1 nominal GDP and real growth (D31)",

@@ -1,5 +1,0 @@
-preset,growth_shock_pp,mpt_variance,election_overrun_kina_m,swap_realised,arrears_personnel_overrun_kina_m,result_revenue,result_spending,result_balance,result_gdp,result_debt,result_debt_pct
-Treasury baseline (+K250m),0.0,0.0,0.0,1.0,0.0,33373.2,33123.2,250.0,174509.1,69821.0,40.01
-Conservative multilateral growth,-1.0,0.0,0.0,1.0,0.0,33170.92,33123.2,47.72,173340.91,70023.28,40.4
-Election cost overrun,0.0,0.0,208.1,1.0,0.0,33373.2,33331.3,41.9,174509.1,70029.1,40.13
-Combined stress,-1.0,-0.061,208.1,1.0,320.0,32673.58,33651.3,-977.72,173340.91,71048.72,40.99
