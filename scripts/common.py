@@ -153,7 +153,6 @@ def kina_m(x):
 # ------------------------------------------------------------------ unit denominators (edition 2027.3, phase 3)
 EXTERNAL_CONTEXT = SOURCE / "external_context.csv"
 UNIT_BASE_YEAR = 2027  # "Real 2027 kina": prices of the Budget year
-POP_PROJECTION_YEARS_FROM = 2024  # census night
 
 
 def unit_denominators():
@@ -168,9 +167,7 @@ def unit_denominators():
                                 Table 1's 2026 GDP column reprints the 2026 Budget (a level-based
                                 deflator would show a false 13% price jump in 2027).
       pop_census                2024 census count, the same in every year (the default)
-      pop_projected             census x (1 + g) ^ (year - 2024), g = 2011-2024 intercensal growth
-                                (derived figure D32; the 2011 count awaits author verification)
-    scalars: fx_usd_per_kina, pop_growth, pop_2027_projected, statuses of the external rows.
+    scalars: base year, census count and its verification status.
     """
     import pandas as pd
 
@@ -195,22 +192,14 @@ def unit_denominators():
         defl[y] = defl[y - 1] * step[y]
     for y in range(UNIT_BASE_YEAR, min(years), -1):
         defl[y - 1] = defl[y] / step[y]
-    c24, c11 = one("population_census_2024"), one("population_census_2011")
-    span = int(c24.year) - int(c11.year)
-    growth = (float(c24.value) / float(c11.value)) ** (1 / span) - 1
-    fx = one("fx_usd_per_kina")
+    c24 = one("population_census_2024")
     rows = []
     for y in years:
         rows.append(dict(year=y, gdp_b2027=g27[y], gdp_b2026=g26.get(y), nominal_growth=ng.get(y), real_growth=rg.get(y),
-                         deflator=defl[y], pop_census=float(c24.value),
-                         pop_projected=float(c24.value) * (1 + growth) ** (y - POP_PROJECTION_YEARS_FROM)))
+                         deflator=defl[y], pop_census=float(c24.value)))
     table = pd.DataFrame(rows)
     scalars = dict(
         base_year=UNIT_BASE_YEAR,
-        fx_usd_per_kina=float(fx.value), fx_year=int(fx.year), fx_status=fx.verification_status, fx_source=fx.source,
         pop_census=float(c24.value), pop_census_status=c24.verification_status,
-        pop_2011=float(c11.value), pop_2011_status=c11.verification_status,
-        pop_growth=growth, pop_growth_span=span,
-        pop_2027_projected=float(c24.value) * (1 + growth) ** (UNIT_BASE_YEAR - POP_PROJECTION_YEARS_FROM),
     )
     return table, scalars

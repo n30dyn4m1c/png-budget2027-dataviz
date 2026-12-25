@@ -7,20 +7,12 @@
    audit tray with Table / Sources & checks / Notes / Export):
      bridge     #fig-bridge    gross appropriation (Vol 2A T1) -> net total expenditure (Vol 1 T7), horizontal
                                waterfall; every step from a printed table; D36 is the only balancing item
-     stress     #fig-stress    "What breaks the K250m surplus?": presets, five sliders, Reset, live balance,
-                               debt-to-GDP, driver waterfall and the exact formula with today's numbers (D37, D38)
-                               anchor #stress-test
      arrears    #fig-arrears   2027 provision for past liabilities against arrears paid, and Table 23's
                                appropriated-vs-paid history; acknowledged stocks appear only from external_context
                                rows named arrears_stock_* (none yet), flagged ⚑ while unverified (D39)
-     tax        #fig-tax       personal income tax under the 2026 and 2027 schedules, an illustrative GST
-                               exemption estimate and "Your 2027 tax receipt" from Table 22 shares (D40, D41)
-                               anchor #tax-calculator
    Fiscal-cycle hooks: rows in data/source/actuals_history.csv (PAPER.tools.reality) switch on "Budget vs reality"
-   markers here (stress-tester) and in the explorer's plan small multiples (site/explorer-viz.js); no code change.
-
-   API (window.KINA): tools.stress.set(presetId | {g, mv, el, sw, ar}), tools.stress.state(), tools.tax.set(annual),
-   tools.tax.state(), tools.formula(state) -> result object (same formula as build_paper_data.stress()). */
+   markers in the explorer's plan small multiples (site/explorer-viz.js); no code change.
+ */
 (function () {
   "use strict";
   var K = window.KINA = window.KINA || {};
@@ -35,15 +27,10 @@
   var f0 = d3.format(",.0f"), f1 = d3.format(",.1f"), f2 = d3.format(",.2f");
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function byId(id) { return document.getElementById(id); }
-  function num(v) { return typeof v === "number" && isFinite(v) ? v : 0; }
   function km(v, dp) { // kina millions, signed with a true minus
     if (v == null || !isFinite(v)) return "–";
     return (v < 0 ? "−" : "") + "K" + (dp === 0 ? f0 : f1)(Math.abs(v)) + "m";
   }
-  function kbn(v) { return (v < 0 ? "−" : "") + "K" + f1(Math.abs(v) / 1000) + "bn"; }
-  function sk(v, dp) { return (v > 0 ? "+" : v < 0 ? "−" : "±") + "K" + (dp === 0 ? f0 : f1)(Math.abs(v)) + "m"; }
-  function kina(v) { return (v < 0 ? "−" : "") + "K" + f0(Math.abs(v)); }
-  function pp(v) { return (v > 0 ? "+" : v < 0 ? "−" : "±") + f1(Math.abs(v)) + "pp"; }
   function tip(evt, html) { if (K.showTip) K.showTip(evt, html); }
   function untip() { if (K.hideTip) K.hideTip(); }
   function UN() { return K.units || null; }
@@ -51,22 +38,11 @@
   function fo(c, ctx) { return UN() ? UN().fmt.out(c, ctx) : km(c); }
   function tk(ctx, max) { // the units tick, but in millions when the axis stops below K5bn (avoids "K1bn, K1bn")
     var u = UN() ? UN().current() : "nominal";
-    if (max != null && Math.abs(max) < 5000 && (u === "nominal" || u === "real" || u === "usd")) {
-      var pre = u === "usd" ? "US$" : "K";
+    if (max != null && Math.abs(max) < 5000 && (u === "nominal" || u === "real")) {
+      var pre = "K";
       return function (v) { return (v < 0 ? "−" : "") + pre + f0(Math.abs(v)) + "m"; };
     }
     return UN() ? UN().tick(ctx) : function (v) { return km(v, 0); };
-  }
-  function flag(status) {
-    return status === "needs_author_verification" ? ' <span class="ft-flag" title="Not from a Budget table in data/source/: awaiting the author\'s check (external_context.csv)">⚑ unverified</span>' : "";
-  }
-  function wrap(t, n) {
-    var out = [], line = "";
-    String(t).split(/\s+/).forEach(function (w) {
-      if ((line + " " + w).trim().length > n && line) { out.push(line); line = w; } else line = (line + " " + w).trim();
-    });
-    if (line) out.push(line);
-    return out;
   }
   function seg(hostEl, label, opts, val, onChange) {
     var w = d3.select(hostEl).append("div").attr("class", "xseg");
@@ -106,7 +82,7 @@
     p.append("line").attr("x1", 0).attr("y1", 0).attr("x2", 0).attr("y2", 6).attr("stroke", "#b5b5b5").attr("stroke-width", 2);
   }
 
-  /* ------------------------------------------------------------------ horizontal waterfall (bridge and stress drivers)
+  /* ------------------------------------------------------------------ horizontal waterfall (bridge)
      rows: [{label, value, kind: "total"|"subtotal"|"step", color, note, src}]; values in the chart's own unit.
      Each row: label above, bar below, connector to the next row. Returns {svg, x, rowY(i), W, H}. */
   function waterfall(el, rows, opt) {
@@ -202,170 +178,7 @@
     onRedraw(draw);
   }
 
-  /* ================================================================== 2. stress-tester */
-  var S = T.stress, SB = S.base;
-  function formula(st) {
-    var dTax = SB.tax_ex_mpt * SB.buoyancy * st.g / 100, dMpt = SB.mpt * st.mv, dSwap = -(1 - st.sw) * SB.swap;
-    var dRev = dTax + dMpt + dSwap, dExp = st.el + st.ar + dSwap;
-    var bal = SB.balance + dRev - dExp, gdp = SB.gdp + SB.nrgdp * st.g / 100, debt = SB.debt - (bal - SB.balance);
-    return { dTax: dTax, dMpt: dMpt, dSwap: dSwap, dRev: dRev, dExp: dExp, revenue: SB.revenue + dRev, spending: SB.spending + dExp,
-      balance: bal, gdp: gdp, debt: debt, debt_pct: 100 * debt / gdp, base_pct: 100 * SB.debt / SB.gdp, owed: (1 - st.sw) * SB.swap };
-  }
-  K.tools = K.tools || {};
-  K.tools.formula = formula;
-  function stress() {
-    var root = byId("stress-ui"), fig = byId("stress-chart");
-    if (!root || !fig) return;
-    var presets = S.presets, st = {};
-    var SL = [
-      { k: "g", label: "Non-resource GDP growth shock", unit: "pp", min: -3, max: 2, step: 0.1,
-        help: "Percentage points against Treasury's " + f1(SB.nr_real_growth) + "% real (" + f1(SB.nr_nominal_growth) + "% nominal) non-resource growth for 2027",
-        show: function (v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + f1(Math.abs(v)) + " pp"; } },
-      { k: "mv", label: "Mining and petroleum tax variance", unit: "%", min: -30, max: 20, step: 1, scale: 100,
-        help: "Against the K" + f1(SB.mpt) + "m budgeted (Vol 1 Table 11)", show: function (v) { return (v > 0 ? "+" : v < 0 ? "−" : "") + f0(Math.abs(v * 100)) + "%"; } },
-      { k: "el", label: "Election spending overrun", unit: "K m", min: 0, max: 600, step: 1,
-        help: "Kina millions above the K" + f1(SB.election.value) + "m election allocation", flag: SB.election.status, show: function (v) { return "K" + f0(v) + "m"; } },
-      { k: "sw", label: "K785m tax-debt swap realised", unit: "%", min: 0, max: 100, step: 5, scale: 100,
-        help: "Share of the swap that goes ahead (Vol 1 Table 7)", show: function (v) { return f0(v * 100) + "%"; } },
-      { k: "ar", label: "Unbudgeted arrears or personnel overrun", unit: "K m", min: 0, max: 1000, step: 10,
-        help: "Kina millions of spending above budget on past bills or wages; 2025's was K" + f0(SB.overrun_2025) + "m", show: function (v) { return "K" + f0(v) + "m"; } }
-    ];
-    root.innerHTML = "";
-    var ctl = d3.select(root);
-    var pbar = ctl.append("div").attr("class", "ft-presets").attr("role", "group").attr("aria-label", "Scenario presets");
-    pbar.append("span").attr("class", "xseg-k").text("Scenario");
-    var pseg = pbar.append("div").attr("class", "seg ft-seg-wrap");
-    presets.forEach(function (p) {
-      pseg.append("button").attr("type", "button").attr("data-p", p.id).attr("aria-pressed", "false").text(p.label)
-        .on("click", function () { setPreset(p.id); });
-    });
-    var why = ctl.append("p").attr("class", "ft-why").attr("aria-live", "polite");
-    var grid = ctl.append("div").attr("class", "ft-sliders");
-    var inputs = {};
-    SL.forEach(function (s) {
-      var row = grid.append("div").attr("class", "ft-slider");
-      var id = "ft-s-" + s.k;
-      var lab = row.append("label").attr("for", id);
-      lab.append("span").attr("class", "ft-s-name").html(esc(s.label) + (s.flag ? flag(s.flag) : ""));
-      var out = lab.append("output").attr("class", "ft-s-val").attr("for", id);
-      var inp = row.append("input").attr("type", "range").attr("id", id).attr("min", s.min).attr("max", s.max).attr("step", s.step)
-        .attr("aria-describedby", id + "-h")
-        .on("input", function () { st[s.k] = +this.value / (s.scale || 1); st.preset = null; update(); });
-      row.append("span").attr("class", "ft-s-help").attr("id", id + "-h").text(s.help);
-      inputs[s.k] = { inp: inp, out: out, s: s };
-    });
-    var bar = ctl.append("div").attr("class", "ft-actions");
-    bar.append("button").attr("type", "button").attr("class", "ft-reset").text("Reset to Treasury baseline").on("click", function () { setPreset("baseline"); });
-    var read = ctl.append("div").attr("class", "ft-readout").attr("aria-live", "polite");
-    var fbox = ctl.append("details").attr("class", "ft-formula");
-    fbox.append("summary").text("Exact formula and elasticity assumptions");
-    var fbody = fbox.append("div").attr("class", "ft-formula-body");
-
-    function setPreset(id) {
-      var p = presets.filter(function (x) { return x.id === id; })[0] || presets[0];
-      st = { g: p.g, mv: p.mv, el: p.el, sw: p.sw, ar: p.ar, preset: p.id };
-      update();
-    }
-    function sync() {
-      SL.forEach(function (s) {
-        var v = st[s.k];
-        inputs[s.k].inp.property("value", Math.max(s.min, Math.min(s.max, v * (s.scale || 1))));
-        inputs[s.k].out.text(s.show(v));
-      });
-      pseg.selectAll("button").attr("aria-pressed", function () { return String(this.getAttribute("data-p") === st.preset); });
-      var p = presets.filter(function (x) { return x.id === st.preset; })[0];
-      why.html(p ? "<strong>" + esc(p.label) + ".</strong> " + esc(p.why) + (p.id === "growth" ? flag(SB.growth_preset.status) : p.id === "election" ? flag(SB.election_share.status) : p.id === "combined" ? flag("needs_author_verification") : "")
-        : "<strong>Your scenario.</strong> Move any slider; Reset returns to the Budget as printed.");
-    }
-    function update() {
-      ["g", "mv", "el", "sw", "ar"].forEach(function (k) { st[k] = num(st[k]); });
-      sync();
-      var r = formula(st), surplus = r.balance >= 0;
-      var real = (T.reality || []).filter(function (x) { return +x.year === 2027 && /^BUDGET BALANCE/.test(x.line) && (x.myefo != null || x.fbo != null); })[0];
-      read.html(
-        '<div class="ft-big ' + (surplus ? "ft-surplus" : "ft-deficit") + '"><span class="ft-big-k">2027 fiscal balance</span><span class="ft-big-v">' +
-          (surplus ? "+" : "−") + "K" + f1(Math.abs(r.balance)) + "m</span><span class=\"ft-big-s\">" + (surplus ? "surplus" : "deficit") + " · " +
-          f2(100 * r.balance / r.gdp).replace("-", "−") + "% of GDP</span></div>" +
-        '<div class="ft-kv"><span>Change from Treasury\'s +K' + f1(SB.balance) + "m</span><b class=\"" + (r.balance - SB.balance > 0.05 ? "var-up" : r.balance - SB.balance < -0.05 ? "var-down" : "") + "\">" + sk(r.balance - SB.balance) + "</b></div>" +
-        '<div class="ft-kv"><span>Debt to GDP, end-2027</span><b>' + f1(r.base_pct) + "% → " + f1(r.debt_pct) + "% <small>(" + pp(r.debt_pct - r.base_pct) + ")</small></b></div>" +
-        '<div class="ft-kv"><span>Debt, end-2027</span><b>' + kbn(r.debt) + "</b></div>" +
-        '<div class="ft-kv"><span>Revenue and grants / spending</span><b>' + kbn(r.revenue) + " / " + kbn(r.spending) + "</b></div>" +
-        (r.owed > 0.05 ? '<p class="ft-small">The unrealised part of the swap (' + km(r.owed) + ") leaves revenue and spending equally lower, so it does not move the balance; the government still owes those liabilities.</p>" : "") +
-        (real ? '<p class="ft-small ft-real">Budget vs reality: ' + (real.myefo != null ? "MYEFO 2027 balance " + km(+real.myefo) + ". " : "") + (real.fbo != null ? "Final Budget Outcome 2027 " + km(+real.fbo) + "." : "") + "</p>" : ""));
-      drawChart(r, real);
-      formulaText(r);
-      var f = byId("fig-stress");
-      if (f) f.setAttribute("data-export-suffix", (st.preset ? (presets.filter(function (x) { return x.id === st.preset; })[0] || {}).label : "custom scenario") + ": balance " + (r.balance >= 0 ? "+" : "−") + "K" + f1(Math.abs(r.balance)) + "m");
-      table("stress-table", [
-        { label: "Preset", get: function (p) { return esc(p.label); } },
-        { label: "Growth shock (pp)", num: true, get: function (p) { return f1(p.g).replace("-", "−"); } },
-        { label: "Mining & petroleum", num: true, get: function (p) { return (p.mv * 100).toFixed(1).replace("-", "−") + "%"; } },
-        { label: "Election overrun", num: true, get: function (p) { return f1(p.el); } },
-        { label: "Swap realised", num: true, get: function (p) { return f0(p.sw * 100) + "%"; } },
-        { label: "Arrears / wages overrun", num: true, get: function (p) { return f1(p.ar); } },
-        { label: "Balance (K m)", num: true, get: function (p) { return f1(p.result.balance).replace("-", "−"); } },
-        { label: "Debt to GDP", num: true, get: function (p) { return f1(p.result.debt_pct) + "%"; } }
-      ], presets, "The four presets, computed by scripts/build_paper_data.py with the same formula as this page (D38 for Combined stress).");
-    }
-    var lastR = null, lastReal = null;
-    function drawChart(r, real) {
-      lastR = r; lastReal = real;
-      fig.innerHTML = "";
-      var rows = [
-        { label: "Treasury baseline: 2027 Budget", value: SB.balance, kind: "total", fill: C.up },
-        { label: "Non-resource growth (" + (st.g >= 0 ? "+" : "−") + f1(Math.abs(st.g)) + " pp × buoyancy " + f2(SB.buoyancy) + ")", value: r.dTax, kind: "step" },
-        { label: "Mining and petroleum tax (" + (st.mv >= 0 ? "+" : "−") + f0(Math.abs(st.mv * 100)) + "%)", value: r.dMpt, kind: "step" },
-        { label: "Election overrun", value: -st.el, kind: "step" },
-        { label: "Arrears or personnel overrun", value: -st.ar, kind: "step" },
-        { label: "Tax-debt swap (" + f0(st.sw * 100) + "% realised; same on both sides)", value: 0, kind: "step", text: "K0 net" },
-        { label: "Your scenario", value: r.balance, kind: "total", fill: r.balance >= 0 ? C.up : C.down }
-      ];
-      rows.forEach(function (x) { if (x.kind === "step") { x.fill = x.value >= 0 ? "#9fcfd6" : "#d7a3c1"; x.stroke = x.value >= 0 ? C.up : C.down; } });
-      if (real && (real.myefo != null || real.fbo != null)) {
-        if (real.myefo != null) rows.push({ label: "MYEFO 2027 (Budget vs reality)", value: +real.myefo, kind: "total", fill: C.ink2 });
-        if (real.fbo != null) rows.push({ label: "Final Budget Outcome 2027", value: +real.fbo, kind: "total", fill: C.ink });
-      }
-      var wf = waterfall(fig, rows, {
-        aria: "Budget balance under the chosen scenario, from Treasury's K250 million surplus through each driver",
-        fmt: function (v) { return (v < 0 ? "−" : "") + "K" + f0(Math.abs(v)) + "m"; }, tick: function (v) { return (v < 0 ? "−" : "") + "K" + f0(Math.abs(v)) + "m"; },
-        domain: [-300, 400], hatchId: "ft-hatch-s", padL: 22
-      });
-      rows.forEach(function (x, i) {
-        if (x.kind === "step") wf.svg.select(".ft-wf-row:nth-child(" + (i + 1) + ") .val").text(x.text || sk(x.value, 0));
-      });
-      if (K.annotate && Math.abs(r.balance - SB.balance) > 0.05) {
-        var li = 6, last = wf.segs[li];
-        K.annotate(wf.svg, [{ x: wf.x(last.b), y: wf.rowY(li) + wf.lab + wf.bh / 2, dx: r.balance < 0 ? -10 : 20, dy: -26, wrap: 28,
-          text: r.balance >= 0 ? "Still a surplus" : "The surplus becomes a deficit of K" + f0(-r.balance) + "m" }]);
-      }
-    }
-    onRedraw(function () { if (lastR) drawChart(lastR, lastReal); });
-    function formulaText(r) {
-      var dTaxTxt = f0(SB.tax_ex_mpt) + " × " + f2(SB.buoyancy) + " × " + f1(st.g).replace("-", "−") + "/100 = " + sk(r.dTax);
-      fbody.html(
-        "<p><strong>Balance</strong> = Treasury balance + Δrevenue − Δspending</p>" +
-        '<p class="ft-eq">' + sk(SB.balance) + " + (" + sk(r.dTax) + " " + sk(r.dMpt) + " " + sk(r.dSwap) + ") − (" + sk(st.el) + " " + sk(st.ar) + " " + sk(r.dSwap) + ") = <b>" + sk(r.balance) + "</b></p>" +
-        "<ul>" +
-        "<li><strong>Δ tax other than mining and petroleum</strong> = tax other than MPT × buoyancy × growth shock: " + dTaxTxt +
-          '. Buoyancy ' + f2(SB.buoyancy) + ' is what Treasury\'s own plan implies for 2025–2027 (tax other than MPT and non-resource GDP each grow about 24%; <a href="#audit/d-D37">D37</a>). A buoyancy of 1 means tax rises one-for-one with the economy; each percentage point of slower non-resource growth costs about ' + km(SB.tax_ex_mpt * SB.buoyancy / 100, 0) + " in the first round.</li>" +
-        "<li><strong>Δ mining and petroleum tax</strong> = K" + f1(SB.mpt) + "m × variance = " + sk(r.dMpt) + ". In 2025 it came in " + f1(-SB.mpt_miss_2025 * 100) + "% below the estimate printed a year earlier (Section 6).</li>" +
-        "<li><strong>Tax-debt swap</strong>: K" + f1(SB.swap) + "m is counted in both revenue and spending, so an unrealised share lowers both by the same amount (" + km(-r.dSwap) + ") and leaves the balance unchanged.</li>" +
-        "<li><strong>Election and arrears overruns</strong> add to spending one-for-one. The election allocation, K" + f1(SB.election.value) + "m" + flag(SB.election.status) + ", is from Volume 2A vote 207 but is not yet in the dataset's source tables.</li>" +
-        "<li><strong>Debt</strong> = K" + f0(SB.debt) + "m − (balance − " + f1(SB.balance) + ") = " + kbn(r.debt) + " (Table 1 projects debt to change by minus the balance). <strong>GDP</strong> = K" + f1(SB.gdp) + "m + non-resource GDP K" + f0(SB.nrgdp) + "m × shock/100 = " + kbn(r.gdp) +
-          ". Debt to GDP = " + f1(r.debt_pct) + "% (Treasury prints " + f1(SB.debt_pct_printed) + "%).</li>" +
-        "</ul>" +
-        '<p class="ft-small"><strong>What this leaves out.</strong> First-round effects only: no second-round effect of spending on growth, no change in interest costs or the exchange rate, no response by the government. Tax other than MPT (K' + f0(SB.tax_ex_mpt) + "m) includes the K785m swap. Growth is applied to non-resource tax only; mining and petroleum tax has its own slider.</p>" +
-        '<p class="ft-small"><strong>Sources.</strong> Baseline: 2027 Vol 1 Tables 1, 6, 7 and 11 (<a href="data/source/fiscal_plan_full.csv">fiscal_plan_full.csv</a>, <a href="data/source/revenue_2027.csv">revenue_2027.csv</a>, <a href="data/source/expenditure_2027.csv">expenditure_2027.csv</a>). 2025 misses: <a href="data/figures/paper_outturn_2025.csv">paper_outturn_2025.csv</a>. Presets: <a href="data/figures/paper_stress_presets.csv">paper_stress_presets.csv</a> (<a href="#audit/d-D38">D38</a>). Not from the Budget tables, awaiting the author\'s check: the election allocation and the two illustrative preset assumptions in <a href="data/source/external_context.csv">external_context.csv</a>.</p>');
-    }
-    K.tools.stress = {
-      set: function (p) { if (typeof p === "string") setPreset(p); else { st = Object.assign({ g: 0, mv: 0, el: 0, sw: 1, ar: 0 }, p, { preset: null }); update(); } },
-      state: function () { return Object.assign({}, st, { result: formula(st) }); }
-    };
-    setPreset("baseline");
-    if (K.figUnit) K.figUnit("fig-stress", null, "it recalculates the balance in kina millions and debt as a share of GDP.");
-  }
-
-  /* ================================================================== 3. arrears */
+  /* ================================================================== 2. arrears */
   function arrears() {
     var fig = byId("arrears-chart"), ctl = byId("fig-arrears-ctl");
     if (!fig || !ctl) return;
@@ -488,166 +301,7 @@
     onRedraw(draw);
   }
 
-  /* ================================================================== 4. personal tax and household calculator */
-  var X = T.tax;
-  function pitCalc(y, sch) {
-    var rows = [], tot = 0;
-    sch.forEach(function (b, i) {
-      var hi = i + 1 < sch.length ? sch[i + 1].from_kina : Infinity;
-      var inB = Math.max(0, Math.min(y, hi) - b.from_kina), t = inB * b.rate_pct / 100;
-      rows.push({ from: b.from_kina, to: hi, rate: b.rate_pct, inB: inB, tax: t });
-      tot += t;
-    });
-    return { rows: rows, tax: tot };
-  }
-  // Split a kina total across shares in whole kina, so the parts add exactly to the rounded total (largest remainder).
-  function split(total, shares) {
-    var T0 = Math.round(total), raw = shares.map(function (s) { return T0 * s; }), fl = raw.map(Math.floor);
-    var left = T0 - d3.sum(fl);
-    raw.map(function (v, i) { return { i: i, r: v - fl[i] }; }).sort(function (a, b) { return b.r - a.r || a.i - b.i; })
-      .slice(0, left).forEach(function (o) { fl[o.i] += 1; });
-    return fl;
-  }
-  K.tools.split = split;
-  function tax() {
-    var root = byId("tax-ui"), fig = byId("tax-chart");
-    if (!root || !fig) return;
-    var st = { amount: 30000, period: "annual", house: true, spend: X.weekly_spend.value };
-    var s26 = X.schedules["2026"], s27 = X.schedules["2027"];
-    var threshold = (s26[1] || s26[0]).from_kina;
-    root.innerHTML = "";
-    var R = d3.select(root);
-    var row1 = R.append("div").attr("class", "ft-tax-inputs");
-    var amtWrap = row1.append("label").attr("class", "ft-field").attr("for", "ft-amount");
-    amtWrap.append("span").text("Gross salary (K)");
-    var amt = amtWrap.append("input").attr("type", "number").attr("id", "ft-amount").attr("min", 0).attr("step", 100).attr("inputmode", "decimal")
-      .on("input", function () { st.amount = this.value === "" ? 0 : +this.value; pseg.set(null); update(); });
-    var per = seg(row1.node(), "Per", [{ value: "fortnight", label: "Fortnight" }, { value: "annual", label: "Year" }], st.period, function (v) {
-      var a = annual(); st.period = v; st.amount = v === "annual" ? a : Math.round(a / 26 * 100) / 100; amt.property("value", st.amount); update();
-    });
-    var pr = R.append("div").attr("class", "ft-presets");
-    pr.append("span").attr("class", "xseg-k").text("Quick examples (annual salary)");
-    var opts = X.presets.map(function (p) { return { value: p.id, label: p.label + (p.annual ? " · K" + f0(p.annual) : "") }; })
-      .concat([{ value: "threshold", label: "Tax-free threshold · K" + f0(threshold) }]);
-    var pseg = (function () {
-      var g = pr.append("div").attr("class", "seg ft-seg-wrap").attr("role", "group").attr("aria-label", "Quick examples");
-      opts.forEach(function (o) {
-        g.append("button").attr("type", "button").attr("data-v", o.value).attr("aria-pressed", "false").text(o.label).on("click", function () {
-          var p = X.presets.filter(function (x) { return x.id === o.value; })[0], a = p ? p.annual : threshold;
-          st.period = "annual"; per.set("annual"); st.amount = a; amt.property("value", a);
-          g.selectAll("button").attr("aria-pressed", "false"); d3.select(this).attr("aria-pressed", "true");
-          update();
-        });
-      });
-      return { set: function (v) { g.selectAll("button").attr("aria-pressed", function () { return String(this.getAttribute("data-v") === v); }); } };
-    })();
-    pr.append("p").attr("class", "ft-small").html("Graduate and senior manager are round illustrations, not pay scales" + flag("needs_author_verification") +
-      '; teacher is the average budgeted teacher salary (<a href="#audit/d-D41">D41</a>).');
-    var hh = R.append("div").attr("class", "ft-house");
-    var cbl = hh.append("label").attr("class", "ft-check");
-    var cb = cbl.append("input").attr("type", "checkbox").property("checked", st.house).on("change", function () { st.house = this.checked; update(); });
-    cbl.append("span").text("Include my household's spending on goods covered by the GST exemption");
-    var spl = hh.append("label").attr("class", "ft-field").attr("for", "ft-spend");
-    spl.append("span").html("Weekly spend on fuel and basic goods (K, GST included)" + flag(X.weekly_spend.status));
-    var sp = spl.append("input").attr("type", "number").attr("id", "ft-spend").attr("min", 0).attr("step", 5).attr("inputmode", "decimal").property("value", st.spend)
-      .on("input", function () { st.spend = this.value === "" ? 0 : +this.value; update(); });
-    var out = R.append("div").attr("class", "ft-tax-out").attr("aria-live", "polite");
-    var how = R.append("details").attr("class", "ft-formula");
-    how.append("summary").text("How each number is calculated");
-    var howB = how.append("div").attr("class", "ft-formula-body");
-
-    function annual() {
-      var a = num(st.amount);
-      a = Math.max(0, Math.min(1e9, a));
-      return st.period === "fortnight" ? a * 26 : a;
-    }
-    var last = null;
-    function update() {
-      var Y = annual(), p26 = pitCalc(Y, s26), p27 = pitCalc(Y, s27);
-      var r = X.gst_rate.value, months = X.gst_months.value, S0 = st.house ? Math.max(0, Math.min(1e7, num(st.spend))) : 0;
-      var gstShare = r / (100 + r), saved = S0 * 52 * (months / 12) * gstShare, paid = S0 * 52 * (1 - months / 12) * gstShare;
-      var total = p27.tax + paid;
-      var parts = split(total, X.receipt.map(function (c) { return c.share; }));
-      last = { Y: Y, p26: p26, p27: p27, saved: saved, paid: paid, total: total, parts: parts };
-      sp.property("disabled", !st.house);
-      var d = p27.tax - p26.tax;
-      out.html(
-        (X.schedule_placeholder ? '<p class="ft-warn"><strong>2027 schedule not yet entered.</strong> The 2027 Budget revises a personal income tax bracket, but its thresholds and rates are not in this dataset yet, so the 2027 column repeats the 2026 schedule and shows no change. The author will replace it from Volume 1\'s tax measures (external_context.csv rows pit_*_2027).</p>' : "") +
-        '<div class="ft-tax-grid">' +
-          '<div class="ft-kv"><span>Annual gross salary</span><b>' + kina(Y) + (st.period === "fortnight" ? " <small>(" + kina(st.amount) + " × 26 fortnights)</small>" : "") + "</b></div>" +
-          '<div class="ft-kv"><span>Income tax, 2026 schedule</span><b>' + kina(p26.tax) + " <small>(" + (Y ? f1(100 * p26.tax / Y) : "0.0") + "% of salary)</small></b></div>" +
-          '<div class="ft-kv"><span>Income tax, 2027 schedule' + (X.schedule_placeholder ? " (placeholder)" : "") + "</span><b>" + kina(p27.tax) + "</b></div>" +
-          '<div class="ft-kv"><span>Change in 2027</span><b class="' + (d < -0.5 ? "var-down" : d > 0.5 ? "var-up" : "") + '">' + (Math.abs(d) < 0.5 ? "K0" : (d > 0 ? "+" : "−") + "K" + f0(Math.abs(d))) + (X.schedule_placeholder ? ' <small>(not yet known)</small>' : "") + "</b></div>" +
-          (st.house ? '<div class="ft-kv"><span>GST you would not pay during the ' + f0(months) + "-month exemption <em>(illustrative)</em></span><b>" + kina(saved) + "</b></div>" +
-            '<div class="ft-kv"><span>GST still paid on those goods in the other ' + f0(12 - months) + " months</span><b>" + kina(paid) + "</b></div>" : "") +
-        "</div>" +
-        (Y <= threshold && !st.house ? '<p class="ft-small">At this salary you pay no personal income tax under either schedule, so your receipt is empty. Tick the household box to include GST.</p>' : "") +
-        (Y === 0 && st.house && S0 > 0 ? '<p class="ft-small">With no salary, your receipt shows only the GST on your household spending.</p>' : "") +
-        '<p class="ft-receipt-k"><strong>Your 2027 tax receipt:</strong> ' + kina(total) + " (" + (st.house ? "income tax plus GST on the spending above" : "income tax") + "), split by Table 22's spending shares.</p>");
-      draw();
-      howText(Y, p26, p27, r, months, S0, saved, paid);
-      var f = byId("fig-tax");
-      if (f) f.setAttribute("data-export-suffix", kina(Y) + " a year" + (st.house ? ", K" + f0(S0) + " a week on covered goods" : ""));
-    }
-    function draw() {
-      if (!last) return;
-      fig.innerHTML = "";
-      var W = fig.clientWidth || 640, narrow = W < 560, lw = narrow ? 104 : 150, rh = narrow ? 26 : 28;
-      var cats = X.receipt.map(function (c, i) { return { c: c, k: last.parts[i] }; });
-      var COL = { "Debt interest": C.red, "Education": C.blue, "Health": C.blue, "Law and order": C.blue, "Provinces": C.ochre, "Infrastructure": C.aqua, "Other functions": C.grey };
-      var H = 22 + cats.length * rh + 42;
-      var x = d3.scaleLinear().domain([0, Math.max(1, d3.max(cats, function (d) { return d.k; }))]).nice().range([lw + 6, W - (narrow ? 72 : 96)]);
-      var svg = d3.select(fig).append("svg").attr("viewBox", [0, 0, W, H]).attr("role", "img")
-        .attr("aria-label", "Your 2027 tax receipt: " + kina(last.total) + " split across seven spending areas by Table 22 shares");
-      svg.append("text").attr("class", "lab grp").attr("x", 0).attr("y", 13).text("Your " + kina(last.total) + " of 2027 tax pays for…");
-      var g = svg.append("g").attr("transform", "translate(0,22)").selectAll("g").data(cats).join("g").attr("transform", function (d, i) { return "translate(0," + i * rh + ")"; });
-      g.append("text").attr("class", "lab").attr("x", lw).attr("y", rh / 2).attr("dy", "0.32em").attr("text-anchor", "end").text(function (d) { return d.c.category; });
-      g.append("rect").attr("x", x(0)).attr("y", 4).attr("height", rh - 9).attr("rx", 1.5).attr("width", function (d) { return Math.max(d.k > 0 ? 1.5 : 0, x(d.k) - x(0)); })
-        .attr("fill", function (d) { return COL[d.c.category] || C.grey; });
-      g.append("text").attr("class", "val").attr("x", function (d) { return x(d.k) + 5; }).attr("y", rh / 2).attr("dy", "0.33em")
-        .text(function (d) { return kina(d.k) + " · " + f1(100 * d.c.share) + "%"; });
-      g.on("pointermove", function (evt, d) { tip(evt, "<b>" + esc(d.c.category) + "</b>" + kina(d.k) + " of your tax (" + f1(100 * d.c.share) + "%)<span class=\"tiprow\">Table 22: " + esc(d.c.sectors.join(", ")) + " = K" + f1(d.c.kina_m) + "m</span>"); })
-        .on("pointerleave", untip);
-      var sum = d3.sum(last.parts);
-      var foot = "Total " + kina(sum) + " = 100% · shares of K" + f1(X.receipt_total) + "m of Table 22 spending (2027 Vol 1)";
-      var ft = svg.append("text").attr("class", "axis").attr("x", 0).attr("y", H - 20);
-      wrap(foot, narrow ? Math.floor(W / 6.3) : 200).forEach(function (l, i) { ft.append("tspan").attr("x", 0).attr("dy", i ? "1.2em" : 0).text(l); });
-      if (K.figUnit) K.figUnit("fig-tax", null, "it is in the reader's own kina.");
-      table("tax-table", [
-        { label: "Spending area", get: function (d) { return esc(d.c.category); } },
-        { label: "Table 22 sectors", get: function (d) { return esc(d.c.sectors.join(", ")); } },
-        { label: "Table 22, K million", num: true, get: function (d) { return f1(d.c.kina_m); } },
-        { label: "Share", num: true, get: function (d) { return f2(100 * d.c.share) + "%"; } },
-        { label: "Your kina", num: true, get: function (d) { return f0(d.k); } }
-      ], cats, "Shares of Table 22's K" + f1(X.receipt_total) + "m (2027 Vol 1, p. 62); your kina are rounded so they add exactly to your total.");
-    }
-    onRedraw(draw);
-    function howText(Y, p26, p27, r, months, S0, saved, paid) {
-      function sched(p, yr, sch) {
-        return '<table class="tbl ft-pit"><caption>' + yr + " schedule" + (yr === "2027" && X.schedule_placeholder ? " (placeholder: copy of 2026)" : "") + "</caption><thead><tr><th>Annual income band</th><th class=\"num\">Rate</th><th class=\"num\">Your income in band</th><th class=\"num\">Tax</th></tr></thead><tbody>" +
-          p.rows.map(function (b) { return "<tr><td>K" + f0(b.from) + (isFinite(b.to) ? "–K" + f0(b.to) : " and over") + '</td><td class="num">' + f0(b.rate) + '%</td><td class="num">' + f0(b.inB) + '</td><td class="num">' + f0(b.tax) + "</td></tr>"; }).join("") +
-          '<tr class="tot"><td>Total</td><td></td><td class="num">' + f0(Y) + '</td><td class="num">' + f0(p.tax) + "</td></tr></tbody></table>";
-      }
-      howB.html(
-        "<p><strong>Income tax</strong> = the sum over bands of rate × the part of your annual salary that falls in the band. Fortnightly pay is multiplied by 26. Salary and wages tax only: no allowances, dependant rebates, superannuation or other income.</p>" +
-        sched(p26, "2026", s26) + sched(p27, "2027", s27) +
-        '<p class="ft-small">Rates and thresholds: <a href="data/source/external_context.csv">external_context.csv</a> rows pit_threshold_* and pit_rate_*' + flag("needs_author_verification") + " (typed from the IRC's published rates, not from a Budget table).</p>" +
-        "<p><strong>GST (illustrative)</strong>: prices include GST, so the GST in K1 of spending is " + f1(r) + "/(100 + " + f1(r) + ") = K" + d3.format(".4f")(r / (100 + r)) + ". Saved during the exemption = weekly spend × 52 × " + f0(months) + "/12 × " + d3.format(".4f")(r / (100 + r)) +
-          " = K" + f0(S0) + " × 52 × " + f0(months) + "/12 × " + d3.format(".4f")(r / (100 + r)) + " = " + kina(saved) + ". Assumes the whole saving reaches shop prices." + flag(X.gst_months.status) + "</p>" +
-        "<p><strong>Tax receipt</strong>: your total (" + kina(p27.tax) + " income tax" + (S0 ? " + " + kina(paid) + " GST" : "") + ") × each area's share of Volume 1 Table 22 (2027 Budget spending by sector). Table 22 leaves out GST passed to provinces and agencies' retained revenue; tax is pooled, so this is an illustration of where the average kina goes, not where yours is earmarked. Shares: " +
-          X.receipt.map(function (c) { return esc(c.category) + " " + f1(100 * c.share) + "%"; }).join(", ") + ' (<a href="#audit/d-D40">D40</a>).</p>');
-    }
-    K.tools.tax = {
-      set: function (a, period) { st.amount = +a; st.period = period || "annual"; per.set(st.period); amt.property("value", st.amount); pseg.set(null); update(); },
-      house: function (on, spend) { st.house = !!on; cb.property("checked", st.house); if (spend != null) { st.spend = +spend; sp.property("value", spend); } update(); },
-      state: function () { return Object.assign({}, st, last ? { annual: last.Y, pit2026: last.p26.tax, pit2027: last.p27.tax, gst_saved: last.saved, gst_paid: last.paid, total: last.total, parts: last.parts.slice() } : {}); }
-    };
-    amt.property("value", st.amount);
-    pseg.set("graduate");
-    update();
-  }
-
-  /* ================================================================== 5. fiscal-cycle hooks: status line in Appendix F */
+  /* ================================================================== 3. fiscal-cycle hooks: status line in Appendix F */
   function realityStatus() {
     var h = byId("reality-status");
     if (!h) return;
@@ -657,8 +311,8 @@
       return;
     }
     var yrs = d3.groups(R, function (r) { return r.year; }).map(function (g) { return g[0]; }).sort();
-    h.innerHTML = "<strong>Budget vs reality: on.</strong> " + R.length + " MYEFO / Final Budget Outcome rows for " + yrs.join(", ") + " from <a href=\"data/source/actuals_history.csv\">actuals_history.csv</a> are drawn in the stress-tester and the explorer's plan small multiples.";
+    h.innerHTML = "<strong>Budget vs reality: on.</strong> " + R.length + " MYEFO / Final Budget Outcome rows for " + yrs.join(", ") + " from <a href=\"data/source/actuals_history.csv\">actuals_history.csv</a> are drawn in the explorer's plan small multiples.";
   }
 
-  [bridge, stress, arrears, tax, realityStatus].forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
+  [bridge, arrears, realityStatus].forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } });
 })();

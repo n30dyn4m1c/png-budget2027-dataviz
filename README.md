@@ -2,11 +2,11 @@
 
 An interactive discussion paper, open data and code on Papua New Guinea's 2027 National Budget (with the 2026 Budget as comparison), plus figures for DevPolicy Blog posts. Every number in the figures comes from the PNG Treasury's published Budget documents. Each one is typed into a CSV with its table and page, and a script checks it against the totals Treasury prints.
 
-AI helped extract the tables; every figure is checked against Treasury's tables (573 checks). See [How this was made](#how-this-was-made).
+AI helped extract the tables; every figure is checked against Treasury's tables (530 checks). See [How this was made](#how-this-was-made).
 
 ## 👉 Main page: https://n30dyn4m1c.github.io/png-budget2027-dataviz/
 
-Everything is on one page (`index.html`), written as an interactive discussion paper (edition 2027.3) that can be read at four depths (Brief, Paper, Explorer, Audit & Data; see [What is new in edition 2027.3](#what-is-new-in-edition-20273)): an abstract and six key findings with robustness labels; Sections 1-13 (research questions, background, method, revenue, the 13-year plan a year apart, the 2025 budget against its outcome, spending and per person, the capital budget, debt, provinces and tax breaks, presentational choices, limitations, conclusions) with 14 interactive figures, each with views, a "Show the numbers" table, notes, sources and a CSV link; and a reference layer of the data explorer and appendices (every check, Treasury's inconsistencies, a register of every derived figure with its formula, glossary, references, downloads and citation). The figures are listed in [docs/discussion-paper.md](docs/discussion-paper.md). Section 14, the data explorer, has tabs for revenue, spending, projects, provinces, debt and the 13-year plan, each as clickable flow diagrams that go down to every line Treasury prints. Every chart is interactive and has a "Save image" button (PNG at 2x or SVG, with title and source line) for use in the posts. Full tables are CSV downloads.
+Everything is on one page (`index.html`), written as an interactive discussion paper (edition 2027.3) that can be read at four depths (Brief, Paper, Explorer, Audit & Data; see [What is new in edition 2027.3](#what-is-new-in-edition-20273)): an abstract and six key findings with robustness labels; Sections 1-13 (research questions, background, method, revenue, the 13-year plan a year apart, the 2025 budget against its outcome, spending and per person, the capital budget, debt, provinces and tax breaks, presentational choices, limitations, conclusions) with 14 interactive figures, each with views, a "Show the numbers" table, notes, sources and a CSV link; and a reference layer of the data explorer and appendices (every check, Treasury's inconsistencies, a register of every derived figure with its formula, glossary, references, downloads and citation). Section 14, the data explorer, has tabs for revenue, spending, projects, provinces, debt and the 13-year plan, each as clickable flow diagrams that go down to every line Treasury prints. Every chart is interactive and has a "Save image" button (PNG at 2x or SVG, with title and source line) for use in the posts. Full tables are CSV downloads.
 
 | Chapter | What you can explore | Data |
 | --- | --- | --- |
@@ -21,18 +21,15 @@ Everything is on one page (`index.html`), written as an interactive discussion p
 
 Edition 2027.3 turns the paper into a reference work. Everything still runs as plain HTML, CSS and JavaScript with no build step.
 
-- **Four reading modes.** A switch in the top bar: **Brief** (abstract, six findings, Figure 1, the two tools, the short answers), **Paper** (Sections 1 to 13), **Explorer** (every agency, project, province, tax break, debt instrument and line of the 13-year plan) and **Audit & Data** (every check, Treasury's inconsistencies, every derived figure, glossary, references, downloads, citation). A contents rail of plain-language questions, and a link for every section, figure, view, tab and drill-down (for example `#paper/fig-3?view=debt`, `#explorer/projects/social-services`, `#audit/d-D12`).
+- **Four reading modes.** A switch in the top bar: **Brief** (abstract, six findings, Figure 1, the short answers), **Paper** (Sections 1 to 13), **Explorer** (every agency, project, province, tax break, debt instrument and line of the 13-year plan) and **Audit & Data** (every check, Treasury's inconsistencies, every derived figure, glossary, references, downloads, citation). A contents rail of plain-language questions, and a link for every section, figure, view, tab and drill-down (for example `#paper/fig-3?view=debt`, `#explorer/projects/social-services`, `#audit/d-D12`).
 - **Search: Ctrl+K (Cmd+K on a Mac).** Finds any agency, project, province, tax break, line of the plan, figure or glossary term.
 - **Profile drawers.** Every agency, project, province and tax break has a profile with its 2027 value, the change from 2026, multi-year bars, its source table and page, and the exact CSV row (`#entity/agency/240`, `#entity/province/east-sepik`).
-- **Unit switcher.** Nominal kina, real 2027 kina, % of GDP, per person (2024 Census or a projected 2027 population) or US$, on every chart that has an amount; charts that are already shares say so. The US$ rate is a placeholder until the author checks it, and the site says so.
+- **Unit switcher.** Nominal kina, real 2027 kina, % of GDP, or per person (2024 Census), on every chart that has an amount; charts that are already shares say so.
 - **Figure cards.** Each figure leads with its finding and has a tray with the numbers (sortable), the sources and the checks that cover it, notes, and exports (PNG at 2x, SVG, CSV, citation).
 - **New explorer charts.** Agency changes as a dumbbell chart with a searchable table, a treemap of all 514 projects filtered by sector, funding and place, a tile map and a scatter of the 22 provinces per person, a debt timeline with the 2028 bond repayment, interest against revenue, and 16 small multiples of the 13-year plan.
-- **Surplus stress-tester** (Section 5.4): what a growth shock, mining and petroleum prices, an election overrun, the tax-debt swap or arrears would do to the K250m surplus and to debt; the formula is shown beside it.
-- **Citizen tax calculator** (Section 5.4): income tax on a salary under the 2026 and 2027 schedules, and a "tax receipt" showing where each kina of it goes by Table 22's sectors. The 2027 schedule is a placeholder copy of 2026 until the author types it from the Budget.
-- **Tok Pisin Brief.** A one-page summary in Tok Pisin of what the Budget is, the six findings and Figure 1, from the pill at the top of the Brief (`#brief?lang=tpi`). Every number in it is recomputed by `check.py`, which fails if any number differs or if a number appears that it cannot check. The text is marked `REVIEW_TOK_PISIN` for a fluent speaker's review.
-- **Print.** A print stylesheet (`site/print.css`) prints the whole paper and appendices on A4 with the edition, date, canonical URL and page numbers in the margins, without the top bar, rail, search, sliders or tooltips.
+- **Print.** A print stylesheet (`site/print.css`) prints the whole paper and appendices on A4 with the edition, date, canonical URL and page numbers in the margins, without the top bar, rail, search or tooltips.
 - **Budget vs reality.** Drop MYEFO and Final Budget Outcome figures into `data/source/actuals_history.csv` and the overlays switch on (below).
-- **Citable and machine-readable.** [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button) and [`datapackage.json`](datapackage.json), a Frictionless Data package describing all 51 CSVs (columns and types, row counts, licence, sources, file hashes).
+- **Citable and machine-readable.** [`CITATION.cff`](CITATION.cff) (GitHub shows a "Cite this repository" button) and [`datapackage.json`](datapackage.json), a Frictionless Data package describing all 49 CSVs (columns and types, row counts, licence, sources, file hashes).
 - **Accessible colours.** Every category colour reaches WCAG 2.1 AA contrast (provinces are now ochre, not light yellow), and year-on-year changes use their own teal/plum pair with ▲ ▼.
 
 ## The figures
@@ -42,7 +39,7 @@ Edition 2027.3 turns the paper into a reference work. Everything still runs as p
 | 1 | 1 | The whole 2027 Budget on one page: K33.4bn of revenue flowing to K33.1bn of spending and a K250m surplus | [fig1_budget_flows.csv](data/figures/fig1_budget_flows.csv) | [PNG](figures/post1_fig1_budget_flows.png) · [SVG](figures/post1_fig1_budget_flows.svg) |
 | 1 | 2 | Treasury's 13-year plan, this year against last year: tax other than mining and petroleum is K7.9bn lower by 2034, and debt in 2034 goes from fully repaid to K56.0bn | [fig2_fiscal_plans.csv](data/figures/fig2_fiscal_plans.csv) | [PNG](figures/post1_fig2_fiscal_plans.png) · [SVG](figures/post1_fig2_fiscal_plans.svg) |
 | 2 | 1 | About K3,250 of spending per person, by area, with interest beside health and education | [fig3_per_person.csv](data/figures/fig3_per_person.csv) | [PNG](figures/post2_fig1_per_person.png) · [SVG](figures/post2_fig1_per_person.svg) |
-| 2 | 2 | Less than half of the K10.7bn "capital" budget builds assets: 40% in 2027, down from 49% in 2026 | [fig4_capital_budget.csv](data/figures/fig4_capital_budget.csv) | [PNG](figures/post2_fig2_capital_budget.png) · [SVG](figures/post2_fig2_capital_budget.svg) |
+| 2 | 2 | What the K10.7bn "capital" budget pays for: 40% builds assets in 2027 (49% in 2026), or 53% in both years if capital transfers are counted | [fig4_capital_budget.csv](data/figures/fig4_capital_budget.csv) | [PNG](figures/post2_fig2_capital_budget.png) · [SVG](figures/post2_fig2_capital_budget.svg) |
 
 Each figure comes as a 1,000 px PNG (DevPolicy's width), a 2,000 px PNG (`@2x`, for sharp screens) and an SVG.
 
@@ -52,18 +49,18 @@ Each figure comes as a 1,000 px PNG (DevPolicy's width), a 2,000 px PNG (`@2x`, 
 
 The website goes further than the posts, in the spirit of the 2020 PNG Data Insights Sankeys: every revenue line and every agency's budget, with values on every label. You can click from the total down to individual taxes, and from total spending down to sectors and agencies. Each interactive chart has a static version for print and for readers without JavaScript.
 
-| Chart | Static image | Data | SankeyMATIC |
-| --- | --- | --- | --- |
-| Revenue, from the total down to individual taxes | [PNG](figures/detailed/detail_revenue.png) | [CSV](data/figures/detail_revenue_tree.csv) | [txt](data/sankeymatic/detail_revenue.txt) |
-| Spending by sector | [PNG](figures/detailed/detail_spending_by_sector.png) | [CSV](data/figures/detail_spending_tree.csv) | [txt](data/sankeymatic/detail_spending_by_sector.txt) |
-| Administration by agency | [PNG](figures/detailed/detail_spending_administration.png) | as above | [txt](data/sankeymatic/detail_spending_administration.txt) |
-| Provinces by provincial government | [PNG](figures/detailed/detail_spending_provinces.png) | as above | [txt](data/sankeymatic/detail_spending_provinces.txt) |
-| Social services by agency | [PNG](figures/detailed/detail_spending_social_services.png) | as above | [txt](data/sankeymatic/detail_spending_social_services.txt) |
-| Interest on debt | [PNG](figures/detailed/detail_spending_interest_on_debt.png) | as above | [txt](data/sankeymatic/detail_spending_interest_on_debt.txt) |
-| Infrastructure by agency | [PNG](figures/detailed/detail_spending_infrastructure.png) | as above | [txt](data/sankeymatic/detail_spending_infrastructure.txt) |
-| Law and order by agency | [PNG](figures/detailed/detail_spending_law_and_order.png) | as above | [txt](data/sankeymatic/detail_spending_law_and_order.txt) |
-| Economic by agency | [PNG](figures/detailed/detail_spending_economic.png) | as above | [txt](data/sankeymatic/detail_spending_economic.txt) |
-| Grants, loans and counterpart funds by partner | [PNG](figures/detailed/detail_partners.png) | [CSV](data/figures/detail_partners.csv) | |
+| Chart | Static image | Data |
+| --- | --- | --- |
+| Revenue, from the total down to individual taxes | [PNG](figures/detailed/detail_revenue.png) | [CSV](data/figures/detail_revenue_tree.csv) |
+| Spending by sector | [PNG](figures/detailed/detail_spending_by_sector.png) | [CSV](data/figures/detail_spending_tree.csv) |
+| Administration by agency | [PNG](figures/detailed/detail_spending_administration.png) | as above |
+| Provinces by provincial government | [PNG](figures/detailed/detail_spending_provinces.png) | as above |
+| Social services by agency | [PNG](figures/detailed/detail_spending_social_services.png) | as above |
+| Interest on debt | [PNG](figures/detailed/detail_spending_interest_on_debt.png) | as above |
+| Infrastructure by agency | [PNG](figures/detailed/detail_spending_infrastructure.png) | as above |
+| Law and order by agency | [PNG](figures/detailed/detail_spending_law_and_order.png) | as above |
+| Economic by agency | [PNG](figures/detailed/detail_spending_economic.png) | as above |
+| Grants, loans and counterpart funds by partner | [PNG](figures/detailed/detail_partners.png) | [CSV](data/figures/detail_partners.csv) |
 
 What changed from the 2020 approach:
 
@@ -72,8 +69,6 @@ What changed from the 2020 approach:
 - **Every flow is reconciled** to Treasury's printed totals (see Checks below).
 
 The spending drill-downs use Volume 2A, Table 1, which groups agencies into six sectors and counts teacher salaries under Provinces. The posts use Volume 1, Table 22, which puts them in Education. Both are Treasury's own tables; the notes say which is used.
-
-**SankeyMATIC files.** Each `.txt` file in [data/sankeymatic/](data/sankeymatic/) can be pasted into [SankeyMATIC](https://sankeymatic.com/build/) to restyle a diagram there.
 
 ## Every number and where it comes from
 
@@ -108,7 +103,7 @@ These choices follow Treasury's own presentation in Volume 1, Table 7. They are 
 
 ## Checks
 
-`scripts/check.py` runs 573 checks and writes the results to [data/checks.csv](data/checks.csv). For example: the revenue lines add up to Treasury's totals; revenue minus spending equals the K250m surplus; both sides of Figure 1 balance; Table 22 plus the transfers it leaves out equals total spending; and the capital budget categories add up to the Volume 3A total. Gaps under K1m are rounding in Treasury's own tables.
+`scripts/check.py` runs 530 checks and writes the results to [data/checks.csv](data/checks.csv). For example: the revenue lines add up to Treasury's totals; revenue minus spending equals the K250m surplus; both sides of Figure 1 balance; Table 22 plus the transfers it leaves out equals total spending; and the capital budget categories add up to the Volume 3A total. Gaps under K1m are rounding in Treasury's own tables.
 
 Two checks are marked "noted" rather than "ok". They are gaps in Treasury's printed tables, not in this data: in Table 1 of both Budgets, 2021 revenue minus spending does not equal the 2021 balance (a K226m difference). That year is not used in any figure.
 
@@ -118,7 +113,7 @@ For the explorer tables the checks confirm, among other things, that all 178 age
 
 The discussion paper adds 99 checks: Table 1's revenue and spending lines add to its totals in every year of both plans; projected debt changes equal minus the balance; the plan-revision components add to the change in the balance; the capital-definition shares add to 100%; Table 34's borrowing and repayments agree with vote 299; and others. Three of these are "noted": the 2027 Budget's Table 1 spending lines leave out the K785.0m tax-debt swap in 2027 and differ from the total by K81m (2024) and K8m (2025).
 
-Edition 2027.3 adds checks for the search index, the unit switcher, the explorer charts and, in phase 5, the fiscal tools: the appropriation bridge adds exactly from Volume 2A's K52,844.3m to Volume 1's K33,123.2m; the stress-tester's baseline reproduces the printed K250.0m balance and 40.0% debt-to-GDP, and its presets are recomputed; Table 23's arrears add to their totals; the tax receipt's shares add to 100% of Table 22. The release checks recompute every number in the Tok Pisin Brief from `data/source/` (27 numbers) and confirm that no other number appears in it, and that `CITATION.cff` and `datapackage.json` are well formed, list every CSV with its header and carry the same edition.
+Edition 2027.3 adds checks for the search index, the unit switcher, the explorer charts, and the bridge and arrears charts: the appropriation bridge adds exactly from Volume 2A's K52,844.3m to Volume 1's K33,123.2m; and Table 23's arrears add to their totals. The release checks recompute every number in the parked Tok Pisin Brief (`docs/parked/tok-pisin/`) from `data/source/`, and confirm that `CITATION.cff` and `datapackage.json` are well formed, list every CSV with its header and carry the same edition.
 
 **Blank years.** Some printed rows leave years blank, and a text copy of a PDF cannot show which years are blank. `scripts/extract_tables.py` places those numbers so that every agency and sector adds up to Treasury's totals, and writes how each row was placed in a `placement` column. On the site such rows are marked ≈. Five-year project totals and 2027 sector totals are exact.
 
@@ -150,7 +145,7 @@ python scripts/build_paper_data.py   # writes data/figures/paper_budget_vs_reali
 python scripts/check.py              # checks the columns, the line names and the row count
 ```
 
-What switches on: hollow (MYEFO) and filled (FBO) dots on the matching charts of the explorer's 13-year plan grid, with legend entries; MYEFO and FBO bars for the 2027 budget balance in the stress-tester (Section 5.4); and a "Budget vs reality: on" line in Appendix F. With no rows, nothing is drawn and Appendix F says it is waiting for data.
+What switches on: hollow (MYEFO) and filled (FBO) dots on the matching charts of the explorer's 13-year plan grid, with legend entries; and a "Budget vs reality: on" line in Appendix F. With no rows, nothing is drawn and Appendix F says it is waiting for data.
 
 ## Reproduce the figures
 
@@ -161,15 +156,15 @@ pip install -r requirements.txt
 python scripts/build_data.py            # source tables -> one CSV per figure
 python scripts/check.py                 # reconciliation checks; stops if any fails
 python scripts/make_figures.py          # draws figures/*.png (1000 px and @2x 2000 px) and *.svg
-python scripts/build_detail.py          # drill-down data, SankeyMATIC files, site/data.js
+python scripts/build_detail.py          # drill-down data, site/data.js
 python scripts/make_detail_figures.py   # static drill-downs in figures/detailed/
 python scripts/build_site_data.py       # explorer, search index and unit-switcher data (site/explore-data.js, search-index.js, units-data.js)
 python scripts/build_paper_data.py      # the paper's analysis: data/figures/paper_*.csv, data/derived_figures.csv, site/paper-data.js
 python scripts/build_datapackage.py     # datapackage.json (Frictionless Data) for every CSV; validates itself
-python scripts/check.py                 # again: covers the paper, the tools, the Tok Pisin Brief and datapackage.json; writes site/checks-data.js
+python scripts/check.py                 # again: covers the paper and datapackage.json; writes site/checks-data.js
 ```
 
-The last run should end with `573 checks: 564 ok, 9 noted (gaps in Treasury's own tables), 0 failed`. A rebuild with unchanged data changes no file: the SVGs carry no timestamp and `datapackage.json` none either.
+The last run should end with `530 checks: 521 ok, 9 noted (gaps in Treasury's own tables), 0 failed`. A rebuild with unchanged data changes no file: the SVGs carry no timestamp and `datapackage.json` none either.
 
 `scripts/extract_tables.py` re-extracts the larger tables (agencies, economic classification, projects, the 13-year plan and the provincial grants) from text copies of the Budget volumes placed in `raw/`, which is not committed. Make those copies with `pdftotext` (one file per volume, named as in the script). The CSVs it writes are committed, so you only need it to re-check the extraction.
 
@@ -187,18 +182,17 @@ The charts use the Inter font if it is installed and fall back to DejaVu Sans ot
 index.html       the website (interactive discussion paper, explorer, appendices)
 CITATION.cff     how to cite (CFF 1.2.0)
 datapackage.json Frictionless Data descriptor of every CSV (built by scripts/build_datapackage.py)
-site/            site.css and print.css; core.js and router.js (modes, deep links); site.js (flow diagrams); story.js, paper.js, fiscal-tools.js (paper figures and tools); explore.js, explorer-viz.js (explorer); search.js, entity-drawer.js, units.js, figure-card.js, glossary-tooltips.js, tok-pisin.js; their data; vendored D3
+site/            site.css and print.css; core.js and router.js (modes, deep links); site.js (flow diagrams); story.js, paper.js, fiscal-tools.js (paper figures); explore.js, explorer-viz.js (explorer); search.js, entity-drawer.js, units.js, figure-card.js, glossary-tooltips.js; their data; vendored D3
 data/
   source/        values typed from the Budget volumes, with document, table and page
   figures/       exactly what each figure draws (built by the scripts)
-  sankeymatic/   every flow diagram as SankeyMATIC text
   checks.csv     reconciliation results
   derived_figures.csv  every figure the author calculated: formula, inputs, sources, spot-check status
   sources.csv    the documents used, with links
 scripts/
   common.py              paths, palette and chart style
   build_data.py          the four post figures' data
-  build_detail.py        drill-down data, SankeyMATIC files, site/data.js
+  build_detail.py        drill-down data, site/data.js
   extract_tables.py      the larger tables, from text copies of the Budget volumes
   build_site_data.py     the explorer chapters' data, site/explore-data.js
   build_paper_data.py    the discussion paper's analysis and derived-figure register
@@ -221,13 +215,13 @@ In the repository on GitHub, click the gear beside **About** and paste:
 
 ```text
 Description:
-An open, checked dataset and interactive discussion paper on Papua New Guinea's 2027 National Budget, built only from PNG Treasury documents, with every number traced to its table and page and reconciled by 573 automated checks.
+An open, checked dataset and interactive discussion paper on Papua New Guinea's 2027 National Budget, built only from PNG Treasury documents, with every number traced to its table and page and reconciled by 530 automated checks.
 
 Website:
 https://n30dyn4m1c.github.io/png-budget2027-dataviz/
 
 Topics:
-papua-new-guinea, png, national-budget, public-finance, fiscal-policy, budget-transparency, open-data, open-government, data-visualization, d3js, sankey-diagram, frictionless-data, pacific-islands, tok-pisin
+papua-new-guinea, png, national-budget, public-finance, fiscal-policy, budget-transparency, open-data, open-government, data-visualization, d3js, sankey-diagram, frictionless-data, pacific-islands
 ```
 
 Tick "Use your GitHub Pages website" and keep "Releases" and "Packages" as you like.

@@ -271,15 +271,15 @@ def figure4():
     fig.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.04, 0.80), ncol=2, frameon=False, fontsize=10,
                handlelength=1.2, columnspacing=2.0)
 
-    add_header(fig, "Less than half of the \"capital\" budget builds assets",
+    add_header(fig, "What the K10.7 billion \"capital\" budget pays for",
                "What the Public Investment Program pays for, by Treasury's economic classification, kina")
     add_footer(
         fig,
         "PNG Treasury, 2026 and 2027 National Budgets, Volume 3A, Table 4.",
         note=(
             "\"Building roads, buildings and other assets\" is capital formation in Treasury's table. Grants and transfers are capital and current\n"
-            "transfers, for example to districts, provinces and state bodies, which may themselves build assets. Wages and the purchase of\n"
-            "existing assets are under K15m in each year (too small to see)."
+            "transfers, for example to districts and provinces. Capital transfers rose from K470m to K1,349m; counting them, and existing\n"
+            "assets, as capital gives 53% in both years. Wages and existing assets are under K15m in each year (too small to see)."
         ),
     )
     save(fig, "post2_fig2_capital_budget")

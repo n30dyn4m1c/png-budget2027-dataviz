@@ -21,8 +21,8 @@
                                            pane reveals it (K.reveal), e.g. #explorer/spending/social-services
                                            and #explorer/projects/<sector-slug> zooms the projects treemap
      #explorer/plan/<line-slug>            a line of the 13-year plan, e.g. #explorer/plan/total-revenue
-     #brief?lang=tpi                       Tok Pisin Brief (site/tok-pisin.js); English is the default and is omitted
-     ...?unit=<unit>[&pop=projected]       global unit (site/units.js): real | gdp | per_capita | usd; appended to any
+     #brief?lang=tpi                       only while site/tok-pisin.js is loaded (parked in docs/parked/tok-pisin/)
+     ...?unit=<unit>                       global unit (site/units.js): real | gdp | per_capita; appended to any
                                            form above, after ?view=; nominal (the default) is omitted
      #entity/<type>/<id>                   entity profile drawer (site/entity-drawer.js) over the current mode
                                            (Explorer on a fresh load): agency/245, project/201-05611,

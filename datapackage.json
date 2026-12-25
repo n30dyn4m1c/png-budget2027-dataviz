@@ -884,15 +884,15 @@
       "name": "source-external_context",
       "path": "data/source/external_context.csv",
       "title": "external_context.csv",
-      "description": "The only home for figures that are not in the Budget tables used elsewhere (GDP copied from Table 1, census counts, the US$ rate, tax schedules and illustrative presets). Each row has a verification_status: verified_in_repo, needs_author_verification or verified_by_author.",
+      "description": "The only home for figures that are not in the Budget tables used elsewhere (GDP copied from Table 1, the 2024 census count). Each row has a verification_status: verified_in_repo, needs_author_verification or verified_by_author.",
       "profile": "tabular-data-resource",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 37877,
-      "hash": "sha256:81a98dacfb33f231bbefd48f1f75d024704e860db98f9eb7f9b57c31af8b6674",
+      "bytes": 22612,
+      "hash": "sha256:49e6b381768643b960de0a363fa80f3e9295340df0a7a90e8910344f0353d0b6",
       "stats": {
-        "rows": 100,
+        "rows": 69,
         "fields": 8
       },
       "licenses": [
@@ -904,39 +904,6 @@
       ],
       "sources": [
         {
-          "title": "Face value of PNG's US$ sovereign bond (Eurobond), as quoted in this site's text and docs/plan-2027.md; not printed in any table in data/source/"
-        },
-        {
-          "title": "ILLUSTRATIVE ASSUMPTION for the stress-tester preset 'Conservative multilateral growth'; not a published forecast"
-        },
-        {
-          "title": "ILLUSTRATIVE ASSUMPTION for the stress-tester preset 'Election cost overrun': share of the 2027 election allocation spent above budget"
-        },
-        {
-          "title": "ILLUSTRATIVE ASSUMPTION: default weekly spend on goods covered by the GST exemption; not a survey figure"
-        },
-        {
-          "title": "ILLUSTRATIVE ASSUMPTION: round annual salary for a graduate entry position; not an official pay scale"
-        },
-        {
-          "title": "ILLUSTRATIVE ASSUMPTION: round annual salary for a senior manager; not an official pay scale"
-        },
-        {
-          "title": "PLACEHOLDER: Bank of Papua New Guinea mid-rate (to be confirmed)"
-        },
-        {
-          "title": "PLACEHOLDER: copy of the 2026 schedule, NOT the 2027 Budget's revised bracket"
-        },
-        {
-          "title": "PNG Goods and Services Tax Act 1993, standard rate; typed from the AI's knowledge, NOT from data/source/"
-        },
-        {
-          "title": "PNG Internal Revenue Commission, resident individual (salary and wages) income tax rates in force from 1 January 2023 (Income Tax Act 1959 as amended); typed from the AI's knowledge, NOT from any document in data/source/"
-        },
-        {
-          "title": "PNG National Statistical Office, 2011 National Population and Housing Census, final figures"
-        },
-        {
           "title": "PNG National Statistical Office, 2024 National Population Census Final Figures (released November 2025)"
         },
         {
@@ -945,14 +912,6 @@
         },
         {
           "title": "PNG Treasury, 2027 National Budget, Volume 1, Table 1, p. 3",
-          "path": "https://www.treasury.gov.pg/"
-        },
-        {
-          "title": "PNG Treasury, 2027 National Budget, Volume 2A, vote 207 (Cross-cutting), election provision; figure quoted in docs/plan-2027.md, page not recorded",
-          "path": "https://www.treasury.gov.pg/"
-        },
-        {
-          "title": "Phase 5 brief: a temporary GST exemption on fuel and basic goods in the 2027 Budget; NOT checked against the 2027 Vol 1 tax measures",
           "path": "https://www.treasury.gov.pg/"
         }
       ],
@@ -3638,90 +3597,6 @@
       }
     },
     {
-      "name": "figures-paper_stress_presets",
-      "path": "data/figures/paper_stress_presets.csv",
-      "title": "paper_stress_presets.csv",
-      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
-      "profile": "tabular-data-resource",
-      "format": "csv",
-      "mediatype": "text/csv",
-      "encoding": "utf-8",
-      "bytes": 567,
-      "hash": "sha256:74d01ecb5e72befe72f67794c5abb0cfaa0e60e165d46cbbfe8d18f24fbec3c0",
-      "stats": {
-        "rows": 4,
-        "fields": 12
-      },
-      "licenses": [
-        {
-          "name": "CC-BY-4.0",
-          "title": "Creative Commons Attribution 4.0",
-          "path": "https://creativecommons.org/licenses/by/4.0/"
-        }
-      ],
-      "sources": [
-        {
-          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
-          "path": "https://www.treasury.gov.pg/"
-        }
-      ],
-      "schema": {
-        "fields": [
-          {
-            "name": "preset",
-            "type": "string"
-          },
-          {
-            "name": "growth_shock_pp",
-            "type": "number"
-          },
-          {
-            "name": "mpt_variance",
-            "type": "number"
-          },
-          {
-            "name": "election_overrun_kina_m",
-            "type": "number"
-          },
-          {
-            "name": "swap_realised",
-            "type": "number"
-          },
-          {
-            "name": "arrears_personnel_overrun_kina_m",
-            "type": "number"
-          },
-          {
-            "name": "result_revenue",
-            "type": "number"
-          },
-          {
-            "name": "result_spending",
-            "type": "number"
-          },
-          {
-            "name": "result_balance",
-            "type": "number"
-          },
-          {
-            "name": "result_gdp",
-            "type": "number"
-          },
-          {
-            "name": "result_debt",
-            "type": "number"
-          },
-          {
-            "name": "result_debt_pct",
-            "type": "number"
-          }
-        ],
-        "missingValues": [
-          ""
-        ]
-      }
-    },
-    {
       "name": "figures-paper_tax_expenditure_benchmarks",
       "path": "data/figures/paper_tax_expenditure_benchmarks.csv",
       "title": "paper_tax_expenditure_benchmarks.csv",
@@ -3770,58 +3645,6 @@
       }
     },
     {
-      "name": "figures-paper_tax_receipt_shares",
-      "path": "data/figures/paper_tax_receipt_shares.csv",
-      "title": "paper_tax_receipt_shares.csv",
-      "description": "Exactly what a figure or tool on the site draws, built by the scripts from data/source/. Kina millions unless stated. Built by scripts/build_paper_data.py and scripts/common.py.",
-      "profile": "tabular-data-resource",
-      "format": "csv",
-      "mediatype": "text/csv",
-      "encoding": "utf-8",
-      "bytes": 361,
-      "hash": "sha256:451ff60b7ec9b1af39adb12c13f1ccf3d4e304e32fda61446300ffc00db331f2",
-      "stats": {
-        "rows": 7,
-        "fields": 4
-      },
-      "licenses": [
-        {
-          "name": "CC-BY-4.0",
-          "title": "Creative Commons Attribution 4.0",
-          "path": "https://creativecommons.org/licenses/by/4.0/"
-        }
-      ],
-      "sources": [
-        {
-          "title": "PNG Department of Treasury, 2026 and 2027 National Budget documents",
-          "path": "https://www.treasury.gov.pg/"
-        }
-      ],
-      "schema": {
-        "fields": [
-          {
-            "name": "category",
-            "type": "string"
-          },
-          {
-            "name": "table22_sectors",
-            "type": "string"
-          },
-          {
-            "name": "kina_m",
-            "type": "number"
-          },
-          {
-            "name": "share_pct",
-            "type": "number"
-          }
-        ],
-        "missingValues": [
-          ""
-        ]
-      }
-    },
-    {
       "name": "figures-unit_denominators",
       "path": "data/figures/unit_denominators.csv",
       "title": "unit_denominators.csv",
@@ -3830,11 +3653,11 @@
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
-      "bytes": 1206,
-      "hash": "sha256:d285676fdf620fadf15b8b42e3dde5b04a742ceb26609f0368d5e91a87617113",
+      "bytes": 931,
+      "hash": "sha256:4f03d68c3527fc0fdcfca8b76e57c95b672911d9a2767d48217cf62f01e3e663",
       "stats": {
         "rows": 17,
-        "fields": 8
+        "fields": 7
       },
       "licenses": [
         {
@@ -3877,10 +3700,6 @@
           },
           {
             "name": "pop_census",
-            "type": "number"
-          },
-          {
-            "name": "pop_projected",
             "type": "number"
           }
         ],

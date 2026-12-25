@@ -489,10 +489,6 @@ def phase4_checks(check):
           ds.loc["Sovereign bond", "y2027_budget"], "2027 Vol 1 Tables 33, 34", tol=0)
     check("Debt timeline milestone: sovereign bond stock is zero from the repayment year (Table 33)",
           ds.loc["Sovereign bond", f"y{m['year']}"], 0.0, "2027 Vol 1 Table 33", tol=0)
-    ec = pd.read_csv(SOURCE / "external_context.csv")
-    u = ec[ec.series_id == "sovereign_bond_face_value_usd"].iloc[0]
-    check("Debt timeline milestone: US$ face value and its status are those of external_context.csv",
-          int(m["usd_m"] == u.value and m["usd_status"] == u.verification_status), 1, "data/source/external_context.csv", tol=0)
     for col in ["y2025_actual", "y2026_supplementary", "y2027", "y2028", "y2029", "y2030", "y2031", "y2032"]:
         b = df.loc[df["flow"] == "borrowing", col].sum()
         r = df.loc[df["flow"] == "repayment", col].sum()
@@ -587,18 +583,11 @@ def units_checks(check):
     check("Units: deflator is 1 in the base year 2027 (Real 2027 kina = nominal kina in 2027) (x 1,000)",
           1000 * ud.loc[2027, "deflator"], 1000.0, "data/figures/unit_denominators.csv", tol=0)
     check("Units: denominators cover every year 2018-2034 with GDP, deflator and population",
-          int(ud.loc[2018:2034, ["gdp_b2027", "deflator", "pop_census", "pop_projected"]].notna().all(axis=1).sum()), 17,
+          int(ud.loc[2018:2034, ["gdp_b2027", "deflator", "pop_census"]].notna().all(axis=1).sum()), 17,
           "data/figures/unit_denominators.csv", tol=0)
     check("Units: real 2027 kina of 2034 spending = nominal / deflator (Table 1, K m)",
           te[2034] / ud.loc[2034, "deflator"], te[2034] / d[2034], "derived (D31)", tol=0.5)
-    c11 = ec[ec.series_id == "population_census_2011"].iloc[0]
-    gpop = (float(c24.value) / float(c11.value)) ** (1 / (2024 - 2011)) - 1
-    check("Units: projected population equals the census count in 2024", ud.loc[2024, "pop_projected"], float(c24.value),
-          "derived (D32)", tol=0.5)
-    check("Units: projected 2027 population (D32) = census x (1 + intercensal growth)^3",
-          ud.loc[2027, "pop_projected"], float(c24.value) * (1 + gpop) ** 3, "derived (D32)", tol=0.5)
     reg = pd.read_csv(ROOT / "data" / "derived_figures.csv").set_index("id")
-    check("Units: register D32 = projected 2027 population", reg.loc["D32", "value"], ud.loc[2027, "pop_projected"], "data/derived_figures.csv", tol=0.5)
     check("Units: register D31 = 2018 deflator x 100 (x 10)", 10 * reg.loc["D31", "value"], 1000 * ud.loc[2018, "deflator"],
           "data/derived_figures.csv", tol=0.6)
     spend27 = fp[(fp.budget == 2027) & (fp.line == "Total Expenditure")].set_index("year").value[2027]
@@ -612,13 +601,11 @@ def units_checks(check):
     check("Units: site/units-data.js GDP = Table 1 (sum of differences)", sum(abs(a - g[y]) for y, a in zip(U["years"], U["gdp27"])), 0.0,
           "site/units-data.js", tol=0.05)
     ext = ec[ec.verification_status == "needs_author_verification"]
-    check("Units: site/units-data.js carries the verification status of the US$ rate",
-          int(U["fx"]["status"] == ec[ec.series_id == "fx_usd_per_kina"].iloc[0].verification_status), 1, "site/units-data.js", tol=0)
-    print(f"external_context.csv: {len(ext)} row(s) need author verification: " + ", ".join(ext.series_id))
+    print(f"external_context.csv: {len(ext)} row(s) need author verification" + (": " if len(ext) else "") + ", ".join(ext.series_id))
 
 
 def phase5_checks(check):
-    """Fiscal tools (edition 2027.3, phase 5): appropriation bridge, stress-tester, arrears chart, tax calculator,
+    """Fiscal tools (edition 2027.3, phase 5): appropriation bridge, arrears chart,
     MYEFO/FBO drop-in schema. Recomputed from data/source/, not from build_paper_data.py's code path."""
     import json
     P = json.loads((ROOT / "site" / "paper.json").read_text())["tools"]
@@ -655,46 +642,9 @@ def phase5_checks(check):
     check("Bridge: register D36 = balancing item", reg.loc["D36", "value"], steps[4]["value"], "data/derived_figures.csv", tol=0.05)
     check("Bridge: balancing item is under 0.1% of the net total (x 10)", 10 * 100 * abs(steps[4]["value"]) / 33123.2, 0.0, "derived", tol=1.0)
 
-    # 2. Stress-tester: baseline equals the printed Budget; the formula reproduces Table 1 and the presets.
-    S = P["stress"]
-    b = S["base"]
-    check("Stress: baseline revenue - spending = printed balance", b["revenue"] - b["spending"], b["balance"], "2027 Vol 1 Tables 6, 7, 1", tol=0.05)
-    check("Stress: baseline balance = Table 1 2027 balance", b["balance"], t1("BUDGET BALANCE (Deficit to Surplus)"), "2027 Vol 1 Table 1", tol=0)
-    check("Stress: baseline balance = K250.0m (Reset value)", S["presets"][0]["result"]["balance"], 250.0, "2027 Vol 1 Table 1", tol=0)
-    check("Stress: baseline debt / GDP = Table 1 printed per cent (x 10)", 10 * b["debt"] / b["gdp"] * 100, 10 * b["debt_pct_printed"],
-          "2027 Vol 1 Table 1", tol=0.5)
-    check("Stress: mining and petroleum tax = Vol 1 Table 11", b["mpt"], 8153.1, "2027 Vol 1 Table 11", tol=0)
-    check("Stress: tax other than MPT = Table 1 (= Table 6 tax - Table 11 MPT, rounding)", b["tax_ex_mpt"], 27984.0 - 8153.1, "2027 Vol 1 Tables 1, 6, 11")
-    check("Stress: swap = Vol 1 Table 7", b["swap"], exp["Liabilities to tax debt swap"], "2027 Vol 1 Table 7", tol=0)
-    g_ox = t1("Tax Revenue Minus MPT") / t1("Tax Revenue Minus MPT", 2025) - 1
-    g_nr = t1("Non-Resource GDP") / t1("Non-Resource GDP", 2025) - 1
-    check("Stress: D37 buoyancy = growth of tax other than MPT / growth of non-resource GDP, 2025-2027 (x 100)",
-          100 * round(g_ox / g_nr, 2), 100 * reg.loc["D37", "value"], "2027 Vol 1 Table 1", tol=0)
-    o = pd.read_csv(FIGDATA / "paper_outturn_2025.csv").set_index("table1_line")
-    check("Stress: 2025 MPT miss = 2025 outcome / 2026 Budget estimate - 1 (x 1000)", 1000 * b["mpt_miss_2025"],
-          1000 * (o.loc["MPT", "outcome_2027_budget"] / o.loc["MPT", "estimate_2026_budget"] - 1), "2026, 2027 Vol 1 Table 1", tol=0.05)
-    check("Stress: 2025 arrears + wages overrun = Table 1 outcome - estimate", b["overrun_2025"],
-          o.loc["Arrears", "gap"] + o.loc["Compensation of Employees", "gap"], "2026, 2027 Vol 1 Table 1", tol=0.05)
     ext = pd.read_csv(SOURCE / "external_context.csv")
-    for k, sid in (("election", "election_allocation_2027"), ("growth_preset", "stress_preset_growth_shock_pp"),
-                   ("election_share", "stress_preset_election_overrun_share")):
-        r = ext[ext.series_id == sid].iloc[0]
-        check(f"Stress: {sid} value and status are those of external_context.csv", int(b[k]["value"] == r.value and b[k]["status"] == r.verification_status),
-              1, "data/source/external_context.csv", tol=0)
 
-    def formula(g, mv, el, sw, ar):
-        bal = b["balance"] + b["tax_ex_mpt"] * b["buoyancy"] * g / 100 + b["mpt"] * mv - (el + ar)
-        gdp = b["gdp"] + b["nrgdp"] * g / 100
-        return bal, 100 * (b["debt"] - (bal - b["balance"])) / gdp
-    for pr in S["presets"]:
-        bal, dp = formula(pr["g"], pr["mv"], pr["el"], pr["sw"], pr["ar"])
-        check(f"Stress: preset '{pr['label']}' balance recomputed", bal, pr["result"]["balance"], "derived", tol=0.05)
-        check(f"Stress: preset '{pr['label']}' debt / GDP recomputed (x 100)", 100 * dp, 100 * pr["result"]["debt_pct"], "derived", tol=1)
-    check("Stress: register D38 = Combined stress balance", reg.loc["D38", "value"], S["presets"][-1]["result"]["balance"], "data/derived_figures.csv", tol=0.05)
-    bal0, _ = formula(0, 0, 0, 0.0, 0)
-    check("Stress: the tax-debt swap is balance-neutral (0% realised = baseline balance)", bal0, b["balance"], "2027 Vol 1 Table 7", tol=0)
-
-    # 3. Arrears: Table 23 adds up; the 2027 provision is made of printed lines.
+    # 2. Arrears: Table 23 adds up; the 2027 provision is made of printed lines.
     A = P["arrears"]
     a23 = pd.read_csv(SOURCE / "arrears.csv")
     tot = a23[a23.year == "Total"].iloc[0]
@@ -715,38 +665,7 @@ def phase5_checks(check):
     check("Arrears: acknowledged stock rows come only from external_context.csv arrears_stock_*",
           len(A["stock"]), int(ext.series_id.str.startswith("arrears_stock_").sum()), "data/source/external_context.csv", tol=0)
 
-    # 4. Tax calculator: receipt shares add to 100% of Table 22; schedules complete and well formed.
-    X = P["tax"]
-    check("Tax tool: receipt categories sum to the Table 22 total", sum(r["kina_m"] for r in X["receipt"]), sec["total_kina_m"].sum(),
-          "2027 Vol 1 Table 22", tol=0.05)
-    check("Tax tool: receipt categories use each Table 22 sector once", sorted(s_ for r in X["receipt"] for s_ in r["sectors"]) == sorted(sec.index),
-          True, "2027 Vol 1 Table 22", tol=0)
-    check("Tax tool: receipt shares sum to 100% (x 1000)", 1000 * sum(r["share"] for r in X["receipt"]), 1000.0, "derived", tol=0.001)
-    check("Tax tool: register D40 = debt interest share", reg.loc["D40", "value"], round(100 * X["receipt"][0]["share"], 1), "data/derived_figures.csv", tol=0.05)
-    for yr, sch in X["schedules"].items():
-        ok = len(sch) >= 2 and sch[0]["from_kina"] == 0 and all(sch[i]["from_kina"] < sch[i + 1]["from_kina"] for i in range(len(sch) - 1)) \
-            and all(0 <= b_["rate_pct"] <= 100 for b_ in sch)
-        check(f"Tax tool: {yr} income tax schedule starts at K0, thresholds rise, rates within 0-100%", int(ok), 1, "data/source/external_context.csv", tol=0)
-    check("Tax tool: 2026 and 2027 schedules flagged needs_author_verification while unverified",
-          int(all(b_["status"] == "needs_author_verification" for s_ in X["schedules"].values() for b_ in s_)
-              == all(ext[ext.series_id.str.startswith("pit_")].verification_status == "needs_author_verification")), 1,
-          "data/source/external_context.csv", tol=0)
-
-    def pit(y, sch):
-        t = 0.0
-        for i, b_ in enumerate(sch):
-            hi = sch[i + 1]["from_kina"] if i + 1 < len(sch) else float("inf")
-            t += b_["rate_pct"] / 100 * max(0.0, min(y, hi) - b_["from_kina"])
-        return t
-    for e in X["examples"]:
-        check(f"Tax tool: income tax at K{e['annual']:,.0f} (2026 schedule) recomputed", pit(e["annual"], X["schedules"]["2026"]), e["pit_2026"], "derived", tol=0.01)
-    check("Tax tool: no income tax at K0 or below the tax-free threshold", pit(0, X["schedules"]["2026"]) + pit(X["schedules"]["2026"][1]["from_kina"], X["schedules"]["2026"]),
-          0.0, "derived", tol=0)
-    pg = pd.read_csv(SOURCE / "provincial_grants_2027.csv")
-    check("Tax tool: teacher preset (D41) = Appendix 1 teacher salaries / Table 1 teachers, to K100",
-          round(pg.teacher_salaries.sum() * 1e6 / t1("Number of teachers"), -2), reg.loc["D41", "value"], "2027 Vol 1 Appendix 1, Table 1", tol=0)
-
-    # 5. MYEFO / FBO drop-in schema.
+    # 3. MYEFO / FBO drop-in schema.
     ah = pd.read_csv(SOURCE / "actuals_history.csv")
     need = ["year", "line", "budget", "myefo", "fbo", "doc_budget", "doc_myefo", "doc_fbo", "table", "page", "verification_status"]
     check("Reality: actuals_history.csv has the documented columns", sum(c in ah.columns for c in need), len(need), "data/source/actuals_history.csv", tol=0)
@@ -807,16 +726,19 @@ def phase6_checks(check):
         "pp_total": f"K{E * 1e6 / pop:,.0f}", "pp_interest": f"K{sec.loc['Interest payments', 'gs'] * 1e6 / pop:,.0f}",
     }
     doc = (ROOT / "index.html").read_text(encoding="utf-8")
-    m = re.search(r'<section id="tpi-brief".*?</section>', doc, re.S)
-    check("Tok Pisin Brief: section #tpi-brief present in index.html", int(bool(m)), 1, "index.html", tol=0)
+    # The Tok Pisin Brief is parked (not on the site) until a fluent speaker has reviewed it; its numbers stay checked.
+    parked = "docs/parked/tok-pisin/brief.html"
+    m = re.search(r'<section id="tpi-brief".*?</section>', (ROOT / parked).read_text(encoding="utf-8"), re.S)
+    check("Tok Pisin Brief: section #tpi-brief present in the parked file", int(bool(m)), 1, parked, tol=0)
+    check("Tok Pisin Brief: not on the site while it awaits review", int('id="tpi-brief"' in doc), 0, "index.html", tol=0)
     block = m.group(0) if m else ""
     spans = re.findall(r'<span data-chk="([a-z0-9_]+)">([^<]*)</span>', block)
     used = sorted({k for k, _ in spans})
-    check("Tok Pisin Brief: every checked key is known to check.py", sum(k in expect for k in used), len(used), "index.html", tol=0)
-    check("Tok Pisin Brief: every number check.py knows is used", len(used), len(expect), "index.html", tol=0)
+    check("Tok Pisin Brief: every checked key is known to check.py", sum(k in expect for k in used), len(used), parked, tol=0)
+    check("Tok Pisin Brief: every number check.py knows is used", len(used), len(expect), parked, tol=0)
     for k, txt in dict.fromkeys(spans):  # each key and its text once (a number may appear twice)
         if k in expect:
-            check(f"Tok Pisin Brief: {k} reads {expect[k]} (index.html shows {_html.unescape(txt).strip()})",
+            check(f"Tok Pisin Brief: {k} reads {expect[k]} (the file shows {_html.unescape(txt).strip()})",
                   int(_html.unescape(txt).strip() == expect[k]), 1, "data/source (recomputed)", tol=0)
     # No number outside a checked span: strip checked spans, the live check count, comments and tags.
     rest = re.sub(r'<span data-chk="[a-z0-9_]+">[^<]*</span>', " ", block)
@@ -825,9 +747,9 @@ def phase6_checks(check):
     rest = re.sub(r"<[^>]+>", " ", rest)
     labels = {"1", "2", "3", "13", "2018", "2020", "2024", "2025", "2026", "2027", "2034"}  # years, Volume 2A/2D/3A, Figure 1, the 13-year plan
     stray = [n for n in re.findall(r"\d[\d,.]*", rest) if n.rstrip(".,") not in labels]
-    check(f"Tok Pisin Brief: no number outside a checked span (found: {', '.join(stray) or 'none'})", len(stray), 0, "index.html", tol=0)
+    check(f"Tok Pisin Brief: no number outside a checked span (found: {', '.join(stray) or 'none'})", len(stray), 0, parked, tol=0)
     check("Tok Pisin Brief: REVIEW_TOK_PISIN markers open and close in pairs",
-          block.count("<!-- REVIEW_TOK_PISIN:"), block.count("<!-- /REVIEW_TOK_PISIN -->"), "index.html", tol=0)
+          block.count("<!-- REVIEW_TOK_PISIN:"), block.count("<!-- /REVIEW_TOK_PISIN -->"), parked, tol=0)
 
     # CITATION.cff: valid YAML, required CFF 1.2.0 keys, the same edition as the page.
     cff = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))

@@ -903,19 +903,18 @@
         svg.append("g").selectAll("circle").data(cats).join("circle").attr("cx", function (c) { return x(c.label) + x.bandwidth() / 2; })
           .attr("cy", function (c) { return y(c.net); }).attr("r", 3.2).attr("fill", C.ink).attr("stroke", "#fff");
       }
-      // Milestone: the sovereign bond repayment (Tables 33-34; US$ face value from external_context.csv, flagged).
+      // Milestone: the sovereign bond repayment (Tables 33-34).
       var msTxt = "";
       if (MS) {
         var mc = cats.filter(function (c) { return c.year === MS.year; })[0];
         var ms = mc && mc.segs.filter(function (s) { return s.d.k === "Sovereign bond"; })[0];
-        var flag = MS.usd_status === "needs_author_verification";
-        msTxt = "The US$" + f0(MS.usd_m) + "m sovereign bond (Eurobond)" + (flag ? " ⚑" : "") + " falls due in " + MS.year + ": " + ff(MS.kina_m, { year: MS.year }) + " (Tables 33–34)";
+        msTxt = "The sovereign bond (Eurobond) falls due in " + MS.year + ": " + ff(MS.kina_m, { year: MS.year }) + " (Tables 33–34)";
         if (ms && K.annotate) {
           K.annotate(svg, both
             ? [{ x: x(mc.label), y: y((ms.y0 + ms.y1) / 2), dx: -x.step() * 0.55, dy: Math.max(24, y(Math.min(0, lo)) - 22 - y((ms.y0 + ms.y1) / 2)), wrap: 34, text: msTxt }]
             : [{ x: x(mc.label) + x.bandwidth(), y: y((ms.y0 + ms.y1) / 2), dx: narrow ? 30 : 46, dy: -34, wrap: 24, text: msTxt }]);
         }
-        msTxt += flag ? ". ⚑ The US$ face value is not printed in the Budget tables and awaits the author's check." : ".";
+        msTxt += ".";
       }
       note("debt-timeline-note", (both ? "Most of each year's borrowing is Treasury bills replacing Treasury bills that mature. " : "Repayments are the debt falling due each year (principal only; interest is spending). ") + msTxt);
       suffix("xf-debt-timeline", both ? "borrowing and repayments" : "repayments falling due");

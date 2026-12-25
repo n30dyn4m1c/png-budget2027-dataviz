@@ -219,17 +219,17 @@ z
    </g>
   </g>
   <g id="text_17">
-   <text style="font-weight: 700; font-size: 17px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="28.8" y="34.46875" transform="rotate(-0 28.8 34.46875)">Less than half of the "capital" budget builds assets</text>
+   <text style="font-weight: 700; font-size: 17px; font-family: 'Inter'; text-anchor: start; fill: #191919" x="28.8" y="34.46875" transform="rotate(-0 28.8 34.46875)">What the K10.7 billion "capital" budget pays for</text>
   </g>
   <g id="text_18">
    <text style="font-size: 11.5px; font-family: 'Inter'; text-anchor: start; fill: #5c5c5c" x="28.8" y="57.940625" transform="rotate(-0 28.8 57.940625)">What the Public Investment Program pays for, by Treasury's economic classification, kina</text>
   </g>
   <g id="text_19">
    <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 327.570573)">"Building roads, buildings and other assets" is capital formation in Treasury's table. Grants and transfers are capital and current</text>
-   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 342.658786)">transfers, for example to districts, provinces and state bodies, which may themselves build assets. Wages and the purchase of</text>
-   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 357.791343)">existing assets are under K15m in each year (too small to see).</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 342.658786)">transfers, for example to districts and provinces. Capital transfers rose from K470m to K1,349m; counting them, and existing</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 357.791343)">assets, as capital gives 53% in both years. Wages and existing assets are under K15m in each year (too small to see).</text>
    <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 372.790868)">Source: PNG Treasury, 2026 and 2027 National Budgets, Volume 3A, Table 4.</text>
-   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 388.164628)">AI helped extract the tables; every figure is checked against Treasury's tables (573 checks). Data and code: github.com/n30dyn4m1c/png-budget2027-dataviz</text>
+   <text style="font-size: 8.6px; font-family: 'Inter'; fill: #5c5c5c" transform="translate(28.8 388.164628)">AI helped extract the tables; every figure is checked against Treasury's tables (530 checks). Data and code: github.com/n30dyn4m1c/png-budget2027-dataviz</text>
   </g>
   <g id="legend_1">
    <g id="patch_12">
